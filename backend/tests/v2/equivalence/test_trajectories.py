@@ -23,21 +23,20 @@ COMPLETION_CASES = {
 
 @pytest.fixture(scope="module")
 def scripted_setup():
-    from living_island.sim.equivalence.v1_extract import scripted_projections
+    from living_island.sim.v2.compat.script_cases import all_cases
     from living_island.world.v2.rules import load_vocabulary
 
     # Reuse PR-06's immutable test input construction. Its loader and setup
     # create the v2 World and its fixture starting conditions independently.
     with pytest.MonkeyPatch.context() as patch:
-        patch.syspath_prepend(str(ROOT / "scripts"))
         patch.syspath_prepend(str(ROOT / "backend/tests/v2/compat_policy"))
         tests = importlib.import_module("test_scripted")
-        generator = importlib.import_module("gen_v1_projections")
-        registry = generator.load_registry(ROOT)
-        mechanics, _ = generator.effective("mechanics", *registry["mechanics"], 20261108)
-        cases = {name: run.__self__ for name, _, _, run in scripted_projections(mechanics)}
+        inputs = importlib.import_module("archive_inputs")
+        registry = inputs.load_registry(ROOT)
+        mechanics = inputs.effective(*registry["mechanics"], 20261108)
+        cases = {case.name: case for case in all_cases(mechanics)}
         vocabulary = load_vocabulary(ROOT / "content/vocabulary/vocab-0.1.toml")
-        yield tests, (generator, registry, cases, vocabulary)
+        yield tests, (inputs, registry, cases, vocabulary)
 
 
 @pytest.mark.parametrize("name", SCRIPTED)
@@ -46,15 +45,16 @@ def test_scripted_oracle(scripted_setup, tmp_path, name):
     from living_island.persistence.v2.checkpoint import load_checkpoint, save_checkpoint
     from living_island.persistence.v2.journal import PacketJournal
     from living_island.sim.equivalence.compare import first_difference, legacy_replies
-    from living_island.sim.equivalence.v1_extract import FixturePolicy, script_policy_config
     from living_island.sim.equivalence.v2_extract import ProjectionHost, V2Extractor, snapshot
     from living_island.sim.v2.compat.adapters import project_perception
     from living_island.sim.v2.compat.bridge import LegacyBridge
+    from living_island.sim.v2.compat.policy_config import script_policy_config
     from living_island.sim.v2.compat.policy_host import (
         PolicyCheckpoint,
         PolicySession,
         restore_policies,
     )
+    from living_island.sim.v2.compat.script_cases import FixturePolicy
 
     helpers, archive = scripted_setup
     bound, content, case, oracle = helpers.load_case(archive, tmp_path, name)

@@ -12,9 +12,9 @@ from living_island.memory.v2.profiles import SelectedProfile
 from living_island.persistence.v2.audit import AuditReader, AuditWriter
 from living_island.persistence.v2.journal import PacketJournal
 from living_island.persistence.v2.manifest import RunManifest, write_manifest
-from living_island.sim.equivalence.v1_extract import script_policy_config
 from living_island.sim.v2.cli import PACK, VOCABULARY, build_world_setup
 from living_island.sim.v2.compat.config import load_compat_pack
+from living_island.sim.v2.compat.policy_config import script_policy_config
 from living_island.sim.v2.harness.agreement_facts import project_agreement_facts
 from living_island.sim.v2.harness.checkpoint import Boundary, Recording
 from living_island.sim.v2.harness.composition import compose

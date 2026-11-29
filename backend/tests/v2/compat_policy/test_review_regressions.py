@@ -15,8 +15,8 @@ def _packets(world):
 def test_fallback_controls_after_restore(archive, tmp_path, mode):
     from living_island.persistence.v2.checkpoint import load_checkpoint, save_checkpoint
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import action
     from living_island.sim.v2.compat.policy_host import PolicySession, UseFallback, restore_policies
+    from living_island.sim.v2.compat.script_cases import action
     from living_island.world.v2 import protocol as v2
 
     bound, content, case, _ = load_case(archive, tmp_path, "wap23-gather-empty-at-start")
@@ -248,8 +248,8 @@ def test_cue_does_not_hide_independently_visible_entity_receipt(archive, tmp_pat
 @pytest.mark.parametrize("mode", ("bridge", "visible"))
 def test_legacy_only_interrupt_does_not_override_model_mute(archive, tmp_path, mode):
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import move, seeded
     from living_island.sim.v2.compat.policy_host import PolicySession, UseFallback
+    from living_island.sim.v2.compat.script_cases import move, seeded
 
     bound, content, case, _ = load_case(archive, tmp_path, "wap23-ct15-refused-profiles")
     case = replace(
@@ -283,9 +283,9 @@ def test_legacy_only_interrupt_does_not_override_model_mute(archive, tmp_path, m
 def test_private_feedback_carrier_and_native_schedule_marker(archive, tmp_path, monkeypatch, mode):
     from living_island.agents.runtime import Runtime
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import FixturePolicy
     from living_island.sim.v2.compat.adapters import project_perception
     from living_island.sim.v2.compat.policy_host import PolicySession, UseFallback
+    from living_island.sim.v2.compat.script_cases import FixturePolicy
 
     bound, content, case, _ = load_case(archive, tmp_path, "wap23-gather-empty-at-start")
     case = replace(case, plans={("ella", 1): case.plans["ella", 0]})
@@ -385,9 +385,9 @@ def test_world_setup_accepts_same_named_cue_and_entity(archive, tmp_path, monkey
 
 def test_both_same_named_sightings_survive_a_real_move(archive, tmp_path, monkeypatch):
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import move, seeded
     from living_island.sim.v2.compat.adapters import project_perception
     from living_island.sim.v2.compat.policy_host import PolicySession
+    from living_island.sim.v2.compat.script_cases import move, seeded
     from living_island.world.v2 import engine
     from living_island.world.v2.engine.validate import WorldSetup
 
@@ -441,8 +441,8 @@ def test_both_same_named_sightings_survive_a_real_move(archive, tmp_path, monkey
 def test_model_handback_resolves_real_stop_only(archive, tmp_path, mode, handback):
     from living_island.persistence.v2.checkpoint import load_checkpoint, save_checkpoint
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import action, move, seeded
     from living_island.sim.v2.compat.policy_host import PolicySession, UseFallback, restore_policies
+    from living_island.sim.v2.compat.script_cases import action, move, seeded
     from living_island.world.v2 import protocol as v2
 
     bound, content, case, _ = load_case(archive, tmp_path, "wap23-ct15-refused-profiles")
@@ -519,8 +519,8 @@ def test_model_continue_discards_fallback_tail_before_next_fallback(
     archive, tmp_path, mode, continue_by, monkeypatch
 ):
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import action
     from living_island.sim.v2.compat.policy_host import PolicySession, UseFallback
+    from living_island.sim.v2.compat.script_cases import action
     from living_island.world.v2 import protocol as v2
 
     bound, content, case, _ = load_case(archive, tmp_path, "wap23-gather-empty-at-start")

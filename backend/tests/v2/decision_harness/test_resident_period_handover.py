@@ -17,7 +17,7 @@ def test_dl17_off_arm_exact_k_and_short_sleep(run, packet):
 
     from living_island.agents.v2.context.delivery import FilteredDelivery
     from living_island.memory.v2.mechanical import AgreementFact
-    from living_island.sim.equivalence.v1_extract import FixturePolicy, action
+    from living_island.sim.v2.compat.script_cases import FixturePolicy, action
     from living_island.world.v2.protocol import Terms
 
     session, fake, _, _ = run(
@@ -128,8 +128,8 @@ def test_dl26_living_k_opens_once_and_death_abandons(run, packet, island):
 
     from living_island.agents.llm.provider import TransportResponse
     from living_island.agents.v2.calls.fake import ScriptedReply
-    from living_island.sim.equivalence.v1_extract import FixturePolicy, action
     from living_island.sim.v2.cli import setup_world
+    from living_island.sim.v2.compat.script_cases import FixturePolicy, action
     from living_island.world.v2.engine.perception import build_deliveries
     from living_island.world.v2.engine.tick import EventWriter, TickContext
 

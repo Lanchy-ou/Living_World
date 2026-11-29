@@ -2,24 +2,27 @@
 
 from dataclasses import dataclass
 from functools import partial
-from itertools import chain
 from pathlib import Path
 
 from pydantic import JsonValue
 
 from living_island.agents.rule_based import RuleBasedPolicy
 from living_island.agents.types import IntentTemplate, PolicyConfig
-from living_island.sim.equivalence import v1_extract as archive
 from living_island.sim.equivalence.compare import _first
-from living_island.sim.equivalence.v1_extract import ScriptCase
 from living_island.sim.v2 import cli
 from living_island.sim.v2.compat.adapters import project_perception
 from living_island.sim.v2.compat.config import BoundCompatPack
+from living_island.sim.v2.compat.policy_config import script_policy_config
 from living_island.sim.v2.compat.policy_host import PolicyCheckpoint, PolicyFactory
+from living_island.sim.v2.compat.script_cases import (
+    FixturePolicy,
+    ScriptCase,
+    all_cases,
+    opening_state,
+)
 from living_island.sim.v2.turns import TurnRequest
 from living_island.world import protocol as v1
 from living_island.world.content import EffectiveConfig, WorldContent
-from living_island.world.engine import Engine
 from living_island.world.v2 import protocol as v2
 from living_island.world.v2.engine import World
 from living_island.world.v2.engine.events import EventWriter
@@ -64,7 +67,7 @@ def _point(value: v1.Coord) -> v2.Coord:
 def _scripted_world(bound: BoundCompatPack, config: EffectiveConfig, script: ScriptCase) -> World:
     # PR-03 owns the starting conditions as well as the intent templates. Apply
     # its setup once to the same pre-observation physical state as ScriptCase.run.
-    original = Engine(_content(bound, config), None, ())._state
+    original = opening_state(_content(bound, config))
     if script.setup is not None:
         script.setup(original, config)
     positions = {row.id: [row.position.x, row.position.y] for row in original.residents}
@@ -192,7 +195,7 @@ class CalibrationCase:
 
     def prepare(self, inputs: Path) -> Prepared:
         bound, config = cli.load_inputs(self.config, self.seed, inputs)
-        policy = archive.script_policy_config(config)
+        policy = script_policy_config(config)
         script = self.script
         if script is None:
             world = cli.setup_world(bound, config)
@@ -201,7 +204,7 @@ class CalibrationCase:
         overrides = {
             (actor, tick + script.start): plan for (actor, tick), plan in script.plans.items()
         }
-        factory = partial(archive.FixturePolicy, overrides=overrides, observed=script.observed)
+        factory = partial(FixturePolicy, overrides=overrides, observed=script.observed)
         initial = _bootstrap_policies(world) if script.start else None
         return Prepared(world, bound, config, policy, factory, initial, self.end)
 
@@ -283,16 +286,8 @@ def generic_failure_difference(row: TraceBoundary) -> Difference | None:
 def calibration_cases(inputs: Path) -> tuple[CalibrationCase, ...]:
     """Enumerate required cases from the registered procedures, independently of available files."""
     bound, config = cli.load_inputs("mechanics", 20261108, inputs)
-    scripts = chain(
-        archive.urgent_cases(config),
-        archive.speech_cases(_content(bound, config)),
-        archive.transfer_cases(),
-        archive.physical_cases(),
-        archive.sleep_and_sight_cases(),
-        archive.config_cases(),
-    )
     cases = []
-    for script in scripts:
+    for script in all_cases(_content(bound, config)):
         if not script.name.startswith(("wap23-", "wap35-")):
             continue
         path = cli.FIXTURES / "scripted" / f"{script.name}.json.gz"

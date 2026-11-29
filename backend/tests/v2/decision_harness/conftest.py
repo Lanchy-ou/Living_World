@@ -30,8 +30,8 @@ def run(island, tmp_path, fake_exchange):
     from living_island.agents.v2.decision.caller import Caller
     from living_island.memory.v2.profiles import SelectedProfile
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import script_policy_config
     from living_island.sim.v2.cli import setup_world
+    from living_island.sim.v2.compat.policy_config import script_policy_config
     from living_island.sim.v2.harness.composition import compose
     from v2.consolidation.conftest import journal
 
