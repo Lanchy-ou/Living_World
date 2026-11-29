@@ -1403,8 +1403,9 @@ manifest on 2026-11-29.
 - The M13 opening setup and the PR-06 and PR-07 test inputs are engine-free.
   All 58 script-case openings and 59 calibration openings keep their exact
   digests.
-- The 121 files in the approved manifest were removed: the v1 engine,
+- The 122 files in the approved manifest were removed: the v1 engine,
   simulation, persistence and launchers, the P3 v1 runtime, the P2 and P3
-  scripts, and their tests and fixture data.
+  scripts, and their tests and fixture data. The owner added
+  `scripts/measure_p1.py` to the manifest after Gate 2 round 1.
 - The remaining deferred item is the v2 display envelope, with the viewer
   refusing v1 replays.
