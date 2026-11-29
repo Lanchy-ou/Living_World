@@ -89,9 +89,10 @@ Python package `living_island` (`backend/src/living_island/`). Enforced by impor
 - `world` imports no other `living_island` subpackage, and no `anthropic`, `openai`,
   `httpx`, `requests`, `fastapi`. It builds `Perception` (the perception boundary) and holds
   `world/protocol.py` (`Perception`, `ActionPlan`, `ActionIntent`, `ActionResult`).
-- `agents` and `memory` may use `world` only through `living_island.world.protocol`.
-  The top-level `agents/__init__.py` and `memory/__init__.py` must not import from `world`;
-  submodules, including subpackages such as `agents/llm/`, may import only `world.protocol`.
+- `agents` and `memory` may use `world` only through `living_island.world.protocol`
+  and `living_island.world.v2.protocol`. The top-level `agents/__init__.py` and
+  `memory/__init__.py` must not import from `world`; submodules, including subpackages
+  such as `agents/llm/` and `agents/v2/`, may import only those two protocol modules.
 - The whole `events` package (not just `events.narrative`) must not import `sim` or
   `persistence`.
 - `agents` never modify world state; `sim` is the only coordinator that connects them.
@@ -136,9 +137,10 @@ that job. For local viewer development, run `pnpm --dir frontend dev`.
 ### Windows backend checks
 
 Use `git config --local core.longpaths true` from the repository root when deep
-test paths require it. P3 registration tests create temporary Git repositories
-that can require the same setting. If they do, use Git's command-scope
-configuration in a fresh PowerShell session so child Git processes inherit it.
+test paths require it. Some backend tests run Git in child processes, for example
+to read the pinned historical blobs. If those need the same setting, use Git's
+command-scope configuration in a fresh PowerShell session so child Git processes
+inherit it.
 Use an existing short, writable parent in place of `C:\Temp`. Each pytest run
 needs a dedicated base path that does not already exist. Keep that path separate
 from working directories and retained data because pytest may clear its base.
