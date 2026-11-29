@@ -47,8 +47,8 @@ def _advance(world):
     ],
 )
 def test_wap26_gather(world, target_state, expected_name, expected_failure):
-    from living_island.sim.equivalence.v1_extract import action, target
     from living_island.sim.equivalence.v2_extract import DeclaredException, declared_exceptions
+    from living_island.sim.v2.compat.script_cases import action, target
     from living_island.world.v2.protocol import Coord
 
     state = world.state
@@ -79,8 +79,8 @@ def test_wap26_gather(world, target_state, expected_name, expected_failure):
 
 
 def test_wap26_full_without_canteen(world):
-    from living_island.sim.equivalence.v1_extract import action
     from living_island.sim.equivalence.v2_extract import DeclaredException, declared_exceptions
+    from living_island.sim.v2.compat.script_cases import action
 
     world.state.needs["ella"]["hydration"] = 10000
     turn, opening, result = _step(world, "ella", action("drink", source="canteen"))
@@ -103,8 +103,8 @@ def test_wap26_full_without_canteen(world):
 
 @pytest.mark.parametrize("first_reply", ["accept", "refuse"])
 def test_wap26_second_reply(world, first_reply):
-    from living_island.sim.equivalence.v1_extract import talk
     from living_island.sim.equivalence.v2_extract import DeclaredException, declared_exceptions
+    from living_island.sim.v2.compat.script_cases import talk
     from living_island.world.v2.protocol import Coord
 
     world.state.residents["ryan"].position = Coord(x=2, y=3)
@@ -134,8 +134,8 @@ def test_wap26_second_reply(world, first_reply):
     ],
 )
 def test_ct16_canteen_fill(world, servings, outcome, failed_check):
-    from living_island.sim.equivalence.v1_extract import action, target
     from living_island.sim.equivalence.v2_extract import snapshot
+    from living_island.sim.v2.compat.script_cases import action, target
     from living_island.world.v2 import protocol as v2
     from living_island.world.v2.engine.perception import build_deliveries
     from living_island.world.v2.engine.state import Lineage
@@ -157,8 +157,8 @@ def test_ct16_canteen_fill(world, servings, outcome, failed_check):
 
 
 def test_en01_last_fruit_settles_before_regrowth(world):
-    from living_island.sim.equivalence.v1_extract import action, target
     from living_island.sim.equivalence.v2_extract import snapshot
+    from living_island.sim.v2.compat.script_cases import action, target
     from living_island.world.v2.protocol import boundary_delivery_id
 
     state = world.state
@@ -204,7 +204,7 @@ def test_en01_last_fruit_settles_before_regrowth(world):
     ],
 )
 def test_en12_compat_sleep_thresholds(world, satiety, hydration, health):
-    from living_island.sim.equivalence.v1_extract import action
+    from living_island.sim.v2.compat.script_cases import action
 
     world.state.needs["ella"].update(satiety=satiety, hydration=hydration, health=9000)
     _, _, result = _step(world, "ella", action("sleep"))
@@ -218,7 +218,7 @@ def test_en12_compat_sleep_thresholds(world, satiety, hydration, health):
 
 
 def test_en12_compat_final_sleep_tick_recovers(world):
-    from living_island.sim.equivalence.v1_extract import action
+    from living_island.sim.v2.compat.script_cases import action
 
     world.state.needs["ella"].update(satiety=9000, hydration=9000)
     _step(world, "ella", action("sleep"))

@@ -1385,3 +1385,27 @@ Deferred to a post-P3.5 cleanup:
   historical tests.
 
 The `v1-archive` tag (`4d02d31`) keeps v1 replay and viewing reproducible.
+
+**Owner decisions for the cleanup (2026-11-28).** The owner started the
+post-P3.5 cleanup as [CL-01](../tasks/post-p3.5/CL-01.md) under three decisions:
+
+- **D1.** Remove the engine only. The replay format, `contract/`, the generated
+  types and the frontend stay unchanged, and the v2 display envelope stays
+  deferred.
+- **D2.** Remove the P3 v1 runtime too. The `v1-archive` tag keeps it.
+- **D3.** Approve the deletions once, by manifest, instead of file by file.
+
+The owner had Claude Code execute the card (2026-11-29) and approved its removal
+manifest on 2026-11-29.
+
+**Result (CL-01).**
+
+- The M13 opening setup and the PR-06 and PR-07 test inputs are engine-free.
+  All 58 script-case openings and 59 calibration openings keep their exact
+  digests.
+- The 122 files in the approved manifest were removed: the v1 engine,
+  simulation, persistence and launchers, the P3 v1 runtime, the P2 and P3
+  scripts, and their tests and fixture data. The owner added
+  `scripts/measure_p1.py` to the manifest after Gate 2 round 1.
+- The remaining deferred item is the v2 display envelope, with the viewer
+  refusing v1 replays.

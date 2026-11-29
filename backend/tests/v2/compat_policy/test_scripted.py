@@ -20,24 +20,24 @@ CASES = tuple(
 @pytest.fixture(scope="module")
 def archive():
     # Keep v2 modules out of collection for the frozen v1 registration tests.
-    from living_island.sim.equivalence.v1_extract import scripted_projections
+    from living_island.sim.v2.compat.script_cases import all_cases
     from living_island.world.v2.rules import load_vocabulary
 
     with pytest.MonkeyPatch.context() as patch:
-        patch.syspath_prepend(str(ROOT / "scripts"))
-        generator = importlib.import_module("gen_v1_projections")
-        registry = generator.load_registry(ROOT)
-        mechanics, _ = generator.effective("mechanics", *registry["mechanics"], 20261108)
-        cases = {name: run.__self__ for name, _, _, run in scripted_projections(mechanics)}
+        patch.syspath_prepend(str(Path(__file__).parent))
+        inputs = importlib.import_module("archive_inputs")
+        registry = inputs.load_registry(ROOT)
+        mechanics = inputs.effective(*registry["mechanics"], 20261108)
+        cases = {case.name: case for case in all_cases(mechanics)}
         vocabulary = load_vocabulary(ROOT / "content/vocabulary/vocab-0.1.toml")
-        yield generator, registry, cases, vocabulary
+        yield inputs, registry, cases, vocabulary
 
 
 def load_case(archive, tmp_path, name):
     from living_island.sim.equivalence.projection import read_projection
     from living_island.sim.v2.compat.config import load_compat_pack
 
-    generator, registry, cases, vocabulary = archive
+    inputs, registry, cases, vocabulary = archive
     projection = read_projection(FIXTURES / f"{name}.json.gz")
     case = cases[name]
     raw, map_bytes = registry[case.config]
@@ -47,12 +47,12 @@ def load_case(archive, tmp_path, name):
     bound = load_compat_pack(
         source, ROOT / "content/packs/compat-v1", vocabulary, map_path=layout, seed=case.seed
     )
-    content, _ = generator.effective(case.config, raw, map_bytes, case.seed)
+    content = inputs.effective(raw, map_bytes, case.seed)
     return bound, content, case, projection
 
 
 def seeded_world(bound, content, case, *, native_pack=None):
-    from living_island.world.engine import Engine
+    from living_island.sim.v2.compat.script_cases import opening_state
     from living_island.world.protocol import TERRAIN_BY_SYMBOL
     from living_island.world.v2 import protocol as v2
     from living_island.world.v2.engine import initialize
@@ -80,7 +80,7 @@ def seeded_world(bound, content, case, *, native_pack=None):
         return v2.Coord(x=legacy.x, y=legacy.y)
 
     cfg = content.config
-    original = Engine(content, None, ())._state
+    original = opening_state(content)
     if case.setup is not None:
         case.setup(original, cfg)
     spec = cfg.perception
@@ -222,9 +222,10 @@ def seeded_world(bound, content, case, *, native_pack=None):
 
 def hosts_for(bound, content, case, mode, restored=None):
     from living_island.agents.types import OwnProfile
-    from living_island.sim.equivalence.v1_extract import FixturePolicy, script_policy_config
     from living_island.sim.v2.compat.bridge import LegacyBridge
+    from living_island.sim.v2.compat.policy_config import script_policy_config
     from living_island.sim.v2.compat.policy_host import PolicyHost
+    from living_island.sim.v2.compat.script_cases import FixturePolicy
 
     cfg = content.config
     bridge = LegacyBridge(bound) if mode == "bridge" else None
@@ -652,8 +653,8 @@ def test_wap25_model_fallback_model_after_restore(archive, tmp_path, mode, fallb
 
     from living_island.persistence.v2.checkpoint import load_checkpoint, save_checkpoint
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import give, talk
     from living_island.sim.v2.compat.policy_host import PolicySession, UseFallback, restore_policies
+    from living_island.sim.v2.compat.script_cases import give, talk
 
     bound, content, original, _ = load_case(archive, tmp_path, "wap23-gather-empty-at-start")
     script = (
@@ -756,12 +757,12 @@ def test_round_three_real_near_upgrade_restores_once(archive, tmp_path, mode, mo
 
     from living_island.persistence.v2.checkpoint import load_checkpoint, save_checkpoint
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import action, move, seeded
     from living_island.sim.v2.compat.policy_host import (
         PolicyCheckpoint,
         PolicySession,
         restore_policies,
     )
+    from living_island.sim.v2.compat.script_cases import action, move, seeded
     from living_island.world.v2 import protocol as v2
     from living_island.world.v2.engine import World
 
@@ -865,9 +866,9 @@ def test_transient_cue_keeps_last_sight_step_and_highest_detail(archive, tmp_pat
     from dataclasses import replace
 
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import move, seeded
     from living_island.sim.v2.compat.adapters import project_perception
     from living_island.sim.v2.compat.policy_host import PolicySession
+    from living_island.sim.v2.compat.script_cases import move, seeded
     from living_island.world.v2.engine.perception import build_deliveries
     from living_island.world.v2.engine.tick import EventWriter, TickContext
 

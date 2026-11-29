@@ -7,9 +7,9 @@ from living_island.agents.types import DecisionRecord, OwnProfile
 from living_island.analysis.data import RunLimits
 from living_island.persistence.v2.journal import PacketJournal, store_once
 from living_island.sim.equivalence.projection import Frame
-from living_island.sim.equivalence.v1_extract import script_policy_config
 from living_island.sim.equivalence.v2_extract import snapshot
 from living_island.sim.v2 import cli
+from living_island.sim.v2.compat.policy_config import script_policy_config
 from living_island.sim.v2.compat.policy_host import (
     PolicyHost,
     PolicySession,

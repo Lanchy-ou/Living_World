@@ -91,9 +91,9 @@ def start(directory):
     from living_island.memory.v2.profiles import SelectedProfile
     from living_island.persistence.v2.audit import AuditReader, AuditWriter
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import script_policy_config
     from living_island.sim.v2.cli import setup_world
     from living_island.sim.v2.compat.config import load_compat_pack
+    from living_island.sim.v2.compat.policy_config import script_policy_config
     from living_island.sim.v2.harness.checkpoint import Recording
     from living_island.sim.v2.harness.composition import compose
     from living_island.world.content import EffectiveConfig

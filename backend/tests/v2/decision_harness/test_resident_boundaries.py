@@ -161,8 +161,8 @@ def test_dl12_retry_exhaustion(run):
 
 def test_dl14_mixed_roster_handback_after_restore(run, island, tmp_path):
     from living_island.persistence.v2.checkpoint import load_checkpoint, save_checkpoint
-    from living_island.sim.equivalence.v1_extract import FixturePolicy, action, give, talk
     from living_island.sim.v2.compat.policy_host import restore_policies
+    from living_island.sim.v2.compat.script_cases import FixturePolicy, action, give, talk
     from living_island.sim.v2.harness.composition import compose
     from living_island.sim.v2.harness.session import ResidentContinuation
 

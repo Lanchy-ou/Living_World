@@ -32,8 +32,8 @@ def _feedback(*, word=None, status="done", code=None, stop=None):
 
 
 def test_dl13_visible_feedback_rows():
-    from living_island.sim.equivalence.v1_extract import action, talk, target
     from living_island.sim.v2.compat.bridge import visible_result
+    from living_island.sim.v2.compat.script_cases import action, talk, target
     from living_island.world.v2.protocol import UtteranceFeedback
 
     tree = target("entity", "fruit_01")
@@ -103,9 +103,9 @@ def test_dl13_visible_feedback_rows():
 def test_dl25_private_policy_calibration(island, run):
     from functools import partial
 
-    from living_island.sim.equivalence.v1_extract import FixturePolicy, action, give, target
     from living_island.sim.v2.compat.bridge import LegacyBridge, visible_result
     from living_island.sim.v2.compat.policy_host import PolicyHost
+    from living_island.sim.v2.compat.script_cases import FixturePolicy, action, give, target
     from living_island.world.v2.protocol import ActionResult, WorldStop
 
     bound, _ = island

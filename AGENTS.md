@@ -42,7 +42,10 @@ P3.5 specs were frozen on 2026-11-19 (task P3.5-SP-01). The P3 specs stay in
 force for v1 runs; each P3.5 spec states which P3 parts it replaces for new work.
 
 P3.5 is closed after the owner signed M12, M13 and M14. The M15 multi-resident
-acceptance runs and the removal of v1 are deferred, not passed. Read the
+acceptance runs are deferred, not passed. The post-P3.5 cleanup
+[CL-01](docs/tasks/post-p3.5/CL-01.md) removed the v1 engine, its launchers and
+the P3 v1 runtime from `main`; v1 and P3 v1 runs live only at the `v1-archive`
+tag (`4d02d31`). Read the
 [P3.5 closeout](docs/tasks/p3.5/P3.5-closeout.md) before starting new work.
 The [P3.5 retrospective](docs/tasks/p3.5/P3.5-retrospective.md) records lessons
 and a recommended next direction, which the owner has not yet decided.
@@ -86,9 +89,10 @@ Python package `living_island` (`backend/src/living_island/`). Enforced by impor
 - `world` imports no other `living_island` subpackage, and no `anthropic`, `openai`,
   `httpx`, `requests`, `fastapi`. It builds `Perception` (the perception boundary) and holds
   `world/protocol.py` (`Perception`, `ActionPlan`, `ActionIntent`, `ActionResult`).
-- `agents` and `memory` may use `world` only through `living_island.world.protocol`.
-  The top-level `agents/__init__.py` and `memory/__init__.py` must not import from `world`;
-  submodules, including subpackages such as `agents/llm/`, may import only `world.protocol`.
+- `agents` and `memory` may use `world` only through `living_island.world.protocol`
+  and `living_island.world.v2.protocol`. The top-level `agents/__init__.py` and
+  `memory/__init__.py` must not import from `world`; submodules, including subpackages
+  such as `agents/llm/` and `agents/v2/`, may import only those two protocol modules.
 - The whole `events` package (not just `events.narrative`) must not import `sim` or
   `persistence`.
 - `agents` never modify world state; `sim` is the only coordinator that connects them.
@@ -133,9 +137,10 @@ that job. For local viewer development, run `pnpm --dir frontend dev`.
 ### Windows backend checks
 
 Use `git config --local core.longpaths true` from the repository root when deep
-test paths require it. P3 registration tests create temporary Git repositories
-that can require the same setting. If they do, use Git's command-scope
-configuration in a fresh PowerShell session so child Git processes inherit it.
+test paths require it. Some backend tests run Git in child processes, for example
+to read the pinned historical blobs. If those need the same setting, use Git's
+command-scope configuration in a fresh PowerShell session so child Git processes
+inherit it.
 Use an existing short, writable parent in place of `C:\Temp`. Each pytest run
 needs a dedicated base path that does not already exist. Keep that path separate
 from working directories and retained data because pytest may clear its base.
@@ -158,8 +163,8 @@ uv run --directory backend pytest --basetemp $pytestBase
   `docs/spec/open-questions.md`, make the smallest reversible assumption, and flag it in
   your handoff notes.
 - Never hand-edit generated files. Never commit `runs/` contents or secrets (`.env`).
-- Every world-rule change ships with tests; invariant tests (`backend/tests/invariants/`)
-  must stay green.
+- Every world-rule change ships with tests; invariant tests (`backend/tests/v2/engine/`
+  and `backend/tests/v2/m13/conservation/`) must stay green.
 - Code, comments and docs are written in English.
 - Validate once, at the boundary (owner decision, 2026-11-20). Check data where it
   enters: a file, a wire message, a model response, or another package's public

@@ -208,13 +208,13 @@ def test_mf15_filtered_fallback_after_restore_keeps_senses_and_watcher(make_worl
     from living_island.memory.v2.store import MemoryStore
     from living_island.persistence.v2.checkpoint import load_checkpoint, save_checkpoint
     from living_island.persistence.v2.journal import PacketJournal
-    from living_island.sim.equivalence.v1_extract import FixturePolicy, action
     from living_island.sim.v2.compat.policy_host import (
         PolicyHost,
         PolicySession,
         UseFallback,
         restore_policies,
     )
+    from living_island.sim.v2.compat.script_cases import FixturePolicy, action
     from living_island.world.v2 import protocol as wap
 
     rule = """
