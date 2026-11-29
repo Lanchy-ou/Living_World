@@ -9,5 +9,6 @@ Must NOT:
     Do file IO, write into a run directory, or import ``living_island.world``,
     ``sim``, ``persistence``, ``memory`` or the agent runtime and policies. It may import
     ``living_island.events``, ``living_island.contract`` and ``living_island.agents.types``.
-    ``scripts/p2_experiments.py`` loads the artifacts and calls into this package.
+    Callers load the artifacts and pass them in. The P2 loader script lives at the
+    ``v1-archive`` tag.
 """

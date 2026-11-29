@@ -114,7 +114,7 @@ for name in (
     'living_island.memory.experience', 'living_island.memory.retrieval',
     'living_island.agents.p3.types', 'living_island.agents.p3.ports',
     'living_island.agents.p3.context', 'living_island.agents.p3.cognition',
-    'living_island.agents.p3.prompts', 'living_island.persistence.characters',
+    'living_island.agents.p3.prompts',
 ):
     importlib.import_module(name)
 for name in sys.modules:

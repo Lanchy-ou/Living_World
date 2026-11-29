@@ -42,7 +42,10 @@ P3.5 specs were frozen on 2026-11-19 (task P3.5-SP-01). The P3 specs stay in
 force for v1 runs; each P3.5 spec states which P3 parts it replaces for new work.
 
 P3.5 is closed after the owner signed M12, M13 and M14. The M15 multi-resident
-acceptance runs and the removal of v1 are deferred, not passed. Read the
+acceptance runs are deferred, not passed. The post-P3.5 cleanup
+[CL-01](docs/tasks/post-p3.5/CL-01.md) removed the v1 engine, its launchers and
+the P3 v1 runtime from `main`; v1 and P3 v1 runs live only at the `v1-archive`
+tag (`4d02d31`). Read the
 [P3.5 closeout](docs/tasks/p3.5/P3.5-closeout.md) before starting new work.
 The [P3.5 retrospective](docs/tasks/p3.5/P3.5-retrospective.md) records lessons
 and a recommended next direction, which the owner has not yet decided.
@@ -158,8 +161,8 @@ uv run --directory backend pytest --basetemp $pytestBase
   `docs/spec/open-questions.md`, make the smallest reversible assumption, and flag it in
   your handoff notes.
 - Never hand-edit generated files. Never commit `runs/` contents or secrets (`.env`).
-- Every world-rule change ships with tests; invariant tests (`backend/tests/invariants/`)
-  must stay green.
+- Every world-rule change ships with tests; invariant tests (`backend/tests/v2/engine/`
+  and `backend/tests/v2/m13/conservation/`) must stay green.
 - Code, comments and docs are written in English.
 - Validate once, at the boundary (owner decision, 2026-11-20). Check data where it
   enters: a file, a wire message, a model response, or another package's public

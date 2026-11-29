@@ -3,7 +3,7 @@
 ``EffectiveConfig`` mirrors the landed TOML tree (``content/worlds/default.toml``) field by
 field. ``build_world_content`` checks configuration domains (World Rules §1.1) and the map
 grammar and positions (World Rules §1.2), and computes canonical identities
-(Interface Contract §6.3). File reading belongs to ``living_island.persistence.content``.
+(Interface Contract §6.3). Callers read the files.
 """
 
 from __future__ import annotations
