@@ -1,0 +1,40 @@
+{
+  "chrome": "158.0.8127.88",
+  "sizes": {
+    "1600x1000": {
+      "full": {
+        "fps": 64.15,
+        "frames": 257,
+        "milliseconds": 4006,
+        "calls": 42,
+        "triangles": 1336609
+      },
+      "close": {
+        "fps": 76.27,
+        "frames": 306,
+        "milliseconds": 4012,
+        "calls": 29,
+        "triangles": 1296145
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "1280x800": {
+      "full": {
+        "fps": 102.5,
+        "frames": 410,
+        "milliseconds": 4000,
+        "calls": 42,
+        "triangles": 1336609
+      },
+      "close": {
+        "fps": 112.9,
+        "frames": 453,
+        "milliseconds": 4012,
+        "calls": 29,
+        "triangles": 1296145
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,24 @@
+html, body { margin: 0; height: 100%; background: #1f5c7c; overflow: hidden; }
+body { font: 13px/1.4 "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; color: #24332b; }
+#app { position: fixed; inset: 0; }
+#app canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+.tag {
+  position: absolute; left: 0; top: 0; min-width: 18px; height: 18px; padding: 0 3px; box-sizing: border-box;
+  display: grid; place-items: center; font: 700 11px/1 system-ui, sans-serif; border-radius: 4px;
+  background: #fbf7ec; color: #24332b; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(36, 51, 43, 0.35);
+}
+.tag-rule { background: #24332b; color: #fbf7ec; }
+.bar {
+  position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+.title { background: rgba(251, 247, 236, 0.94); padding: 6px 12px; border-radius: 8px; display: flex; gap: 10px; align-items: baseline; }
+.title span { color: #5a6a5f; }
+.group { display: flex; background: rgba(251, 247, 236, 0.94); border-radius: 8px; padding: 3px; gap: 2px; }
+.group button {
+  border: 0; background: transparent; padding: 5px 10px; border-radius: 6px; font: inherit; color: #24332b; cursor: pointer;
+}
+.group button.on { background: #24332b; color: #fbf7ec; }
+.note { margin-left: auto; background: rgba(251, 247, 236, 0.94); padding: 6px 10px; border-radius: 8px; color: #5a6a5f; }
