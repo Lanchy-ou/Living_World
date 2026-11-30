@@ -1166,6 +1166,33 @@
       "title": "MovePayload",
       "type": "object"
     },
+    "NeedThresholds": {
+      "additionalProperties": false,
+      "properties": {
+        "urgent_satiety_below": {
+          "minimum": 0,
+          "title": "Urgent Satiety Below",
+          "type": "integer"
+        },
+        "urgent_hydration_below": {
+          "minimum": 0,
+          "title": "Urgent Hydration Below",
+          "type": "integer"
+        },
+        "urgent_stamina_below": {
+          "minimum": 0,
+          "title": "Urgent Stamina Below",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "urgent_satiety_below",
+        "urgent_hydration_below",
+        "urgent_stamina_below"
+      ],
+      "title": "NeedThresholds",
+      "type": "object"
+    },
     "ReplayClock": {
       "additionalProperties": false,
       "properties": {
@@ -2452,6 +2479,9 @@
     "condition_bounds": {
       "$ref": "#/$defs/ConditionBounds"
     },
+    "need_thresholds": {
+      "$ref": "#/$defs/NeedThresholds"
+    },
     "map": {
       "$ref": "#/$defs/ReplayMap"
     },
@@ -2547,6 +2577,7 @@
     "map_hash",
     "clock",
     "condition_bounds",
+    "need_thresholds",
     "map",
     "residents",
     "frames",

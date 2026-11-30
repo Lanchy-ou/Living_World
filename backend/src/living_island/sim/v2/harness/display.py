@@ -4,7 +4,12 @@ from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Literal
 
-from living_island.contract.display_v2 import PUBLIC_PAYLOADS, DisplayReplay, SelfReport
+from living_island.contract.display_v2 import (
+    PUBLIC_PAYLOADS,
+    DisplayReplay,
+    NeedThresholds,
+    SelfReport,
+)
 from living_island.contract.replay import DisplayFrame
 from living_island.sim.equivalence.v2_extract import snapshot
 from living_island.sim.v2.harness.loop import DecisionRecord
@@ -143,6 +148,9 @@ class Display:
                     "min_value": config.needs.min_value,
                     "max_value": config.needs.max_value,
                 },
+                "need_thresholds": config.agents.model_dump(
+                    include=set(NeedThresholds.model_fields)
+                ),
                 "map": {
                     "width": config.map.width,
                     "height": config.map.height,
