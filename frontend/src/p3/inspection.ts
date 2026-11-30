@@ -1,7 +1,7 @@
 import Ajv2020 from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv/dist/2020.js";
 import { compareUtf8 } from "../replay/canon.ts";
-import type { ReplayBundle, WorldEvent } from "../replay/types.ts";
+import type { ReplayBundle, WorldEvent } from "../api/generated/replay.ts";
 import { canonicalJson, decodeInspection, padNumber, requireInspection, sha256Bytes, utf8 } from "./encoding.ts";
 import type { DecisionInspection } from "./generated/decision.ts";
 import type { InspectionDecisionRef, InspectionSampleRef, P3InspectionIndex, ShardRef } from "./generated/index.ts";

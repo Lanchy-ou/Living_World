@@ -1,4 +1,6 @@
-import type { ReplayBundle, WorldEvent } from "../src/api/generated/replay.ts";
+import type { DisplayReplay as ReplayBundle } from "../src/api/generated/display-v2.ts";
+
+type WorldEvent = ReplayBundle["events"][number];
 
 export function movementDestination(
   event: ReplayBundle["events"][number],

@@ -5,7 +5,9 @@ import { test } from "node:test";
 import { decisionAt, reported } from "../src/p3/cognitionView.ts";
 import { canonicalJson } from "../src/p3/encoding.ts";
 import { createInspectionLoader, SHARD_LIMIT } from "../src/p3/inspection.ts";
-import { validator } from "./lib/env.mjs";
+import Ajv2020 from "ajv/dist/2020.js";
+
+const archiveReplay = new Ajv2020().compile(JSON.parse(readFileSync(new URL("../src/api/generated/replay.schema.json", import.meta.url))));
 
 const generated = new URL("../src/p3/generated/", import.meta.url);
 const fixtureDir = new URL("../../backend/tests/fixtures/p3/evaluation/", import.meta.url);
@@ -19,8 +21,8 @@ const fixture = async (id) => {
   const manifest = JSON.parse(read(`${id}-manifest.json`));
   const replay = read(manifest.replay);
   assert.equal(hash(replay), manifest.files[manifest.replay]);
-  const parsed = validator.validateText(replay.toString("utf8"));
-  assert.equal(parsed.ok, true, parsed.error?.message);
+  const bundle = JSON.parse(replay);
+  assert.ok(archiveReplay(bundle));
   const files = new Map(manifest.inspection_files.map((path) => {
     const bytes = read(path);
     assert.equal(hash(bytes), manifest.files[path]);
@@ -29,7 +31,7 @@ const fixture = async (id) => {
   }));
   return {
     manifest, files,
-    source: { bundle: parsed.bundle, bytes: await new Blob([replay]).arrayBuffer() },
+    source: { bundle, bytes: await new Blob([replay]).arrayBuffer() },
   };
 };
 const normal = await fixture("ui");

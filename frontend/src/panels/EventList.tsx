@@ -4,6 +4,7 @@ import { useReplayState } from "../replay/useStore.ts";
 import { RawEvent } from "../debug/RawEvent.tsx";
 import { failureCode, filterEvents, summarize } from "./eventView.ts";
 
+import { Dialogue } from "./Dialogue.tsx";
 import { eventPage } from "./eventPagination.ts";
 
 export function EventList({ store }: { store: ReplayStore }) {
@@ -39,6 +40,7 @@ export function EventList({ store }: { store: ReplayStore }) {
         Events ({events.length}
         {events.length === bundle.events.length ? "" : ` of ${bundle.events.length}`})
       </h2>
+      <Dialogue bundle={bundle} tick={currentTick} />
       <div className="filters">
         <label>
           Resident{" "}

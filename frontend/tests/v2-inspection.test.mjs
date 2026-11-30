@@ -14,8 +14,9 @@ const load = makeLoader(schema("index"), schema("shard"));
 const hash = raw => createHash("sha256").update(raw).digest("hex");
 
 function fixture() {
-  const replay = readFileSync(new URL("../../backend/tests/fixtures/replay/valid.json", import.meta.url));
-  const bundle = JSON.parse(replay);
+  const bundle = JSON.parse(readFileSync(new URL("./fixtures/display-v2/replay.json", import.meta.url)));
+  bundle.self_reports = [];
+  const replay = Buffer.from(JSON.stringify(bundle));
   const files = [];
   function shard(family, id, value) {
     const body = canonicalJson({ family, ...value });
@@ -57,14 +58,13 @@ function fixture() {
   return {index, files: [...files, new File([canonicalJson(index)], "index.json")], bundle, replay};
 }
 
-test("EV-14 ordinary import routes v1 and v2 and displays verified shard values", async () => {
+test("EV-14 ordinary import refuses retired inspection and loads v2 and displays verified shard values", async () => {
   const {files, index, bundle, replay} = fixture();
   const source = {bundle, bytes: await new Blob([replay]).arrayBuffer()};
   const states = [];
-  let legacy = 0;
-  const router = inspectionRouter({reset() {}, async select() { legacy++; }}, load, s => states.push(s));
+  const router = inspectionRouter(load, s => states.push(s));
   await router.select([new File(['{"inspection_schema_version":"0.1"}'], "index.json")], source);
-  assert.equal(legacy, 1);
+  assert.equal(states.at(-1).status, "error");
   await router.select(files, source);
   assert.equal(states.at(-1).status, "ready", states.at(-1).message);
   const verified = states.at(-1).value;
@@ -98,4 +98,34 @@ test("EV-14 ordinary import routes v1 and v2 and displays verified shard values"
   await assert.rejects(verified.read(index.stores[1].shard), /absent memory revision/);
   await router.select(files, {...source, bytes: new ArrayBuffer(0)});
   assert.equal(states.at(-1).status, "error");
+});
+
+test("Debug rejects foreign runs and missing parts on import, and altered bytes on read", async () => {
+  const { files, bundle, index, replay } = fixture();
+  const source = { bundle, bytes: await new Blob([replay]).arrayBuffer() };
+  await assert.rejects(load(files, source, {...index, run_id: "foreign"}), /different replay/);
+  const part = index.metrics.parts[0];
+  const others = files.filter(file => file.name !== part.name);
+  await assert.rejects(load(others, source, index), /Missing or invalid numbered part/);
+  const altered = new File([new Uint8Array(part.size)], part.name);
+  const archive = await load([...others, altered], source, index);
+  await assert.rejects(archive.read(index.metrics), /Shard hash mismatch/);
+});
+
+test("resetting an in-flight IA selection discards its late completion", async () => {
+  const { files, bundle, replay } = fixture();
+  const source = { bundle, bytes: await new Blob([replay]).arrayBuffer() };
+  const updates = [];
+  const started = Promise.withResolvers();
+  const pending = Promise.withResolvers();
+  const router = inspectionRouter(async () => {
+    started.resolve();
+    return pending.promise;
+  }, state => updates.push(state.status));
+  const selection = router.select(files, source);
+  await started.promise;
+  router.reset();
+  pending.resolve({});
+  await selection;
+  assert.deepEqual(updates, ["idle", "loading", "idle"]);
 });

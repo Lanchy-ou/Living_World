@@ -303,9 +303,8 @@ def test_artifact_use_export_repeats_the_same_recorded_rows(tmp_path, monkeypatc
     from living_island.analysis.v2.artifact_use import artifact_use_metrics
     from living_island.analysis.v2.export import export, fingerprint
     from living_island.analysis.v2.shards import InspectionArchive
-    from living_island.contract.replay import ReplayBundle
-    from v2.inspection_export.short_capture import seal_capture
-    from v2.resident_replay.replay_fixture import start
+    from living_island.contract.display_v2 import DisplayReplay
+    from v2.inspection_export.short_capture import seal_capture, start
 
     source = tmp_path / "run"
     recording, kwargs, _ = start(source)
@@ -344,7 +343,7 @@ def test_artifact_use_export_repeats_the_same_recorded_rows(tmp_path, monkeypatc
     monkeypatch.setattr(world, "step", benefit)
     assert recording.advance() is not None
     inputs = seal_capture(tmp_path, source, recording, kwargs, "on")
-    clock = ReplayBundle.model_validate_json(inputs[2].read_bytes()).clock
+    clock = DisplayReplay.model_validate_json(inputs[2].read_bytes()).clock
     originals = {p: fingerprint(p) for p in source.rglob("*") if p.is_file()}
 
     def read_again(name):

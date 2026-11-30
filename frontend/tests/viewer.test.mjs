@@ -17,75 +17,26 @@ import { NIGHT_OVERLAY, residentStyle } from "../src/render/theme.ts";
 import { eventInvolvesResident, failureCode, filterEvents, isFailureEvent, summarize } from "../src/panels/eventView.ts";
 import { residentView } from "../src/panels/residentView.ts";
 import { resourcesView } from "../src/panels/resourcesView.ts";
-import { generateLongBundle } from "./lib/builder.mjs";
-import { SHARED_DIR, loadHandmade, readText, validator } from "./lib/env.mjs";
+import { generateLongBundle, example, failedScene, staticScene, deathScene, allDeadScene } from "./lib/env.mjs";
 
-test("FE-T11: the real scripted export loads, seeks and exposes the recorded failure", () => {
-  const name = "mechanics.replay.json";
-  const result = validator.validateText(readText(SHARED_DIR + name));
-  assert.ok(result.ok, result.ok ? "" : result.error.message);
-  const { bundle } = result;
+const VIEW = {width:600, height:400};
+
+test("recorded v2 run opens paused and seeks across both ends and settlement", () => {
+  const b = example();
   const store = new ReplayStore();
-  store.load(bundle, name);
-  assert.equal(store.getState().currentTick, 0);
-  assert.equal(lastTick(bundle), 6);
-  store.seek(lastTick(bundle));
-  const final = frameAt(bundle, store.getState().currentTick);
-  assert.equal(final.tick, 6);
-  assert.equal(final.residents.find((r) => r.id === "ryan").fruit_count, 1);
-  assert.equal(final.residents.find((r) => r.id === "ella").alive, false);
-
-  const failures = bundle.events.filter(isFailureEvent);
-  assert.equal(failures.length, 1);
-  const [failure] = failures;
-  assert.equal(failureCode(failure), "RESOURCE_TAKEN");
-  assert.equal(failure.actor_id, "mia");
-  store.seek(failure.tick);
-  assert.equal(store.getState().currentTick, 2);
-  assert.ok(eventsOfFrame(bundle, frameAt(bundle, 2)).includes(failure));
-});
-
-const VIEW = { width: 600, height: 400 };
-
-const TICK0 = {
-  "move-and-gather": { ella: [1, 3], mia: [1, 4], ryan: [2, 4] },
-  contention: { ella: [5, 5], mia: [2, 4], ryan: [7, 5] },
-  "death-drops-pickup": { ella: [2, 2], mia: [8, 3], ryan: [7, 3] },
-  "edge-frame0-only": { ella: [1, 3], mia: [1, 4], ryan: [2, 4] },
-  "edge-all-dead": { ella: [2, 2], mia: [3, 3], ryan: [4, 3] },
-};
-
-test("FE-T01: tick 0 positions of every valid hand-made fixture are those of frame 0", () => {
-  for (const [name, expected] of Object.entries(TICK0)) {
-    const bundle = loadHandmade(`${name}.json`);
-    const store = new ReplayStore();
-    store.load(bundle, name);
-    assert.equal(store.getState().currentTick, 0, name);
-    const frame = frameAt(bundle, 0);
-    const actual = Object.fromEntries(frame.residents.map((r) => [r.id, [r.position.x, r.position.y]]));
-    assert.deepEqual(actual, expected, name);
-    const layout = layoutFor(VIEW, bundle.map, { zoom: 1, panX: 0, panY: 0, follow: false });
-    const residents = computeSprites(bundle, frame, layout).filter((s) => s.kind === "resident");
-    for (const s of residents) {
-      assert.deepEqual([s.tileX, s.tileY], expected[s.id], `${name}/${s.id} sprite tile`);
-    }
-    for (const [id, [x, y]] of Object.entries(expected)) {
-      assert.deepEqual(residentView(bundle, 0, id).position, { x, y }, `${name}/${id} panel`);
-    }
+  store.load(b, "replay.json");
+  assert.equal(store.getState().playing, false);
+  for (const tick of [0, 1, 6, 1, 0]) {
+    store.seek(tick);
+    const f = frameAt(b, store.getState().currentTick);
+    assert.deepEqual(eventsOfFrame(b, f), b.events.filter(e => e.tick === tick));
   }
-});
-
-test("FE-T01: all valid hand-made fixtures load into the store at tick 0, paused", () => {
-  for (const name of ["move-and-gather", "contention", "death-drops-pickup", "edge-frame0-only", "edge-all-dead"]) {
-    const store = new ReplayStore();
-    store.load(loadHandmade(`${name}.json`), name);
-    assert.equal(store.getState().currentTick, 0, name);
-    assert.equal(store.getState().playing, false, name);
-  }
+  assert.equal(b.frames[6].residents[1].fruit_count, 1);
+  assert.equal(b.frames[1].residents[2].active_action.action_type, "sleep");
 });
 
 test("FE-T02: step stops at tick 0 and at the last tick; nothing is simulated", () => {
-  const bundle = loadHandmade("move-and-gather.json");
+  const bundle = example();
   const store = new ReplayStore();
   store.load(bundle);
   store.step(-1);
@@ -106,7 +57,7 @@ test("FE-T02: step stops at tick 0 and at the last tick; nothing is simulated", 
 });
 
 test("FE-T02: playback advances one recorded frame per beat and pauses at the end", () => {
-  const bundle = loadHandmade("contention.json");
+  const bundle = failedScene();
   const store = new ReplayStore();
   store.load(bundle);
   store.play();
@@ -123,7 +74,7 @@ test("FE-T02: playback advances one recorded frame per beat and pauses at the en
 });
 
 test("FE-T02: a bundle with only frame 0 stays at tick 0", () => {
-  const bundle = loadHandmade("edge-frame0-only.json");
+  const bundle = staticScene(0);
   const store = new ReplayStore();
   store.load(bundle);
   store.step(1);
@@ -134,7 +85,7 @@ test("FE-T02: a bundle with only frame 0 stays at tick 0", () => {
 });
 
 test("FE-T03: seek, then switch resident: panel equals that frame's data", () => {
-  const bundle = loadHandmade("move-and-gather.json");
+  const bundle = example();
   const store = new ReplayStore();
   store.load(bundle);
   store.seek(4);
@@ -155,31 +106,27 @@ test("FE-T03: seek, then switch resident: panel equals that frame's data", () =>
       { satiety: raw.satiety, hydration: raw.hydration, stamina: raw.stamina, health: raw.health },
     );
   }
-  const ella = residentView(bundle, 4, "ella");
-  assert.equal(ella.fruitCount, 1);
-  assert.equal(ella.fruitDelta, 1);
-  assert.deepEqual(ella.moved, { dx: 0, dy: 0 });
-  assert.equal(ella.conditions[2].delta, -50); // stamina: the recorded gather cost in the fixture
+  assert.equal(residentView(bundle, 4, "ryan").action.remainingTicks, 32);
 });
 
 test("FE-T03: delta from the previous tick, tick 0 has none, bars use condition_bounds", () => {
-  const bundle = loadHandmade("move-and-gather.json");
+  const bundle = example();
   const at0 = residentView(bundle, 0, "ella");
   assert.equal(at0.moved, null);
   assert.ok(at0.conditions.every((c) => c.delta === null));
   const at1 = residentView(bundle, 1, "ella");
-  assert.deepEqual(at1.moved, { dx: 1, dy: -1 });
+  assert.deepEqual(at1.moved, { dx: 2, dy: 0 });
   const satiety = at1.conditions.find((c) => c.name === "satiety");
   assert.equal(satiety.fraction, satiety.value / (bundle.condition_bounds.max_value - bundle.condition_bounds.min_value));
   const custom = structuredClone(bundle);
   custom.condition_bounds.max_value = 20000;
-  assert.equal(residentView(custom, 0, "ella").conditions[0].fraction, 6000 / 20000);
-  const gather = residentView(bundle, 3, "ella").action;
-  assert.deepEqual(gather, { intentId: "ella:p000001:i1", actionType: "gather", tickStarted: 2, remainingTicks: 1 });
+  assert.equal(residentView(custom, 0, "ella").conditions[0].fraction, 7500 / 20000);
+  assert.deepEqual(residentView(bundle, 3, "ryan").action,
+    {intentId:"ryan:t000000:a", actionType:"sleep", tickStarted:0, remainingTicks:33});
 });
 
 test("FE-T04: shared tile, corpse and ground items are all drawn; coordinates unchanged", () => {
-  const bundle = loadHandmade("death-drops-pickup.json");
+  const bundle = deathScene();
   const frame = structuredClone(frameAt(bundle, 3));
   frame.residents.find((r) => r.id === "ryan").position = { x: 8, y: 3 }; // share the death tile
   const layout = layoutFor(VIEW, bundle.map, { zoom: 1, panX: 0, panY: 0, follow: false });
@@ -206,17 +153,17 @@ test("FE-T04: residents get a stable colour and a letter by declared index", () 
 });
 
 test("FE-T05: failure filter returns exactly the failure events with their codes", () => {
-  const bundle = loadHandmade("contention.json");
+  const bundle = failedScene();
   const failures = filterEvents(bundle, { residentId: null, failuresOnly: true });
   assert.equal(failures.length, 1);
   assert.equal(failures[0].type, "action_failed");
-  assert.equal(failureCode(failures[0]), "RESOURCE_TAKEN");
+  assert.equal(failureCode(failures[0]), "ITEM_TAKEN");
   assert.equal(failures[0].actor_id, "ryan");
   assert.ok(failures.every(isFailureEvent));
 });
 
 test("FE-T05: resident filter equals the expected event IDs and ignores text", () => {
-  const bundle = loadHandmade("contention.json");
+  const bundle = failedScene();
   const ryan = filterEvents(bundle, { residentId: "ryan", failuresOnly: false });
   const expected = bundle.events.filter((e) => e.actor_id === "ryan" || e.target_id === "ryan" || e.payload.resident_id === "ryan");
   assert.deepEqual(ryan.map((e) => e.event_id), expected.map((e) => e.event_id));
@@ -226,22 +173,17 @@ test("FE-T05: resident filter equals the expected event IDs and ignores text", (
   assert.deepEqual(order, [...order].sort((a, b) => a[0] - b[0] || a[1] - b[1]));
 });
 
-test("FE-T05: resident reference fields, including recipient_id, are matched by field, not by text", () => {
-  const base = { actor_id: null, target_id: null };
-  const mk = (payload) => ({ ...base, type: "god_intervention_recorded", payload });
-  assert.ok(eventInvolvesResident(mk({ recipient_id: "ella" }), "ella"));
-  assert.ok(eventInvolvesResident({ ...base, type: "utterance_heard", payload: { listener_id: "ella" } }, "ella"));
-  assert.ok(eventInvolvesResident({ ...base, type: "item_given", payload: { from_id: "ella", to_id: "mia" } }, "mia"));
-  assert.ok(eventInvolvesResident({ ...base, type: "utterance_spoken", payload: { addressee_id: "mia", text: "" } }, "mia"));
-  // the name appears only inside free text: not a match
-  assert.ok(!eventInvolvesResident({ ...base, type: "utterance_spoken", payload: { addressee_id: "mia", text: "hello ella" } }, "ella"));
-  assert.ok(!eventInvolvesResident({ ...base, type: "fruit_gathered", payload: { tree_id: "ella" } }, "ella"));
+test("held transfer endpoints match resident filters, free text never matches", () => {
+  const transfer = {type:"item_transferred", actor_id:"ryan", target_id:"fruit",
+    payload:{from:{kind:"held",id:"ryan"},to:{kind:"held",id:"ella"}}};
+  assert.ok(eventInvolvesResident(transfer, "ella"));
+  assert.ok(!eventInvolvesResident({type:"utterance_spoken",actor_id:"ryan",target_id:null,payload:{text:"ella"}}, "ella"));
 });
 
 test("FE-T05: summaries restate payload fields and clicking an event seeks to its tick", () => {
-  const bundle = loadHandmade("contention.json");
+  const bundle = failedScene();
   const failed = bundle.events.find((e) => e.type === "action_failed");
-  assert.equal(summarize(failed), "gather failed: RESOURCE_TAKEN");
+  assert.equal(summarize(failed), "gather failed · ITEM_TAKEN");
   const store = new ReplayStore();
   store.load(bundle);
   store.selectEvent(failed);
@@ -263,7 +205,7 @@ test("FE-T06: a 1,009-frame bundle loads and seeks to the last tick", () => {
 });
 
 test("FE-T07: changing speed leaves frames and data unchanged", () => {
-  const bundle = loadHandmade("move-and-gather.json");
+  const bundle = example();
   const snapshot = structuredClone(bundle);
   const store = new ReplayStore();
   store.load(bundle);
@@ -277,7 +219,7 @@ test("FE-T07: changing speed leaves frames and data unchanged", () => {
 });
 
 test("FE-T10: fit, zoom and pan keep every entity at its recorded tile", () => {
-  const bundle = loadHandmade("death-drops-pickup.json");
+  const bundle = deathScene();
   const frame = frameAt(bundle, 3);
   for (const zoom of [1, 2, 4]) {
     for (const pan of [[0, 0], [-9999, -9999], [50, 50], [-80, -30]]) {
@@ -344,7 +286,7 @@ test("clock: tick / Day d / HH:MM follow the replay-frontend 4.2 formulas", () =
 });
 
 test("drawing reads only the current frame and a fake canvas; night shading follows the clock", () => {
-  const bundle = loadHandmade("move-and-gather.json");
+  const bundle = example();
   const calls = [];
   const ctx = new Proxy(
     {},
@@ -359,7 +301,7 @@ test("drawing reads only the current frame and a fake canvas; night shading foll
   assert.deepEqual(bundle, before);
   const texts = calls.filter((c) => c[0] === "fillText").map((c) => c[1]);
   assert.ok(texts.includes("A") && texts.includes("B") && texts.includes("C"), "resident letters drawn");
-  assert.ok(texts.includes("3"), "tree stock number drawn");
+  assert.ok(texts.includes("1"), "tree stock number drawn");
   const night = structuredClone(bundle);
   night.clock.start_hour = 22;
   const nightCalls = [];
@@ -371,12 +313,12 @@ test("drawing reads only the current frame and a fake canvas; night shading foll
 });
 
 test("resources panel shows empty states and lists every object on a tile", () => {
-  const bundle = loadHandmade("death-drops-pickup.json");
+  const bundle = deathScene();
   const start = resourcesView(frameAt(bundle, 0));
   assert.equal(start.empty.piles, true);
   assert.equal(start.empty.canteen, true);
   assert.equal(start.empty.corpses, true);
-  assert.equal(start.trees.length, 3);
+  assert.equal(start.trees.length, 1);
   const dead = resourcesView(frameAt(bundle, 3));
   const tile = dead.tiles.find((t) => t.x === 8 && t.y === 3);
   assert.equal(tile.objects.length, 3);
@@ -390,10 +332,10 @@ test("resources panel shows empty states and lists every object on a tile", () =
 });
 
 test("death and pick-up: the recorded frames show the corpse staying and items moving", () => {
-  const bundle = loadHandmade("death-drops-pickup.json");
+  const bundle = deathScene();
   const ryan = residentView(bundle, 7, "ryan");
   assert.equal(ryan.fruitCount, 2);
-  assert.equal(ryan.canteenServings, 3);
+  assert.equal(ryan.canteenServings, 0);
   const mia = residentView(bundle, 3, "mia");
   assert.equal(mia.alive, false);
   assert.equal(mia.fruitCount, 0);
@@ -401,7 +343,7 @@ test("death and pick-up: the recorded frames show the corpse staying and items m
 });
 
 test("all residents dead: frames keep every declared resident", () => {
-  const bundle = loadHandmade("edge-all-dead.json");
+  const bundle = allDeadScene();
   const last = frameAt(bundle, lastTick(bundle));
   assert.equal(last.residents.length, 3);
   assert.ok(last.residents.every((r) => !r.alive));
@@ -410,11 +352,11 @@ test("all residents dead: frames keep every declared resident", () => {
 
 test("load replaces the whole state: tick 0, paused, filters cleared", () => {
   const store = new ReplayStore();
-  store.load(loadHandmade("contention.json"));
+  store.load(failedScene());
   store.seek(3);
   store.setFilters({ failuresOnly: true });
   store.setCamera({ zoom: 4 });
-  store.load(loadHandmade("move-and-gather.json"));
+  store.load(example());
   const s = store.getState();
   assert.equal(s.currentTick, 0);
   assert.equal(s.playing, false);

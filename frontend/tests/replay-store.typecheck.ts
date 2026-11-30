@@ -1,4 +1,4 @@
-import type { ReplayBundle } from "../src/api/generated/replay.ts";
+import type { DisplayReplay as ReplayBundle } from "../src/api/generated/display-v2.ts";
 import { frameAt, ReplayStore } from "../src/replay/store.ts";
 
 export function checkReplayStoreTypes(bundle: ReplayBundle) {
@@ -24,7 +24,7 @@ export function checkReplayStoreTypes(bundle: ReplayBundle) {
   const event = state.bundle.events[0];
   // @ts-expect-error An event's array fields are read-only.
   event.caused_by_event_ids.length = 0;
-  if ("from" in event.payload) {
+  if (event.type === "resident_moved") {
     // @ts-expect-error An event payload's nested fields are read-only.
     event.payload.from.x = 0;
   }

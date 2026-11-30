@@ -1,4 +1,4 @@
-import type { WorldEvent } from "../replay/types.ts";
+import type { WorldEvent } from "../api/generated/replay.ts";
 import type { DecisionInspection } from "./generated/decision.ts";
 import type { InspectionDecisionRef, InspectionSampleRef, P3InspectionIndex, ResidentIdentity } from "./generated/index.ts";
 import type { TrialCase, TrialRegistration } from "./generated/registration.ts";

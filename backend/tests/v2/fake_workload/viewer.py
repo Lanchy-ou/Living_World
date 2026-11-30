@@ -31,8 +31,7 @@ for (const actor of actors) {
                     arrayBuffer: async () => (await openAsBlob(path)).arrayBuffer()});
     }
     let state;
-    const router = inspectionRouter({reset() {}, select() {assert.fail("unexpected v1 route")}},
-                                    load, s => {state = s});
+    const router = inspectionRouter(load, s => {state = s});
     await router.select(files, replay);
     assert.equal(state.status, "ready", state.message);
     const archive = state.value;

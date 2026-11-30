@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ResidentCost, ResidentMetrics } from "../v2-analysis/ResidentAnalysis.tsx";
+import { deliveryId } from "../../p3/encoding.ts";
 import type { Inspection } from "./import.ts";
 import type { ShardRef } from "./generated/index.ts";
 import type { CallInspection, InspectionShard } from "./generated/shard.ts";
@@ -9,6 +10,26 @@ type Seek = (resident: string, tick: number) => void;
 function Details({ title, value }: { title: string; value: unknown }) {
   return <details className="p3-source"><summary>{title}</summary>
     <pre>{JSON.stringify(value, null, 2)}</pre></details>;
+}
+
+function FailedSpeech({ value, inspection }: {
+  value: Extract<InspectionShard, {family: "deliveries"}>; inspection: Inspection;
+}) {
+  const [details, setDetails] = useState<string | null>(null);
+  const packet = value.packet;
+  const feedback = packet.perception.last_utterance_feedback;
+  if (!feedback || feedback.utterance_id !== null || feedback.failure_code === null) return null;
+  async function show() {
+    try {
+      const attempts = await inspection.read(inspection.index.attempts);
+      if (attempts.family !== "attempts") return;
+      const submitted = attempts.submissions.find(s => s.actor_id === packet.actor_id &&
+        s.observed_tick + 1 === packet.observed_tick);
+      setDetails(submitted?.utterance ? JSON.stringify(submitted.utterance) : "Submission unavailable.");
+    } catch (error) { setDetails(String(error)); }
+  }
+  return <section><button onClick={() => void show()}>Show failed speech · {feedback.failure_code}</button>
+    {details !== null && <pre>{details}</pre>}</section>;
 }
 
 function CallDetails({ call }: { call: CallInspection }) {
@@ -76,6 +97,7 @@ export function InspectionDetail({ value, inspection, source, seek, follow }: {
     case "decisions": {
       const delivery = inspection.index.deliveries.find(r => r.id === value.record.telemetry.delivery_id);
       return <>{jump(value.record.resident_id, value.record.tick)}
+        {value.record.submission?.utterance && packetLink(deliveryId(inspection.index.run_id, value.record.resident_id, value.record.tick + 1))}
         {delivery && <button className="p3-link" onClick={() => follow(delivery)}>Open source packet</button>}
         <Details title="Decision, citations and telemetry" value={value.record}/>
         {value.calls.flatMap(c => c.adopted_citations.flatMap(binding => binding.valid.map(cite =>
@@ -89,14 +111,20 @@ export function InspectionDetail({ value, inspection, source, seek, follow }: {
         {value.outcomes.map(e => <section key={e.event_id}><Details title={e.type + " · " + e.event_id} value={e}/>
           {jump(value.record.resident_id, e.tick)}</section>)}</>;
     }
-    case "calls": return <>{jump(value.call.resident_id, value.call.tick)}<CallDetails call={value}/></>;
+    case "calls": {
+      const decision = inspection.index.decisions.find(d => d.turn_id === value.call.turn_id &&
+        d.resident_id === value.call.resident_id && d.tick === value.call.tick);
+      return <>{jump(value.call.resident_id, value.call.tick)}
+        {decision && <button onClick={() => follow(decision.shard)}>Open decision and cited fragments</button>}
+        <CallDetails call={value}/></>;
+    }
     case "stores": return <>{inspection.index.stores.filter(r => r.shard === source).map(r =>
       <span key={r.shard.id}>{jump(r.resident_id, r.boundary_tick)}</span>)}<h4>Memory index · {value.period_id}</h4><pre>{value.index_lines.join("\n")}</pre>
       {value.records.map(r => <Details key={r.id} title={r.kind + " · " + r.id + " · " + r.gist} value={r} />)}
       {value.relabel_flags.map(f => <section key={f.flagged.id + ":" + f.store_version}><h4>Possible relabel · {f.flagged.id}</h4>
         <p>Overlapping told records · {f.overlaps.map(r => r.id).join(", ")}</p>{revision(value.resident_id, f.store_version)}</section>)}</>;
     case "revisions": return <>{value.records.map(r => <Details key={r.ref.id + r.ref.content_hash} title={r.ref.id + " · " + r.record.gist} value={r} />)}</>;
-    case "deliveries": return <>{jump(value.packet.actor_id, value.packet.observed_tick)}
+    case "deliveries": return <><FailedSpeech value={value} inspection={inspection} />{jump(value.packet.actor_id, value.packet.observed_tick)}
       {value.entries.map(e => <Details key={e.entry.id} title={e.entry.text} value={e}/>)}
       <Details title="Exact delivered packet" value={value.packet}/></>;
     case "consolidations": return <>{jump(value.record.resident_id, value.record.boundary_tick)}
@@ -116,7 +144,7 @@ export function InspectionDetail({ value, inspection, source, seek, follow }: {
   }
 }
 
-export default function Viewer({ inspection, seek }: { inspection: Inspection; seek: Seek }) {
+export default function Viewer({ inspection, seek, initial }: { inspection: Inspection; seek: Seek; initial?: ShardRef }) {
   const { index } = inspection;
   const groups = [
     ["Decisions", index.decisions.map(v => v.shard)], ["Calls", index.calls.map(v => v.shard)],
@@ -124,7 +152,7 @@ export default function Viewer({ inspection, seek }: { inspection: Inspection; s
     ["Memory revisions", index.revisions], ["Packet deliveries", index.deliveries], ["Evidence writes", index.evidence_writes],
     ["Analysis", [index.metrics, index.cost, index.time_use, index.attempts]],
   ] as const;
-  const [ref, setRef] = useState<ShardRef>(index.decisions[0]?.shard ?? index.metrics);
+  const [ref, setRef] = useState<ShardRef>(initial ?? index.decisions[0]?.shard ?? index.metrics);
   const key = (r: ShardRef) => r.parts[0].name;
   return <section className="p3-debug"><div className="p3-selectors"><label>Inspection record
     <select value={key(ref)} onChange={e => {

@@ -3,15 +3,7 @@ import { test } from "node:test";
 import { eventPage } from "../src/panels/eventPagination.ts";
 import { filterEvents } from "../src/panels/eventView.ts";
 import { ReplayStore } from "../src/replay/store.ts";
-import {
-  BundleBuilder,
-  RESIDENTS,
-  Scene,
-  TREES,
-  generateLongBundle,
-  residentFrame,
-} from "./lib/builder.mjs";
-import { validator } from "./lib/env.mjs";
+import { generateLongBundle, staticScene, addEvent, validator } from "./lib/env.mjs";
 
 function validate(replay) {
   const result = validator.validateText(JSON.stringify(replay));
@@ -20,32 +12,20 @@ function validate(replay) {
 }
 
 function crowdedTick() {
-  const builder = new BundleBuilder({
-    runId: "crowded_tick",
-    worldId: "generated",
-    residents: RESIDENTS,
-  });
-  for (let i = 0; i < 160; i += 2) {
-    builder.event(0, "action_failed", { action_type: "gather", failure_code: "RESOURCE_TAKEN" }, { actor: "ella" });
-    builder.event(0, "action_interrupted", { action_type: "gather", reason: "URGENT_NEED" }, { actor: "ella" });
+  const b = staticScene(1);
+  addEvent(b, 1, "action_succeeded", {action:"wait"}, "ryan");
+  for (let i = 0; i < 80; i++) {
+    addEvent(b, 1, "action_failed", {action:"act", verb:"gather", failure_code:"ITEM_TAKEN"}, "ella");
+    addEvent(b, 1, "action_stopped", {action:"act", verb:"gather", by:"world", reason:"FAINTED"}, "ella");
   }
-  for (let i = 0; i < 40; i++) {
-    builder.event(0, "action_succeeded", { action_type: "wait", result_code: "OK" }, {
-      actor: i < 20 ? "ella" : "mia",
-    });
-  }
-  const scene = new Scene(
-    [residentFrame("ella", 2, 2), residentFrame("mia", 3, 3), residentFrame("ryan", 4, 3)],
-    TREES,
-  );
-  builder.frame(0, scene.snapshot());
-  return validate(builder.build());
+  for (let i = 0; i < 40; i++) addEvent(b, 1, "action_succeeded", {action:"wait"}, i < 20 ? "ella" : "mia");
+  return validate(b);
 }
 
-test("201 validated tick-zero events are reachable in order across two pages", () => {
+test("201 validated same-tick events are reachable in order across two pages", () => {
   const bundle = crowdedTick();
-  assert.equal(bundle.frames.length, 1);
-  assert.equal(bundle.frames[0].event_range.count, 201);
+  assert.equal(bundle.frames.length, 2);
+  assert.equal(bundle.frames[1].event_range.count, 201);
   const first = eventPage(bundle.events, 0);
   const last = eventPage(bundle.events, 0, first.pageIndex + 1);
   assert.equal(first.pageIndex, 0);

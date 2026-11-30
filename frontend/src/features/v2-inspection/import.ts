@@ -1,8 +1,15 @@
 import Ajv2020 from "ajv/dist/2020.js";
-import type { LocalInspectionFile, ReplayFileSource } from "../../p3/inspection.ts";
+import type { LocalInspectionFile } from "../../p3/inspection.ts";
 import { canonicalJson, decodeInspection, requireInspection, sha256Bytes, utf8 } from "../../p3/encoding.ts";
 import type { InspectionIndex, ShardRef } from "./generated/index.ts";
 import type { InspectionShard } from "./generated/shard.ts";
+
+import type { ReplayBundle } from "../../replay/types.ts";
+
+export interface ReplayFileSource {
+  readonly bundle: ReplayBundle;
+  readonly bytes: ArrayBuffer;
+}
 
 const indexLimit = 32 * 1024 * 1024;
 
@@ -27,14 +34,12 @@ export type ImportState = { status: "idle" | "loading" } | { status: "ready"; va
   { status: "error"; message: string };
 
 export function inspectionRouter(
-  v1: { reset(): void; select(files: readonly LocalInspectionFile[], replay: ReplayFileSource): Promise<void> },
   load: (files: readonly LocalInspectionFile[], replay: ReplayFileSource, index: unknown) => Promise<Inspection>,
   publish: (state: ImportState) => void,
 ) {
   let generation = 0;
   function reset() {
     generation++;
-    v1.reset();
     publish({ status: "idle" });
   }
   return { reset, async select(files: readonly LocalInspectionFile[], replay: ReplayFileSource) {
@@ -49,8 +54,7 @@ export function inspectionRouter(
         const value = await load(files, replay, index);
         if (active === generation) publish({ status: "ready", value });
       } else {
-        publish({ status: "idle" });
-        await v1.select(files, replay);
+        throw new Error("This replay requires ia/0.1 inspection files.");
       }
     } catch (error) {
       if (active === generation) publish({ status: "error", message: String(error) });
@@ -63,6 +67,7 @@ export function makeLoader(indexSchema: object, shardSchema: object) {
   const checkIndex = ajv.compile<InspectionIndex>(indexSchema);
   const checkShard = ajv.compile<InspectionShard>(shardSchema);
   return async (files: readonly LocalInspectionFile[], replay: ReplayFileSource, index: unknown): Promise<Inspection> => {
+    requireInspection(replay.bundle.replay_schema_version === "display/0.2", "Inspection requires a display/0.2 replay.");
     requireInspection(checkIndex(index), "Invalid v2 inspection index.");
     const revisionRefs = index.revisions;
     const callRefs = index.calls;
@@ -76,6 +81,18 @@ export function makeLoader(indexSchema: object, shardSchema: object) {
       index.final_tick === replay.bundle.frames.at(-1)?.tick &&
       canonicalJson(index.residents.map(r => r.resident_id).sort()) === canonicalJson(replay.bundle.residents.map(r => r.id).sort()),
       "Inspection belongs to a different replay.");
+    const reports = new Map(replay.bundle.self_reports.map(r => [r.call_id, r]));
+    const modelCount = replay.bundle.residents.filter(r => r.control === "model").length;
+    const inspected = new Set(index.stores.map(s => s.resident_id));
+    const callById = new Map(callRefs.map(c => [c.call_id, c]));
+    for (const report of reports.values()) {
+      // Multi-model workloads publish one IA per resident. Resolve only its turns.
+      if (modelCount > 1 && !inspected.has(report.resident_id)) continue;
+      const c = callById.get(report.call_id);
+      requireInspection(c && c.turn_id === report.turn_id && c.resident_id === report.resident_id &&
+        c.tick === report.tick && (c.call_kind === "decision" || c.call_kind === "decision_after_recall"),
+        "Self-report names a different act call.");
+    }
     const members = new Map(files.map(f => [f.name, f]));
     requireInspection(members.size === files.length, "Duplicate inspection file.");
     const names = new Set(["index.json"]);
@@ -119,6 +136,40 @@ export function makeLoader(indexSchema: object, shardSchema: object) {
           callRefs.find(r => r.shard.id === ref.id);
         requireInspection(parent && parent.tick === row.tick && parent.resident_id === row.resident_id &&
           ("call_id" in row ? row.call_id : row.turn_id) === ref.id, "Wrong recorded call or decision.");
+      }
+      if (value.family === "deliveries") requireInspection(value.packet.delivery_id === ref.id &&
+        value.packet.perception.actor_id === value.packet.actor_id && value.packet.observed_tick === value.packet.perception.tick,
+        "Wrong delivered packet.");
+      if (value.family === "decisions") {
+        const record = value.record;
+        const report = replay.bundle.self_reports.find(r => r.turn_id === record.turn_id);
+        if (report) {
+          const act = record.output;
+          const reason = act?.action.kind === "intent" ? act.action.intent.reason : null;
+          requireInspection(record.origin === "model" && act && record.submission?.turn_id === report.turn_id &&
+            record.call_ids.at(-1) === report.call_id && report.reason === reason &&
+            canonicalJson(act.intention) === canonicalJson(report.intention), "Self-report differs from adopted act.");
+        }
+        for (const c of value.calls) {
+          for (const binding of c.adopted_citations) {
+            const sent = c.attempts.find(a => a.dispatch.n === binding.attempt)?.dispatch;
+            requireInspection(c.outcome === "adopted" && binding.call_id === c.call.call_id &&
+              binding.turn_id === record.turn_id && sent?.request_sha256 === binding.request_sha256,
+              "Citation names a different act attempt.");
+            for (const citation of binding.valid) for (const fragment of citation.fragments) {
+              const part = c.parts.find(p => p.sha256 === fragment.sha256);
+              requireInspection(part && sent.sent.manifest.sections.some(s => s.entries.some(entry =>
+                entry.sha256 === fragment.sha256 && canonicalJson(entry.source) === canonicalJson(fragment.source))) &&
+                await sha256Bytes(utf8(part.text)) === fragment.sha256, "Cited fragment differs from sent part.");
+            }
+          }
+        }
+      }
+      if (value.family === "calls" && reports.has(value.call.call_id)) {
+        const report = reports.get(value.call.call_id)!;
+        requireInspection(value.outcome === "adopted" && value.call.turn_id === report.turn_id &&
+          (value.call_kind === "decision" || value.call_kind === "decision_after_recall"),
+          "Self-report call was not the adopted act.");
       }
       if (value.family === "revisions") {
         for (const { ref: revision, record } of value.records) {

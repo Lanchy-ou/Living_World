@@ -1,4 +1,4 @@
-import type { WorldEvent } from "../replay/types.ts";
+import type { WorldEvent } from "../api/generated/replay.ts";
 import type { ShardRef } from "./generated/index.ts";
 import type { ExperienceRecord, GoalState } from "./generated/sample.ts";
 import type { VerifiedInspection } from "./inspection.ts";

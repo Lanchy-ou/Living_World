@@ -1,0 +1,2558 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ActionPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "move_to",
+            "give",
+            "pick_up",
+            "drop",
+            "wait",
+            "inspect",
+            "contribute",
+            "act"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "ActionPayload",
+      "type": "object"
+    },
+    "ActiveActionDisplay": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "tick_started": {
+          "minimum": 0,
+          "title": "Tick Started",
+          "type": "integer"
+        },
+        "remaining_ticks": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Remaining Ticks"
+        }
+      },
+      "required": [
+        "intent_id",
+        "action_type",
+        "tick_started",
+        "remaining_ticks"
+      ],
+      "title": "ActiveActionDisplay",
+      "type": "object"
+    },
+    "Agreement": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "agreement_accepted",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/AgreementPayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Agreement",
+      "type": "object"
+    },
+    "AgreementPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "agreement_id": {
+          "title": "Agreement Id",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "acceptance_id": {
+          "title": "Acceptance Id",
+          "type": "string"
+        },
+        "terms": {
+          "$ref": "#/$defs/Terms"
+        }
+      },
+      "required": [
+        "agreement_id",
+        "proposal_id",
+        "acceptance_id",
+        "terms"
+      ],
+      "title": "AgreementPayload",
+      "type": "object"
+    },
+    "BeAtTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "be_at",
+          "title": "Kind",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/living_island__world__v2__protocol__Coord"
+        }
+      },
+      "required": [
+        "kind",
+        "position"
+      ],
+      "title": "BeAtTerm",
+      "type": "object"
+    },
+    "ClearIntention": {
+      "additionalProperties": false,
+      "properties": {
+        "clear": {
+          "const": true,
+          "title": "Clear",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "clear"
+      ],
+      "title": "ClearIntention",
+      "type": "object"
+    },
+    "ConditionBounds": {
+      "additionalProperties": false,
+      "description": "Effective needs bounds; the minimum is always 0 and below the maximum.",
+      "properties": {
+        "min_value": {
+          "maximum": 0,
+          "minimum": 0,
+          "title": "Min Value",
+          "type": "integer"
+        },
+        "max_value": {
+          "minimum": 1,
+          "title": "Max Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min_value",
+        "max_value"
+      ],
+      "title": "ConditionBounds",
+      "type": "object"
+    },
+    "ContributeTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "contribute",
+          "title": "Kind",
+          "type": "string"
+        },
+        "process_id": {
+          "title": "Process Id",
+          "type": "string"
+        },
+        "work_ticks": {
+          "exclusiveMinimum": 0,
+          "title": "Work Ticks",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "process_id",
+        "work_ticks"
+      ],
+      "title": "ContributeTerm",
+      "type": "object"
+    },
+    "Corpse": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "corpse_created",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/CorpsePayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Corpse",
+      "type": "object"
+    },
+    "CorpseFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "resident_id": {
+          "title": "Resident Id",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/living_island__world__protocol__Coord"
+        }
+      },
+      "required": [
+        "id",
+        "resident_id",
+        "position"
+      ],
+      "title": "CorpseFrame",
+      "type": "object"
+    },
+    "CorpsePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "corpse_id": {
+          "title": "Corpse Id",
+          "type": "string"
+        },
+        "resident_id": {
+          "title": "Resident Id",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/living_island__world__protocol__Coord"
+        }
+      },
+      "required": [
+        "corpse_id",
+        "resident_id",
+        "position"
+      ],
+      "title": "CorpsePayload",
+      "type": "object"
+    },
+    "Death": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "resident_died",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/DeathPayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Death",
+      "type": "object"
+    },
+    "DeathPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "resident_id": {
+          "title": "Resident Id",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/living_island__world__protocol__Coord"
+        },
+        "cause": {
+          "title": "Cause",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resident_id",
+        "position",
+        "cause"
+      ],
+      "title": "DeathPayload",
+      "type": "object"
+    },
+    "DisplayFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "residents": {
+          "items": {
+            "$ref": "#/$defs/ResidentFrame"
+          },
+          "title": "Residents",
+          "type": "array"
+        },
+        "fruit_trees": {
+          "items": {
+            "$ref": "#/$defs/FruitTreeFrame"
+          },
+          "title": "Fruit Trees",
+          "type": "array"
+        },
+        "ground_fruit": {
+          "items": {
+            "$ref": "#/$defs/GroundFruitFrame"
+          },
+          "title": "Ground Fruit",
+          "type": "array"
+        },
+        "ground_canteen": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GroundCanteenFrame"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "corpses": {
+          "items": {
+            "$ref": "#/$defs/CorpseFrame"
+          },
+          "title": "Corpses",
+          "type": "array"
+        },
+        "event_range": {
+          "$ref": "#/$defs/EventRange"
+        }
+      },
+      "required": [
+        "tick",
+        "residents",
+        "fruit_trees",
+        "ground_fruit",
+        "ground_canteen",
+        "corpses",
+        "event_range"
+      ],
+      "title": "DisplayFrame",
+      "type": "object"
+    },
+    "Endpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "held",
+            "tile",
+            "in",
+            "store"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "Endpoint",
+      "type": "object"
+    },
+    "EventRange": {
+      "additionalProperties": false,
+      "properties": {
+        "first_index": {
+          "minimum": 0,
+          "title": "First Index",
+          "type": "integer"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "first_index",
+        "count"
+      ],
+      "title": "EventRange",
+      "type": "object"
+    },
+    "ExactItemSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id"
+      ],
+      "title": "ExactItemSpec",
+      "type": "object"
+    },
+    "Failed": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "action_failed",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/FailedPayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Failed",
+      "type": "object"
+    },
+    "FailedPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "move_to",
+            "give",
+            "pick_up",
+            "drop",
+            "wait",
+            "inspect",
+            "contribute",
+            "act"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "verb": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verb"
+        },
+        "failure_code": {
+          "enum": [
+            "DEAD",
+            "INVALID_TARGET",
+            "NO_PATH",
+            "PATH_BLOCKED",
+            "OUT_OF_REACH",
+            "NO_ITEM",
+            "ITEM_TAKEN",
+            "INVENTORY_FULL",
+            "CONTAINER_FULL",
+            "NOT_A_PROCESS",
+            "EXHAUSTED",
+            "OUT_OF_HEARING",
+            "INVALID_SPEECH_ACT",
+            "INVALID_REPLY",
+            "INVALID_TERMS",
+            "DIALOGUE_LIMIT"
+          ],
+          "title": "Failure Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "verb",
+        "failure_code"
+      ],
+      "title": "FailedPayload",
+      "type": "object"
+    },
+    "FruitTreeFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/living_island__world__protocol__Coord"
+        },
+        "stock": {
+          "minimum": 0,
+          "title": "Stock",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "stock"
+      ],
+      "title": "FruitTreeFrame",
+      "type": "object"
+    },
+    "GiveItemTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "give_item",
+          "title": "Kind",
+          "type": "string"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExactItemSpec"
+            },
+            {
+              "$ref": "#/$defs/KindItemSpec"
+            }
+          ],
+          "title": "Item"
+        }
+      },
+      "required": [
+        "kind",
+        "item"
+      ],
+      "title": "GiveItemTerm",
+      "type": "object"
+    },
+    "GroundCanteenFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/living_island__world__protocol__Coord"
+        },
+        "servings": {
+          "minimum": 0,
+          "title": "Servings",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "position",
+        "servings"
+      ],
+      "title": "GroundCanteenFrame",
+      "type": "object"
+    },
+    "GroundFruitFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/living_island__world__protocol__Coord"
+        },
+        "quantity": {
+          "minimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "position",
+        "quantity"
+      ],
+      "title": "GroundFruitFrame",
+      "type": "object"
+    },
+    "Heard": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "utterance_heard",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/HeardPayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Heard",
+      "type": "object"
+    },
+    "HeardPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "utterance_id": {
+          "title": "Utterance Id",
+          "type": "string"
+        },
+        "listener_id": {
+          "title": "Listener Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "utterance_id",
+        "listener_id"
+      ],
+      "title": "HeardPayload",
+      "type": "object"
+    },
+    "KindItemSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "archetype_id": {
+          "title": "Archetype Id",
+          "type": "string"
+        },
+        "quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "archetype_id",
+        "quantity"
+      ],
+      "title": "KindItemSpec",
+      "type": "object"
+    },
+    "LegendEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "maxLength": 1,
+          "minLength": 1,
+          "pattern": "^[ -~]$",
+          "title": "Symbol",
+          "type": "string"
+        },
+        "terrain": {
+          "enum": [
+            "sea",
+            "beach",
+            "grass",
+            "woods",
+            "rock",
+            "spring",
+            "cave",
+            "fruit_tree",
+            "damp_moss"
+          ],
+          "title": "Terrain",
+          "type": "string"
+        }
+      },
+      "required": [
+        "symbol",
+        "terrain"
+      ],
+      "title": "LegendEntry",
+      "type": "object"
+    },
+    "Move": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "resident_moved",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/MovePayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Move",
+      "type": "object"
+    },
+    "MovePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/living_island__world__protocol__Coord"
+        },
+        "to": {
+          "$ref": "#/$defs/living_island__world__protocol__Coord"
+        },
+        "step_cost_units": {
+          "exclusiveMinimum": 0,
+          "title": "Step Cost Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "step_cost_units"
+      ],
+      "title": "MovePayload",
+      "type": "object"
+    },
+    "ReplayClock": {
+      "additionalProperties": false,
+      "properties": {
+        "tick_minutes": {
+          "minimum": 1,
+          "title": "Tick Minutes",
+          "type": "integer"
+        },
+        "start_hour": {
+          "maximum": 23,
+          "minimum": 0,
+          "title": "Start Hour",
+          "type": "integer"
+        },
+        "day_start_hour": {
+          "maximum": 24,
+          "minimum": 0,
+          "title": "Day Start Hour",
+          "type": "integer"
+        },
+        "day_end_hour": {
+          "maximum": 24,
+          "minimum": 0,
+          "title": "Day End Hour",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tick_minutes",
+        "start_hour",
+        "day_start_hour",
+        "day_end_hour"
+      ],
+      "title": "ReplayClock",
+      "type": "object"
+    },
+    "ReplayMap": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "minimum": 1,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[~.,W^SCFM]+$",
+            "type": "string"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "terrain_legend": {
+          "items": {
+            "$ref": "#/$defs/LegendEntry"
+          },
+          "title": "Terrain Legend",
+          "type": "array"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "rows",
+        "terrain_legend"
+      ],
+      "title": "ReplayMap",
+      "type": "object"
+    },
+    "Resident": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "control": {
+          "enum": [
+            "model",
+            "rule"
+          ],
+          "title": "Control",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "display_name",
+        "control"
+      ],
+      "title": "Resident",
+      "type": "object"
+    },
+    "ResidentFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/living_island__world__protocol__Coord"
+        },
+        "alive": {
+          "title": "Alive",
+          "type": "boolean"
+        },
+        "satiety": {
+          "minimum": 0,
+          "title": "Satiety",
+          "type": "integer"
+        },
+        "hydration": {
+          "minimum": 0,
+          "title": "Hydration",
+          "type": "integer"
+        },
+        "stamina": {
+          "minimum": 0,
+          "title": "Stamina",
+          "type": "integer"
+        },
+        "health": {
+          "minimum": 0,
+          "title": "Health",
+          "type": "integer"
+        },
+        "fruit_count": {
+          "minimum": 0,
+          "title": "Fruit Count",
+          "type": "integer"
+        },
+        "canteen_servings": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Canteen Servings"
+        },
+        "active_action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActiveActionDisplay"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "alive",
+        "satiety",
+        "hydration",
+        "stamina",
+        "health",
+        "fruit_count",
+        "canteen_servings",
+        "active_action"
+      ],
+      "title": "ResidentFrame",
+      "type": "object"
+    },
+    "ReturnItemTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "return_item",
+          "title": "Kind",
+          "type": "string"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "item_id"
+      ],
+      "title": "ReturnItemTerm",
+      "type": "object"
+    },
+    "SelfReport": {
+      "additionalProperties": false,
+      "properties": {
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "resident_id": {
+          "title": "Resident Id",
+          "type": "string"
+        },
+        "turn_id": {
+          "pattern": "^[^\\r\\n]+:t[0-9]{6,}$",
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "call_id": {
+          "title": "Call Id",
+          "type": "string"
+        },
+        "intention": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SetIntention"
+            },
+            {
+              "$ref": "#/$defs/ClearIntention"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intention"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "tick",
+        "resident_id",
+        "turn_id",
+        "call_id",
+        "intention",
+        "reason"
+      ],
+      "title": "SelfReport",
+      "type": "object"
+    },
+    "SetIntention": {
+      "additionalProperties": false,
+      "properties": {
+        "set": {
+          "maxLength": 500,
+          "title": "Set",
+          "type": "string"
+        }
+      },
+      "required": [
+        "set"
+      ],
+      "title": "SetIntention",
+      "type": "object"
+    },
+    "Settled": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "act_settled",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/SettlementPayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Settled",
+      "type": "object"
+    },
+    "SettlementPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rule Id"
+        },
+        "kind": {
+          "enum": [
+            "applied",
+            "chance_failed",
+            "unmet",
+            "unmatched"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "at": {
+          "enum": [
+            "start",
+            "completion"
+          ],
+          "title": "At",
+          "type": "string"
+        },
+        "failed_check": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Failed Check"
+        },
+        "verb": {
+          "title": "Verb",
+          "type": "string"
+        },
+        "phenomena": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Phenomena",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "kind",
+        "at",
+        "failed_check",
+        "verb",
+        "phenomena"
+      ],
+      "title": "SettlementPayload",
+      "type": "object"
+    },
+    "Spoken": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "utterance_spoken",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/SpokenPayload"
+        },
+        "speech_origin": {
+          "enum": [
+            "model",
+            "fallback",
+            "rule"
+          ],
+          "title": "Speech Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload",
+        "speech_origin"
+      ],
+      "title": "Spoken",
+      "type": "object"
+    },
+    "SpokenPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "addressee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Addressee Id"
+        },
+        "speech_act": {
+          "enum": [
+            "statement",
+            "propose",
+            "accept",
+            "refuse"
+          ],
+          "title": "Speech Act",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "terms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Terms"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "in_reply_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "In Reply To"
+        },
+        "utterance_id": {
+          "title": "Utterance Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "addressee_id",
+        "speech_act",
+        "text",
+        "terms",
+        "in_reply_to",
+        "utterance_id"
+      ],
+      "title": "SpokenPayload",
+      "type": "object"
+    },
+    "Started": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "action_started",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/StartedPayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Started",
+      "type": "object"
+    },
+    "StartedPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "move_to",
+            "give",
+            "pick_up",
+            "drop",
+            "wait",
+            "inspect",
+            "contribute",
+            "act"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "verb": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verb"
+        },
+        "turn_id": {
+          "pattern": "^[^\\r\\n]+:t[0-9]{6,}$",
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "duration_ticks": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Ticks"
+        }
+      },
+      "required": [
+        "action",
+        "verb",
+        "turn_id",
+        "duration_ticks"
+      ],
+      "title": "StartedPayload",
+      "type": "object"
+    },
+    "Stopped": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "action_stopped",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/StoppedPayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Stopped",
+      "type": "object"
+    },
+    "StoppedPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "move_to",
+            "give",
+            "pick_up",
+            "drop",
+            "wait",
+            "inspect",
+            "contribute",
+            "act"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "verb": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verb"
+        },
+        "by": {
+          "enum": [
+            "actor",
+            "world"
+          ],
+          "title": "By",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "DEATH",
+                "FAINTED",
+                "EXHAUSTED",
+                "PATH_BLOCKED",
+                "TARGET_GONE",
+                "WOKEN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "action",
+        "verb",
+        "by",
+        "reason"
+      ],
+      "title": "StoppedPayload",
+      "type": "object"
+    },
+    "Succeeded": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "action_succeeded",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/ActionPayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Succeeded",
+      "type": "object"
+    },
+    "Terms": {
+      "additionalProperties": false,
+      "properties": {
+        "promisor_id": {
+          "title": "Promisor Id",
+          "type": "string"
+        },
+        "promisee_id": {
+          "title": "Promisee Id",
+          "type": "string"
+        },
+        "what": {
+          "discriminator": {
+            "mapping": {
+              "be_at": "#/$defs/BeAtTerm",
+              "contribute": "#/$defs/ContributeTerm",
+              "give_item": "#/$defs/GiveItemTerm",
+              "return_item": "#/$defs/ReturnItemTerm"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/GiveItemTerm"
+            },
+            {
+              "$ref": "#/$defs/ReturnItemTerm"
+            },
+            {
+              "$ref": "#/$defs/BeAtTerm"
+            },
+            {
+              "$ref": "#/$defs/ContributeTerm"
+            }
+          ],
+          "title": "What"
+        },
+        "due_tick": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Due Tick"
+        }
+      },
+      "required": [
+        "promisor_id",
+        "promisee_id",
+        "what",
+        "due_tick"
+      ],
+      "title": "Terms",
+      "type": "object"
+    },
+    "Transfer": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tick": {
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "seq_in_tick": {
+          "minimum": 0,
+          "title": "Seq In Tick",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Id"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[^\\r\\n]+:t[0-9]{6,}:a$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Id"
+        },
+        "llm_call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Call Id"
+        },
+        "caused_by_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caused By Event Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "item_transferred",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/TransferPayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "tick",
+        "seq_in_tick",
+        "actor_id",
+        "target_id",
+        "intent_id",
+        "llm_call_id",
+        "caused_by_event_ids",
+        "type",
+        "payload"
+      ],
+      "title": "Transfer",
+      "type": "object"
+    },
+    "TransferPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "archetype_id": {
+          "title": "Archetype Id",
+          "type": "string"
+        },
+        "quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "from": {
+          "$ref": "#/$defs/Endpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/Endpoint"
+        },
+        "via": {
+          "title": "Via",
+          "type": "string"
+        },
+        "owner_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner Before"
+        },
+        "owner_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner After"
+        }
+      },
+      "required": [
+        "item_id",
+        "archetype_id",
+        "quantity",
+        "from",
+        "to",
+        "via",
+        "owner_before",
+        "owner_after"
+      ],
+      "title": "TransferPayload",
+      "type": "object"
+    },
+    "living_island__world__protocol__Coord": {
+      "additionalProperties": false,
+      "description": "A tile coordinate ``{x, y}``; (0,0) is top left.",
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Coord",
+      "type": "object"
+    },
+    "living_island__world__v2__protocol__Coord": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Coord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "replay_schema_version": {
+      "const": "display/0.2",
+      "title": "Replay Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "world_id": {
+      "title": "World Id",
+      "type": "string"
+    },
+    "config_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "map_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Map Hash",
+      "type": "string"
+    },
+    "clock": {
+      "$ref": "#/$defs/ReplayClock"
+    },
+    "condition_bounds": {
+      "$ref": "#/$defs/ConditionBounds"
+    },
+    "map": {
+      "$ref": "#/$defs/ReplayMap"
+    },
+    "residents": {
+      "items": {
+        "$ref": "#/$defs/Resident"
+      },
+      "title": "Residents",
+      "type": "array"
+    },
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/DisplayFrame"
+      },
+      "minItems": 1,
+      "title": "Frames",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "act_settled": "#/$defs/Settled",
+            "action_failed": "#/$defs/Failed",
+            "action_started": "#/$defs/Started",
+            "action_stopped": "#/$defs/Stopped",
+            "action_succeeded": "#/$defs/Succeeded",
+            "agreement_accepted": "#/$defs/Agreement",
+            "corpse_created": "#/$defs/Corpse",
+            "item_transferred": "#/$defs/Transfer",
+            "resident_died": "#/$defs/Death",
+            "resident_moved": "#/$defs/Move",
+            "utterance_heard": "#/$defs/Heard",
+            "utterance_spoken": "#/$defs/Spoken"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Spoken"
+          },
+          {
+            "$ref": "#/$defs/Heard"
+          },
+          {
+            "$ref": "#/$defs/Agreement"
+          },
+          {
+            "$ref": "#/$defs/Transfer"
+          },
+          {
+            "$ref": "#/$defs/Move"
+          },
+          {
+            "$ref": "#/$defs/Started"
+          },
+          {
+            "$ref": "#/$defs/Succeeded"
+          },
+          {
+            "$ref": "#/$defs/Failed"
+          },
+          {
+            "$ref": "#/$defs/Stopped"
+          },
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "$ref": "#/$defs/Death"
+          },
+          {
+            "$ref": "#/$defs/Corpse"
+          }
+        ]
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "self_reports": {
+      "items": {
+        "$ref": "#/$defs/SelfReport"
+      },
+      "title": "Self Reports",
+      "type": "array"
+    }
+  },
+  "required": [
+    "replay_schema_version",
+    "run_id",
+    "world_id",
+    "config_hash",
+    "map_hash",
+    "clock",
+    "condition_bounds",
+    "map",
+    "residents",
+    "frames",
+    "events",
+    "self_reports"
+  ],
+  "title": "DisplayReplay",
+  "type": "object"
+}

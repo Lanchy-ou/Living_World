@@ -6,8 +6,8 @@ from hashlib import sha256
 
 import pytest
 
-from v2.inspection_export.short_capture import seal_capture
-from v2.resident_replay.replay_fixture import start, verify
+from v2.inspection_export.short_capture import seal_capture, start
+from v2.resident_replay.replay_fixture import verify
 
 MODEL = {
     "provider": "deepseek-responses",
