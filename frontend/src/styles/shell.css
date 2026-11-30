@@ -1,0 +1,116 @@
+/* ---------- Shell ---------- */
+
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.topbar,
+.bottombar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--paper);
+  min-width: 0;
+}
+
+/* The top bar has a fixed height and never wraps: its content changes with the frame (ground
+   fruit, canteen location), and a changing bar height would resize the map during playback.
+   The buttons on the right keep their size; when space is short the status chips are the
+   part that is clipped, from the right. */
+.topbar {
+  border-bottom: 2px solid var(--line);
+  height: 50px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.bottombar {
+  border-top: 2px solid var(--line);
+  overflow: hidden;
+}
+
+.brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 14px 2px 14px 2px;
+  background: var(--leaf);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.14);
+}
+
+.hud {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 15px;
+  background: var(--paper-2);
+  white-space: nowrap;
+}
+
+.chip.clock {
+  background: var(--paper-3);
+}
+
+.topbar-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.detail-toggles,
+.load {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-toggles,
+.load,
+.load button {
+  flex: none;
+}
+
+.file-name {
+  flex: none;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.mode-switch { display: flex; gap: 2px; }
+.mode-switch [aria-pressed="true"] { background: var(--paper-3); box-shadow: inset 0 -2px var(--leaf); }

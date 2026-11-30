@@ -1,0 +1,41 @@
+@media (max-width: 900px) {
+  .resident-panel {
+    width: 300px;
+  }
+
+  .events-body {
+    grid-template-columns: 1fr;
+  }
+
+  .roster-name {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .p3-split,
+  .p3-attempts .p3-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1500px) {
+  .file-name {
+    display: none;
+  }
+}
+
+/* Narrow windows: the bottom bar drops the tick field (the slider and the step buttons stay)
+   and then the day and time (the top bar shows them), so its buttons fit down to a window
+   about 840 px wide. Narrower windows are not supported. */
+@media (max-width: 1180px) {
+  .tick-input {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .clock-time {
+    display: none;
+  }
+}

@@ -1,0 +1,91 @@
+/* ---------- Stage and map ---------- */
+
+.stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--sea);
+}
+
+.map-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.map-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.map-controls {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.stage.has-drawer .map-controls {
+  bottom: calc(min(46%, 420px) + 12px);
+}
+
+.roster {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roster-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px 0 8px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  text-align: left;
+}
+
+.roster-item:hover {
+  background: var(--paper-2);
+}
+
+.roster-item.selected {
+  border-color: var(--accent);
+}
+
+.roster-item .face {
+  width: 32px;
+  height: 22px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.roster-item.dead .face {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.roster-name {
+  font-weight: 600;
+}
+
+.dead-mark {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
