@@ -1,0 +1,389 @@
+{
+  "_comment": "Gradient atlas for the style slice. One column per material; stops run from the bottom of a part (v=0) to its top (v=1). Shared by the Blender build script and the Three.js page, so colours can be tuned without re-exporting models.",
+  "columns": [
+    {
+      "name": "leaf_fruit",
+      "stops": [
+        [
+          0,
+          "#3c6a2c"
+        ],
+        [
+          0.45,
+          "#6f9c3c"
+        ],
+        [
+          1,
+          "#b0c95e"
+        ]
+      ]
+    },
+    {
+      "name": "leaf_pine",
+      "stops": [
+        [
+          0,
+          "#183528"
+        ],
+        [
+          0.5,
+          "#2f5a42"
+        ],
+        [
+          1,
+          "#5f8c5a"
+        ]
+      ]
+    },
+    {
+      "name": "leaf_round",
+      "stops": [
+        [
+          0,
+          "#24452e"
+        ],
+        [
+          0.5,
+          "#46703c"
+        ],
+        [
+          1,
+          "#86a85a"
+        ]
+      ]
+    },
+    {
+      "name": "bark",
+      "stops": [
+        [
+          0,
+          "#3b281e"
+        ],
+        [
+          1,
+          "#7d5c3f"
+        ]
+      ]
+    },
+    {
+      "name": "apple",
+      "stops": [
+        [
+          0,
+          "#7a1714"
+        ],
+        [
+          0.6,
+          "#c8352a"
+        ],
+        [
+          1,
+          "#f0704a"
+        ]
+      ]
+    },
+    {
+      "name": "stem",
+      "stops": [
+        [
+          0,
+          "#3a2c1a"
+        ],
+        [
+          1,
+          "#5d4a2a"
+        ]
+      ]
+    },
+    {
+      "name": "rock",
+      "stops": [
+        [
+          0,
+          "#5d5852"
+        ],
+        [
+          0.5,
+          "#8f887d"
+        ],
+        [
+          1,
+          "#d2cab9"
+        ]
+      ]
+    },
+    {
+      "name": "rock_dark",
+      "stops": [
+        [
+          0,
+          "#0d0b09"
+        ],
+        [
+          1,
+          "#2a241e"
+        ]
+      ]
+    },
+    {
+      "name": "stone_light",
+      "stops": [
+        [
+          0,
+          "#7c7466"
+        ],
+        [
+          1,
+          "#ddd3bd"
+        ]
+      ]
+    },
+    {
+      "name": "spring_water",
+      "stops": [
+        [
+          0,
+          "#1f6670"
+        ],
+        [
+          1,
+          "#9adbd3"
+        ]
+      ]
+    },
+    {
+      "name": "moss",
+      "stops": [
+        [
+          0,
+          "#3c5528"
+        ],
+        [
+          1,
+          "#93ab55"
+        ]
+      ]
+    },
+    {
+      "name": "tuft",
+      "stops": [
+        [
+          0,
+          "#4b7434"
+        ],
+        [
+          1,
+          "#b4c865"
+        ]
+      ]
+    },
+    {
+      "name": "flower_w",
+      "stops": [
+        [
+          0,
+          "#d9d3c0"
+        ],
+        [
+          1,
+          "#fffaf0"
+        ]
+      ]
+    },
+    {
+      "name": "flower_y",
+      "stops": [
+        [
+          0,
+          "#d29a2a"
+        ],
+        [
+          1,
+          "#f5d35a"
+        ]
+      ]
+    },
+    {
+      "name": "skin_ella",
+      "stops": [
+        [
+          0,
+          "#c99678"
+        ],
+        [
+          1,
+          "#efc8a6"
+        ]
+      ]
+    },
+    {
+      "name": "skin_mia",
+      "stops": [
+        [
+          0,
+          "#b98760"
+        ],
+        [
+          1,
+          "#dfb28c"
+        ]
+      ]
+    },
+    {
+      "name": "skin_ryan",
+      "stops": [
+        [
+          0,
+          "#cfa384"
+        ],
+        [
+          1,
+          "#f1d0b2"
+        ]
+      ]
+    },
+    {
+      "name": "hair_ella",
+      "stops": [
+        [
+          0,
+          "#22170f"
+        ],
+        [
+          1,
+          "#5a4030"
+        ]
+      ]
+    },
+    {
+      "name": "hair_mia",
+      "stops": [
+        [
+          0,
+          "#120d0b"
+        ],
+        [
+          1,
+          "#3f322a"
+        ]
+      ]
+    },
+    {
+      "name": "hair_ryan",
+      "stops": [
+        [
+          0,
+          "#4a2f1e"
+        ],
+        [
+          1,
+          "#9a6a45"
+        ]
+      ]
+    },
+    {
+      "name": "shirt_ella",
+      "stops": [
+        [
+          0,
+          "#8e432c"
+        ],
+        [
+          1,
+          "#d27a55"
+        ]
+      ]
+    },
+    {
+      "name": "shirt_mia",
+      "stops": [
+        [
+          0,
+          "#235757"
+        ],
+        [
+          1,
+          "#4f9995"
+        ]
+      ]
+    },
+    {
+      "name": "shirt_ryan",
+      "stops": [
+        [
+          0,
+          "#4d6479"
+        ],
+        [
+          1,
+          "#90a9bd"
+        ]
+      ]
+    },
+    {
+      "name": "trousers",
+      "stops": [
+        [
+          0,
+          "#4c4a3c"
+        ],
+        [
+          1,
+          "#86826a"
+        ]
+      ]
+    },
+    {
+      "name": "trousers_ryan",
+      "stops": [
+        [
+          0,
+          "#3a4454"
+        ],
+        [
+          1,
+          "#6f7f94"
+        ]
+      ]
+    },
+    {
+      "name": "shoes",
+      "stops": [
+        [
+          0,
+          "#3a2b20"
+        ],
+        [
+          1,
+          "#7a5c42"
+        ]
+      ]
+    },
+    {
+      "name": "strap",
+      "stops": [
+        [
+          0,
+          "#4a3726"
+        ],
+        [
+          1,
+          "#7c6044"
+        ]
+      ]
+    },
+    {
+      "name": "canteen",
+      "stops": [
+        [
+          0,
+          "#56625e"
+        ],
+        [
+          1,
+          "#a9b6ad"
+        ]
+      ]
+    }
+  ]
+}

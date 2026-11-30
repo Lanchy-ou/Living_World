@@ -14,9 +14,9 @@ intents; the frontend only displays state and sends commands.
 - Specs: `docs/spec/` (`world-rules-v0.1.md`, `interface-contract-v0.1.md`,
   `balance-notes-v0.1.md`, `agent-interface-v0.1.md`, `p1-replay-frontend-v0.1.md`,
   `rule-policy-v0.1.md`, `p2-experiments-v0.1.md`, `frontend-design-v0.1.md`,
-  `open-questions.md`).
-- Implementation plans: `docs/plans/` (P1, P2, P3 and P3.5 plans: tasks, milestones
-  and change requests).
+  `frontend-design-v0.2.md`, `display-envelope-v0.2.md`, `open-questions.md`).
+- Implementation plans: `docs/plans/` (P1, P2, P3, P3.5 and clay viewer plans: tasks,
+  milestones and change requests).
 - Decisions: `docs/adr/`. Task briefs and handoffs: `docs/tasks/<phase>/` (e.g. `docs/tasks/p1/`).
 
 ## Current phase and entry points
@@ -61,6 +61,13 @@ and a recommended next direction, which the owner has not yet decided.
   the [decision loop](docs/spec/decision-loop-v0.1.md) and
   [evaluation](docs/spec/evaluation-v0.1.md), with the
   [owner decision sheet](docs/tasks/p3.5/P3.5-SP-01-decisions.md)
+
+The post-P3.5 viewer overhaul replaces the pixel-art viewer for v2 runs. On 2026-11-30 the
+owner signed the [v2 display envelope](docs/spec/display-envelope-v0.2.md) (DE-02) and
+the [clay viewer specification](docs/spec/frontend-design-v0.2.md) with
+[ADR 0015](docs/adr/0015-frontend-rendering-v2.md) (SPEC-01). Work follows the
+[clay viewer plan](docs/plans/clay-viewer-plan-v0.1.md). The art and UI studies live in
+`demos/visual-demos/`, with their cards in `docs/tasks/post-p3.5/`.
 
 ## Source of truth order
 

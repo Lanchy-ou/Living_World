@@ -1,0 +1,157 @@
+{
+  "chrome": "158.0.8127.88",
+  "sizes": {
+    "1600x1000": {
+      "coast": {
+        "counts": {
+          "coast_wood/beach": 7,
+          "coast_shell/beach": 14,
+          "coast_shell/rock": 9
+        },
+        "invalid": []
+      },
+      "tileCentresChecked": 4096,
+      "tileCentreRgbSha256": "03eb8145b4ab797a417ed6064ac1e85b98353b3eceba246044ea2471147ad980",
+      "fixture": {
+        "day": {
+          "minute": 845,
+          "stock": [
+            3,
+            5,
+            0
+          ],
+          "residentPositionsChecked": 3
+        },
+        "dusk": {
+          "minute": 1170,
+          "stock": [
+            3,
+            5,
+            0
+          ],
+          "residentPositionsChecked": 3
+        },
+        "night": {
+          "minute": 1320,
+          "stock": [
+            3,
+            5,
+            0
+          ],
+          "residentPositionsChecked": 3
+        },
+        "picked": {
+          "minute": 845,
+          "stock": [
+            0,
+            0,
+            0
+          ],
+          "residentPositionsChecked": 3
+        }
+      },
+      "greyscale_medians": {
+        "beach": 218.0,
+        "damp_moss": 148.0,
+        "grass": 184.0,
+        "rock": 173,
+        "sea": 124,
+        "woods": 92
+      },
+      "full": {
+        "fps": 135.75,
+        "frames": 543,
+        "milliseconds": 4000,
+        "calls": 42,
+        "triangles": 368963
+      },
+      "close": {
+        "fps": 101.85,
+        "frames": 408,
+        "milliseconds": 4006,
+        "calls": 29,
+        "triangles": 1314319
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "1280x800": {
+      "coast": {
+        "counts": {
+          "coast_wood/beach": 7,
+          "coast_shell/beach": 14,
+          "coast_shell/rock": 9
+        },
+        "invalid": []
+      },
+      "tileCentresChecked": 4096,
+      "tileCentreRgbSha256": "03eb8145b4ab797a417ed6064ac1e85b98353b3eceba246044ea2471147ad980",
+      "fixture": {
+        "day": {
+          "minute": 845,
+          "stock": [
+            3,
+            5,
+            0
+          ],
+          "residentPositionsChecked": 3
+        },
+        "dusk": {
+          "minute": 1170,
+          "stock": [
+            3,
+            5,
+            0
+          ],
+          "residentPositionsChecked": 3
+        },
+        "night": {
+          "minute": 1320,
+          "stock": [
+            3,
+            5,
+            0
+          ],
+          "residentPositionsChecked": 3
+        },
+        "picked": {
+          "minute": 845,
+          "stock": [
+            0,
+            0,
+            0
+          ],
+          "residentPositionsChecked": 3
+        }
+      },
+      "greyscale_medians": {
+        "beach": 218.0,
+        "damp_moss": 146.5,
+        "grass": 184.0,
+        "rock": 152,
+        "sea": 126.0,
+        "woods": 89
+      },
+      "full": {
+        "fps": 159.25,
+        "frames": 637,
+        "milliseconds": 4000,
+        "calls": 42,
+        "triangles": 368963
+      },
+      "close": {
+        "fps": 152.77,
+        "frames": 612,
+        "milliseconds": 4006,
+        "calls": 29,
+        "triangles": 1314319
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "errors": [],
+  "overviewBudget": {
+    "maxTriangles": 400000,
+    "minFps": 60,
+    "met": true
+  }
+}

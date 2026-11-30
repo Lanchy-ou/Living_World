@@ -1,0 +1,37 @@
+html, body { margin: 0; height: 100%; background: #538A89; overflow: hidden; }
+body { font: 13px/1.4 "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; color: #45372f; }
+#app { position: fixed; inset: 0; }
+#app canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+.tag {
+  position: absolute; left: 0; top: 0; min-width: 18px; height: 18px; padding: 0 3px; box-sizing: border-box;
+  display: grid; place-items: center; font: 700 11px/1 system-ui, sans-serif; border-radius: 4px;
+  background: #fbf7ec; color: #45372f; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(36, 51, 43, 0.35);
+}
+.tag-rule { background: #45372f; color: #fbf7ec; }
+.bar {
+  position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+.title { background: rgba(251, 247, 236, 0.94); padding: 6px 12px; border-radius: 8px; display: flex; gap: 10px; align-items: baseline; }
+.title span { color: #5a6a5f; }
+.group { display: flex; background: rgba(251, 247, 236, 0.94); border-radius: 8px; padding: 3px; gap: 2px; }
+.group button {
+  border: 0; background: transparent; padding: 5px 10px; border-radius: 6px; font: inherit; color: #45372f; cursor: pointer;
+}
+.group button.on { background: #45372f; color: #fbf7ec; }
+.note { margin-left: auto; background: rgba(251, 247, 236, 0.94); padding: 6px 10px; border-radius: 8px; color: #5a6a5f; }
+
+.bar { top: 14px; left: 18px; right: 18px; gap: 7px; }
+.title, .group, .note { background: #faf4e9; box-shadow: 0 2px 5px #362c2325; }
+.title { padding: 7px 12px; }
+.title b { font: 600 17px/1.2 Georgia, serif; }
+.title span, .note { color: #746451; }
+.group button { text-transform: capitalize; }
+.group button:hover:enabled { background: #e2d5c1; color: #45372f; }
+.group button:disabled { opacity: .48; cursor: default; }
+.times { position: fixed; bottom: 16px; right: 18px; align-items: center; }
+.times span { padding: 0 9px; color: #746451; }
+.times button { font-variant-numeric: tabular-nums; }
+.times button[aria-pressed="true"] { background: #45372f; color: #fbf7ec; }
