@@ -2,6 +2,7 @@
 
 Status: proposed by Claude Code on 2026-11-30 after the owner's Gate 3 signatures on
 `display-envelope-v0.2.md` (DE-02) and `frontend-design-v0.2.md` with ADR 0015 (SPEC-01).
+The owner asked for few, heavy tasks, since the executor is `gpt-6.2-astra`.
 
 ## 1. Goal
 
@@ -19,31 +20,33 @@ production code. `demos/visual-demos/` keeps them runnable. Production code live
 
 - Executors: Codex CLI, `gpt-6.2-astra`, reasoning effort high, one worktree per task.
 - Gate 2: Claude Code, which writes no production code in these tasks.
-- Gate 3: the owner signs the viewer at the end of wave 3 (§3). The owner also approves
-  each pull request to `main`.
+- Gate 3: the owner signs the viewer at the end of wave 3. The owner also approves each pull
+  request to `main`.
 - Tasks that run at the same time own disjoint files. Each card lists its files. A task that
   needs a file another running task owns stops and reports instead of editing it.
-- `frontend/package.json` and `frontend/pnpm-lock.yaml` belong to FE-00 in wave 1. No other
-  task adds a dependency without a card that says so.
+- In wave 1 only FE-01 changes `frontend/package.json` and the lockfile, and only FE-01
+  changes `frontend/src/App.tsx`, `frontend/src/main.tsx` and `frontend/src/App.css`.
+- Wave 1 tasks that need something another wave 1 task builds take it as a typed parameter
+  and test it with a stub. Wave 2 joins them.
 
 ## 3. Waves
 
-| Wave | Task | Scope | Depends on | Checks |
-|---|---|---|---|---|
-| 0 | LAND-01 | Land the signed specification, ADR, study cards and demos on `main` | owner signatures | review of the diff |
-| 0 | DE-03 | Need thresholds in the `display/0.2` header | PR #75 | DE-03 card |
-| 1 | FE-00 | App shell with Watch and Debug modes, dependencies, CSS split, tokens, fonts | LAND-01 | CV-T12, CV-T14, no visual change to the current viewer |
-| 1 | ASSET-01 | Production Blender scripts, GLB props and residents, asset record | LAND-01 | CV-T20, resident budget, D7 neutral figure |
-| 1 | FE-01 | Terrain field: a pure, deterministic function of `map.rows` | LAND-01 | CV-T02, CV-T13 (terrain part) |
-| 2 | FE-02 | Three.js scene: terrain mesh, landmarks, fruit trees, ground items, cameras, lighting, time of day, lens | FE-00, ASSET-01, FE-01 | CV-T03, CV-T13, CV-T18 (lens), budget dry run |
-| 2 | FE-03 | Residents: pose, motion, carried items, shared tiles, social turn, sleep and death | FE-02 interfaces | CV-T04, CV-T04a, CV-T04b |
-| 2 | FE-04 | Watch interface: layout, playback bar and marks, cues, resident card, dialogue record, §8 rules, languages | FE-00, DE-03 | CV-T05, CV-T05a, CV-T06, CV-T07, CV-T08, CV-T10, CV-T11, CV-T16, CV-T17 |
-| 2 | FE-05 | Debug mode: flat Canvas view, event list and filters, raw JSON, resources, diagnostics, IA joins | FE-00 | CV-T06 (Debug), CV-T18 (flat view), CV-T19 |
-| 3 | ACC-01 | Budget on a named recorded replay, a real v2 showcase run end to end, D6 decided again, superseded code removed | wave 2 | CV-T09, CV-T15, owner Gate 3 |
+| Wave | Task | Scope | Checks |
+|---|---|---|---|
+| 0 | LAND-01 | Land the signed specification, ADR, study cards and demos on `main` | owner review |
+| 0 | DE-03 | Need thresholds in the `display/0.2` header | DE-03 card |
+| 1 | FE-01 | Viewer core and island scene: dependencies, shell with Watch and Debug, CSS split, fonts, terrain field, props assets, Three.js scene, cameras, lighting, lens, fruit trees and ground items | CV-T02, CV-T03, CV-T12, CV-T13, CV-T14, CV-T18 (lens), CV-T20 (props), budget dry run |
+| 1 | FE-02 | Clay residents: resident assets and the pure resident model (pose, motion, carried items, shared tiles, social turn, sleep and death, bubble choice) | CV-T04, CV-T04a, CV-T04b (logic), CV-T20 (residents), D7 |
+| 1 | FE-03 | Watch models, theme and languages: dialogue record, own words, resident card and §8 rules, seek-bar marks, cue layout, zh and en, theme tokens | CV-T05, CV-T05a, CV-T06 (models), CV-T07 (layout), CV-T08 |
+| 2 | FE-04 | Watch integration: residents in the scene, pins and bubbles, playback bar, resident card, dialogue record, detail views, language switch, reduced motion | CV-T10, CV-T11, CV-T16, CV-T17, CV-T18 (rest), CV-T09 dry run |
+| 2 | FE-05 | Debug mode: flat Canvas view, event list and filters, raw JSON, resources, legend, diagnostics, inspection joins | CV-T06 (Debug), CV-T18 (flat view), CV-T19 |
+| 3 | ACC-01 | Budget on a named recorded replay, a real v2 showcase run end to end, D6 decided again, the default flipped to Watch, superseded code removed | CV-T09, CV-T15, owner Gate 3 |
 
-Wave 2 cards are written when wave 1 is accepted, so file ownership follows the layout
-FE-00 actually lands. FE-03 starts once FE-02 has merged its scene interfaces, or runs
-beside it on an agreed interface file that FE-02 owns.
+DE-03 runs beside wave 1. It owns `frontend/src/replay/**`, so wave 1 reads replay types and
+never edits them. FE-03 takes need thresholds as a parameter; FE-04 wires DE-03's field.
+
+Wave 2 cards are written when wave 1 is accepted, so file ownership follows what wave 1
+actually lands.
 
 ## 4. Costs and decisions still open
 

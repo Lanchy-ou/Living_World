@@ -12,7 +12,7 @@ Goal / non-goals:
   study and decision cards (SL-01 to INT-01, DE-01, SPEC-01, SPEC-01R, DE-03, art
   references), demos/visual-demos/ (study code, Blender scripts and GLBs), text evidence
   (measurements, capture scripts, prompts), the clay viewer plan, the wave 1 cards
-  (FE-00, ASSET-01, FE-01) and an AGENTS.md pointer.
+  (FE-01, FE-02, FE-03) and an AGENTS.md pointer.
   Non-goals: product code; the study screenshots (kept locally, see evidence/README.md).
 Lane / depends on: owner Gate 3 on SPEC-01 and DE-02 (2026-11-30).
 Executor: Claude Code (mechanical landing of reviewed work). Gate 2: each landed task
