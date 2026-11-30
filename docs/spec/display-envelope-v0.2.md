@@ -32,6 +32,7 @@ A refusal preserves the previously loaded replay and tick.
 | --- | --- |
 | `run_id`, `world_id`, `config_hash`, `map_hash` | Verified setup identifiers and SHA-256 pins. The map digest covers its rows joined by LF, including a final LF. |
 | `clock`, `condition_bounds`, `map` | Recorded clock, need bounds and map dimensions, rows and terrain legend. Coordinates use zero-based x and y. |
+| `need_thresholds` | Required object containing `urgent_satiety_below`, `urgent_hydration_below` and `urgent_stamina_below` from the run's `EffectiveConfig.agents`. Each is an integer within the inclusive `condition_bounds`, in the same units as the resident's need. A need is low at or below its recorded threshold. Health has no threshold. |
 | `residents` | Sorted unique roster. Each row carries `id`, `display_name` and configured `control` (`model` or `rule`). A model resident can fall back on a particular turn. |
 | `frames` | Consecutive snapshots from tick zero through the verified final tick inclusive. Each resident has position, alive state, satiety, hydration, stamina, health, held fruit, nullable canteen servings and nullable active action. Zero servings identifies a held empty canteen. A null value means the resident does not hold it. |
 | Frame contents | Tree IDs, positions and stocks, fruit piles by tile, nullable ground canteen with servings, and corpse IDs, resident IDs and positions. The active action carries intent ID, action type, start tick and nullable remaining ticks. |

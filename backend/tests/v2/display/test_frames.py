@@ -9,6 +9,20 @@ from living_island.world.v2.engine import initialize
 from living_island.world.v2.engine.state import Held
 
 
+def test_bundle_copies_thresholds_from_the_effective_config():
+    case = Case.load()
+    thresholds = {
+        "urgent_satiety_below": case.config.needs.min_value,
+        "urgent_hydration_below": case.config.needs.max_value,
+        "urgent_stamina_below": 137,
+    }
+    agents = case.config.agents.model_copy(update=thresholds)
+    display = Display(case.config.model_copy(update={"agents": agents}), set())
+    display.frame(initialize(case.bound.pack, case.setup))
+    replay = display.bundle(case.setup, case.bound.map_rows, case.profiles)
+    assert replay.need_thresholds.model_dump() == thresholds
+
+
 def test_empty_canteen_and_fruit_reach_the_ground_on_death():
     case = Case.load()
     world = initialize(case.bound.pack, case.setup)

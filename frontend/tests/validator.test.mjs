@@ -57,6 +57,28 @@ test("file, version and schema errors are distinct", () => {
   assert.ok(validator.validateValue(generateLongBundle(1008)).ok);
 });
 
+test("Watch reads the recorded need thresholds, including both condition bounds", () => {
+  const b = example();
+  b.condition_bounds.max_value = 12000;
+  const thresholds = {
+    urgent_satiety_below: b.condition_bounds.min_value,
+    urgent_hydration_below: b.condition_bounds.max_value,
+    urgent_stamina_below: 137,
+  };
+  b.need_thresholds = thresholds;
+  assert.deepEqual(validator.validateValue(b).bundle.need_thresholds, thresholds);
+  for (const name of Object.keys(thresholds)) {
+    for (const value of [-1, b.condition_bounds.max_value + 1]) {
+      const invalid = { ...b, need_thresholds: { ...thresholds, [name]: value } };
+      const result = validator.validateValue(invalid);
+      assert.match(result.error.message, /need_thresholds/);
+      assert.ok(result.error.message.includes(name));
+    }
+  }
+  delete b.need_thresholds;
+  assert.match(validator.validateValue(b).error.message, /required property 'need_thresholds'/);
+});
+
 const invalid = {
   frame_ticks: (b) => {
     b.frames[2].tick = 3;
@@ -74,8 +96,7 @@ const invalid = {
     b.events[1].payload.to.x = b.map.width;
   },
   conditions: (b) => {
-    b.frames[1].residents[0].health++;
-    b.condition_bounds.max_value = 1;
+    b.frames[1].residents[0].health = b.condition_bounds.max_value + 1;
   },
   trees: (b) => {
     b.frames[1].fruit_trees = [];
