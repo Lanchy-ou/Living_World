@@ -1,6 +1,7 @@
 # V2 display envelope
 
-Status: implemented for DE-02 under the owner's DE-01 decisions. Gate 3 signature pending.
+Status: accepted (owner, Gate 3, 2026-11-30), task DE-02. Task DE-03 amends the header in place
+to carry the run's need thresholds, under owner decision D4 of `frontend-design-v0.2.md` §8.3.
 
 ## Scope and version
 
