@@ -19,30 +19,32 @@ test("CV-T20: resident record matches the committed GLB and its rendered triangl
   const nodes = gltf.nodes;
   const roots = gltf.scenes[gltf.scene].nodes.map(i => nodes[i]);
   assert.deepEqual(roots.map(r => r.name).sort(), ["ella", "mia", "neutral", "ryan"]);
-  const counts = {};
+  const meshTriangles = gltf.meshes.map(mesh => {
+    let total = 0;
+    for (const prim of mesh.primitives) {
+      assert.equal(prim.mode ?? 4, 4);
+      total += gltf.accessors[prim.indices].count / 3;
+    }
+    return total;
+  });
+  assert.ok(Number.isSafeInteger(record.triangles));
+  assert.equal(record.triangles, meshTriangles.reduce((sum, count) => sum + count, 0));
   for (const root of roots) {
     const family = new Map();
     let triangles = 0;
     function visit(node) {
       family.set(node.name, node);
-      if (node.mesh !== undefined) {
-        for (const prim of gltf.meshes[node.mesh].primitives) {
-          assert.equal(prim.mode ?? 4, 4);
-          triangles += gltf.accessors[prim.indices].count / 3;
-        }
-      }
+      if (node.mesh !== undefined) triangles += meshTriangles[node.mesh];
       for (const i of node.children ?? []) visit(nodes[i]);
     }
     visit(root);
-    counts[root.name] = triangles;
-    assert.ok(triangles > 0 && triangles <= 15_000);
+    assert.ok(triangles > 0 && triangles <= 15_000, `${root.name}: ${triangles} triangles`);
     const part = suffix => family.get(root.name + "-" + suffix);
     assert.ok(part("head") && part("apples-hand"));
     assert.deepEqual(part("canteen-hand").children.map(i => nodes[i]), [part("canteen")]);
     assert.ok(part("canteen").mesh !== undefined);
     assert.ok(part(root.name === "neutral" ? "shirt" : "face").mesh !== undefined);
   }
-  assert.deepEqual(counts, record.triangles);
   assert.equal(gltf.images.length, 3);
   assert.ok(gltf.images.every(image => image.bufferView !== undefined));
 });

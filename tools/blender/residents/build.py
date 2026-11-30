@@ -10,20 +10,24 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def figure_triangles(glb):
+def triangle_counts(glb):
     length = struct.unpack_from("<I", glb, 12)[0]
     document = json.loads(glb[20:20 + length])
+    mesh_triangles = [
+        sum(document["accessors"][primitive["indices"]]["count"] // 3
+            for primitive in mesh["primitives"])
+        for mesh in document["meshes"]
+    ]
 
     def count(index):
         node = document["nodes"][index]
         total = sum(count(child) for child in node.get("children", []))
         if "mesh" in node:
-            for primitive in document["meshes"][node["mesh"]]["primitives"]:
-                total += document["accessors"][primitive["indices"]]["count"] // 3
+            total += mesh_triangles[node["mesh"]]
         return total
 
-    return {document["nodes"][i]["name"]: count(i)
-            for i in document["scenes"][document["scene"]]["nodes"]}
+    roots = document["scenes"][document["scene"]]["nodes"]
+    return sum(mesh_triangles), {document["nodes"][i]["name"]: count(i) for i in roots}
 
 
 def main():
@@ -38,9 +42,9 @@ def main():
                     "--python-exit-code", "1", "--python", str(HERE / "sculpt.py"),
                     "--", str(asset)], check=True)
     glb = asset.read_bytes()
-    triangles = figure_triangles(glb)
-    if max(triangles.values()) > 15_000:
-        raise ValueError(f"Resident triangle budget exceeded: {triangles}")
+    triangles, figures = triangle_counts(glb)
+    if max(figures.values()) > 15_000:
+        raise ValueError(f"Resident triangle budget exceeded: {figures}")
     record = [{"file": asset.name, "script": "tools/blender/residents/build.py",
                "sha256": hashlib.sha256(glb).hexdigest(), "triangles": triangles,
                "licence": "project original"}]

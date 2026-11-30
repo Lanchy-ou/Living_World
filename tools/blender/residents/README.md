@@ -8,10 +8,12 @@ single-threaded sculpt/export settings. The build has no Python package dependen
 python tools/blender/residents/build.py --blender <executable> --out frontend/public/clay
 ```
 
-`residents.record.json` records the SHA-256 of the GLB and the indexed triangle count
-under each root, including the face and the held canteen. The canteen mesh is shared.
-The bundled PNGs are the original CH-01 atlas bakes. Their editable paint source is
-in `demos/visual-demos/residents-clay/blender/face-paint.js`.
+`residents.record.json` records the GLB's SHA-256 and its 45,256 indexed triangles.
+Each mesh contributes once to that total. The build and asset test also traverse each
+resident root to enforce the 15,000-triangle budget. Counting the shared canteen on
+each figure gives 14,200 triangles for Ella, 13,268 for Mia, 11,700 for Ryan and
+7,636 for the neutral figure. The checked-in PNG strips in `paint/` are the source
+of record for the CH-01 face paint.
 
 ## Scene contract
 
