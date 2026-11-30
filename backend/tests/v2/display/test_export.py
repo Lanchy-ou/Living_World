@@ -3,6 +3,7 @@
 import gzip
 import json
 from dataclasses import replace
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -56,7 +57,7 @@ def example_inputs(work, ticks=6):
 
 
 def browser_inspection(work, inputs):
-    source, _, replay = inputs
+    source = inputs[0]
     plain = work / "plain"
     index = export(*inputs, plain)
     archive = InspectionArchive.open(plain)
@@ -65,18 +66,30 @@ def browser_inspection(work, inputs):
     (source / "sanitized-evidence.json").write_text(json.dumps(evidence), encoding="utf-8")
     out = work / "inspection"
     export(*inputs, out)
-    return dict(
-        replay=replay.read_text(encoding="utf-8"),
-        files={p.name: p.read_text(encoding="utf-8") for p in sorted(out.iterdir())},
-    )
+    return out
 
 
 def test_example_reproduces(tmp_path):
     inputs = example_inputs(tmp_path)
     assert inputs[2].read_bytes() == EXAMPLE.read_bytes()
-    assert browser_inspection(tmp_path, example_inputs(tmp_path / "short", 1)) == json.loads(
-        gzip.decompress(INSPECTION.read_bytes())
+    short = example_inputs(tmp_path / "short", 1)
+    _, manifest, replay = short
+    out = browser_inspection(tmp_path, short)
+    golden = json.loads(gzip.decompress(INSPECTION.read_bytes()))
+    assert replay.read_bytes() == golden["replay"].encode("utf-8")
+
+    # The manifest pins the SQLite file, whose header includes the writer's version.
+    manifest_hash = sha256(manifest.read_bytes()).hexdigest()
+    assert json.loads((out / "index.json").read_bytes())["manifest_sha256"] == manifest_hash
+    files = golden["files"]
+    index = files["index.json"]
+    old_hash = json.loads(index)["manifest_sha256"]
+    files["index.json"] = index.replace(
+        f'"manifest_sha256":"{old_hash}"', f'"manifest_sha256":"{manifest_hash}"', 1
     )
+    assert {p.name for p in out.iterdir()} == set(files)
+    for name, expected in files.items():
+        assert (out / name).read_bytes() == expected.encode("utf-8"), name
 
 
 @pytest.mark.parametrize("cause", ["foreign:0000000000:000000", "later"])
