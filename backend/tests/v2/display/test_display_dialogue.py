@@ -1,4 +1,4 @@
-"""Project real speech settlements, including replies during a running action."""
+"""Project public speech settlements, including replies during a running action."""
 
 from dataclasses import replace
 

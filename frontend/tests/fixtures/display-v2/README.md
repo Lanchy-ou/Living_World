@@ -10,6 +10,6 @@
 The backend tests rebuild the two current public fixtures and compare their
 bytes. The inspection test compares all decompressed filenames and contents.
 The source builders are [test_export.py](../../../../backend/tests/v2/display/test_export.py)
-and [test_dialogue.py](../../../../backend/tests/v2/display/test_dialogue.py).
+and [test_display_dialogue.py](../../../../backend/tests/v2/display/test_display_dialogue.py).
 The separate terminal/double-export test generates its own captures in the
 pytest temporary directory. All fixture responses are scripted locally.
