@@ -6,7 +6,7 @@
   "packageManager": "pnpm@10.34.9",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node src/styles/font-licences.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "preview": "vite preview",
@@ -16,13 +16,22 @@
     "gen:p3-types": "json2ts --input src/p3/generated/index.schema.json --output src/p3/generated/index.ts && json2ts --input src/p3/generated/decision.schema.json --output src/p3/generated/decision.ts && json2ts --input src/p3/generated/sample.schema.json --output src/p3/generated/sample.ts && json2ts --input src/p3/generated/trace.schema.json --output src/p3/generated/trace.ts && json2ts --input src/p3/generated/registration.schema.json --output src/p3/generated/registration.ts"
   },
   "dependencies": {
+    "@fontsource/courier-prime": "5.3.0",
+    "@fontsource/fraunces": "5.3.0",
+    "@fontsource/noto-sans-sc": "5.3.1",
+    "@fontsource/noto-serif-sc": "5.3.1",
+    "@fontsource/nunito": "5.3.0",
+    "@fontsource/shantell-sans": "5.3.0",
+    "cn-fontsource-xiaolai-sc-regular": "1.0.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "^6.2.1",
     "ajv": "8.17.1",
     "eslint": "^10.14.0",

@@ -343,6 +343,10 @@ function checkNamespaces(b: ReplayBundle): void {
 export function checkCrossField(b: ReplayBundle): ReplayError | null {
   try {
     checkClock(b);
+    for (const [name, value] of Object.entries(b.need_thresholds)) {
+      if (value > b.condition_bounds.max_value)
+        throw new RuleError("need_thresholds", `${name} exceeds condition_bounds.max_value`);
+    }
     checkMap(b);
     checkFrameSorting(b);
     checkMapHash(b);

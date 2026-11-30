@@ -92,6 +92,24 @@ def test_example_reproduces(tmp_path):
         assert (out / name).read_bytes() == expected.encode("utf-8"), name
 
 
+def test_missing_need_thresholds_are_refused():
+    data = json.loads(EXAMPLE.read_bytes())
+    del data["need_thresholds"]
+    with pytest.raises(ValidationError, match="need_thresholds"):
+        DisplayReplay.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    "field", ["urgent_satiety_below", "urgent_hydration_below", "urgent_stamina_below"]
+)
+@pytest.mark.parametrize("bound,offset", [("min_value", -1), ("max_value", 1)])
+def test_out_of_range_threshold_is_refused(field, bound, offset):
+    data = json.loads(EXAMPLE.read_bytes())
+    data["need_thresholds"][field] = data["condition_bounds"][bound] + offset
+    with pytest.raises(ValidationError, match=rf"need_thresholds\.{field}"):
+        DisplayReplay.model_validate(data)
+
+
 @pytest.mark.parametrize("cause", ["foreign:0000000000:000000", "later"])
 def test_causal_id_must_name_an_earlier_event_in_the_run(cause):
     data = json.loads(EXAMPLE.read_bytes())

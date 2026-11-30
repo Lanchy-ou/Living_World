@@ -14,7 +14,7 @@ from living_island.contract.replay import (
     ReplayResident,
     map_hash_of,
 )
-from living_island.world.protocol import Coord, Sha256Hex
+from living_island.world.protocol import Coord, NonNegInt, Sha256Hex
 from living_island.world.v2 import protocol as wap
 
 
@@ -213,6 +213,12 @@ PUBLIC_PAYLOADS: dict[str, type[wap.ProtocolModel]] = {
 }
 
 
+class NeedThresholds(wap.ProtocolModel):
+    urgent_satiety_below: NonNegInt
+    urgent_hydration_below: NonNegInt
+    urgent_stamina_below: NonNegInt
+
+
 class DisplayReplay(wap.ProtocolModel):
     replay_schema_version: Literal["display/0.2"]
     run_id: str
@@ -221,6 +227,7 @@ class DisplayReplay(wap.ProtocolModel):
     map_hash: Sha256Hex
     clock: ReplayClock
     condition_bounds: ConditionBounds
+    need_thresholds: NeedThresholds
     map: ReplayMap
     residents: list[Resident]
     frames: Annotated[list[DisplayFrame], Field(min_length=1)]
@@ -229,6 +236,9 @@ class DisplayReplay(wap.ProtocolModel):
 
     @model_validator(mode="after")
     def check_projection(self) -> Self:
+        for name, value in self.need_thresholds:
+            if value > self.condition_bounds.max_value:
+                raise ValueError(f"need_thresholds.{name} exceeds condition_bounds.max_value")
         if self.map_hash != map_hash_of(self.map.rows):
             raise ValueError("map_hash: differs from recorded rows")
         roster = [r.id for r in self.residents]

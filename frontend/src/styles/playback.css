@@ -1,0 +1,40 @@
+/* ---------- Playback ---------- */
+
+.playback {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.transport,
+.speeds {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.clock {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.seek {
+  flex: 1 1 160px;
+  min-width: 80px;
+  accent-color: var(--leaf);
+}
+
+.tick-input {
+  white-space: nowrap;
+}
+
+.tick-input input {
+  width: 72px;
+}
+
+.speed {
+  min-width: 38px;
+  padding: 0 6px;
+}
