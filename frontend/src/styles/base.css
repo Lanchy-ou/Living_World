@@ -1,0 +1,90 @@
+:root {
+  --paper: #fbf3e2;
+  --paper-2: #f3e7cf;
+  --paper-3: #eadab9;
+  --ink: #3a2a22;
+  --ink-soft: #7b6657;
+  --line: #d9c6a2;
+  --accent: #6b4636;
+  --accent-ink: #fffaf0;
+  --leaf: #5f9a45;
+  --sea: #1c8fa6;
+  --danger: #b3372c;
+  --danger-bg: #fbe5e0;
+  --shadow: 0 2px 0 rgba(58, 42, 34, 0.18), 0 8px 24px rgba(30, 60, 70, 0.22);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* The app fills the window and never scrolls as a page: a page scrollbar would change the
+   size of the map. */
+html,
+body {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+h3 {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 10px 0 4px;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--paper-2);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.quiet,
+.hint {
+  color: var(--ink-soft);
+}
+
+.hint {
+  font-size: 0.85rem;
+}
+
+.sprite {
+  image-rendering: pixelated;
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+}
+
+.icon {
+  display: block;
+  flex: none;
+}

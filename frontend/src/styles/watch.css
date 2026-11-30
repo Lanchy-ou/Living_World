@@ -1,0 +1,32 @@
+.app[data-mode="Watch"] { font-family: Nunito, "Noto Sans SC", sans-serif; }
+.app[data-mode="Watch"] .brand { font-family: Fraunces, "Noto Serif SC", serif; font-weight: 600; }
+.watch-run { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app[data-mode="Watch"] .num { font-family: "Courier Prime", "Noto Serif SC", serif; }
+.clay-stage, .clay-stage canvas, .clay-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.clay-stage { overflow: hidden; background: #335a63; font-family: Nunito, "Noto Sans SC", sans-serif; }
+.clay-stage canvas { touch-action: none; cursor: grab; }
+.clay-stage canvas:active { cursor: grabbing; }
+.clay-overlay { pointer-events: none; }
+.clay-quantity, .clay-controls, .clay-error {
+  position: absolute;
+  background: #fff9eb;
+  color: #41382f;
+  border: 1px solid #9c8d74;
+  box-shadow: 0 2px 5px #342b2433;
+}
+.clay-quantity {
+  transform: translate(-50%, -100%);
+  padding: 1px 6px;
+  border-radius: 9px;
+  white-space: nowrap;
+  font: 15px "Courier Prime", "Noto Serif SC", serif;
+}
+.clay-controls { right: 16px; bottom: 16px; border-radius: 12px; padding: 4px; display: flex; gap: 2px; }
+.clay-controls button { font: 700 15px Nunito, "Noto Sans SC", sans-serif; background: transparent; border: 0; padding: 6px 12px; color: inherit; border-radius: 8px; }
+.clay-controls button:hover, .clay-controls button:focus-visible { background: #eadfc8; }
+.clay-error { top: 1rem; left: 1rem; padding: 1rem; }

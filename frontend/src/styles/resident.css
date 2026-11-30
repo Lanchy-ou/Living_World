@@ -1,0 +1,215 @@
+/* ---------- Resident panel ---------- */
+
+.resident-panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 340px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.stage.has-drawer .resident-panel {
+  max-height: calc(100% - min(46%, 420px) - 24px);
+}
+
+.resident-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 92px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--paper-3);
+}
+
+.resident-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.resident-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.resident-title .quiet {
+  font-size: 0.8rem;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #dfe8c6;
+  font-weight: 600;
+}
+
+.status-none {
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.status-failed,
+.status-interrupted {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.status-dead {
+  background: #e3dfe4;
+  color: #5a5560;
+}
+
+.death-note {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #e3dfe4;
+  font-size: 0.85rem;
+}
+
+.conditions {
+  margin: 12px 0 0;
+}
+
+.condition {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.condition dt {
+  font-weight: 600;
+}
+
+.condition dd {
+  display: grid;
+  grid-template-columns: 1fr 48px 44px;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--paper-3);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(58, 42, 34, 0.18);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px 0 0 5px;
+  background: var(--leaf);
+}
+
+.bar-health .bar-fill {
+  background: #6fae4a;
+}
+
+.bar-satiety .bar-fill {
+  background: #efb83a;
+}
+
+.bar-hydration .bar-fill {
+  background: #35b4c9;
+}
+
+.bar-stamina .bar-fill {
+  background: #9a7bd6;
+}
+
+.value {
+  text-align: right;
+}
+
+.delta {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.inventory {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.inventory-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inventory-item .sprite {
+  width: 24px !important;
+  height: auto !important;
+  aspect-ratio: auto;
+}
+
+.action-detail p,
+.tick-events p {
+  font-size: 0.85rem;
+}
+
+.tick-events ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 132px;
+  overflow: auto;
+}
+
+.event-link {
+  display: block;
+  width: 100%;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.event-link:hover {
+  background: var(--paper-2);
+}
+
+.event-link.failure {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.event-type {
+  color: var(--ink-soft);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.resident-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}

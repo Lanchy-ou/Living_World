@@ -1,0 +1,29 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
+import { test } from "node:test";
+
+const dir = new URL("../public/clay/", import.meta.url);
+const read = name => readFileSync(new URL(name, dir));
+function verify(entry, load = read) {
+  assert.deepEqual(Object.keys(entry).sort(), ["file", "licence", "script", "sha256", "triangles"]);
+  assert.equal(entry.licence, "project original");
+  assert.equal(createHash("sha256").update(load(entry.file)).digest("hex"), entry.sha256);
+  assert.ok(Number.isSafeInteger(entry.triangles) && entry.triangles > 0);
+  assert.ok(readFileSync(new URL("../../" + entry.script, import.meta.url)).length);
+}
+
+test("CV-T20 every clay GLB has a matching original asset record", () => {
+  const files = readdirSync(dir);
+  const records = files.filter(name => name.endsWith(".record.json")).flatMap(name => JSON.parse(read(name)));
+  assert.deepEqual(records.map(entry => entry.file).sort(), files.filter(name => name.endsWith(".glb")).sort());
+  for (const entry of records) verify(entry);
+});
+
+test("CV-T20 rejects a changed byte or a missing GLB", () => {
+  const [entry] = JSON.parse(read("props.record.json"));
+  const changed = read(entry.file);
+  changed[changed.length - 1] ^= 1;
+  assert.throws(() => verify(entry, () => changed), assert.AssertionError);
+  assert.throws(() => verify({ ...entry, file: "missing.glb" }), { code: "ENOENT" });
+});

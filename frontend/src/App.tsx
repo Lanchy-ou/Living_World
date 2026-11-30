@@ -13,6 +13,7 @@ import { Roster } from "./panels/Roster.tsx";
 import { residentSprite } from "./render/assets/residentArt.ts";
 import { MapCanvas } from "./render/MapCanvas.tsx";
 import { SpriteCanvas } from "./render/SpriteCanvas.tsx";
+import { isNight } from "./replay/clock.ts";
 import { exampleFile, getValidator } from "./replay/loader.ts";
 import { ReplayStore } from "./replay/store.ts";
 import type { ReplayError, WorldEvent } from "./replay/types.ts";
@@ -26,10 +27,13 @@ import "./App.css";
 
 // One store per page. The viewer is read-only: it displays recorded frames and sends no commands.
 const store = new ReplayStore();
+const WatchStage = lazy(() => import("./shell/WatchStage.tsx"));
 const V2Inspection = lazy(() => import("./features/v2-inspection/Viewer.tsx"));
 
 export default function App() {
-  const { bundle, fileName } = useReplayState(store);
+  const [mode, setMode] = useState<"Watch" | "Debug">("Debug");
+  const debug = mode === "Debug";
+  const { bundle, fileName, currentTick } = useReplayState(store);
   const [error, setError] = useState<{ error: ReplayError; fileName: string | null } | null>(null);
   // Which on-demand detail view is open, if any. Display state only.
   const [drawer, setDrawer] = useState<InfoDrawerTab | null>(null);
@@ -121,20 +125,27 @@ export default function App() {
   ) : undefined;
 
   return (
-    <main className="app" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
+    <main className="app" data-mode={mode} onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
       <header className="topbar">
         <h1 className="brand">
           <span className="brand-mark" aria-hidden="true" />
           Living Island
         </h1>
-        <Hud store={store} />
+        {debug ? <Hud store={store} /> : bundle && <span className="watch-run">
+          {bundle.run_id} · {isNight(currentTick, bundle.clock) ? "Night" : "Day"}
+        </span>}
         <div className="topbar-actions">
+          <div className="mode-switch" role="group" aria-label="Viewer mode">
+            {(["Watch", "Debug"] as const).map(view =>
+              <button type="button" key={view} className="text-button" aria-pressed={mode === view}
+                onClick={() => setMode(view)}>{view}</button>)}
+          </div>
           {load}
-          {replaySource !== null && <InspectionImport onFiles={onInspectionFiles} />}
+          {debug && replaySource !== null && <InspectionImport onFiles={onInspectionFiles} />}
         </div>
       </header>
 
-      <div className={`stage${drawer !== null ? " has-drawer" : ""}`}>
+      <div className={`stage${debug && drawer !== null ? " has-drawer" : ""}`}>
         {bundle === null ? (
           <section className="welcome" aria-label="Welcome">
             <div className="welcome-card">
@@ -150,6 +161,10 @@ export default function App() {
               <p className="hint">Load a replay file to begin. Nothing is sent anywhere: files stay in this browser.</p>
             </div>
           </section>
+        ) : !debug ? (
+          <Suspense fallback={<p role="status">Opening island…</p>}>
+            <WatchStage bundle={bundle} store={store} />
+          </Suspense>
         ) : (
           <>
             <MapCanvas store={store} />
@@ -167,8 +182,8 @@ export default function App() {
             )}
           </>
         )}
-        {v2.status === "error" && <InspectionNotice state={v2} onDismiss={inspectionImport.reset} />}
-        {v2.status === "loading" && <p role="status">Opening inspection…</p>}
+        {debug && v2.status === "error" && <InspectionNotice state={v2} onDismiss={inspectionImport.reset} />}
+        {debug && v2.status === "loading" && <p role="status">Opening inspection…</p>}
         {error !== null && (
           <div className="error-layer">
             <ErrorDetails error={error.error} fileName={error.fileName} onDismiss={() => setError(null)} />
@@ -180,7 +195,7 @@ export default function App() {
         <footer className="bottombar">
           <PlaybackBar store={store} />
           {/* The detail views open from the bottom, so their buttons sit at the bottom right. */}
-          <div className="detail-toggles" role="group" aria-label="Detail views">
+          {debug && <div className="detail-toggles" role="group" aria-label="Detail views">
             {DRAWER_TABS.map((t) => (
               <button
                 key={t}
@@ -201,7 +216,7 @@ export default function App() {
                 Decision debug
               </button>
             )}
-          </div>
+          </div>}
         </footer>
       )}
     </main>
