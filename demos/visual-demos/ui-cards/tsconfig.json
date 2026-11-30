@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["../src/demos/ui-cards", "../src/shared/scenario.ts", "../src/shared/i18n.ts"]
+}

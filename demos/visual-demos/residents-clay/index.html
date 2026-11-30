@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f0e7">
+    <title>Clay residents · Living Island</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="title"><span class="project">Living Island</span><h1>Clay residents</h1></div>
+        <nav aria-label="Resident studies">
+          <a href="#turntable">Turntable</a>
+          <a href="#expressions">Expressions</a>
+          <a href="#scale">Map scale</a>
+        </nav>
+      </header>
+      <section id="turntable" aria-label="Resident turntables">
+        <div class="lineup"></div>
+        <div class="controls">
+          <button id="spin" type="button" aria-pressed="false">Rotate</button>
+          <label for="angle">Angle</label>
+          <input type="range" id="angle" min="-180" max="180" value="0" step="1">
+          <output for="angle">0°</output>
+        </div>
+      </section>
+      <section id="expressions" aria-label="Resident expression sheet" hidden></section>
+      <section id="scale" aria-label="Map-scale comparison" hidden>
+        <div class="map-pair"></div>
+        <div class="legend" aria-label="Residents from left to right"></div>
+      </section>
+      <p id="status" role="status">Loading resident models…</p>
+    </main>
+    <script type="module" src="../src/demos/residents-clay/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "origin": "http://127.0.0.1:5198",
+  "checks": {
+    "1600x1000-zh-full": 61,
+    "1600x1000-zh-mid": 61,
+    "1600x1000-zh-close": 61,
+    "1600x1000-en-full": 61,
+    "1600x1000-en-mid": 61,
+    "1600x1000-en-close": 61,
+    "1280x800-zh-full": 61,
+    "1280x800-zh-mid": 61,
+    "1280x800-zh-close": 61,
+    "1280x800-en-full": 61,
+    "1280x800-en-mid": 61,
+    "1280x800-en-close": 61
+  },
+  "browser": "158.0.8127.88",
+  "landAndStock": {
+    "minutes": 1440,
+    "residentMinutes": 4320,
+    "obstacles": 197,
+    "minClearance": 0.020701979949973248
+  },
+  "fullPlayback": {
+    "fps": 133.27558058188026,
+    "frames": 800,
+    "elapsedMs": 6002.5999999940395,
+    "startMinute": 765.1759999999526,
+    "endMinute": 861.2719999999575,
+    "drawCalls": 48,
+    "triangles": 316125,
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "drawingBuffer": [
+      1600,
+      1000
+    ],
+    "dpr": 1,
+    "speed": 16
+  },
+  "browserProblems": []
+}
