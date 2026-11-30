@@ -16,7 +16,7 @@ export function InspectionImport({ onFiles }: { onFiles: (files: File[]) => void
       />
       <button
         type="button" className="text-button"
-        title="Select the index, trace, registration and all inspection shards for this replay"
+        title="Select index.json and every numbered inspection part for this replay"
         onClick={() => input.current?.click()}
       >
         Open inspection…

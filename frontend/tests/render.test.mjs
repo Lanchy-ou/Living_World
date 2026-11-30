@@ -25,18 +25,14 @@ import { MIN_ENTITY_SCALE, SCENE_LAYERS, buildScene, computeSprites, residentAt 
 import { TILE_PX, buildTerrainLayer, terrainSwatch, terrainTilePx } from "../src/render/terrainLayer.ts";
 import { viewLayout } from "../src/render/view.ts";
 import { ReplayStore, frameAt, lastTick } from "../src/replay/store.ts";
-import { LEGEND, MAP_ROWS, generateLongBundle } from "./lib/builder.mjs";
-import { SHARED_DIR, loadHandmade, readText, validator } from "./lib/env.mjs";
+import { LEGEND, MAP_ROWS } from "./lib/builder.mjs";
+import { generateLongBundle, example, failedScene, deathScene, allDeadScene, readText } from "./lib/env.mjs";
 
 const VIEW = { width: 900, height: 600 };
 const FIT = { zoom: 1, panX: 0, panY: 0, follow: false };
 const MAP = { width: MAP_ROWS[0].length, height: MAP_ROWS.length, rows: MAP_ROWS, terrain_legend: LEGEND };
 
-function realExport() {
-  const result = validator.validateText(readText(`${SHARED_DIR}mechanics.replay.json`));
-  assert.ok(result.ok);
-  return result.bundle;
-}
+
 
 function recorder() {
   const calls = [];
@@ -54,7 +50,7 @@ const sameBytes = (a, b) => a.length === b.length && a.every((v, i) => v === b[i
 const differs = (a, b) => !sameBytes(a.data, b.data);
 
 test("PF-T02: layers are painted in the fixed order, bottom to top", () => {
-  const bundle = loadHandmade("death-drops-pickup.json");
+  const bundle = deathScene();
   const layout = layoutFor(VIEW, bundle.map, FIT);
   const seen = [];
   const { ctx } = recorder();
@@ -67,7 +63,7 @@ test("PF-T02: layers are painted in the fixed order, bottom to top", () => {
 });
 
 test("PF-T02: every sprite is drawn in its layer, and images are used when present", () => {
-  const bundle = loadHandmade("death-drops-pickup.json");
+  const bundle = deathScene();
   const frame = frameAt(bundle, 3);
   const layout = layoutFor(VIEW, bundle.map, FIT);
   const scene = buildScene(bundle, frame, layout, {});
@@ -96,7 +92,7 @@ test("PF-T02: every sprite is drawn in its layer, and images are used when prese
 });
 
 test("PF-T03: residents sharing a tile are all visible and identified at every zoom", () => {
-  const bundle = loadHandmade("move-and-gather.json");
+  const bundle = example();
   const frame = structuredClone(frameAt(bundle, 0));
   for (const r of frame.residents) r.position = { x: 4, y: 4 };
   for (const zoom of [1, 1.7, 3, 99]) {
@@ -118,7 +114,7 @@ test("PF-T03: residents sharing a tile are all visible and identified at every z
 });
 
 test("PF-T03: a corpse keeps its tile, carries a non-colour mark, and stands for the dead resident", () => {
-  const bundle = loadHandmade("death-drops-pickup.json");
+  const bundle = deathScene();
   const frame = frameAt(bundle, 3);
   const layout = layoutFor(VIEW, bundle.map, FIT);
   const scene = buildScene(bundle, frame, layout, { selectedResidentId: "mia" });
@@ -149,7 +145,7 @@ test("PF-T03: sprites never shrink below the minimum scale, so they stay visible
 });
 
 test("PF-T04: free zoom and pan keep every anchor on its recorded tile", () => {
-  const bundle = loadHandmade("death-drops-pickup.json");
+  const bundle = deathScene();
   for (let tick = 0; tick <= lastTick(bundle); tick++) {
     const frame = frameAt(bundle, tick);
     for (const zoom of [1, 1.01, 1.37, 2.5, 4, 50]) {
@@ -195,7 +191,7 @@ test("PF-T04: zooming at a point keeps the map position under that point", () =>
 });
 
 test("PF-T05: selecting a resident changes neither the camera nor playback", () => {
-  const bundle = loadHandmade("contention.json");
+  const bundle = failedScene();
   const store = new ReplayStore();
   store.load(bundle);
   assert.equal(store.getState().selectedResidentId, null, "nobody is selected after loading");
@@ -217,7 +213,7 @@ test("PF-T05: selecting a resident changes neither the camera nor playback", () 
 });
 
 test("PF-T05: follow is opt-in and centres the selected resident's recorded tile", () => {
-  const bundle = loadHandmade("move-and-gather.json");
+  const bundle = example();
   const store = new ReplayStore();
   store.load(bundle);
   assert.equal(store.getState().camera.follow, false);
@@ -229,7 +225,7 @@ test("PF-T05: follow is opt-in and centres the selected resident's recorded tile
 });
 
 test("PF-T05: follow belongs to one resident and ends, with the view kept, when the selection changes", () => {
-  const bundle = loadHandmade("move-and-gather.json");
+  const bundle = example();
   const near = (a, b) => Math.abs(a.tile - b.tile) < 1e-6 && Math.abs(a.offsetX - b.offsetX) < 1e-6 && Math.abs(a.offsetY - b.offsetY) < 1e-6;
   // what the map does while following: it tells the store where the follow camera is
   const follow = (store, id) => {
@@ -290,7 +286,7 @@ test("PF-T05: follow belongs to one resident and ends, with the view kept, when 
 });
 
 test("PF-T06: a path starts at the previous recorded tile and ends at the current one", () => {
-  for (const bundle of [realExport(), loadHandmade("move-and-gather.json")]) {
+  for (const bundle of [example()]) {
     let moved = 0;
     for (let tick = 0; tick <= lastTick(bundle); tick++) {
       for (const r of frameAt(bundle, tick).residents) {
@@ -371,7 +367,7 @@ function withTickEvents(bundle, tick, actorId, specs) {
 const residentIn = (bundle, tick, id) => bundle.frames[tick].residents.find((r) => r.id === id);
 
 test("PF-T06: without a chaining record only an adjacent move slides, and a recorded round trip is drawn", () => {
-  const base = loadHandmade("contention.json"); // nobody moves in this fixture
+  const base = failedScene(); // nobody moves in this fixture
   const id = "ella";
   const at = { ...residentIn(base, 1, id).position };
   const moveTo = (bundle, to) => {
@@ -418,7 +414,7 @@ test("PF-T06: without a chaining record only an adjacent move slides, and a reco
 });
 
 test("PF-T10: status chip precedence and bubbles follow the recorded data", () => {
-  const base = loadHandmade("contention.json");
+  const base = failedScene();
   const id = "ella";
   const tick = 2;
   const scene = (specs, patch = {}) => {
@@ -428,29 +424,28 @@ test("PF-T10: status chip precedence and bubbles follow the recorded data", () =
     return [a.kind, a.label, a.emote, a.code];
   };
   const active = (action_type) => ({ active_action: { intent_id: "x", action_type, tick_started: 1, remaining_ticks: 2 } });
-  const ok = (action_type) => ["action_succeeded", { action_type, result_code: "OK" }];
-  const failed = ["action_failed", { action_type: "gather", failure_code: "RESOURCE_TAKEN" }];
-  const interrupted = ["action_interrupted", { action_type: "sleep", reason: "URGENT_NEED" }];
-  const gathered = ["fruit_gathered", { tree_id: "t", stock_before: 2, stock_after: 1 }];
-  const drank = ["water_drank", { source: "spring", hydration_before: 1, hydration_after: 2 }];
+  const ok = (action_type) => ["action_succeeded", { action: action_type }];
+  const failed = ["action_failed", { action: "act", verb: "gather", failure_code: "ITEM_TAKEN" }];
+  const interrupted = ["action_stopped", { action: "act", verb: "sleep", by:"world", reason: "FAINTED" }];
+  const spoken = ["utterance_spoken", {text:"hello"}];
 
   // order: dead, failed, active, interrupted, finished, none
   assert.deepEqual(scene([failed, interrupted, ok("eat")], { alive: false }), ["dead", "Dead", null, null]);
-  assert.deepEqual(scene([interrupted, ok("eat"), failed], active("sleep")), ["failed", "Gathering failed: RESOURCE_TAKEN", "fail", "RESOURCE_TAKEN"]);
+  assert.deepEqual(scene([interrupted, ok("eat"), failed], active("sleep")), ["failed", "Gathering failed: ITEM_TAKEN", "fail", "ITEM_TAKEN"]);
   assert.deepEqual(scene([interrupted, ok("eat")], active("sleep")), ["active", "Sleeping", "sleep", null]);
-  assert.deepEqual(scene([ok("eat"), interrupted]), ["interrupted", "Sleeping interrupted: URGENT_NEED", null, "URGENT_NEED"]);
-  assert.deepEqual(scene([drank, ok("drink")]), ["finished", "Drinking (finished)", "water", null]);
+  assert.deepEqual(scene([ok("eat"), interrupted]), ["interrupted", "Sleeping interrupted: FAINTED", null, "FAINTED"]);
+  assert.deepEqual(scene([spoken, ok("wait")]), ["finished", "Waiting (finished)", "talk", null]);
   assert.deepEqual(scene([]), ["none", "No action recorded", null, null]);
 
   // bubble: the active action's own bubble first, else an event recorded this tick
-  assert.deepEqual(scene([gathered, ok("gather")], active("move_to")), ["active", "Walking", "fruit", null]);
-  assert.deepEqual(scene([gathered], active("drink")), ["active", "Drinking", "water", null]);
-  assert.deepEqual(scene([gathered]), ["none", "No action recorded", "fruit", null]);
+  assert.deepEqual(scene([spoken, ok("gather")], active("move_to")), ["active", "Walking", "talk", null]);
+  assert.deepEqual(scene([spoken], active("drink")), ["active", "Drinking", "water", null]);
+  assert.deepEqual(scene([spoken]), ["none", "No action recorded", "talk", null]);
   assert.deepEqual(scene([ok("move_to")]), ["finished", "Walking (finished)", null, null]);
   // an action type the viewer has no name for is shown as recorded
   assert.deepEqual(scene([], active("dance")), ["active", "dance", null, null]);
   // events of another resident never show on this one
-  const b = withTickEvents(base, tick, "mia", [failed, gathered]);
+  const b = withTickEvents(base, tick, "mia", [failed, spoken]);
   Object.assign(residentIn(b, tick, id), { active_action: null, alive: true });
   assert.deepEqual([activityOf(b, tick, id).kind, activityOf(b, tick, id).emote], ["none", null]);
 });
@@ -465,7 +460,7 @@ test("PF-T06: facing comes only from recorded displacement", () => {
 });
 
 test("PF-T06: drawing with motion never changes the bundle, and progress 1 equals the plain draw", () => {
-  const bundle = realExport();
+  const bundle = example();
   const before = structuredClone(bundle);
   const layout = layoutFor(VIEW, bundle.map, { ...FIT, zoom: 2 });
   for (let tick = 0; tick <= lastTick(bundle); tick++) {
@@ -482,7 +477,7 @@ test("PF-T06: drawing with motion never changes the bundle, and progress 1 equal
 });
 
 test("PF-T06: drawing is deterministic for the same bundle, tick and view", () => {
-  const bundle = realExport();
+  const bundle = example();
   const layout = layoutFor(VIEW, bundle.map, { ...FIT, zoom: 1.4 });
   const run = () => {
     const { ctx, calls } = recorder();
@@ -544,8 +539,7 @@ test("PF-T07: a very large map falls back to flat tiles instead of a huge image"
 
 test("PF-T08: every sprite key a scene uses resolves to a sprite", () => {
   const keys = new Set();
-  for (const name of ["move-and-gather", "contention", "death-drops-pickup", "edge-all-dead"]) {
-    const bundle = loadHandmade(`${name}.json`);
+  for (const bundle of [example(), failedScene(), deathScene(), allDeadScene()]) {
     const layout = layoutFor(VIEW, bundle.map, FIT);
     for (let tick = 0; tick <= lastTick(bundle); tick++) {
       for (const progress of [0.3, 1]) {
@@ -593,9 +587,10 @@ test("PF-T08: sprite grids are validated and the display hash is deterministic",
 });
 
 test("PF-T09: fruit in a tree and its badge come from the recorded stock", () => {
-  const bundle = loadHandmade("move-and-gather.json");
+  const bundle = example();
   const frame = structuredClone(frameAt(bundle, 0));
   const layout = layoutFor(VIEW, bundle.map, FIT);
+  frame.fruit_trees = [0, 1, 2].map((i) => ({id: "tree-" + i, position: {x:i+1, y:2}, stock:0}));
   frame.fruit_trees[0].stock = 0;
   frame.fruit_trees[1].stock = 2;
   frame.fruit_trees[2].stock = 99;
@@ -610,7 +605,7 @@ test("PF-T09: fruit in a tree and its badge come from the recorded stock", () =>
 });
 
 test("PF-T10: the status line equals counts and sums of the recorded frame", () => {
-  const bundle = loadHandmade("death-drops-pickup.json");
+  const bundle = deathScene();
   for (let tick = 0; tick <= lastTick(bundle); tick++) {
     const frame = frameAt(bundle, tick);
     const hud = hudView(bundle, tick);
@@ -627,21 +622,21 @@ test("PF-T10: the status line equals counts and sums of the recorded frame", () 
 });
 
 test("PF-T10: the status chip restates recorded fields and never guesses", () => {
-  const contention = loadHandmade("contention.json");
+  const contention = failedScene();
   const failed = contention.events.find((e) => e.type === "action_failed");
   const activity = activityOf(contention, failed.tick, failed.actor_id);
   assert.equal(activity.kind, "failed");
-  assert.equal(activity.code, "RESOURCE_TAKEN");
-  assert.equal(activity.label, "Gathering failed: RESOURCE_TAKEN");
+  assert.equal(activity.code, "ITEM_TAKEN");
+  assert.equal(activity.label, "Gathering failed: ITEM_TAKEN");
   assert.equal(activity.emote, "fail");
 
-  const gather = loadHandmade("move-and-gather.json");
-  const active = activityOf(gather, 3, "ella");
-  assert.deepEqual([active.kind, active.label, active.actionType], ["active", "Gathering", "gather"]);
+  const gather = example();
+  const active = activityOf(gather, 3, "ryan");
+  assert.deepEqual([active.kind, active.label, active.actionType], ["active", "Sleeping", "sleep"]);
   const idle = activityOf(gather, 0, "ella");
   assert.deepEqual([idle.kind, idle.label, idle.emote], ["none", "No action recorded", null]);
 
-  const death = loadHandmade("death-drops-pickup.json");
+  const death = deathScene();
   const died = death.events.find((e) => e.type === "resident_died");
   assert.equal(activityOf(death, died.tick, "mia").kind, "dead");
   assert.deepEqual(deathRecord(death, died.tick, "mia"), { tick: died.tick, cause: died.payload.cause });

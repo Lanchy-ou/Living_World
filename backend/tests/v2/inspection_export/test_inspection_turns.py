@@ -5,8 +5,7 @@ import sqlite3
 import pytest
 
 from v2.decision_harness.resident_vectors import act
-from v2.inspection_export.short_capture import seal_capture
-from v2.resident_replay.replay_fixture import start
+from v2.inspection_export.short_capture import observe, seal_capture, start
 
 
 def test_ev17_off_arm_sources_failed_usage_and_morning_without_a_turn(tmp_path):
@@ -67,6 +66,7 @@ def test_ev17_off_arm_sources_failed_usage_and_morning_without_a_turn(tmp_path):
 
     kwargs.update(memory_on=False, caller=Caller(Replies(), kwargs["caller"].clock, lambda _: None))
     record = Recording.opening(compose(seed.session.world, **kwargs), seed.packets, seed.audit)
+    observe(record, kwargs)
     for _ in range(3):
         assert record.advance() is not None
     paths = seal_capture(tmp_path, source, record, kwargs, "off")

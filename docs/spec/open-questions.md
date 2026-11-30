@@ -1409,3 +1409,22 @@ manifest on 2026-11-29.
   `scripts/measure_p1.py` to the manifest after Gate 2 round 1.
 - The remaining deferred item is the v2 display envelope, with the viewer
   refusing v1 replays.
+
+## OQ-DE-01-1: Production sources for the viewer study
+
+**Open for the owner.** UI-01's illustrative dialogue includes a withheld
+draft, a named session place and a delivery shown alongside an agreement.
+At `c0dfc1f`, WAP records a submitted utterance, its emission or failure
+feedback, its listeners and any accepted proposal. Its transfer payload records
+the item and endpoints. It provides no authored-but-withheld draft, persistent
+session ID, named conversation place or agreement ID on a transfer. The four
+structured term kinds each express one obligation. The compatibility display
+frames cover fruit and the unique canteen. The expression sheet supplies art
+without a recorded emotional state.
+
+Should production show only those recorded values, or does the owner want
+additional evidence collected? DE-01 recommends pair headings, dated public
+lines, independent transfer marks and optional observer-only failed speech.
+It recommends keeping generic inventory, a mood selector, bilateral trade
+terms and new private logging outside DE-02. Any extension to frozen world or
+agent semantics needs a separate decision. [DE-01 choices D3–D5](../tasks/post-p3.5/DE-01-proposal.md#owner-decisions)

@@ -61,3 +61,11 @@ for (const name of [
 }
 
 console.log(`replay schema smoke test: ${checks} checks passed`);
+
+const publicSchema = readJson(here("../src/api/generated/display-v2.schema.json"));
+ajv.addKeyword("discriminator");
+const watch = ajv.compile(publicSchema);
+assert.ok(watch(readJson(here("./fixtures/display-v2/replay.json"))));
+assert.ok(watch(readJson(here("./fixtures/display-v2/dialogue.json"))));
+assert.ok(!watch(valid));
+console.log("display/0.2 schema smoke test: 3 checks passed");

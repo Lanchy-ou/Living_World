@@ -252,16 +252,14 @@ def capture_formation(root, packet, fake_exchange):
         )
         boundary(tick)
     # A display-only replay for the synthetic run, with a static map and a frame at every tick.
-    fixture = Path(__file__).resolve().parents[2] / "fixtures/replay/mechanics.replay.json"
+    fixture = Path(__file__).resolve().parents[4] / "frontend/tests/fixtures/display-v2/replay.json"
     display = json.loads(fixture.read_bytes())
     display["run_id"] = "island"
     first = display["frames"][0]
-    init = display["events"][0]
-    init.update(run_id="island", event_id="island:0000000000:000000")
-    display["events"] = [init]
+    display["events"] = []
+    display["self_reports"] = []
     display["frames"] = [
-        dict(first, tick=t, event_range=dict(first_index=int(t > 0), count=int(t == 0)))
-        for t in range(39)
+        dict(first, tick=t, event_range=dict(first_index=0, count=0)) for t in range(39)
     ]
     replay = root / "replay.json"
     replay.write_text(json.dumps(display), encoding="utf-8")

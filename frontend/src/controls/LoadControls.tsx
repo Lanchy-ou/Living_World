@@ -32,7 +32,7 @@ export function LoadControls({ onFile, onExample, fileName }: Props) {
       <button type="button" className="text-button" onClick={() => input.current?.click()}>
         <Icon name="folder" /> Open replay…
       </button>
-      <button type="button" className="text-button" onClick={onExample} title="Load the bundled hand-made example">
+      <button type="button" className="text-button" onClick={onExample} title="Load the bundled recorded v2 example">
         Example
       </button>
     </section>

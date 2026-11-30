@@ -1,8 +1,7 @@
-// Browser mirror of the backend cross-field rules (contract/replay.py, replay-frontend §2.3).
-// Same rule groups and slugs, same order. Structural/domain checks only: no re-execution.
+// Validate the physical DTOs and display/0.2 joins at the file boundary.
 import { compareUtf8, formatEventId, mapHashOf } from "./canon.ts";
+import type { Terms } from "../api/generated/display-v2.ts";
 import type { ReplayBundle, ReplayError, WorldEvent } from "./types.ts";
-import { RESIDENT_REF_FIELDS } from "./types.ts";
 
 class RuleError extends Error {
   readonly rule: string;
@@ -11,10 +10,6 @@ class RuleError extends Error {
     this.rule = rule;
   }
 }
-
-type Payload = Record<string, unknown>;
-const payloadOf = (e: WorldEvent): Payload => e.payload as unknown as Payload;
-const str = (v: unknown): string | null => (typeof v === "string" ? v : null);
 
 interface Coord {
   x: number;
@@ -66,13 +61,11 @@ function checkMap(b: ReplayBundle): void {
     );
 }
 
-// backend: ReplayBundle._check_map_hash
 function checkMapHash(b: ReplayBundle): void {
   if (b.map_hash !== mapHashOf(b.map.rows))
     throw new RuleError("map_hash", "does not match rows joined with LF plus a final LF");
 }
 
-// backend: ReplayBundle._check_declared_residents
 function checkDeclaredResidents(b: ReplayBundle): void {
   requireStrictlyAscending(
     b.residents.map((r) => r.id),
@@ -112,22 +105,6 @@ function checkFrameSorting(b: ReplayBundle): void {
   }
 }
 
-// backend: ExplorationUpdatedPayload._sorted (payload model rule, enforced at parse time)
-function checkPayloadDomains(b: ReplayBundle): void {
-  for (const e of b.events) {
-    if (e.type !== "exploration_updated") continue;
-    const idx = payloadOf(e)["newly_seen_tile_indices"] as number[];
-    for (let i = 1; i < idx.length; i++) {
-      if ((idx[i - 1] as number) >= (idx[i] as number))
-        throw new RuleError(
-          "event_payload",
-          `newly_seen_tile_indices of ${e.event_id} must be ascending and duplicate-free`,
-        );
-    }
-  }
-}
-
-// backend: ReplayBundle._check_frame_ticks
 function checkFrameTicks(b: ReplayBundle): void {
   b.frames.forEach((f, i) => {
     if (f.tick !== i)
@@ -138,50 +115,17 @@ function checkFrameTicks(b: ReplayBundle): void {
   });
 }
 
-// backend: ReplayBundle._check_events + _check_initialization_event
 function checkEvents(b: ReplayBundle): void {
-  const seen = new Set<string>();
+  let prev: WorldEvent | undefined;
   for (const e of b.events) {
-    if (e.run_id !== b.run_id)
-      throw new RuleError("run_id", `event ${e.event_id} has run_id ${JSON.stringify(e.run_id)}`);
-    const expected = formatEventId(e.run_id, e.tick, e.seq_in_tick);
-    if (e.event_id !== expected)
-      throw new RuleError("event_id", `${e.event_id} does not match ${expected}`);
-    if (seen.has(e.event_id)) throw new RuleError("event_id", `duplicate event id ${e.event_id}`);
-    seen.add(e.event_id);
-  }
-  let prev: WorldEvent | null = null;
-  for (const e of b.events) {
-    if (prev === null || e.tick > prev.tick) {
-      if (e.seq_in_tick !== 0)
-        throw new RuleError(
-          "event_seq",
-          `first event of tick ${e.tick} has seq_in_tick ${e.seq_in_tick}, expected 0`,
-        );
-    } else if (e.tick < prev.tick || e.seq_in_tick <= prev.seq_in_tick) {
-      throw new RuleError(
-        "event_order",
-        `${e.event_id} follows ${prev.event_id}; events must be strictly ordered by (tick, seq_in_tick)`,
-      );
-    } else if (e.seq_in_tick !== prev.seq_in_tick + 1) {
-      throw new RuleError(
-        "event_seq",
-        `${e.event_id} follows ${prev.event_id}; seq_in_tick must be contiguous`,
-      );
-    }
+    if (e.event_id !== formatEventId(b.run_id, e.tick, e.seq_in_tick))
+      throw new RuleError("event_id", `invalid event identity ${e.event_id}`);
+    if (prev && (prev.tick > e.tick || prev.tick === e.tick && prev.seq_in_tick >= e.seq_in_tick))
+      throw new RuleError("event_order", `duplicate or unordered event ${e.event_id}`);
     prev = e;
   }
-  const first = b.events[0];
-  if (first === undefined || first.tick !== 0 || first.type !== "world_initialized")
-    throw new RuleError("init_event", "the first event must be world_initialized at tick 0");
-  const p = payloadOf(first);
-  if (p["config_hash"] !== b.config_hash)
-    throw new RuleError("init_event", "world_initialized config_hash differs from the bundle");
-  if (p["map_hash"] !== b.map_hash)
-    throw new RuleError("init_event", "world_initialized map_hash differs from the bundle");
 }
 
-// backend: ReplayBundle._check_event_ranges
 function checkEventRanges(b: ReplayBundle): void {
   const perTick = new Map<number, number>();
   for (const e of b.events) perTick.set(e.tick, (perTick.get(e.tick) ?? 0) + 1);
@@ -218,82 +162,111 @@ function checkEventRanges(b: ReplayBundle): void {
     );
 }
 
-// backend: ReplayBundle._check_event_references
-function checkEventReferences(b: ReplayBundle): void {
-  const indexOf = new Map(b.events.map((e, i) => [e.event_id, i] as const));
-  const spoken = new Map<string, { act: string; speaker: string | null; addressee: string }>();
-  const residents = new Set(b.residents.map((r) => r.id));
-  const treeIds = new Set((b.frames[0]?.fruit_trees ?? []).map((t) => t.id));
-  b.events.forEach((e, i) => {
-    for (const ref of e.caused_by_event_ids) {
-      const at = indexOf.get(ref);
-      if (at === undefined)
-        throw new RuleError("causal_refs", `${e.event_id} cites unknown event ${ref}`);
-      if (at >= i)
-        throw new RuleError("causal_refs", `${e.event_id} cites ${ref}, which is not earlier`);
-    }
-    const p = payloadOf(e);
-    if (e.type === "utterance_spoken") {
-      const act = String(p["speech_act"]);
-      const replyTo = p["in_reply_to"] as string | null;
-      if (p["utterance_id"] !== e.event_id)
-        throw new RuleError(
-          "utterance_refs",
-          `utterance_id of ${e.event_id} must equal its event id`,
-        );
-      if ((act === "accept" || act === "refuse") !== (replyTo !== null))
-        throw new RuleError(
-          "utterance_refs",
-          `${e.event_id} (${act}) requires in_reply_to for accept/refuse and forbids it otherwise`,
-        );
-      if (replyTo !== null) {
-        const asked = spoken.get(replyTo);
-        if (asked === undefined || asked.act !== "request")
-          throw new RuleError(
-            "utterance_refs",
-            `in_reply_to of ${e.event_id} must cite an earlier utterance_spoken request`,
-          );
-        if (e.actor_id !== asked.addressee || p["addressee_id"] !== asked.speaker)
-          throw new RuleError(
-            "utterance_refs",
-            `reply ${e.event_id} must come from the request addressee to its speaker`,
-          );
-      }
-      spoken.set(e.event_id, { act, speaker: e.actor_id, addressee: String(p["addressee_id"]) });
-    } else if (e.type === "utterance_heard" && !spoken.has(String(p["utterance_id"]))) {
-      throw new RuleError(
-        "utterance_refs",
-        `utterance_heard ${e.event_id} cites no earlier utterance_spoken`,
-      );
-    }
-    if (e.actor_id !== null && !residents.has(e.actor_id))
-      throw new RuleError(
-        "entity_refs",
-        `actor_id ${JSON.stringify(e.actor_id)} of ${e.event_id} is not a declared resident`,
-      );
-    for (const name of RESIDENT_REF_FIELDS) {
-      const v = str(p[name]);
-      if (v !== null && !residents.has(v))
-        throw new RuleError(
-          "entity_refs",
-          `${name} ${JSON.stringify(v)} of ${e.event_id} is not a declared resident`,
-        );
-    }
-    const tree = str(p["tree_id"]);
-    if (tree !== null && !treeIds.has(tree))
-      throw new RuleError(
-        "entity_refs",
-        `tree_id ${JSON.stringify(tree)} of ${e.event_id} is not a fruit tree`,
-      );
-    for (const name of ["from", "to", "position"]) {
-      const c = p[name];
-      if (typeof c === "object" && c !== null && !inMap(c as Coord, b.map.width, b.map.height))
-        throw new RuleError("coords", `${name} of ${e.event_id} is outside the map`);
-    }
-  });
+function sameTerms(a: Terms | null, b: Terms): boolean {
+  if (a === null || a.promisor_id !== b.promisor_id || a.promisee_id !== b.promisee_id || a.due_tick !== b.due_tick)
+    return false;
+  const x = a.what, y = b.what;
+  switch (x.kind) {
+    case "be_at": return y.kind === x.kind && x.position.x === y.position.x && x.position.y === y.position.y;
+    case "contribute": return y.kind === x.kind && x.process_id === y.process_id && x.work_ticks === y.work_ticks;
+    case "return_item": return y.kind === x.kind && x.item_id === y.item_id;
+    case "give_item":
+      if (y.kind !== x.kind) return false;
+      return "item_id" in x.item ? "item_id" in y.item && x.item.item_id === y.item.item_id :
+        "archetype_id" in y.item && x.item.archetype_id === y.item.archetype_id && x.item.quantity === y.item.quantity;
+  }
 }
 
-// backend: ReplayBundle._check_frames
+function checkEventReferences(b: ReplayBundle): void {
+  const actors = new Map(b.residents.map(r => [r.id, r.control]));
+  const lines = new Map<string, Extract<WorldEvent, {type: "utterance_spoken"}>>();
+  const prefix = b.run_id + ":";
+  function tile(p: Coord) {
+    if (p.x < 0 || p.y < 0 || !inMap(p, b.map.width, b.map.height))
+      throw new RuleError("coords", "event coordinate outside the map");
+  }
+  for (const e of b.events) {
+    for (const id of e.caused_by_event_ids) {
+      const match = /^([0-9]{10,}):([0-9]{6,})$/.exec(id.slice(prefix.length));
+      if (!id.startsWith(prefix) || !match || cmpTuple([Number(match[1]), Number(match[2])], [e.tick, e.seq_in_tick]) >= 0)
+        throw new RuleError("causal_refs", "expected an earlier WAP event in this run");
+    }
+    if (e.actor_id !== null && !actors.has(e.actor_id))
+      throw new RuleError("entity_refs", "unknown actor");
+    switch (e.type) {
+      case "utterance_spoken": {
+        const p = e.payload;
+        if (p.utterance_id !== e.event_id || e.actor_id === null ||
+            (e.speech_origin === "rule") !== (actors.get(e.actor_id) === "rule") ||
+            e.target_id !== p.addressee_id || (p.addressee_id !== null && !actors.has(p.addressee_id)) ||
+            (p.addressee_id === null && p.speech_act !== "statement") ||
+            (p.speech_act === "propose") !== (p.terms !== null) ||
+            (p.speech_act === "accept" || p.speech_act === "refuse") !== (p.in_reply_to !== null))
+          throw new RuleError("utterance_refs", "invalid public utterance");
+        if (p.in_reply_to !== null) {
+          const asked = lines.get(p.in_reply_to);
+          if (!asked || asked.payload.speech_act !== "propose" || asked.actor_id !== p.addressee_id ||
+              asked.payload.addressee_id !== e.actor_id)
+            throw new RuleError("utterance_refs", "reply must address its earlier proposal");
+        }
+        if (p.terms) {
+          const t = p.terms;
+          if (!(t.promisor_id === e.actor_id && t.promisee_id === p.addressee_id ||
+                t.promisee_id === e.actor_id && t.promisor_id === p.addressee_id))
+            throw new RuleError("utterance_refs", "roles differ from participants");
+          if (t.what.kind === "be_at") {
+            tile(t.what.position);
+            if (t.due_tick === null) throw new RuleError("event_payload", "be_at requires a due tick");
+          }
+        }
+        lines.set(e.event_id, e);
+        break;
+      }
+      case "utterance_heard": {
+        const spoken = lines.get(e.payload.utterance_id);
+        if (!spoken || spoken.tick !== e.tick || spoken.actor_id !== e.target_id || e.actor_id !== e.payload.listener_id)
+          throw new RuleError("utterance_refs", "hearing must identify its spoken line and listener");
+        break;
+      }
+      case "agreement_accepted": {
+        const p = e.payload;
+        const acceptance = lines.get(p.acceptance_id);
+        const proposal = lines.get(p.proposal_id);
+        if (p.agreement_id !== e.event_id || !proposal || acceptance?.payload.speech_act !== "accept" ||
+            acceptance.tick !== e.tick || acceptance.actor_id !== e.actor_id || acceptance.target_id !== e.target_id ||
+            acceptance.payload.in_reply_to !== p.proposal_id ||
+            !sameTerms(proposal.payload.terms, p.terms))
+          throw new RuleError("agreement_refs", "agreement must match its proposal and acceptance");
+        break;
+      }
+      case "item_transferred":
+        for (const point of [e.payload.from, e.payload.to])
+          if (point.kind === "held" && !actors.has(point.id)) throw new RuleError("entity_refs", "unknown holder");
+        break;
+      case "resident_moved": tile(e.payload.from); tile(e.payload.to); break;
+      case "corpse_created":
+      case "resident_died":
+        tile(e.payload.position);
+        if (!actors.has(e.payload.resident_id)) throw new RuleError("entity_refs", "unknown resident");
+        break;
+      case "act_settled":
+        if ((e.payload.kind === "unmet") !== (e.payload.failed_check !== null))
+          throw new RuleError("event_payload", "invalid failed check");
+        break;
+    }
+  }
+  const turns = new Set<string>(), calls = new Set<string>();
+  let prev: ReplayBundle["self_reports"][number] | undefined;
+  for (const r of b.self_reports) {
+    if (actors.get(r.resident_id) !== "model" || r.tick >= b.frames.length - 1 ||
+        (r.reason === null && r.intention === null) || turns.has(r.turn_id) || calls.has(r.call_id) ||
+        (prev && (prev.tick > r.tick || prev.tick === r.tick && (compareUtf8(prev.resident_id, r.resident_id) > 0 ||
+        prev.resident_id === r.resident_id && compareUtf8(prev.turn_id, r.turn_id) >= 0))))
+      throw new RuleError("self_reports", "invalid report identity, order or contents");
+    turns.add(r.turn_id); calls.add(r.call_id); prev = r;
+  }
+}
+
 function checkFrames(b: ReplayBundle): void {
   const { width: w, height: h } = b.map;
   const declared = new Set(b.residents.map((r) => r.id));
@@ -349,25 +322,15 @@ function checkFrames(b: ReplayBundle): void {
   }
 }
 
-// backend: ReplayBundle._check_namespaces
 function checkNamespaces(b: ReplayBundle): void {
   const residents = new Set(b.residents.map((r) => r.id));
   const trees = new Set((b.frames[0]?.fruit_trees ?? []).map((t) => t.id));
   const corpses = new Set(b.frames.flatMap((f) => f.corpses.map((c) => c.id)));
-  const canteens = new Set<string>();
-  for (const e of b.events) {
-    const p = payloadOf(e);
-    if (e.type === "corpse_created") corpses.add(String(p["corpse_id"]));
-    const canteen = str(p["canteen_id"]);
-    if (canteen !== null) canteens.add(canteen);
-  }
+  for (const e of b.events) if (e.type === "corpse_created") corpses.add(e.payload.corpse_id);
   const pairs: [Set<string>, Set<string>, string][] = [
     [residents, trees, "resident/fruit tree"],
     [residents, corpses, "resident/corpse"],
     [trees, corpses, "fruit tree/corpse"],
-    [residents, canteens, "resident/canteen"],
-    [trees, canteens, "fruit tree/canteen"],
-    [corpses, canteens, "corpse/canteen"],
   ];
   for (const [a, c, label] of pairs) {
     const clash = [...a].filter((id) => c.has(id)).sort(compareUtf8);
@@ -376,13 +339,12 @@ function checkNamespaces(b: ReplayBundle): void {
   }
 }
 
-/** Runs every backend cross-field rule in backend order. Returns null when all hold. */
+/** Checks cross-field constraints after validating the generated schema. Returns null when all hold. */
 export function checkCrossField(b: ReplayBundle): ReplayError | null {
   try {
     checkClock(b);
     checkMap(b);
     checkFrameSorting(b);
-    checkPayloadDomains(b);
     checkMapHash(b);
     checkDeclaredResidents(b);
     checkFrameTicks(b);

@@ -13,15 +13,13 @@ import { Roster } from "./panels/Roster.tsx";
 import { residentSprite } from "./render/assets/residentArt.ts";
 import { MapCanvas } from "./render/MapCanvas.tsx";
 import { SpriteCanvas } from "./render/SpriteCanvas.tsx";
-import { EXAMPLE_NAME, getValidator, loadExample } from "./replay/loader.ts";
+import { exampleFile, getValidator } from "./replay/loader.ts";
 import { ReplayStore } from "./replay/store.ts";
 import type { ReplayError, WorldEvent } from "./replay/types.ts";
 import { useReplayState } from "./replay/useStore.ts";
-import { CharacterInspection } from "./p3/CharacterInspection.tsx";
 import { InspectionImport, InspectionNotice } from "./p3/InspectionImport.tsx";
-import type { ReplayFileSource } from "./p3/inspection.ts";
-import { createInspectionImport, createReplayWithSource } from "./p3/loadState.ts";
-import type { InspectionState } from "./p3/loadState.ts";
+import type { ReplayFileSource } from "./features/v2-inspection/import.ts";
+import { createReplayWithSource } from "./p3/loadState.ts";
 import { inspectionRouter } from "./features/v2-inspection/import.ts";
 import type { ImportState } from "./features/v2-inspection/import.ts";
 import "./App.css";
@@ -29,24 +27,16 @@ import "./App.css";
 // One store per page. The viewer is read-only: it displays recorded frames and sends no commands.
 const store = new ReplayStore();
 const V2Inspection = lazy(() => import("./features/v2-inspection/Viewer.tsx"));
-const DecisionInspection = lazy(async () => {
-  const { DecisionInspection } = await import("./p3/DecisionInspection.tsx");
-  return { default: DecisionInspection };
-});
 
 export default function App() {
-  const { bundle, fileName, currentTick, selectedResidentId } = useReplayState(store);
+  const { bundle, fileName } = useReplayState(store);
   const [error, setError] = useState<{ error: ReplayError; fileName: string | null } | null>(null);
   // Which on-demand detail view is open, if any. Display state only.
   const [drawer, setDrawer] = useState<InfoDrawerTab | null>(null);
   const [replaySource, setReplaySource] = useState<ReplayFileSource | null>(null);
-  const [inspectionState, setInspectionState] = useState<InspectionState>({ status: "idle" });
+  const [reportLink, setReportLink] = useState<{ callId: string; selection: number } | null>(null);
   const [v2, setV2] = useState<ImportState>({ status: "idle" });
-  const [inspectionImport] = useState(() => inspectionRouter(createInspectionImport(
-    async (files, replay, signal) => (await import("./p3/schemas.ts")).loadInspection(files, replay, signal),
-    setInspectionState,
-  ), async (files, replay, index) => (await import("./features/v2-inspection/schema.ts")).load(files, replay, index), setV2));
-  const inspection = inspectionState.status === "ready" ? inspectionState.value : null;
+  const [inspectionImport] = useState(() => inspectionRouter(async (files, replay, index) => (await import("./features/v2-inspection/schema.ts")).load(files, replay, index), setV2));
 
   const [replayLoad] = useState(() =>
     createReplayWithSource(
@@ -54,6 +44,7 @@ export default function App() {
       (nextBundle, name, bytes) => {
         setError(null);
         inspectionImport.reset();
+        setReportLink(null);
         setDrawer((open) => open === "inspection" ? null : open);
         store.load(nextBundle, name);
         const acceptedBundle = store.getState().bundle;
@@ -91,15 +82,6 @@ export default function App() {
     setDrawer("events");
   }
 
-  function showDecision(id: string) {
-    const ref = inspection?.decisionRefsById.get(id);
-    if (ref === undefined) return;
-    store.pause();
-    store.selectResident(ref.actor_id);
-    store.seek(ref.tick);
-    setDrawer("inspection");
-  }
-
   useEffect(() => {
     // Space plays or pauses and Escape closes the open panel, unless a control has the focus.
     const onKey = (e: KeyboardEvent) => {
@@ -124,27 +106,19 @@ export default function App() {
   const load = (
     <LoadControls
       onFile={onFile}
-      onExample={() => void replayLoad.example(EXAMPLE_NAME, loadExample)}
+      onExample={() => void replayLoad.file(exampleFile)}
       fileName={fileName}
     />
   );
-  const navigation = inspection === null ? null : { inspection, onDecision: showDecision, onShowEvent: showEvent };
   const inspectionTab = v2.status === "ready" ? (
     <Suspense fallback={<p role="status">Opening inspection…</p>}>
-      <V2Inspection inspection={v2.value} seek={(actor, tick) => {
+      <V2Inspection key={reportLink?.selection} initial={v2.value.index.calls.find(c => c.call_id === reportLink?.callId)?.shard} inspection={v2.value} seek={(actor, tick) => {
         store.pause();
         store.selectResident(actor);
         store.seek(tick);
       }} />
     </Suspense>
-  ) : bundle === null || navigation === null ? undefined : (
-    <Suspense fallback={<p role="status">Opening decision debug…</p>}>
-      <DecisionInspection
-        {...navigation} actor={selectedResidentId} tick={currentTick}
-        residents={bundle.residents} onActor={(id) => store.selectResident(id)}
-      />
-    </Suspense>
-  );
+  ) : undefined;
 
   return (
     <main className="app" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
@@ -182,9 +156,8 @@ export default function App() {
             <Roster store={store} />
             <ResidentPanel
               store={store} onShowEvent={showEvent}
-              renderInspection={navigation === null ? undefined : ({ id, tick, alive }) => (
-                <CharacterInspection {...navigation} actor={id} tick={tick} alive={alive} />
-              )}
+              inspectReport={id => v2.status === "ready" && v2.value.index.calls.some(c => c.call_id === id) ?
+                <button onClick={() => {setReportLink(prev => ({callId: id, selection: (prev?.selection ?? 0) + 1})); setDrawer("inspection");}}>Inspect adopted act</button> : null}
             />
             {drawer !== null && (
               <InfoDrawer
@@ -194,7 +167,6 @@ export default function App() {
             )}
           </>
         )}
-        <InspectionNotice state={inspectionState} onDismiss={inspectionImport.reset} />
         {v2.status === "error" && <InspectionNotice state={v2} onDismiss={inspectionImport.reset} />}
         {v2.status === "loading" && <p role="status">Opening inspection…</p>}
         {error !== null && (
@@ -220,7 +192,7 @@ export default function App() {
                 {DRAWER_TITLES[t]}
               </button>
             ))}
-            {(navigation !== null || v2.status === "ready") && (
+            {(v2.status === "ready") && (
               <button
                 type="button" className={`text-button${drawer === "inspection" ? " active" : ""}`}
                 aria-pressed={drawer === "inspection"}

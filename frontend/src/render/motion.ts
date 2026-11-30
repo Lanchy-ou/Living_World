@@ -46,7 +46,7 @@ export function pathInto(bundle: ReplayBundle, tick: number, residentId: string)
   let chained = true;
   for (const e of eventsOfFrame(bundle, frameAt(bundle, tick))) {
     if (e.type !== "resident_moved" || e.actor_id !== residentId) continue;
-    const { from, to } = e.payload as unknown as { from: TilePoint; to: TilePoint };
+    const { from, to } = e.payload;
     if (!same(from, path[path.length - 1] as TilePoint)) {
       chained = false;
       break;

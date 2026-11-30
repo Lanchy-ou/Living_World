@@ -41,7 +41,7 @@ from living_island.analysis import v2_spend as spend
 from living_island.analysis.v2.export import FinishedRun, export, fingerprint
 from living_island.analysis.v2.shards import InspectionArchive
 from living_island.contract import inspection_v2 as ia
-from living_island.contract.replay import DisplayFrame, ReplayBundle
+from living_island.contract.display_v2 import DisplayReplay
 from living_island.memory.v2.kinds import KindRegistry
 from living_island.memory.v2.profiles import SelectedProfile
 from living_island.memory.v2.store import MemoryStore
@@ -50,7 +50,6 @@ from living_island.persistence.v2.audit import AuditReader, AuditWriter
 from living_island.persistence.v2.journal import PacketJournal, store_once
 from living_island.persistence.v2.manifest import RunManifest
 from living_island.persistence.v2.replay import RuleStore
-from living_island.sim.equivalence.v2_extract import snapshot
 from living_island.sim.v2.cli import PACK, ROOT, VOCABULARY, build_world_setup
 from living_island.sim.v2.compat.config import BoundCompatPack, load_compat_pack
 from living_island.sim.v2.compat.policy_config import script_policy_config
@@ -58,6 +57,7 @@ from living_island.sim.v2.compat.policy_host import restore_policies
 from living_island.sim.v2.harness.checkpoint import Boundary, Recording, Runtime, load
 from living_island.sim.v2.harness.composition import compose
 from living_island.sim.v2.harness.consolidation.workflow import Authorized, CallDisposition
+from living_island.sim.v2.harness.display import Display
 from living_island.sim.v2.harness.provider_check import (
     PIN,
     ProtectedTransport,
@@ -71,10 +71,8 @@ from living_island.sim.v2.harness.replay import (
 )
 from living_island.sim.v2.harness.session import ResidentSession
 from living_island.world.content import EffectiveConfig
-from living_island.world.protocol import TERRAIN_BY_SYMBOL
 from living_island.world.v2.engine import World, initialize
 from living_island.world.v2.engine.snapshot import encode_snapshot
-from living_island.world.v2.engine.state import state_snapshot_hash
 from living_island.world.v2.engine.validate import WorldSetup
 from living_island.world.v2.rules import load_vocabulary
 
@@ -703,105 +701,12 @@ class Capture:
 
 @dataclass(frozen=True)
 class DisplayPackets(PacketJournal):
-    case: Case
-    frames: dict[int, DisplayFrame]
+    display: Display
 
     def verify(self, world: World) -> dict[str, str]:
         receipt = super().verify(world)
-        self.frames[world.tick] = display_frame(world, self.case)
+        self.display.frame(world)
         return receipt
-
-
-def display_frame(world: World, case: Case) -> DisplayFrame:
-    view = snapshot(world, case.config.canteen.unique_item_id)
-    trees = {tree.id: tree.position for tree in case.config.world.fruit_trees}
-    residents = []
-    for resident in view.residents:
-        active = world.state.active_actions.get(resident.id)
-        action = None
-        if active is not None:
-            action = {
-                "intent_id": active.intent.intent_id,
-                "action_type": active.intent.verb or active.intent.action,
-                "tick_started": active.tick_started,
-                "remaining_ticks": active.due_tick - world.tick
-                if active.due_tick is not None
-                else None,
-            }
-        residents.append({**resident.model_dump(exclude={"canteen_id"}), "active_action": action})
-    ground = view.canteen.ground_position
-    return DisplayFrame.model_validate(
-        {
-            "tick": view.tick,
-            "residents": residents,
-            "fruit_trees": [
-                {
-                    "id": tree.id,
-                    "stock": tree.stock,
-                    "position": dict(zip("xy", trees[tree.id], strict=True)),
-                }
-                for tree in view.trees
-            ],
-            "ground_fruit": [pile.model_dump() for pile in view.ground_fruit],
-            "ground_canteen": {"position": ground.model_dump(), "servings": view.canteen.servings}
-            if ground is not None
-            else None,
-            "corpses": [corpse.model_dump(exclude={"death_tick"}) for corpse in view.corpses],
-            "event_range": {"first_index": int(world.tick > 0), "count": int(world.tick == 0)},
-        }
-    )
-
-
-def display(case: Case, opening: World, frames: dict[int, DisplayFrame]) -> ReplayBundle:
-    config, setup = case.config, case.setup
-    return ReplayBundle.model_validate(
-        {
-            "replay_schema_version": "0.1",
-            "run_id": RUN_ID,
-            "world_id": setup.world_id,
-            "config_hash": setup.config_hash,
-            "map_hash": setup.map_hash,
-            "clock": config.time.model_dump(),
-            "condition_bounds": {
-                "min_value": config.needs.min_value,
-                "max_value": config.needs.max_value,
-            },
-            "map": {
-                "width": config.map.width,
-                "height": config.map.height,
-                "rows": list(case.bound.map_rows),
-                "terrain_legend": [
-                    {"symbol": sym, "terrain": value} for sym, value in TERRAIN_BY_SYMBOL.items()
-                ],
-            },
-            "residents": [
-                {"id": actor, "display_name": actor.title()} for actor in sorted(case.profiles)
-            ],
-            "frames": [frames[tick] for tick in sorted(frames)],
-            # The viewer uses a legacy display envelope. Objective WAP events stay
-            # byte-for-byte in the recorded boundaries and the inspection export.
-            "events": [
-                {
-                    "schema_version": "0.1",
-                    "run_id": RUN_ID,
-                    "event_id": f"{RUN_ID}:0000000000:000000",
-                    "tick": 0,
-                    "seq_in_tick": 0,
-                    "type": "world_initialized",
-                    "actor_id": None,
-                    "target_id": None,
-                    "intent_id": None,
-                    "llm_call_id": None,
-                    "caused_by_event_ids": [],
-                    "payload": {
-                        "config_hash": setup.config_hash,
-                        "map_hash": setup.map_hash,
-                        "initial_snapshot_hash": state_snapshot_hash(opening.state),
-                    },
-                }
-            ],
-        }
-    )
 
 
 @dataclass(frozen=True)
@@ -813,7 +718,7 @@ class Verified:
     world_hash: str
     store_hash: str
     tail_attempts: int
-    replay: ReplayBundle
+    replay: DisplayReplay
 
 
 def verify(capture: Capture) -> Verified:
@@ -828,8 +733,8 @@ def verify(capture: Capture) -> Verified:
     if result is not None and result.tick != final.tick:
         raise ValueError("result and final checkpoint ticks differ")
     opening, runtime = capture.checkpoint(opening=True)
-    frames = {0: display_frame(opening, capture.case)}
-    packets = DisplayPackets(capture.packets.directory, RUN_ID, capture.case, frames)
+    display = Display(capture.case.config, {ACTOR})
+    packets = DisplayPackets(capture.packets.directory, RUN_ID, display)
     count = final.tick + int(end_path.exists())
     if len(capture.boundaries()) != count:
         raise ValueError("capture has a committed boundary beyond its checkpoint; resume it first")
@@ -851,11 +756,18 @@ def verify(capture: Capture) -> Verified:
         boundaries=count,
     ):
         boundary = replayed.boundary
+        if boundary.committed:
+            display.settlement(
+                capture.audit.read(boundary.events, boundary.through),
+                boundary.submissions,
+                [replayed.decision] if replayed.decision else [],
+            )
         through, world_hash, store_hash = boundary.through, boundary.world_hash, boundary.store_hash
     store = ending.resident.period.store.restore(KindRegistry())
     if (world_hash, store_hash) != (digest(encode_snapshot(final)), store.store_hash):
         raise ValueError("replay and final checkpoint hashes differ")
-    frames[final.tick] = display_frame(final, capture.case)
+    if len(display.frames) == final.tick:
+        display.frame(final)
     # An aborted boundary never mutates the committed world. Its immutable
     # prepared/attempt records still need verification and spend reconciliation.
     tail = History(capture.audit, capture.audit.cursor())
@@ -883,7 +795,7 @@ def verify(capture: Capture) -> Verified:
         world_hash,
         store_hash,
         sum(key.endswith(".dispatch.json") for key in capture.tail(through)),
-        display(capture.case, opening, frames),
+        display.bundle(capture.case.setup, capture.case.bound.map_rows, capture.case.profiles),
     )
 
 
@@ -1064,7 +976,7 @@ def publish_ledger(verified: Verified) -> spend.Ledger:
 
 def export_verified(verified: Verified, destination: Path) -> ia.InspectionIndex:
     capture = verified.capture
-    if verified.row_count == 0:
+    if verified.replay.frames[-1].tick == 0:
         raise ValueError("no committed resident delivery to export")
     if destination.exists():
         raise ValueError("inspection needs a fresh destination")
@@ -1084,7 +996,7 @@ def export_verified(verified: Verified, destination: Path) -> ia.InspectionIndex
     ledger_path = source / "sanitized-evidence.json"
     atomic_create(ledger_path, ledger_bundle(view, base, view.cursor(), capture.directory))
     replay_path, seal_path = source / "replay.json", source / "finished.json"
-    atomic_create(replay_path, verified.replay.model_dump_json().encode())
+    atomic_create(replay_path, verified.replay.model_dump_json(by_alias=True).encode())
     seal = FinishedRun(
         status="finished",
         run_id=RUN_ID,

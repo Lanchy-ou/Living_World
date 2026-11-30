@@ -18,7 +18,7 @@ from living_island.analysis.v2.joins import Audit, Events, calls, instance
 from living_island.analysis.v2.learning import resident_analysis
 from living_island.analysis.v2.shards import INDEX_LIMIT, encoded, write_shard
 from living_island.contract import inspection_v2 as ia
-from living_island.contract.replay import ReplayBundle
+from living_island.contract.display_v2 import DisplayReplay
 
 
 class FinishedRun(ia.View):
@@ -524,7 +524,7 @@ def export(run: Path, manifest: Path, replay: Path, destination: Path) -> ia.Ins
                 raise ValueError(f"{path.name}: source hash differs")
 
     verify()
-    bundle = ReplayBundle.model_validate_json(replay.read_bytes())
+    bundle = DisplayReplay.model_validate_json(replay.read_bytes())
     if (
         bundle.run_id != seal.run_id
         or bundle.frames[-1].tick != seal.final_tick

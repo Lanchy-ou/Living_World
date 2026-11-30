@@ -2,8 +2,8 @@
 
 import pytest
 
-from v2.inspection_export.short_capture import seal_capture
-from v2.resident_replay.replay_fixture import start, verify
+from v2.inspection_export.short_capture import seal_capture, start
+from v2.resident_replay.replay_fixture import verify
 from v2.working_context.conftest import audit as audit
 from v2.working_context.conftest import fake_exchange as fake_exchange
 from v2.working_context.conftest import packet as packet

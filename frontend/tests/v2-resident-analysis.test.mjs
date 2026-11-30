@@ -12,11 +12,10 @@ const schema = name => JSON.parse(readFileSync(new URL(
 
 test("EV-02 ordinary import opens the Python-exported resident evidence and section costs", async () => {
   const fixture = JSON.parse(gunzipSync(readFileSync(new URL(
-    "../../backend/tests/v2/resident_analysis/short-inspection.json.gz", import.meta.url))));
+    "./fixtures/display-v2/short-inspection.json.gz", import.meta.url))));
   const files = Object.entries(fixture.files).map(([name, text]) => new File([text], name));
   let state;
-  const router = inspectionRouter({ reset() {}, select() { assert.fail("unexpected v1 route"); } },
-    makeLoader(schema("index"), schema("shard")), next => { state = next; });
+  const router = inspectionRouter(makeLoader(schema("index"), schema("shard")), next => { state = next; });
   await router.select(files, { bundle: JSON.parse(fixture.replay), bytes: await new Blob([fixture.replay]).arrayBuffer() });
   assert.equal(state.status, "ready", state.message);
   const inspection = state.value;
@@ -31,6 +30,16 @@ test("EV-02 ordinary import opens the Python-exported resident evidence and sect
       }));
       return { value, html };
     }
+    const [report] = JSON.parse(fixture.replay).self_reports;
+    const decision = await display(inspection.index.decisions.find(d => d.turn_id === report.turn_id).shard);
+    const call = await display(inspection.index.calls.find(c => c.call_id === report.call_id).shard);
+    assert.equal(call.value.outcome, "adopted");
+    assert.equal(call.value.call_kind, "decision_after_recall");
+    const [binding] = call.value.adopted_citations;
+    const [fragment] = binding.valid[0].fragments;
+    const part = call.value.parts.find(p => p.sha256 === fragment.sha256);
+    assert.match(decision.html, /Cited · m:ryan:1/);
+    assert.ok(part.text.length > 0 && !fixture.replay.includes(part.text));
     const metrics = await display(inspection.index.metrics);
     const analysis = metrics.value.resident_analysis;
     const use = analysis.uses[0];

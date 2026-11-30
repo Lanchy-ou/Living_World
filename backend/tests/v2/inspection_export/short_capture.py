@@ -1,7 +1,38 @@
-"""Pair a short fake recording with a separately pinned display fixture."""
+"""Seal the compatibility frames and public settlements of an offline recording."""
 
-import json
-from pathlib import Path
+from living_island.sim.v2.cli import build_world_setup
+from living_island.sim.v2.harness.display import Display
+from living_island.world.content import EffectiveConfig
+from v2.resident_replay import replay_fixture
+
+
+def observe(recording, kwargs):
+    config = EffectiveConfig.model_validate(kwargs["compat"].config)
+    display = Display(config, {kwargs["actor"]})
+    display.frame(recording.session.world)
+    advance = recording.advance
+
+    def advance_display():
+        result = advance()
+        if result is not None:
+            session = recording.session
+            commit = session.runner.manifest.boundaries[-1]
+            display.settlement(
+                commit.event_lines,
+                commit.submissions,
+                session.records[-1:] if session.request else [],
+            )
+            display.frame(session.world)
+        return result
+
+    recording.advance = advance_display
+    recording.display = display
+    return recording
+
+
+def start(directory):
+    recording, kwargs, fake = replay_fixture.start(directory)
+    return observe(recording, kwargs), kwargs, fake
 
 
 def seal_capture(work, source, recording, kwargs, arm):
@@ -10,12 +41,11 @@ def seal_capture(work, source, recording, kwargs, arm):
 
     tick = recording.session.world.tick
     replay = work / "replay.json"
-    fixture = Path(__file__).resolve().parents[2] / "fixtures/replay/mechanics.replay.json"
-    display = json.loads(fixture.read_bytes())
-    display["frames"] = display["frames"][: tick + 1]
-    display["events"] = [e for e in display["events"] if e["tick"] <= tick]
-    replay.write_text(json.dumps(display), encoding="utf-8")
     pack = kwargs["compat"].pack
+    display = recording.display
+    setup = build_world_setup(kwargs["compat"], display.config, pack_ids=pack.pack_ids)
+    bundle = display.bundle(setup, kwargs["compat"].map_rows, kwargs["profiles"])
+    replay.write_bytes(bundle.model_dump_json(by_alias=True).encode())
     seal = FinishedRun(
         status="finished",
         run_id=recording.session.world.run_id,

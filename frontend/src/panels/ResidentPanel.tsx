@@ -12,6 +12,7 @@ import type { WorldEvent } from "../replay/types.ts";
 import { useReplayState } from "../replay/useStore.ts";
 import { activityOf, deathRecord } from "./activityView.ts";
 import { eventInvolvesResident, failureCode, summarize } from "./eventView.ts";
+import { SelfReports } from "./SelfReports.tsx";
 import { residentView } from "./residentView.ts";
 import type { ConditionName } from "./residentView.ts";
 
@@ -30,7 +31,7 @@ interface Props {
   store: ReplayStore;
   /** Opens the events view on one recorded event. */
   onShowEvent: (event: WorldEvent) => void;
-  renderInspection?: (selection: { id: string; tick: number; alive: boolean }) => ReactNode;
+  inspectReport?: (callId: string) => ReactNode;
 }
 
 /**
@@ -38,7 +39,7 @@ interface Props {
  * inventory and this tick's events. It floats over the map, so opening it never resizes the
  * map or moves the camera.
  */
-export function ResidentPanel({ store, onShowEvent, renderInspection }: Props) {
+export function ResidentPanel({ store, onShowEvent, inspectReport }: Props) {
   const { bundle, currentTick, selectedResidentId, camera } = useReplayState(store);
   if (bundle === null || selectedResidentId === null) return null;
   const view = residentView(bundle, currentTick, selectedResidentId);
@@ -69,7 +70,7 @@ export function ResidentPanel({ store, onShowEvent, renderInspection }: Props) {
             {view.displayName}
           </h2>
           <p className="quiet">
-            {view.id} · {view.alive ? "alive" : "dead"} · tile ({view.position.x},{view.position.y})
+            {view.id} · {bundle.residents[index].control} · {view.alive ? "alive" : "dead"} · tile ({view.position.x},{view.position.y})
             {view.moved !== null && (view.moved.dx !== 0 || view.moved.dy !== 0)
               ? ` · moved (${view.moved.dx >= 0 ? "+" : ""}${view.moved.dx},${view.moved.dy >= 0 ? "+" : ""}${view.moved.dy})`
               : ""}
@@ -89,6 +90,7 @@ export function ResidentPanel({ store, onShowEvent, renderInspection }: Props) {
         </p>
       )}
 
+      <SelfReports bundle={bundle} resident={bundle.residents[index]} tick={currentTick} inspectReport={inspectReport} />
       <dl className="conditions">
         {conditions.map((c) => (
           <div key={c.name} className="condition">
@@ -141,8 +143,6 @@ export function ResidentPanel({ store, onShowEvent, renderInspection }: Props) {
           </p>
         )}
       </section>
-
-      {renderInspection?.({ id: view.id, tick: currentTick, alive: view.alive })}
 
       <section className="tick-events" aria-label="Events this tick">
         <h3>

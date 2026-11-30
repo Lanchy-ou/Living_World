@@ -1,8 +1,7 @@
 """EV-17 follows an observed action from the delivered packet to its objective event."""
 
 from v2.decision_harness.resident_vectors import act
-from v2.inspection_export.short_capture import seal_capture
-from v2.resident_replay.replay_fixture import start
+from v2.inspection_export.short_capture import observe, seal_capture, start
 
 
 def test_ev17_export_joins_watched_phase(tmp_path, fake_exchange):
@@ -29,6 +28,7 @@ def test_ev17_export_joins_watched_phase(tmp_path, fake_exchange):
         journal=Journal(writer.keep, writer.create),
     )
     recording = Recording.opening(compose(world, **kwargs), packets, AuditReader(writer.path))
+    observe(recording, kwargs)
     for _ in range(3):
         assert recording.advance() is not None
     dest = tmp_path / "inspection"

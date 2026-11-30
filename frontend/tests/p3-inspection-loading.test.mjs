@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createInspectionImport, createReplayWithSource } from "../src/p3/loadState.ts";
-import { HANDMADE_DIR, readText, validator } from "./lib/env.mjs";
+import { exampleText, validator } from "./lib/env.mjs";
 
-const raw = new TextEncoder().encode("\ufeff" + readText(HANDMADE_DIR + "move-and-gather.json") + "\n").buffer;
+const raw = new TextEncoder().encode("\ufeff" + exampleText + "\n").buffer;
 const file = (name, arrayBuffer) => ({ name, size: raw.byteLength, arrayBuffer });
 
 test("latest replay selection alone delivers its exact original bytes", async () => {
@@ -29,7 +29,7 @@ test("latest replay selection alone delivers its exact original bytes", async ()
   assert.equal(errors[0].kind, "file_read");
   const later = Promise.withResolvers();
   const pending = selectReplay(file("another.json", () => later.promise));
-  await example("Example", () => validator.validateText(readText(HANDMADE_DIR + "contention.json")));
+  await example("Example", () => validator.validateText(exampleText));
   later.resolve(raw);
   await pending;
   assert.equal(loaded.length, 2);

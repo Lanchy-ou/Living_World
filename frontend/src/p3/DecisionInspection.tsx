@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ReplayBundle } from "../replay/types.ts";
+import type { ReplayBundle } from "../api/generated/replay.ts";
 import { ExperienceList, GoalEvidence, PlainData, SourceFile } from "./CognitionSources.tsx";
 import type { SourceNavigation } from "./CognitionSources.tsx";
 import { decisionAt, reported } from "./cognitionView.ts";

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { initialState, ReplayStore } from "../src/replay/store.ts";
 import { poseAt } from "../src/render/motion.ts";
-import { loadHandmade } from "./lib/env.mjs";
+import { example } from "./lib/env.mjs";
 
 test("each initial state owns a separate camera and store updates leave prior snapshots intact", () => {
   const first = initialState();
@@ -18,7 +18,7 @@ test("each initial state owns a separate camera and store updates leave prior sn
 });
 
 test("load owns a frozen replay snapshot without freezing the caller's bundle", () => {
-  const input = loadHandmade("move-and-gather.json");
+  const input = example();
   const expected = structuredClone(input);
   const store = new ReplayStore();
   store.load(input);
@@ -39,22 +39,22 @@ test("load owns a frozen replay snapshot without freezing the caller's bundle", 
 });
 
 test("playback keeps the motion cache's bundle identity and a new load gets a fresh cache", () => {
-  const input = loadHandmade("move-and-gather.json");
+  const input = example();
   const store = new ReplayStore();
   store.load(input);
   const first = store.getState().bundle;
-  assert.equal(poseAt(first, 1, "ella").facing, "up");
+  assert.equal(poseAt(first, 1, "ella").facing, "right");
 
   // Change the intermediate step, keeping the same recorded endpoints.
-  input.events[2].payload.to = { x: 1, y: 2 };
-  input.events[3].payload.from = { x: 1, y: 2 };
+  input.events[1].payload.to = { x: 4, y: 3 };
+  input.events[2].payload.from = { x: 4, y: 3 };
   store.play();
   store.tickPlayback();
   assert.equal(store.getState().bundle, first);
-  assert.deepEqual(poseAt(first, 1, "ella", 0.5), { x: 2, y: 3, facing: "up", moving: true });
+  assert.deepEqual(poseAt(first, 1, "ella", 0.5), { x: 3, y: 2, facing: "right", moving: true });
 
   store.load(input);
   const second = store.getState().bundle;
   assert.notEqual(second, first);
-  assert.equal(poseAt(second, 1, "ella").facing, "right");
+  assert.equal(poseAt(second, 1, "ella").facing, "up");
 });

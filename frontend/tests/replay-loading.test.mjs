@@ -2,10 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createReplayLoadCoordinator, readReplayFile } from "../src/replay/loadCoordinator.ts";
 import { ReplayStore } from "../src/replay/store.ts";
-import { HANDMADE_DIR, readText, validator } from "./lib/env.mjs";
+import { exampleText, failedScene, validator } from "./lib/env.mjs";
 
-const exampleText = readText(HANDMADE_DIR + "move-and-gather.json");
-const otherText = readText(HANDMADE_DIR + "contention.json");
+const otherText = JSON.stringify(failedScene());
 
 function viewer() {
   const store = new ReplayStore();
