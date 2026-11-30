@@ -16,6 +16,9 @@ export type DayStartHour = number;
 export type DayEndHour = number;
 export type MinValue = number;
 export type MaxValue = number;
+export type UrgentSatietyBelow = number;
+export type UrgentHydrationBelow = number;
+export type UrgentStaminaBelow = number;
 export type Width = number;
 export type Height = number;
 export type Rows = string[];
@@ -261,6 +264,7 @@ export interface DisplayReplay {
   map_hash: MapHash;
   clock: ReplayClock;
   condition_bounds: ConditionBounds;
+  need_thresholds: NeedThresholds;
   map: ReplayMap;
   residents: Residents;
   frames: Frames;
@@ -279,6 +283,11 @@ export interface ReplayClock {
 export interface ConditionBounds {
   min_value: MinValue;
   max_value: MaxValue;
+}
+export interface NeedThresholds {
+  urgent_satiety_below: UrgentSatietyBelow;
+  urgent_hydration_below: UrgentHydrationBelow;
+  urgent_stamina_below: UrgentStaminaBelow;
 }
 export interface ReplayMap {
   width: Width;
