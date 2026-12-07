@@ -98,6 +98,10 @@ def main():
                     for base in ([] if args.after_only else [1]) + [0]:
                         picture = crop(shot(page, args.url, {**params, "base": base}, size),
                                        cell.get("crop", sheet.get("crop")))
+                        scale = sheet.get("scale", 1)
+                        if scale != 1:
+                            picture = picture.resize((round(picture.width * scale), round(picture.height * scale)),
+                                                     Image.LANCZOS)
                         if args.stats:
                             print(sheet["name"], cell["label"], "base" if base else "after",
                                   page.evaluate("JSON.stringify(window.art.stage.stats)"))

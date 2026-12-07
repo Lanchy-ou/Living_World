@@ -56,17 +56,25 @@ function makeStamp(): THREE.DataTexture {
 /**
  * Matte modelling clay. Vertex colours carry the pigment and the baked occlusion. The
  * optional `_glaze` vertex attribute (0 clay, 1 wet resin) marks water and glazed fruit.
- * `userData.sky` is the colour the glaze reflects; the stage sets it with the daylight.
+ * `userData.sky` is the colour the glaze reflects and `userData.graze` the colour the clay
+ * scatters at grazing angles; the stage sets both with the daylight. `userData.dents`
+ * scales the broad pressing dents; the stage lowers it at island distance, where a dent
+ * would otherwise read as terrain relief.
  */
 export function clayMaterial(): THREE.MeshStandardMaterial {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
   const stamp = makeStamp();
-  const sky = { value: new THREE.Color(1, 1, 1) };
+  const sky = { value: new THREE.Color(1, 1, 1) }, graze = { value: new THREE.Color(0.19, 0.085, 0.043) };
+  const dents = { value: 1 };
   mat.userData.sky = sky;
+  mat.userData.graze = graze;
+  mat.userData.dents = dents;
   mat.addEventListener("dispose", () => stamp.dispose());
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.clayStamp = { value: stamp };
     shader.uniforms.claySky = sky;
+    shader.uniforms.clayGraze = graze;
+    shader.uniforms.clayDents = dents;
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>
         attribute float _glaze;
@@ -86,7 +94,8 @@ export function clayMaterial(): THREE.MeshStandardMaterial {
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>
         uniform sampler2D clayStamp;
-        uniform vec3 claySky;
+        uniform vec3 claySky, clayGraze;
+        uniform float clayDents;
         varying vec3 clayPosition, clayNormal;
         varying float clayGlaze;
         vec4 clayPress(vec3 p, vec3 w) {
@@ -101,7 +110,7 @@ export function clayMaterial(): THREE.MeshStandardMaterial {
         vec4 broad = clayPress(mat3(.8,.6,0., -.6,.8,0., 0.,0.,1.) * clayPosition.xzy / ${BROAD.toFixed(1)}, clayW.xzy);
         float matte = 1. - clayGlaze;
         // Heights in tiles: print ridges, pores, then the dents of a pressing thumb.
-        float relief = matte * (.0042 * fine.r + .0016 * fine.g + .024 * broad.b);
+        float relief = matte * (.0042 * fine.r + .0016 * fine.g + .024 * clayDents * broad.b);
         vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
         vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
         float det = dot(dpx, r1);
@@ -110,9 +119,9 @@ export function clayMaterial(): THREE.MeshStandardMaterial {
         diffuseColor.rgb *= 1. + matte * (.16 * (broad.a - .5) + .07 * (fine.g - .5) + .05 * (fine.r - .35));
         roughnessFactor = mix(roughnessFactor * (.92 + .16 * fine.g), .16, clayGlaze);`)
       .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>
-        // A warm, broad grazing response approximates light scattered in the clay.
+        // A broad grazing response approximates light scattered in the clay.
         float graze = 1. - max(dot(normal, geometryViewDir), 0.);
-        reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(.19,.085,.043) * graze * graze * matte;
+        reflectedLight.indirectDiffuse += diffuseColor.rgb * clayGraze * graze * graze * matte;
         reflectedLight.indirectSpecular += clayGlaze * clayGlaze * claySky * (.05 + .6 * graze * graze * graze);`);
   };
   return mat;

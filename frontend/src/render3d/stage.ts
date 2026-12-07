@@ -86,6 +86,8 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     towardSun.set(-0.5, 0.74 - 0.3 * twilight, 0.45).normalize();
     sky.copy(tint("#203347", "#538A89", day));
     clay.userData.sky.value.copy(tint("#5B7C9E", "#CFE6F2", day));
+    // Scatter is warm under the sun and a faint grey-blue under the moon.
+    clay.userData.graze.value.setRGB(0.035, 0.05, 0.075).lerp(new THREE.Color(0.19, 0.085, 0.043), day);
     water.light.value = day;
   }
 
@@ -134,6 +136,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
       renderer.shadowMap.needsUpdate = true;
       lastLevel = rig.level;
     }
+    clay.userData.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.3, 1);
     const strength = lensStrength("Watch", rig.level, reduced.matches);
     renderer.info.reset();
     lens.draw(renderer, scene, rig.camera, strength);

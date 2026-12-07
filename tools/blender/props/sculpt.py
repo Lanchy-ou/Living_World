@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -211,35 +211,38 @@ def rock(name, mat):
                                               (0.05, -0.1, 0.07, 0.055, 0.04)]):
             stone(b, (x, y, h * 0.6), (w, d, h), 51 + i, *GREYS[(i + 1) % 4], turn=40 * i,
                   segments=12, bands=7, flats=2, moss="A9AEA0")
-    return b.finish(name, mat)
+    ob = b.finish(name, mat)
+    # Sculpted at hand size, then enlarged so a rock field holds its place at Island.
+    ob.data.transform(Matrix.Scale(1.24, 4))
+    return ob
 
 
 def spring(mat):
     b = Sculpture()
     rng = random.Random(7)
-    wide, deep = 0.62, 0.48
+    wide, deep = 0.66, 0.52
     # Damp earth is pressed up around the pool so the stones sit in it, not on the grass.
     rows, colors = [], []
-    for scale, z in ((1.36, 0.0), (1.27, 0.02), (1.12, 0.038), (0.9, 0.046)):
+    for scale, z in ((1.3, 0.0), (1.23, 0.02), (1.1, 0.038), (0.9, 0.046)):
         row, paint = [], []
         for k in range(40):
             a = TAU * k / 40
             edge = scale * (1 + (0.05 * math.sin(3 * a + 1) + 0.04 * math.sin(7 * a)) * (scale > 1))
             p = Vector((wide * edge * math.cos(a), deep * edge * math.sin(a), z))
             row.append(p)
-            paint.append(mix(mix("7F8A5C", "6C7550", 0.5 + 0.5 * knead(p, 5)), "9CAE74", smooth(1.1, 1.36, scale)))
+            paint.append(mix(mix("7F8A5C", "6C7550", 0.5 + 0.5 * knead(p, 5)), "9CAE74", smooth(1.08, 1.3, scale)))
         rows.append(row)
         colors.append(paint)
     b.rings(rows, colors)
     # The water is a glazed sheet, clear at the rim and deep blue-green over the source.
     source = Vector((0.1, 0.1, 0))
-    basin = [(1.0, 0.05, "9FD3C4"), (0.9, 0.054, "7CC7BB"), (0.72, 0.056, "4DAAA6"),
-             (0.5, 0.057, "2F8C92"), (0.26, 0.058, "206F7E"), (0.03, 0.058, "1B6273")]
-    b.rings([[(source.x * (1 - r) + 0.9 * wide * r * math.cos(k * TAU / 40),
-               source.y * (1 - r) + 0.9 * deep * r * math.sin(k * TAU / 40), z)
+    basin = [(1.0, 0.05, "95E0D2"), (0.9, 0.054, "6FD3C8"), (0.72, 0.056, "3FB8B6"),
+             (0.5, 0.057, "289AA3"), (0.26, 0.058, "1D8090"), (0.03, 0.058, "187284")]
+    b.rings([[(source.x * (1 - r) + 0.94 * wide * r * math.cos(k * TAU / 40),
+               source.y * (1 - r) + 0.94 * deep * r * math.sin(k * TAU / 40), z)
               for k in range(40)] for r, z, _ in basin],
             # The far side of the sheet picks up the sky; the near side shows the bed.
-            [[mix(color, "D8EEE6", 0.3 * r * smooth(-0.2, 1.0, math.sin(k * TAU / 40))) for k in range(40)]
+            [[mix(color, "D8F2EA", 0.2 * r * smooth(-0.2, 1.0, math.sin(k * TAU / 40))) for k in range(40)]
              for r, _, color in basin], glaze=1.0)
     # Ripples: thin rolled rings around the source and one broken arc further out.
     for radius, start, end, width in ((0.085, 0, TAU, 0.011), (0.19, -2.9, 1.5, 0.012), (0.32, -2.2, 0.2, 0.011)):
@@ -253,28 +256,28 @@ def spring(mat):
         b.coil(path, "CDEDE2", segments=6, glaze=1.0, squash=0.45)
     b.pellet((source.x, source.y, 0.057), (0.035, 0.03, 0.012), "DFF3EA", segments=8, bands=4, glaze=1.0)
     # Pale rim stones of uneven size, a few stacked, keep the spring findable from afar.
-    pale = [("ECE2CB", "C9BEA8"), ("DDD5C3", "B5AE9F"), ("F2E8D6", "D2C4AC"), ("D3CCB9", "ABA595")]
+    pale = [("F6EEDC", "DDD2BD"), ("EDE6D6", "CFC7B6"), ("FBF3E3", "E2D6C0"), ("E6DFCE", "C6BEAD")]
     a = -0.2
     index = 0
     while a < TAU - 0.42:
         size = rng.choice((0.11, 0.13, 0.15, 0.175))
         a += size * 1.45
         light, dark = pale[index % 4]
-        centre = Vector((wide * 1.02 * math.cos(a), deep * 1.03 * math.sin(a), 0))
+        centre = Vector((wide * 1.05 * math.cos(a), deep * 1.06 * math.sin(a), 0))
         height = size * rng.uniform(0.55, 0.8)
         stone(b, (centre.x, centre.y, 0.035 + height * 0.5), (size * 0.95, size * 0.74, height), 70 + index,
               light, dark, turn=math.degrees(a) + 90 + rng.uniform(-18, 18), segments=12, bands=7,
-              flats=3, moss="A7B078")
+              flats=3, moss="D3D6B4")
         if index % 5 == 2:
             stone(b, (centre.x * 1.04, centre.y * 1.04, 0.035 + height + 0.035), (0.075, 0.06, 0.045),
                   90 + index, *pale[(index + 1) % 4], turn=rng.uniform(0, 180), segments=10, bands=6,
-                  flats=2, moss="A7B078")
+                  flats=2, moss="D3D6B4")
         a += size * 1.45 + rng.uniform(0.0, 0.03)
         index += 1
     # Moss cushions between stones, two lily pads and a clump of reeds at the back.
     for i in range(7):
         a = 0.5 + i * 0.93
-        r = 1.2 + 0.06 * math.sin(5 * i)
+        r = 1.22 + 0.05 * math.sin(5 * i)
         size = 0.05 + 0.02 * (i % 3)
         b.pellet((wide * r * math.cos(a), deep * r * math.sin(a), 0.04), (size, size * 0.85, size * 0.6),
                  mix("7F9A58", "94A964", (i % 3) / 2), lobes=4, pinch=0.12, segments=10, bands=5)
