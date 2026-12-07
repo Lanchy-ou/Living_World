@@ -409,6 +409,10 @@ def blade(b, x, y, height, turn, bend, low, high, width=0.02, base=0.0):
     b.coil(path, colors, segments=5, squash=0.55)
 
 
+# The cave mound is paler than the rock field, so the dark mouth reads from far away.
+PALE = [("DDD2C3", "B9AD9E"), ("D3C9BD", "ADA59B"), ("E2D5C2", "C2B29E")]
+
+
 def cave(mat):
     """A mound of pressed boulders over a dark throat, with an arch of pale stones."""
     rng = random.Random(61)
@@ -443,7 +447,7 @@ def cave(mat):
             a = TAU * (k + rng.random()) / 3
             press.append(((math.cos(a), math.sin(a), rng.uniform(-0.2, 0.3)), rng.uniform(0.66, 0.85)))
         b.pellet(hit + normal * size * 0.06, (size, size * rng.uniform(0.75, 0.95), size * 0.52),
-                 stone_paint(60 + i, *GREYS[i % 4]), aim=normal, segments=16, bands=8, press=press,
+                 stone_paint(60 + i, *PALE[i % 3]), aim=normal, segments=16, bands=8, press=press,
                  lump=0.012, lump_scale=4, floor=0.0, core=0.5)
     # The arch: nine pale voussoirs with a larger keystone.
     for i in range(9):
@@ -573,7 +577,7 @@ def level(source, suffix, ratio):
 
 # Share of the sculpted triangles kept at Mid (`_mid`) and at Island (`_map`). The first
 # matching prefix applies; a landmark without a Mid share is drawn in full there.
-LEVELS = {"tree_fruit": (0.35, 0.1), "apple": (None, 0.2), "cave": (None, 0.16), "spring": (None, 0.2),
+LEVELS = {"tree_fruit": (0.35, 0.22), "apple": (None, 0.2), "cave": (None, 0.16), "spring": (None, 0.2),
           "tree_": (0.3, 0.06), "tuft": (0.5, 0.1), "rock_": (0.4, 0.13), "pebble": (0.5, 0.12),
           "moss_": (0.45, 0.12), "coast_": (0.45, 0.12)}
 

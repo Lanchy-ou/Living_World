@@ -76,6 +76,7 @@ def main():
     parser.add_argument("--after-only", action="store_true", help="Skip the baseline column")
     parser.add_argument("--png", action="store_true", help="Also keep lossless single frames")
     parser.add_argument("--stats", action="store_true", help="Print renderer counters per frame")
+    parser.add_argument("--quality", type=int, default=80, help="WebP quality of the sheets")
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text("utf8"))
     if not args.after_only:
@@ -115,7 +116,7 @@ def main():
                 for j, pair in enumerate(rows):
                     for i, picture in enumerate(pair):
                         page_sheet.paste(picture, (i * w, j * h))
-                page_sheet.save(args.out / f"{sheet['name']}-{size[0]}.webp", quality=86, method=5)
+                page_sheet.save(args.out / f"{sheet['name']}-{size[0]}.webp", quality=args.quality, method=6)
         browser.close()
     assert not problems, problems
 

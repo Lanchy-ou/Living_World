@@ -170,7 +170,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     water.texture.dispose(); water.mesh.geometry.dispose(); water.mesh.material.dispose();
     sun.shadow.dispose(); lens.dispose(); renderer.dispose();
   }, {once: true});
-  return { rig, field, scene, stats,
+  return { rig, field, scene, stats, clay,
     onFrame(fn: (clock: FrameClock) => void) {
       subscribers.add(fn);
       return () => subscribers.delete(fn);

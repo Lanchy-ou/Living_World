@@ -1,21 +1,696 @@
 [
-  {"name": "checkpoint-tree-close", "params": {"map": "study", "badges": "0", "level": "Close", "x": 10, "z": 6.5},
-   "crop": [0.5, 0.4, 0.62, 0.62],
-   "cells": [{"label": "fruit tree, Close, day", "params": {"hour": 14}},
-             {"label": "fruit tree, Close, night", "params": {"hour": 23}}]},
-  {"name": "checkpoint-rocks-close", "params": {"map": "study", "badges": "0", "level": "Close", "x": 9.3, "z": 3.4},
-   "crop": [0.5, 0.47, 0.6, 0.56],
-   "cells": [{"label": "rock family, Close, day", "params": {"hour": 14}},
-             {"label": "rock family, Close, night", "params": {"hour": 23}}]},
-  {"name": "checkpoint-spring-close", "params": {"map": "study", "badges": "0", "level": "Close", "x": 5.5, "z": 5.4},
-   "crop": [0.5, 0.45, 0.3, 0.32],
-   "cells": [{"label": "spring, Close, day", "params": {"hour": 14}},
-             {"label": "spring, Close, night", "params": {"hour": 23}}]},
-  {"name": "checkpoint-mid", "params": {"map": "study", "badges": "0", "level": "Mid", "x": 8.5, "z": 4.8},
-   "crop": [0.5, 0.47, 0.68, 0.6],
-   "cells": [{"label": "Mid, day", "params": {"hour": 14}},
-             {"label": "Mid, night", "params": {"hour": 23}}]},
-  {"name": "checkpoint-island", "params": {"badges": "0", "level": "Island"}, "scale": 0.5,
-   "cells": [{"label": "Island, day", "params": {"hour": 14}},
-             {"label": "Island, night", "params": {"hour": 23}}]}
+ {
+  "name": "1-trees",
+  "params": {
+   "badges": "0",
+   "map": "gallery"
+  },
+  "crop": [
+   0.5,
+   0.47,
+   0.6,
+   0.7
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "1-trees, Close, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 15,
+     "z": 4.6
+    }
+   },
+   {
+    "label": "1-trees, Close, night",
+    "params": {
+     "level": "Close",
+     "hour": 23,
+     "x": 15,
+     "z": 4.6
+    }
+   },
+   {
+    "label": "1-trees, Mid, day",
+    "params": {
+     "level": "Mid",
+     "hour": 14,
+     "x": 14.5,
+     "z": 4.8
+    }
+   },
+   {
+    "label": "1-trees, Mid, night",
+    "params": {
+     "level": "Mid",
+     "hour": 23,
+     "x": 14.5,
+     "z": 4.8
+    }
+   }
+  ],
+  "scale": 0.75
+ },
+ {
+  "name": "2-rocks",
+  "params": {
+   "badges": "0",
+   "map": "gallery"
+  },
+  "crop": [
+   0.5,
+   0.5,
+   0.45,
+   0.45
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "2-rocks, Close, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 7,
+     "z": 8.9
+    }
+   },
+   {
+    "label": "2-rocks, Close, night",
+    "params": {
+     "level": "Close",
+     "hour": 23,
+     "x": 7,
+     "z": 8.9
+    }
+   },
+   {
+    "label": "2-rocks, Mid, day",
+    "params": {
+     "level": "Mid",
+     "hour": 14,
+     "x": 7,
+     "z": 8.9
+    }
+   },
+   {
+    "label": "2-rocks, Mid, night",
+    "params": {
+     "level": "Mid",
+     "hour": 23,
+     "x": 7,
+     "z": 8.9
+    }
+   }
+  ]
+ },
+ {
+  "name": "3-spring",
+  "params": {
+   "badges": "0",
+   "map": "gallery"
+  },
+  "crop": [
+   0.5,
+   0.47,
+   0.3,
+   0.32
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "3-spring, Close, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 7.5,
+     "z": 6.45
+    }
+   },
+   {
+    "label": "3-spring, Close, night",
+    "params": {
+     "level": "Close",
+     "hour": 23,
+     "x": 7.5,
+     "z": 6.45
+    }
+   },
+   {
+    "label": "3-spring, Mid, day",
+    "params": {
+     "level": "Mid",
+     "hour": 14,
+     "x": 7.5,
+     "z": 6.45
+    }
+   },
+   {
+    "label": "3-spring, Mid, night",
+    "params": {
+     "level": "Mid",
+     "hour": 23,
+     "x": 7.5,
+     "z": 6.45
+    }
+   }
+  ]
+ },
+ {
+  "name": "4-cave",
+  "params": {
+   "badges": "0",
+   "map": "gallery"
+  },
+  "crop": [
+   0.5,
+   0.47,
+   0.36,
+   0.4
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "4-cave, Close, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 7.5,
+     "z": 3.45
+    }
+   },
+   {
+    "label": "4-cave, Close, night",
+    "params": {
+     "level": "Close",
+     "hour": 23,
+     "x": 7.5,
+     "z": 3.45
+    }
+   },
+   {
+    "label": "4-cave, Mid, day",
+    "params": {
+     "level": "Mid",
+     "hour": 14,
+     "x": 7.5,
+     "z": 3.45
+    }
+   },
+   {
+    "label": "4-cave, Mid, night",
+    "params": {
+     "level": "Mid",
+     "hour": 23,
+     "x": 7.5,
+     "z": 3.45
+    }
+   }
+  ]
+ },
+ {
+  "name": "5-ground-cover",
+  "params": {
+   "badges": "0",
+   "map": "gallery"
+  },
+  "crop": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "5-ground-cover, Close, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 10.8,
+     "z": 6
+    }
+   },
+   {
+    "label": "5-ground-cover, Close, night",
+    "params": {
+     "level": "Close",
+     "hour": 23,
+     "x": 10.8,
+     "z": 6
+    }
+   },
+   {
+    "label": "5-ground-cover, Mid, day",
+    "params": {
+     "level": "Mid",
+     "hour": 14,
+     "x": 10.8,
+     "z": 6
+    }
+   },
+   {
+    "label": "5-ground-cover, Mid, night",
+    "params": {
+     "level": "Mid",
+     "hour": 23,
+     "x": 10.8,
+     "z": 6
+    }
+   }
+  ],
+  "scale": 0.8
+ },
+ {
+  "name": "6-coast",
+  "params": {
+   "badges": "0",
+   "map": "gallery"
+  },
+  "crop": [
+   0.5,
+   0.5,
+   0.55,
+   0.55
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "6-coast, Close, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 2.8,
+     "z": 6
+    }
+   },
+   {
+    "label": "6-coast, Close, night",
+    "params": {
+     "level": "Close",
+     "hour": 23,
+     "x": 2.8,
+     "z": 6
+    }
+   },
+   {
+    "label": "6-coast, Mid, day",
+    "params": {
+     "level": "Mid",
+     "hour": 14,
+     "x": 3,
+     "z": 6
+    }
+   },
+   {
+    "label": "6-coast, Mid, night",
+    "params": {
+     "level": "Mid",
+     "hour": 23,
+     "x": 3,
+     "z": 6
+    }
+   }
+  ],
+  "scale": 0.75
+ },
+ {
+  "name": "7-water",
+  "params": {
+   "badges": "0",
+   "map": "gallery"
+  },
+  "crop": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "7-water, Close, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 1.2,
+     "z": 10.3
+    }
+   },
+   {
+    "label": "7-water, Close, night",
+    "params": {
+     "level": "Close",
+     "hour": 23,
+     "x": 1.2,
+     "z": 10.3
+    }
+   },
+   {
+    "label": "7-water, Mid, day",
+    "params": {
+     "level": "Mid",
+     "hour": 14,
+     "x": 1.2,
+     "z": 10.3
+    }
+   },
+   {
+    "label": "7-water, Mid, night",
+    "params": {
+     "level": "Mid",
+     "hour": 23,
+     "x": 1.2,
+     "z": 10.3
+    }
+   }
+  ],
+  "scale": 0.8
+ },
+ {
+  "name": "8-clay-and-light",
+  "params": {
+   "badges": "0",
+   "map": "study"
+  },
+  "crop": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "8-clay-and-light, Close, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 8,
+     "z": 4.5
+    }
+   },
+   {
+    "label": "8-clay-and-light, Close, night",
+    "params": {
+     "level": "Close",
+     "hour": 23,
+     "x": 8,
+     "z": 4.5
+    }
+   },
+   {
+    "label": "8-clay-and-light, Mid, day",
+    "params": {
+     "level": "Mid",
+     "hour": 14,
+     "x": 8,
+     "z": 4.5
+    }
+   },
+   {
+    "label": "8-clay-and-light, Mid, night",
+    "params": {
+     "level": "Mid",
+     "hour": 23,
+     "x": 8,
+     "z": 4.5
+    }
+   }
+  ],
+  "scale": 0.5
+ },
+ {
+  "name": "9-residents",
+  "params": {
+   "badges": "0",
+   "map": "study",
+   "residents": "ella,mia,ryan,neutral",
+   "at": "7.3,5.6"
+  },
+  "crop": [
+   0.5,
+   0.5,
+   0.45,
+   0.45
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "9-residents, Close, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 8.5,
+     "z": 5.2
+    }
+   },
+   {
+    "label": "9-residents, Close, night",
+    "params": {
+     "level": "Close",
+     "hour": 23,
+     "x": 8.5,
+     "z": 5.2
+    }
+   },
+   {
+    "label": "9-residents, Mid, day",
+    "params": {
+     "level": "Mid",
+     "hour": 14,
+     "x": 8.5,
+     "z": 5.2
+    }
+   },
+   {
+    "label": "9-residents, Mid, night",
+    "params": {
+     "level": "Mid",
+     "hour": 23,
+     "x": 8.5,
+     "z": 5.2
+    }
+   },
+   {
+    "label": "9-residents, paint, day",
+    "params": {
+     "level": "Close",
+     "hour": 14,
+     "x": 8.55,
+     "z": 5.35,
+     "h": 2.9
+    }
+   }
+  ]
+ },
+ {
+  "name": "island",
+  "params": {
+   "badges": "0",
+   "level": "Island",
+   "stock": "0,3,8,5,2",
+   "residents": "fixture"
+  },
+  "scale": 0.5,
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "Island, day",
+    "params": {
+     "hour": 14
+    }
+   },
+   {
+    "label": "Island, dusk",
+    "params": {
+     "hour": 19.5
+    }
+   },
+   {
+    "label": "Island, night",
+    "params": {
+     "hour": 23
+    }
+   }
+  ]
+ },
+ {
+  "name": "stock",
+  "params": {
+   "map": "study",
+   "level": "Mid",
+   "x": 8,
+   "z": 5.2,
+   "hour": 14
+  },
+  "crop": [
+   0.5,
+   0.5,
+   0.6,
+   0.5
+  ],
+  "scale": 0.75,
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "stock 0, 2, 3",
+    "params": {
+     "stock": "0,2,3"
+    }
+   },
+   {
+    "label": "stock 8, 8, 8",
+    "params": {
+     "stock": "8"
+    }
+   }
+  ]
+ },
+ {
+  "name": "piles",
+  "params": {
+   "map": "study",
+   "level": "Close",
+   "x": 6.3,
+   "z": 6.7,
+   "hour": 14,
+   "stock": "3"
+  },
+  "crop": [
+   0.5,
+   0.5,
+   0.3,
+   0.3
+  ],
+  "sizes": [
+   [
+    1600,
+    1000
+   ],
+   [
+    1280,
+    800
+   ]
+  ],
+  "cells": [
+   {
+    "label": "pile of 1",
+    "params": {
+     "pile": "6,6,1"
+    }
+   },
+   {
+    "label": "pile of 2",
+    "params": {
+     "pile": "6,6,2"
+    }
+   },
+   {
+    "label": "pile of 3",
+    "params": {
+     "pile": "6,6,3"
+    }
+   }
+  ]
+ }
 ]

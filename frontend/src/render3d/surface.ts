@@ -140,8 +140,8 @@ export function buildWater(field: TerrainField, look: Look) {
         vec3 body=mix(vec3(.009,.036,.066),vec3(.015,.118,.145),light);
         vec3 deep=mix(vec3(.005,.018,.042),vec3(.008,.058,.094),light);
         vec3 col=mix(mix(shallow,body,smoothstep(.0,.5,depth)),deep,shelf*smoothstep(.4,.66,depth));
-        col*=1.+.16*(tilt.x-tilt.y);
-        col+=sky*(.012+.045*sheen)*mix(.35,1.,light);
+        col*=1.+.13*(tilt.x-tilt.y);
+        col+=sky*(.012+.036*sheen)*mix(.35,1.,light);
         // The meniscus where the resin climbs the bank, then two faint rings that drift out.
         float lip=exp(-pow(depth/max(.07,2.*fwidth(depth)),2.));
         float rings=0.;

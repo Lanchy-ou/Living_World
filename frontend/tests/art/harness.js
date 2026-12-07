@@ -65,6 +65,43 @@ const canvas = document.getElementById("stage");
 const stage = await openStage(canvas, document.getElementById("overlay"), store, bundle,
   new AbortController().signal);
 const rig = stage.rig;
+
+// Residents stand in for FE-04's integration: figures from the GLB, facing the camera.
+const cast = param("residents", "");
+if (cast) {
+  const THREE = await import("three");
+  const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+  const figures = (await new GLTFLoader().loadAsync(
+    (base ? "/node_modules/.art02-base/public" : "") + "/clay/residents.glb")).scene;
+  let clay;
+  stage.scene.traverse(node => { if (node.isInstancedMesh) clay = node.material; });
+  if (!base) clay = (await import("../../src/render3d/material.ts")).figureMaterial(stage.clay);
+  const accents = ["#7a5a9c", "#9c7a3a", "#3a7a5a", "#9c3a5a"];
+  const named = ["ella", "mia", "ryan"];
+  const [ax, az] = param("at", "8,5").split(",").map(Number);
+  const list = cast === "fixture"
+    ? fixture.frames[0].residents.map(r => ({ asset: named.includes(r.id) ? r.id : "neutral",
+        x: r.position.x + 0.5, z: r.position.y + 0.5 }))
+    : cast.split(",").map((asset, i) => ({ asset, x: ax + 0.85 * i, z: az }));
+  list.forEach(({ asset, x, z }, i) => {
+    const model = figures.getObjectByName(asset).clone(true);
+    model.traverse(node => {
+      if (node.name.endsWith("-canteen")) node.visible = false;
+      if (!node.isMesh || node.name.endsWith("-face")) return;
+      node.castShadow = node.receiveShadow = true;
+      node.material = clay;
+      if (node.name === "neutral-shirt") {
+        node.material = clay.clone();
+        node.material.onBeforeCompile = clay.onBeforeCompile;
+        node.material.customProgramCacheKey = clay.customProgramCacheKey;
+        node.material.color.set(accents[i % accents.length]);
+      }
+    });
+    model.position.set(x, stage.field.sample(x, z).y, z);
+    model.rotation.y = 28 * Math.PI / 180;
+    stage.scene.add(model);
+  });
+}
 rig.stop(param("level", "Island"));
 if (query.has("h")) rig.zoom(rig.height / Number(query.get("h")));
 if (query.has("x")) {

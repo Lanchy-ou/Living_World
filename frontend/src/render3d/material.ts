@@ -110,11 +110,12 @@ export interface Look {
   dents: { value: number };
 }
 
-function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][] }) {
+function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][] }, figure = false) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
   mat.userData.look = look;
-  mat.customProgramCacheKey = () => ground ? "clay-ground" : "clay";
+  mat.customProgramCacheKey = () => ground ? "clay-ground" : figure ? "clay-figure" : "clay";
   if (ground) mat.defines = { CLAY_GROUND: "" };
+  if (figure) mat.defines = { CLAY_FIGURE: "" };
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.clayStamp = { value: look.stamp };
     shader.uniforms.claySky = look.sky;
@@ -143,8 +144,14 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           clayWorld = instanceMatrix * clayWorld;
           clayFacing = mat3(instanceMatrix) * clayFacing;
         #endif
-        clayPosition = (modelMatrix * clayWorld).xyz;
-        clayNormal = normalize(mat3(modelMatrix) * clayFacing);
+        #ifdef CLAY_FIGURE
+          // The grain is pressed into the figure itself, so it travels and lies down with it.
+          clayPosition = 1.7 * transformed + 3.1;
+          clayNormal = objectNormal;
+        #else
+          clayPosition = (modelMatrix * clayWorld).xyz;
+          clayNormal = normalize(mat3(modelMatrix) * clayFacing);
+        #endif
         clayGlaze = _glaze;
         #ifdef CLAY_GROUND
           clayCoverA = coverA;
@@ -178,7 +185,8 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           // Covers are inlaid like coloured clays pressed flat: the smooth cover weights are
           // nudged by slow noise for a hand-cut edge, then sharpened into a narrow seam.
           float cover[7];
-          cover[0] = clayCoverA.x; cover[1] = clayCoverA.y; cover[2] = clayCoverA.z; cover[3] = clayCoverA.w;
+          // The bed clay starts well under the waterline, whatever the wobble.
+          cover[0] = .6 * clayCoverA.x; cover[1] = clayCoverA.y; cover[2] = clayCoverA.z; cover[3] = clayCoverA.w;
           // The damp ring of a spring stays under its rim stones.
           cover[4] = clayCoverB.x; cover[5] = .5 * clayCoverB.y; cover[6] = clayCoverB.z;
           vec2 wobble = texture2D(clayStamp, clayPosition.xz / 6.1).ba - .5;
@@ -204,7 +212,7 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
             + cover[1] * clayPigments[1] * (1. + .07 * grain + .04 * plate)
             + cover[2] * clayPigments[2] * drift * (1. + .13 * stroke + .03 * grain)
             + cover[3] * clayPigments[3] * mix(vec3(1.), vec3(1.5, 1.22, .8), .5 * max(grain, 0.)) * (1. + .1 * plate - .1 * max(-grain, 0.))
-            + cover[4] * clayPigments[4] * (1. - .16 * score + .18 * plate + .05 * grain)
+            + cover[4] * clayPigments[4] * (.88 - .16 * score + .18 * plate + .05 * grain)
             + cover[5] * clayPigments[5] * (1. + .12 * plate)
             + cover[6] * clayPigments[6] * (1. + .24 * plate + .1 * grain);
           marks = (cover[2] * .0016 * stroke - cover[4] * .006 * score) / total - .004 * seam;
@@ -214,7 +222,12 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
         #endif`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
         // Heights in tiles: print ridges, pores, then the dents of a pressing thumb.
-        float relief = matte * (.0042 * fine.r + .0016 * fine.g + .024 * clayDents * broad.b) + marks;
+        #ifdef CLAY_FIGURE
+          // A figure is smoothed by fingertips: finer prints, and only a trace of the dents.
+          float relief = matte * (.0026 * fine.r + .0012 * fine.g + .005 * broad.b);
+        #else
+          float relief = matte * (.0042 * fine.r + .0016 * fine.g + .024 * clayDents * broad.b) + marks;
+        #endif
         vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
         vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
         float det = dot(dpx, r1);
@@ -245,6 +258,15 @@ export function clayMaterial(): THREE.MeshStandardMaterial {
   const mat = build(look);
   mat.addEventListener("dispose", () => look.stamp.dispose());
   return mat;
+}
+
+/**
+ * Clay for a resident figure. It shares the look of `clay` (the stage's material), but its
+ * grain is fixed to the figure in place of the island, at the scale of a hand-sized model.
+ * The white-pigment shirt of the neutral figure takes its accent from `color`.
+ */
+export function figureMaterial(clay: THREE.Material): THREE.MeshStandardMaterial {
+  return build(clay.userData.look as Look, undefined, true);
 }
 
 /**
