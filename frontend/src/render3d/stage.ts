@@ -34,30 +34,58 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   const ground = buildGround(field, clay), water = buildWater(field);
   const props = makeProps(library, field, bundle.frames[0], clay, overlay);
   const lens = makeLens();
-  const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight(), sun = new THREE.DirectionalLight();
+  const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight();
+  const rim = new THREE.DirectionalLight(), sun = new THREE.DirectionalLight();
   fill.position.set(1, 0.7, 0.65);
-  const span = Math.max(field.width, field.height, 8);
-  sun.target.position.set(field.width / 2, 0, field.height / 2);
-  sun.position.copy(sun.target.position).add(new THREE.Vector3(-0.4, 0.8, 0.5).multiplyScalar(span));
+  // The rim comes from behind the subject, opposite the fixed camera, and lifts far edges.
+  rim.position.set(-0.45, 0.5, -0.74);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -span * 0.75, right: span * 0.75,
-    top: span * 0.75, bottom: -span * 0.75, near: 0.1, far: span * 3 });
   sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.009;
-  scene.add(ground, water.mesh, props.root, hemi, fill, sun, sun.target);
+  sun.shadow.normalBias = 0.012;
+  sun.shadow.radius = 2.4;
+  scene.add(ground, water.mesh, props.root, hemi, fill, rim, sun, sun.target);
 
+  const towardSun = new THREE.Vector3(), aim = new THREE.Matrix4();
+  const axisX = new THREE.Vector3(), axisY = new THREE.Vector3(), centre = new THREE.Vector3();
+  let shadowKey = "";
+  // The shadow map covers what the camera shows, so a close view gets fine contact shadows.
+  // Its centre moves by whole texels, which keeps the edges still while panning.
+  function fitShadow() {
+    const depth = rig.height * Math.SQRT2, width = rig.height * rig.camera.right / rig.camera.top;
+    const reach = Math.hypot(width, depth) / 2 + 2.5, texel = 2 * reach / sun.shadow.mapSize.x;
+    aim.lookAt(towardSun, centre.set(0, 0, 0), THREE.Object3D.DEFAULT_UP);
+    axisX.setFromMatrixColumn(aim, 0); axisY.setFromMatrixColumn(aim, 1);
+    centre.copy(rig.target);
+    centre.addScaledVector(axisX, Math.round(centre.dot(axisX) / texel) * texel - centre.dot(axisX));
+    centre.addScaledVector(axisY, Math.round(centre.dot(axisY) / texel) * texel - centre.dot(axisY));
+    const key = [centre.x, centre.y, centre.z, reach, towardSun.y].join();
+    if (key === shadowKey) return;
+    shadowKey = key;
+    sun.target.position.copy(centre);
+    sun.position.copy(centre).addScaledVector(towardSun, reach + 8);
+    Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach,
+      near: 0.1, far: 2 * reach + 16 });
+    sun.shadow.camera.updateProjectionMatrix();
+    renderer.shadowMap.needsUpdate = true;
+  }
+
+  const tint = (night: string, day: string, t: number) => new THREE.Color(night).lerp(new THREE.Color(day), t);
   function light(day: number) {
     const twilight = 4 * day * (1 - day);
-    hemi.color.set("#B1C6EF").lerp(new THREE.Color("#FFF7EE"), day);
-    hemi.groundColor.set("#888BAC").lerp(new THREE.Color("#E4D4C9"), day);
-    hemi.intensity = 0.94 + 0.51 * day;
-    fill.color.set("#A2C6E8").lerp(new THREE.Color("#DEEFFF"), day);
-    fill.intensity = 0.6 + 0.32 * day;
-    sun.color.set("#B5CDF4").lerp(new THREE.Color("#FFF0DE"), day).lerp(new THREE.Color("#FFB786"), twilight);
-    sun.intensity = 0.88 + 2.07 * day;
-    sun.position.y = span * (0.8 - 0.35 * twilight);
-    sky.set("#203347").lerp(new THREE.Color("#538A89"), day);
+    // Cool sky light fills the shadows of a warm key. Moonlight stays grey-blue, not violet.
+    hemi.color.copy(tint("#93A8C4", "#D5E3F6", day));
+    hemi.groundColor.copy(tint("#59646F", "#D8C3AA", day));
+    hemi.intensity = 0.7 + 0.3 * day;
+    fill.color.copy(tint("#8FB0CF", "#DCE9F7", day));
+    fill.intensity = 0.26 + 0.14 * day;
+    rim.color.copy(tint("#A9C3E4", "#FFF1DC", day));
+    rim.intensity = 0.5 + 0.55 * day;
+    sun.color.copy(tint("#C4D4EC", "#FFEBD0", day)).lerp(new THREE.Color("#FFB786"), twilight);
+    sun.intensity = 1.2 + 2.2 * day;
+    towardSun.set(-0.5, 0.74 - 0.3 * twilight, 0.45).normalize();
+    sky.copy(tint("#203347", "#538A89", day));
+    clay.userData.sky.value.copy(tint("#5B7C9E", "#CFE6F2", day));
     water.light.value = day;
   }
 
@@ -95,8 +123,9 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
       props.update(frame);
       light(frame.day);
       water.tick(tick * bundle.clock.tick_minutes / 5);
-      renderer.shadowMap.needsUpdate = true;
+      shadowKey = "";
     }
+    fitShadow();
     if (!playing) interpolate = false;
     const clock = motionClock(tick, now - tickStart, speed, interpolate);
     for (const update of subscribers) update(clock);

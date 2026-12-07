@@ -1,4 +1,4 @@
-"""Sculpt the clay slice, bake local occlusion and export the specimens as one GLB."""
+"""Sculpt the clay specimens, bake local occlusion and export them as one GLB."""
 
 import math
 import random
@@ -6,152 +6,294 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Euler, Vector
+from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-TAU = math.tau
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clay import TAU, Sculpture, clay_material, knead, mix, shade, smooth  # noqa: E402
 
 
-def linear(hex_color):
-    rgb = [int(hex_color[i : i + 2], 16) / 255 for i in (0, 2, 4)]
-    return tuple(
-        v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in rgb
-    )
-
-
-class Sculpture:
-    """Disconnected pellets share a single drawable with per-vertex pigments."""
-
-    def __init__(self):
-        self.points = []
-        self.faces = []
-        self.colors = []
-
-    def rings(self, rows, pigment, closed=True):
-        offset = len(self.points)
-        n = len(rows[0])
-        for j, row in enumerate(rows):
-            self.points.extend(row)
-            color = pigment if isinstance(pigment, str) else pigment[j]
-            self.colors.extend([linear(color)] * n)
-            if j:
-                for k in range(n):
-                    a = offset + (j - 1) * n
-                    l = (k + 1) % n
-                    self.faces.append((a + k, a + l, a + n + l, a + n + k))
-        if closed:
-            self.faces.append(tuple(reversed(range(offset, offset + n))))
-            last = offset + (len(rows) - 1) * n
-            self.faces.append(tuple(range(last, last + n)))
-
-    def pellet(
-        self,
-        center,
-        radii,
-        pigment,
-        *,
-        rot=(0, 0, 0),
-        segments=12,
-        bands=7,
-        lobes=0,
-        pinch=0,
-        taper=0,
-    ):
-        spin = Euler(tuple(math.radians(v) for v in rot)).to_matrix()
-        rows = []
-        for j in range(bands + 1):
-            lat = -1.52 + 3.04 * j / bands
-            row = []
-            for k in range(segments):
-                a = TAU * k / segments
-                f = math.cos(lat) * (1 - taper * math.sin(lat))
-                f *= (
-                    1
-                    + pinch
-                    * math.cos(lobes * a + 0.7 * math.sin(lat))
-                    * math.cos(lat) ** 2
-                )
-                p = Vector(
-                    (
-                        radii[0] * f * math.cos(a),
-                        radii[1] * f * math.sin(a),
-                        radii[2] * math.sin(lat),
-                    )
-                )
-                row.append(Vector(center) + spin @ p)
-            rows.append(row)
-        self.rings(rows, pigment)
-
-    def finish(self, name, mat, subdiv=0):
-        mesh = bpy.data.meshes.new(name)
-        mesh.from_pydata(self.points, [], self.faces)
-        mesh.update()
-        attr = mesh.color_attributes.new(
-            name="Pigment", type="FLOAT_COLOR", domain="POINT"
-        )
-        for item, color in zip(attr.data, self.colors):
-            item.color = (*color, 1)
-        ob = bpy.data.objects.new(name, mesh)
-        bpy.context.collection.objects.link(ob)
-        ob.data.materials.append(mat)
-        if subdiv:
-            mod = ob.modifiers.new("Soften hand-formed seams", "SUBSURF")
-            mod.levels = subdiv
-            bpy.context.view_layer.objects.active = ob
-            bpy.ops.object.modifier_apply(modifier=mod.name)
-        for poly in ob.data.polygons:
-            poly.use_smooth = True
-        bake_occlusion(ob.data)
-        return ob
-
-
-def bake_occlusion(mesh):
-    """Short hemisphere rays darken the actual seams between overlapping pellets."""
-    points = [v.co for v in mesh.vertices]
-    bvh = BVHTree.FromPolygons(points, [p.vertices[:] for p in mesh.polygons])
-    colors = mesh.color_attributes["Pigment"].data
-    reach = max(max(p.z for p in points) - min(p.z for p in points), 0.15) * 0.24
-    for v, item in zip(mesh.vertices, colors):
-        n = v.normal
-        x = n.orthogonal().normalized()
-        y = n.cross(x)
-        occlusion = 0
-        for i in range(10):
-            z = (i + 0.5) / 10
-            a = i * 2.399963
-            ray = n * z + (x * math.cos(a) + y * math.sin(a)) * math.sqrt(1 - z * z)
-            hit = bvh.ray_cast(v.co + n * 0.001, ray, reach)[3]
-            if hit is not None:
-                occlusion += (1 - hit / reach) / 10
-        r, g, b, _ = item.color
-        item.color = (
-            r * (1 - 0.45 * occlusion),
-            g * (1 - 0.53 * occlusion),
-            b * (1 - 0.58 * occlusion),
-            1,
-        )
-
-
-def clay_material():
-    mat = bpy.data.materials.new("Matte clay")
-    mat.use_nodes = True
-    nodes = mat.node_tree.nodes
-    shader = nodes["Principled BSDF"]
-    shader.inputs["Roughness"].default_value = 0.89
-    color = nodes.new("ShaderNodeVertexColor")
-    color.layer_name = "Pigment"
-    mat.node_tree.links.new(color.outputs["Color"], shader.inputs["Base Color"])
-    return mat
+def fibonacci(count, low=-1.0, high=1.0):
+    """Evenly spread unit directions with heights between `low` and `high`."""
+    for i in range(count):
+        z = low + (high - low) * (i + 0.5) / count
+        a = i * 2.399963
+        r = math.sqrt(1 - z * z)
+        yield Vector((r * math.cos(a), r * math.sin(a), z))
 
 
 def apple(name, mat):
     b = Sculpture()
-    b.pellet((0, 0, 0.065), (0.083, 0.08, 0.072), "CB5141", lobes=5, pinch=0.045)
-    b.pellet(
-        (0.008, 0, 0.141), (0.009, 0.009, 0.026), "71513D", rot=(0, 14, 0), segments=8
-    )
-    b.pellet((0.034, 0, 0.145), (0.037, 0.016, 0.009), "627C4E", rot=(0, -18, 0))
+
+    def skin(p, n):
+        # A yellow blush on one cheek and a darker foot, under a thin glaze.
+        blush = smooth(0.25, 0.95, n.dot(Vector((0.62, -0.5, 0.6))))
+        return mix(mix("9E2A26", "C6382C", smooth(-0.6, 0.5, n.z)), "DB9A3C", 0.42 * blush)
+
+    b.pellet((0, 0, 0.068), (0.086, 0.083, 0.074), skin, lobes=5, pinch=0.05,
+             taper=-0.07, segments=14, bands=8, glaze=0.35)
+    b.pellet((0, 0, 0.136), (0.028, 0.028, 0.012), "7E2622", segments=8, bands=4, glaze=0.3)
+    b.coil([((0, 0, 0.132), 0.008), ((0.006, 0, 0.158), 0.007), ((0.02, 0.002, 0.178), 0.008)],
+           "6B4A38", segments=6)
+    b.pellet((0.046, 0.004, 0.158), (0.042, 0.019, 0.008), "7C9A4E", rot=(0, -24, 8),
+             taper=0.3, segments=8, bands=4)
     return b.finish(name, mat)
+
+
+def trunk(b, height, base, top, lean, seed):
+    """A stout rolled trunk: root toes pressed out at the foot, bark scored with a tool."""
+    rng = random.Random(seed)
+    phase = rng.uniform(0, TAU)
+    toes = [0.75 + 0.5 * rng.random() for _ in range(5)]
+    segments = 30
+    rows, colors = [], []
+    for z in (-0.03, 0.0, 0.025, 0.06, 0.11, 0.18, 0.27, 0.38, 0.5, 0.62, height):
+        t = max(z, 0) / height
+        radius = base + (top - base) * smooth(0, 1, t) ** 0.8
+        flare = math.exp(-max(z, 0) / 0.075)
+        row, paint = [], []
+        for k in range(segments):
+            a = TAU * k / segments
+            toe = max(0.0, math.cos(5 * a + phase)) ** 1.6 * toes[int((5 * a + phase) / TAU + 0.5) % 5]
+            score = max(0.0, math.sin(10 * a + 4.2 * z + 1.3 * math.sin(5 * z + 2 * a))) ** 5
+            r = radius * (1 + flare * (0.25 + 0.85 * toe)) * (1 - 0.085 * score * (1 - 0.6 * flare))
+            p = Vector((lean * z * z + 0.02 * math.sin(7 * z) + r * math.cos(a), r * math.sin(a), z))
+            row.append(p)
+            bark = mix("8E6549", "A9805F", 0.5 + 0.5 * knead(p, 5, seed))
+            paint.append(mix(mix(bark, "5E4233", 0.75 * score), "7B6A4E", 0.5 * flare * (1 - toe)))
+        rows.append(row)
+        colors.append(paint)
+    b.rings(rows, colors)
+
+
+def fruit_tree(name, mat):
+    rng = random.Random(11)
+    b = Sculpture()
+    trunk(b, 0.74, 0.132, 0.09, 0.05, 11)
+    # Three limbs fork under the crown; the camera sees them between trunk and leaves.
+    for dx, dy, r in ((-0.26, -0.05, 0.06), (0.27, -0.02, 0.064), (0.02, 0.2, 0.05)):
+        b.coil([((0.02, 0, 0.56), r * 1.25), ((0.02 + dx * 0.45, dy * 0.45, 0.74), r),
+                ((0.02 + dx, dy, 0.92), r * 0.8)], "8E6549", segments=10)
+    # A broad orchard dome: five main lobes, then smaller puffs pressed over them.
+    lobes = [
+        (-0.31, 0.03, 0.99, 0.35, 0.33, 0.29),
+        (0.32, 0.05, 1.04, 0.37, 0.35, 0.32),
+        (-0.02, 0.10, 1.25, 0.40, 0.38, 0.33),
+        (0.05, -0.25, 0.99, 0.36, 0.30, 0.29),
+        (0.00, 0.30, 1.02, 0.36, 0.30, 0.30),
+    ]
+    heart = Vector((0, 0.02, 1.08))
+
+    def leaf(base_color):
+        def paint(p, n):
+            # Sunlit tops are yellower; pieces deep in the crown stay a cool olive.
+            height = smooth(0.8, 1.5, p.z)
+            out = smooth(0.2, 0.52, (p - heart).length)
+            color = mix("4F6E36", base_color, (0.3 + 0.7 * out) * (0.45 + 0.55 * height))
+            color = mix(color, "C3CC68", 0.6 * height * smooth(-0.1, 0.8, n.z))
+            return shade(color, 1 + 0.08 * knead(p, 4.5, 3.1))
+        return paint
+
+    core = Sculpture()
+    for x, y, z, w, d, h in lobes:
+        for target in (b, core):
+            target.pellet((x, y, z), (w, d, h), leaf("8FA247"), rot=(0, rng.uniform(-10, 10), 0),
+                          segments=16, bands=9, lobes=5, pinch=0.05, taper=0.12)
+    surface = BVHTree.FromPolygons(core.points, core.faces)
+    sizes = (0.2, 0.125, 0.165, 0.105, 0.235, 0.14, 0.18, 0.115)
+    greens = ("93A548", "879C45", "9DAB4E", "7F9643", "A3B055")
+    for i, direction in enumerate(fibonacci(30, -0.38, 0.98)):
+        direction = (direction + 0.12 * Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0))).normalized()
+        hit, normal, _, _ = surface.ray_cast(heart + direction * 2, -direction)
+        size = sizes[i % len(sizes)] * rng.uniform(0.9, 1.1)
+        out = (normal + direction).normalized()
+        b.pellet(hit - out * size * 0.34, (size, size, size * 0.82), leaf(greens[i % len(greens)]),
+                 aim=out, segments=12, bands=7, lobes=3, pinch=0.04, lump=0.006, lump_scale=9)
+    # Leaf sprigs pinched from a lighter clay break the outline in a few places.
+    for azimuth, elevation in ((-150, 22), (-70, 58), (-12, 16), (60, 50)):
+        a, e = math.radians(azimuth), math.radians(elevation)
+        direction = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
+        hit, normal, _, _ = surface.ray_cast(heart + direction * 2, -direction)
+        side = direction.cross(Vector((0, 0, 1))).normalized()
+        for turn in (-0.8, 0.75):
+            tip = (direction * 0.55 + side * turn + Vector((0, 0, 0.3))).normalized()
+            b.pellet(hit + direction * 0.085 + tip * 0.05, (0.026, 0.046, 0.085),
+                     mix("AEC066", "C2CD78", 0.5 + 0.6 * turn), aim=tip, taper=0.3,
+                     segments=8, bands=6, core=0)
+    tree_ob = b.finish(name, mat)
+    for i in range(8):
+        a = math.radians(-132 + i * 19)
+        el = math.radians((12, 43, 2, 38, 7, 50, 18, 35)[i])
+        d = Vector(
+            (math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el))
+        )
+        origin = heart + d * 2
+        hit, pos, _, _ = tree_ob.ray_cast(origin, -d)
+        assert hit
+        fruit = apple(f"apple_{i}", mat)
+        fruit.parent = tree_ob
+        fruit.location = pos + d * 0.05 - Vector((0, 0, 0.068))
+    return tree_ob
+
+
+def stone_paint(seed, light, dark, moss="8E9B63", lichen="BDA862"):
+    """Two greys folded in tilted layers, a damp foot, moss and lichen where rain sits."""
+    rng = random.Random(seed)
+    axis = Vector((rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5), 1)).normalized()
+
+    def paint(p, n):
+        layer = p.dot(axis) * 6.0 + 1.3 * knead(p, 2.2, seed)
+        fold = smooth(0.3, 0.7, abs((layer % 2) - 1))
+        color = mix(dark, light, fold)
+        color = shade(color, 1 + 0.1 * knead(p, 6, seed + 9))
+        cover = smooth(0.45, 0.8, n.z) * smooth(-0.15, 0.35, knead(p, 3.4, seed + 4))
+        color = mix(color, moss, 0.8 * cover)
+        spot = smooth(0.42, 0.6, knead(p, 7.5, seed + 13)) * smooth(0.1, 0.5, n.z)
+        color = mix(color, lichen, 0.7 * spot * (1 - cover))
+        return mix(color, "6A625C", 0.55 * smooth(0.07, 0.0, p.z))
+    return paint
+
+
+def stone(b, center, size, seed, light, dark, *, turn=0.0, flats=6, segments=24, bands=13, moss="8E9B63"):
+    rng = random.Random(seed)
+    press = []
+    for i in range(flats):
+        a = TAU * (i + rng.uniform(-0.3, 0.3)) / flats * 1.618
+        z = rng.uniform(-0.1, 0.9)
+        r = math.sqrt(1 - z * z)
+        press.append(((r * math.cos(a), r * math.sin(a), z), rng.uniform(0.56, 0.82)))
+    b.pellet(center, size, stone_paint(seed, light, dark, moss), rot=(rng.uniform(-8, 8), rng.uniform(-10, 10), turn),
+             segments=segments, bands=bands, press=press, lump=0.03 * min(size), lump_scale=1.6 / max(size),
+             floor=0.0, core=0.55)
+
+
+GREYS = [("C2B8AC", "958D86"), ("B3ADA6", "858487"), ("CDBFAE", "A39686"), ("ADADA8", "7F8384")]
+
+
+def cushions(b, seed, count, around, reach, size=0.05):
+    """Moss cushions rolled from a brighter green and pressed onto a rock."""
+    rng = random.Random(seed)
+    surface = BVHTree.FromPolygons(b.points, b.faces)
+    for _ in range(count):
+        a, z = rng.uniform(0, TAU), rng.uniform(0.2, 0.95)
+        r = math.sqrt(1 - z * z)
+        direction = Vector((r * math.cos(a), r * math.sin(a), z))
+        hit, normal, _, _ = surface.ray_cast(Vector(around) + direction * reach, -direction)
+        w = size * rng.uniform(0.75, 1.35)
+        b.pellet(hit - normal * w * 0.12, (w, w * 0.85, w * 0.5), mix("7C9753", "9BAF66", rng.random()),
+                 aim=normal, segments=10, bands=5, lump=0.006, lump_scale=14, core=0)
+
+
+def rock(name, mat):
+    b = Sculpture()
+    if name == "rock_a":
+        # A boulder of two lumps pressed together, with a smaller stone leaning on it.
+        stone(b, (-0.1, 0.06, 0.2), (0.34, 0.3, 0.3), 21, *GREYS[0], turn=15, flats=4)
+        stone(b, (0.2, -0.04, 0.16), (0.27, 0.26, 0.24), 24, *GREYS[2], turn=-30, flats=4, segments=16, bands=9)
+        stone(b, (-0.38, -0.24, 0.09), (0.18, 0.15, 0.13), 22, *GREYS[1], turn=70, segments=14, bands=8, flats=3)
+        stone(b, (0.36, -0.3, 0.045), (0.085, 0.07, 0.06), 23, *GREYS[3], segments=10, bands=6, flats=2)
+        cushions(b, 25, 4, (0, 0, 0.2), 1.2)
+    elif name == "rock_b":
+        # A standing stone, taller than wide, with a cap lump and a low shoulder.
+        stone(b, (0, 0, 0.26), (0.27, 0.24, 0.36), 31, *GREYS[1], turn=-20, flats=5)
+        stone(b, (0.03, 0.02, 0.5), (0.2, 0.18, 0.16), 33, *GREYS[3], turn=25, flats=3, segments=16, bands=8)
+        stone(b, (0.28, -0.14, 0.1), (0.19, 0.16, 0.15), 32, *GREYS[0], turn=40, segments=14, bands=8, flats=3)
+        cushions(b, 35, 4, (0, 0, 0.3), 1.2)
+    elif name == "rock_c":
+        # Two low overlapping ledges and a loose stone.
+        stone(b, (-0.05, 0.04, 0.085), (0.43, 0.3, 0.14), 41, *GREYS[2], turn=10, bands=8, flats=4)
+        stone(b, (0.14, -0.1, 0.16), (0.27, 0.21, 0.12), 42, *GREYS[0], turn=-35, segments=16, bands=8, flats=3)
+        stone(b, (-0.38, -0.22, 0.04), (0.08, 0.07, 0.055), 43, *GREYS[3], segments=10, bands=6, flats=2)
+        cushions(b, 45, 4, (0, 0, 0.1), 1.2)
+    else:
+        # A handful of river pebbles in three clays.
+        for i, (x, y, w, d, h) in enumerate([(-0.1, 0.02, 0.12, 0.09, 0.062), (0.09, 0.07, 0.085, 0.07, 0.05),
+                                              (0.05, -0.1, 0.07, 0.055, 0.04)]):
+            stone(b, (x, y, h * 0.6), (w, d, h), 51 + i, *GREYS[(i + 1) % 4], turn=40 * i,
+                  segments=12, bands=7, flats=2, moss="A9AEA0")
+    return b.finish(name, mat)
+
+
+def spring(mat):
+    b = Sculpture()
+    rng = random.Random(7)
+    wide, deep = 0.62, 0.48
+    # Damp earth is pressed up around the pool so the stones sit in it, not on the grass.
+    rows, colors = [], []
+    for scale, z in ((1.36, 0.0), (1.27, 0.02), (1.12, 0.038), (0.9, 0.046)):
+        row, paint = [], []
+        for k in range(40):
+            a = TAU * k / 40
+            edge = scale * (1 + (0.05 * math.sin(3 * a + 1) + 0.04 * math.sin(7 * a)) * (scale > 1))
+            p = Vector((wide * edge * math.cos(a), deep * edge * math.sin(a), z))
+            row.append(p)
+            paint.append(mix(mix("7F8A5C", "6C7550", 0.5 + 0.5 * knead(p, 5)), "9CAE74", smooth(1.1, 1.36, scale)))
+        rows.append(row)
+        colors.append(paint)
+    b.rings(rows, colors)
+    # The water is a glazed sheet, clear at the rim and deep blue-green over the source.
+    source = Vector((0.1, 0.1, 0))
+    basin = [(1.0, 0.05, "9FD3C4"), (0.9, 0.054, "7CC7BB"), (0.72, 0.056, "4DAAA6"),
+             (0.5, 0.057, "2F8C92"), (0.26, 0.058, "206F7E"), (0.03, 0.058, "1B6273")]
+    b.rings([[(source.x * (1 - r) + 0.9 * wide * r * math.cos(k * TAU / 40),
+               source.y * (1 - r) + 0.9 * deep * r * math.sin(k * TAU / 40), z)
+              for k in range(40)] for r, z, _ in basin],
+            # The far side of the sheet picks up the sky; the near side shows the bed.
+            [[mix(color, "D8EEE6", 0.3 * r * smooth(-0.2, 1.0, math.sin(k * TAU / 40))) for k in range(40)]
+             for r, _, color in basin], glaze=1.0)
+    # Ripples: thin rolled rings around the source and one broken arc further out.
+    for radius, start, end, width in ((0.085, 0, TAU, 0.011), (0.19, -2.9, 1.5, 0.012), (0.32, -2.2, 0.2, 0.011)):
+        steps = 30
+        path = []
+        for i in range(steps + 1):
+            a = start + (end - start) * i / steps
+            fade = 1 if end - start >= TAU else math.sin(math.pi * i / steps) ** 0.5
+            path.append(((source.x + radius * math.cos(a), source.y + radius * 0.78 * math.sin(a), 0.058),
+                         max(0.003, width * fade)))
+        b.coil(path, "CDEDE2", segments=6, glaze=1.0, squash=0.45)
+    b.pellet((source.x, source.y, 0.057), (0.035, 0.03, 0.012), "DFF3EA", segments=8, bands=4, glaze=1.0)
+    # Pale rim stones of uneven size, a few stacked, keep the spring findable from afar.
+    pale = [("ECE2CB", "C9BEA8"), ("DDD5C3", "B5AE9F"), ("F2E8D6", "D2C4AC"), ("D3CCB9", "ABA595")]
+    a = -0.2
+    index = 0
+    while a < TAU - 0.42:
+        size = rng.choice((0.11, 0.13, 0.15, 0.175))
+        a += size * 1.45
+        light, dark = pale[index % 4]
+        centre = Vector((wide * 1.02 * math.cos(a), deep * 1.03 * math.sin(a), 0))
+        height = size * rng.uniform(0.55, 0.8)
+        stone(b, (centre.x, centre.y, 0.035 + height * 0.5), (size * 0.95, size * 0.74, height), 70 + index,
+              light, dark, turn=math.degrees(a) + 90 + rng.uniform(-18, 18), segments=12, bands=7,
+              flats=3, moss="A7B078")
+        if index % 5 == 2:
+            stone(b, (centre.x * 1.04, centre.y * 1.04, 0.035 + height + 0.035), (0.075, 0.06, 0.045),
+                  90 + index, *pale[(index + 1) % 4], turn=rng.uniform(0, 180), segments=10, bands=6,
+                  flats=2, moss="A7B078")
+        a += size * 1.45 + rng.uniform(0.0, 0.03)
+        index += 1
+    # Moss cushions between stones, two lily pads and a clump of reeds at the back.
+    for i in range(7):
+        a = 0.5 + i * 0.93
+        r = 1.2 + 0.06 * math.sin(5 * i)
+        size = 0.05 + 0.02 * (i % 3)
+        b.pellet((wide * r * math.cos(a), deep * r * math.sin(a), 0.04), (size, size * 0.85, size * 0.6),
+                 mix("7F9A58", "94A964", (i % 3) / 2), lobes=4, pinch=0.12, segments=10, bands=5)
+    for x, y, size, turn in ((-0.27, -0.14, 0.085, 30), (-0.16, -0.24, 0.06, 140)):
+        notch = math.radians(turn)
+        rim = [Vector((x + size * (0.25 if abs(((k * TAU / 14 - notch + math.pi) % TAU) - math.pi) < 0.3 else 1)
+                       * math.cos(k * TAU / 14), y + size * 0.82 * math.sin(k * TAU / 14), 0.0615))
+               for k in range(14)]
+        b.rings([[Vector((x, y, 0.0585)) + (p - Vector((x, y, 0.0615))) * 1.0 for p in rim], rim,
+                 [Vector((x, y, 0.064)) + (p - Vector((x, y, 0.0615))) * 0.4 for p in rim]],
+                ["6F9150", "86A55C", "97B368"], glaze=0.25)
+    for i, (x, y, height, lean) in enumerate(((-0.44, 0.3, 0.46, -0.05), (-0.36, 0.36, 0.56, 0.02),
+                                               (-0.5, 0.2, 0.36, -0.09), (-0.3, 0.42, 0.4, 0.07))):
+        b.coil([((x, y, 0.02), 0.015), ((x + lean * 0.5, y, height * 0.55), 0.013),
+                ((x + lean, y + 0.01, height), 0.008)], mix("7C9652", "92A85E", i / 3), segments=6)
+        if i < 2:
+            b.pellet((x + lean * 0.93, y + 0.01, height * 0.9), (0.024, 0.024, 0.07), "7A5A41",
+                     segments=8, bands=5, core=0)
+    return b.finish("spring", mat)
 
 
 def tree(name, mat, seed, kind):
@@ -244,21 +386,7 @@ def tree(name, mat, seed, kind):
                 segments=10,
                 taper=0.20,
             )
-    tree_ob = b.finish(name, mat, 1)
-    if kind == "orchard":
-        for i in range(8):
-            a = math.radians(-132 + i * 19)
-            el = math.radians((12, 43, 2, 38, 7, 50, 18, 35)[i])
-            d = Vector(
-                (math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el))
-            )
-            origin = Vector((0, 0, 1.04)) + d * 2
-            hit, pos, _, _ = tree_ob.ray_cast(origin, -d)
-            assert hit
-            fruit = apple(f"apple_{i}", mat)
-            fruit.parent = tree_ob
-            fruit.location = pos + d * 0.042 - Vector((0, 0, 0.065))
-    return tree_ob
+    return b.finish(name, mat, 1)
 
 
 def cave(mat):
@@ -328,55 +456,6 @@ def cave(mat):
     for x, y, s in [(-0.98, -0.22, 0.31), (0.96, -0.19, 0.25), (-0.88, 0.14, 0.38)]:
         b.pellet((x, y, 0.12), (s, s * 0.95, s * 0.75), "A99D90", lobes=3, pinch=0.05)
     return b.finish("cave", mat, 1)
-
-
-def stones(name, dims, seed, mat):
-    rng = random.Random(seed)
-    b = Sculpture()
-    w, d, h = dims
-    b.pellet(
-        (0, 0, h * 0.52),
-        (w, d, h),
-        rng.choice(["A1958E", "8F8692", "B3A299", "909897"]),
-        rot=(7, rng.uniform(-20, 20), 15),
-        lobes=3,
-        pinch=0.11,
-        taper=0.15,
-        segments=12,
-        bands=6,
-    )
-    return b.finish(name, mat, 1)
-
-
-def spring(mat):
-    b = Sculpture()
-    # A dark glazed well with a broken porcelain rim and two nested ripple arcs.
-    # Leave a shallow meniscus and a blue-green centre visible within the pale rim.
-    basin = [(1.0, 0.021, "73ABA1"), (0.92, 0.047, "68B5AB"),
-             (0.73, 0.056, "419D98"), (0.48, 0.058, "2D858A"),
-             (0.23, 0.059, "26767F"), (0.025, 0.060, "26767F")]
-    b.rings([[(0.65 * r * math.cos(k * TAU / 40), 0.50 * r * math.sin(k * TAU / 40), z)
-              for k in range(40)] for r, z, _ in basin], [color for _, _, color in basin])
-    for i in range(12):
-        a = TAU * i / 12
-        b.pellet(
-            (0.64 * math.cos(a), 0.49 * math.sin(a), 0.055),
-            (0.18, 0.109, 0.09),
-            ["DFD3B4", "C3C4AB", "ECE1CE"][i % 3],
-            rot=(0, 0, math.degrees(a) + 90),
-        )
-    for radius, start, end in [(0.17, -2.8, 1.2), (0.35, -1.9, 0.4)]:
-        rows = []
-        for i in range(18):
-            a = start + (end - start) * i / 17
-            rows.append([
-                ((radius + 0.017 * math.cos(k * TAU / 6)) * math.cos(a),
-                 (radius + 0.017 * math.cos(k * TAU / 6)) * math.sin(a) * 0.76,
-                 0.066 + 0.008 * math.sin(k * TAU / 6))
-                for k in range(6)
-            ])
-        b.rings(rows, "B5E0D3")
-    return b.finish("spring", mat)
 
 
 def plants(name, flower, mat):
@@ -482,21 +561,14 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mat = clay_material()
     roots = [
-        tree("tree_fruit", mat, 11, "orchard"),
+        fruit_tree("tree_fruit", mat),
         tree("tree_round_a", mat, 12, "round"),
         tree("tree_pine_a", mat, 13, "juniper"),
         tree("tree_pine_b", mat, 14, "pear"),
         cave(mat),
     ]
-    for i, (name, size) in enumerate(
-        [
-            ("rock_a", (0.46, 0.34, 0.30)),
-            ("rock_b", (0.34, 0.28, 0.39)),
-            ("rock_c", (0.43, 0.28, 0.18)),
-            ("pebble", (0.12, 0.085, 0.06)),
-        ]
-    ):
-        roots.append(stones(name, size, 21 + i, mat))
+    for name in ("rock_a", "rock_b", "rock_c", "pebble"):
+        roots.append(rock(name, mat))
     roots.extend([apple("apple", mat), spring(mat)])
     for name, flower in [
         ("tuft", None),
@@ -527,7 +599,8 @@ def build():
         slot.location = (x, y, 0)
 
     path = Path(sys.argv[sys.argv.index("--") + 1])
-    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True)
+    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True,
+                              export_attributes=True)
 
 
 if __name__ == "__main__":
