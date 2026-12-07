@@ -322,8 +322,8 @@ def broadleaf(name, mat):
     puffs = [(Vector((math.cos(a), math.sin(a), z)).normalized(), size)
              for a, z, size in ((1.5, 0.05, 0.17), (3.7, 0.1, 0.155), (5.65, 0.0, 0.165),
                                 (0.77, 0.7, 0.17), (2.29, 0.75, 0.19), (5.11, 0.65, 0.16))]
-    crown(b, heart, lobes, puffs, foliage("4D7C55", "2F5642", "8FB36C", heart, 0.75, 1.55, 0.5, 12), 12)
-    return b.finish(name, mat, depth=0.8)
+    crown(b, heart, lobes, puffs, foliage("44714E", "2B4F3F", "7FA662", heart, 0.75, 1.55, 0.5, 12), 12)
+    return b.finish(name, mat, depth=0.9)
 
 
 def skirt(b, z, radius, height, lobes, phase, offset, seed):

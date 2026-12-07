@@ -130,15 +130,15 @@ export function buildWater(field: TerrainField, look: Look) {
         // The finer drift fades with distance, where it would only shimmer.
         vec2 wide=texture2D(stamp,vec2(.6*p.x+.8*p.y,.8*p.x-.6*p.y)/37.+time*vec2(.0006,-.0004)).ba-.5;
         float close=smoothstep(.1,.03,fwidth(p.x)+fwidth(p.y));
-        vec2 tilt=(a+b)*close+wide*mix(.72,.6,close);
+        vec2 tilt=(a+b)*close+wide*(1.-.4*close);
         vec3 n=normalize(vec3(tilt.x*.22,1.,tilt.y*.22));
         vec3 eye=isOrthographic ? vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2])
                                 : normalize(cameraPosition-world);
         float sheen=smoothstep(-.05,.55,tilt.x*.8-tilt.y*.6)*(.5+.5*pow(max(dot(n,normalize(eye+vec3(-.2,.9,-.38))),0.),40.));
         // Absorption: turquoise over the sand, teal over the bank, a deeper blue offshore.
         vec3 shallow=mix(vec3(.04,.15,.2),vec3(.15,.5,.45),light);
-        vec3 body=mix(vec3(.012,.047,.085),vec3(.019,.15,.182),light);
-        vec3 deep=mix(vec3(.008,.028,.06),vec3(.011,.08,.124),light);
+        vec3 body=mix(vec3(.012,.047,.085),vec3(.021,.158,.19),light);
+        vec3 deep=mix(vec3(.008,.028,.06),vec3(.012,.086,.131),light);
         vec3 col=mix(mix(shallow,body,smoothstep(.0,.5,depth)),deep,shelf*smoothstep(.4,.66,depth));
         col*=1.+.13*(tilt.x-tilt.y);
         col+=sky*(.012+.036*sheen)*mix(.35,1.,light);
