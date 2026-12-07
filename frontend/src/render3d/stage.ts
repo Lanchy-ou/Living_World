@@ -4,9 +4,9 @@ import type { ReplayBundle } from "../replay/types.ts";
 import type { ReplayStore } from "../replay/store.ts";
 import { MapCamera } from "./camera.ts";
 import { describeFrame, lensStrength, motionClock, type FrameClock } from "./description.ts";
-import { terrainField } from "./field.ts";
+import { coverPigments, terrainField } from "./field.ts";
 import { makeLens } from "./lens.ts";
-import { clayMaterial } from "./material.ts";
+import { clayMaterial, groundMaterial } from "./material.ts";
 import { disposeLibrary, makeProps } from "./props.ts";
 import { buildGround, buildWater } from "./surface.ts";
 
@@ -30,8 +30,9 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   scene.background = sky;
   const field = terrainField(bundle.map.rows);
   const rig = new MapCamera(field);
-  const clay = clayMaterial();
-  const ground = buildGround(field, clay), water = buildWater(field);
+  const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments);
+  const look = clay.userData.look;
+  const ground = buildGround(field, sheet), water = buildWater(field, look);
   const props = makeProps(library, field, bundle.frames[0], clay, overlay);
   const lens = makeLens();
   const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight();
@@ -85,9 +86,9 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     sun.intensity = 1.2 + 2.2 * day;
     towardSun.set(-0.5, 0.74 - 0.3 * twilight, 0.45).normalize();
     sky.copy(tint("#203347", "#538A89", day));
-    clay.userData.sky.value.copy(tint("#5B7C9E", "#CFE6F2", day));
+    look.sky.value.copy(tint("#5B7C9E", "#CFE6F2", day));
     // Scatter is warm under the sun and a faint grey-blue under the moon.
-    clay.userData.graze.value.setRGB(0.035, 0.05, 0.075).lerp(new THREE.Color(0.19, 0.085, 0.043), day);
+    look.graze.value.setRGB(0.035, 0.05, 0.075).lerp(new THREE.Color(0.19, 0.085, 0.043), day);
     water.light.value = day;
   }
 
@@ -136,7 +137,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
       renderer.shadowMap.needsUpdate = true;
       lastLevel = rig.level;
     }
-    clay.userData.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.3, 1);
+    look.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.15, 1);
     const strength = lensStrength("Watch", rig.level, reduced.matches);
     renderer.info.reset();
     lens.draw(renderer, scene, rig.camera, strength);
@@ -169,6 +170,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     props.dispose();
     disposeLibrary(library);
     ground.geometry.dispose();
+    sheet.dispose();
     clay.dispose();
     water.texture.dispose(); water.mesh.geometry.dispose(); water.mesh.material.dispose();
     sun.shadow.dispose(); lens.dispose(); renderer.dispose();

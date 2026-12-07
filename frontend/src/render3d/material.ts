@@ -53,33 +53,88 @@ function makeStamp(): THREE.DataTexture {
   return tex;
 }
 
-/**
- * Matte modelling clay. Vertex colours carry the pigment and the baked occlusion. The
- * optional `_glaze` vertex attribute (0 clay, 1 wet resin) marks water and glazed fruit.
- * `userData.sky` is the colour the glaze reflects and `userData.graze` the colour the clay
- * scatters at grazing angles; the stage sets both with the daylight. `userData.dents`
- * scales the broad pressing dents; the stage lowers it at island distance, where a dent
- * would otherwise read as terrain relief.
- */
-export function clayMaterial(): THREE.MeshStandardMaterial {
+// Marks pressed into the ground sheet, one channel per tool. R: short combed strokes for
+// grass. G: grains and flecks. B: score lines between plates of rock. A: one value per plate.
+function makeGroundStamp(): THREE.DataTexture {
+  const data = new Uint8Array(SIZE * SIZE * 4), strokes = new Float32Array(SIZE * SIZE), grains = new Float32Array(SIZE * SIZE);
+  const dab = (target: Float32Array, cx: number, cy: number, ax: number, ay: number, half: number, width: number, sign: number) => {
+    const reach = Math.ceil(half + width + 1);
+    for (let y = Math.floor(cy) - reach; y <= cy + reach; y++) for (let x = Math.floor(cx) - reach; x <= cx + reach; x++) {
+      const along = Math.max(-half, Math.min(half, (x - cx) * ax + (y - cy) * ay));
+      const d = Math.hypot(x - cx - along * ax, y - cy - along * ay);
+      const index = ((x % SIZE) + SIZE) % SIZE + (((y % SIZE) + SIZE) % SIZE) * SIZE;
+      target[index] += sign * Math.max(0, 1 - d / width);
+    }
+  };
+  for (let i = 0; i < 1500; i++) {
+    const angle = -1.25 + 1.1 * (noise(i, 3, 61) - 0.5) + (noise(i, 6, 61) < 0.3 ? 0.9 : 0);
+    dab(strokes, noise(i, 1, 61) * SIZE, noise(i, 2, 61) * SIZE, Math.cos(angle), Math.sin(angle),
+      4 + 6 * noise(i, 4, 61), 1.5, noise(i, 5, 61) < 0.6 ? 1 : -1);
+  }
+  for (let i = 0; i < 2600; i++) {
+    dab(grains, noise(i, 1, 67) * SIZE, noise(i, 2, 67) * SIZE, 1, 0, 0, 1 + 2.4 * noise(i, 3, 67) ** 2,
+      noise(i, 4, 67) < 0.5 ? 1 : -1);
+  }
+  const CELLS = 13, cell = SIZE / CELLS;
+  const point = (i: number, j: number) => {
+    const a = ((i % CELLS) + CELLS) % CELLS, b = ((j % CELLS) + CELLS) % CELLS;
+    return [(i + 0.15 + 0.7 * noise(a, b, 71)) * cell, (j + 0.15 + 0.7 * noise(a, b, 73)) * cell, noise(a, b, 79)];
+  };
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
+    let first = Infinity, second = Infinity, value = 0;
+    const ci = Math.floor(x / cell), cj = Math.floor(y / cell);
+    for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
+      const [px, py, tone] = point(i, j), d = Math.hypot(x - px, y - py);
+      if (d < first) { second = first; first = d; value = tone; } else if (d < second) second = d;
+    }
+    const index = x + y * SIZE;
+    data.set([127.5 + 127.5 * Math.max(-1, Math.min(1, strokes[index])),
+      127.5 + 127.5 * Math.max(-1, Math.min(1, grains[index])),
+      255 * (1 - step(0, 3.2, second - first)), 255 * value].map(Math.round), index * 4);
+  }
+  const tex = new THREE.DataTexture(data, SIZE, SIZE);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.generateMipmaps = true;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.anisotropy = 4;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/** Uniforms every clay surface shares; the stage drives them with the daylight and the zoom. */
+export interface Look {
+  stamp: THREE.DataTexture;
+  sky: { value: THREE.Color };
+  graze: { value: THREE.Color };
+  dents: { value: number };
+}
+
+function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][] }) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
-  const stamp = makeStamp();
-  const sky = { value: new THREE.Color(1, 1, 1) }, graze = { value: new THREE.Color(0.19, 0.085, 0.043) };
-  const dents = { value: 1 };
-  mat.userData.sky = sky;
-  mat.userData.graze = graze;
-  mat.userData.dents = dents;
-  mat.addEventListener("dispose", () => stamp.dispose());
+  mat.userData.look = look;
+  mat.customProgramCacheKey = () => ground ? "clay-ground" : "clay";
+  if (ground) mat.defines = { CLAY_GROUND: "" };
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.clayStamp = { value: stamp };
-    shader.uniforms.claySky = sky;
-    shader.uniforms.clayGraze = graze;
-    shader.uniforms.clayDents = dents;
+    shader.uniforms.clayStamp = { value: look.stamp };
+    shader.uniforms.claySky = look.sky;
+    shader.uniforms.clayGraze = look.graze;
+    shader.uniforms.clayDents = look.dents;
+    if (ground) {
+      shader.uniforms.clayMarks = { value: ground.stamp };
+      shader.uniforms.clayPigments = { value: ground.pigments.map(rgb => new THREE.Vector3(...rgb)) };
+    }
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>
         attribute float _glaze;
         varying vec3 clayPosition, clayNormal;
-        varying float clayGlaze;`)
+        varying float clayGlaze;
+        #ifdef CLAY_GROUND
+          attribute vec4 coverA;
+          attribute vec3 coverB;
+          varying vec4 clayCoverA;
+          varying vec3 clayCoverB;
+        #endif`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>
         // World space keeps one stamp scale on every instance, whatever its size or turn.
         vec4 clayWorld = vec4(transformed, 1.);
@@ -90,7 +145,11 @@ export function clayMaterial(): THREE.MeshStandardMaterial {
         #endif
         clayPosition = (modelMatrix * clayWorld).xyz;
         clayNormal = normalize(mat3(modelMatrix) * clayFacing);
-        clayGlaze = _glaze;`);
+        clayGlaze = _glaze;
+        #ifdef CLAY_GROUND
+          clayCoverA = coverA;
+          clayCoverB = coverB;
+        #endif`);
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>
         uniform sampler2D clayStamp;
@@ -98,31 +157,102 @@ export function clayMaterial(): THREE.MeshStandardMaterial {
         uniform float clayDents;
         varying vec3 clayPosition, clayNormal;
         varying float clayGlaze;
+        #ifdef CLAY_GROUND
+          uniform sampler2D clayMarks;
+          uniform vec3 clayPigments[7];
+          varying vec4 clayCoverA;
+          varying vec3 clayCoverB;
+        #endif
         vec4 clayPress(vec3 p, vec3 w) {
           return w.x * texture2D(clayStamp, p.zy) + w.y * texture2D(clayStamp, p.xz + .37)
                + w.z * texture2D(clayStamp, p.xy + .71);
         }`)
-      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      .replace("#include <color_fragment>", `#include <color_fragment>
         vec3 clayW = pow(abs(normalize(clayNormal)), vec3(4.));
         clayW /= clayW.x + clayW.y + clayW.z;
         vec4 fine = clayPress(clayPosition / ${FINE.toFixed(1)}, clayW);
         // The broad sample is turned so the two repeats never line up.
         vec4 broad = clayPress(mat3(.8,.6,0., -.6,.8,0., 0.,0.,1.) * clayPosition.xzy / ${BROAD.toFixed(1)}, clayW.xzy);
-        float matte = 1. - clayGlaze;
+        float matte = 1. - clayGlaze, marks = 0., wet = 0.;
+        #ifdef CLAY_GROUND
+          // Covers are inlaid like coloured clays pressed flat: the smooth cover weights are
+          // nudged by slow noise for a hand-cut edge, then sharpened into a narrow seam.
+          float cover[7];
+          cover[0] = clayCoverA.x; cover[1] = clayCoverA.y; cover[2] = clayCoverA.z; cover[3] = clayCoverA.w;
+          cover[4] = clayCoverB.x; cover[5] = clayCoverB.y; cover[6] = clayCoverB.z;
+          vec2 wobble = texture2D(clayStamp, clayPosition.xz / 6.1).ba - .5;
+          float total = 0., lead = 0., next = 0.;
+          for (int i = 0; i < 7; i++) {
+            float turn = 2.4 * float(i);
+            cover[i] = max(cover[i] + .2 * (wobble.x * cos(turn) + wobble.y * sin(turn)), 0.);
+            if (cover[i] > lead) { next = lead; lead = cover[i]; } else next = max(next, cover[i]);
+          }
+          // The seam stays about two pixels wide at every distance.
+          float sharp = clamp(.8 / (fwidth(lead) + 1e-4), 5., 36.);
+          for (int i = 0; i < 7; i++) {
+            cover[i] = pow(cover[i] / lead, sharp);
+            total += cover[i];
+          }
+          // A shallow groove where two clays were pressed together.
+          float seam = (1. - smoothstep(0., .075, lead - next)) * (1. - smoothstep(.35, .5, clayCoverA.x));
+          vec4 mark = texture2D(clayMarks, clayPosition.xz / 3.1);
+          float stroke = 2. * mark.r - 1., grain = 2. * mark.g - 1., score = mark.b, plate = mark.a - .5;
+          // Kneaded grass drifts between a yellow and a blue green.
+          vec3 drift = mix(vec3(1.), mix(vec3(1.05, 1.01, .89), vec3(.95, 1., 1.05), broad.a), mix(.5, 1., clayDents));
+          vec3 terrain = cover[0] * clayPigments[0]
+            + cover[1] * clayPigments[1] * (1. + .07 * grain + .04 * plate)
+            + cover[2] * clayPigments[2] * drift * (1. + .13 * stroke + .03 * grain)
+            + cover[3] * clayPigments[3] * mix(vec3(1.), vec3(1.5, 1.22, .8), .5 * max(grain, 0.)) * (1. + .1 * plate - .1 * max(-grain, 0.))
+            + cover[4] * clayPigments[4] * (1. - .2 * score + .16 * plate + .05 * grain)
+            + cover[5] * clayPigments[5] * (1. + .12 * plate)
+            + cover[6] * clayPigments[6] * (1. + .24 * plate + .1 * grain);
+          marks = (cover[2] * .0016 * stroke - cover[4] * .006 * score) / total - .004 * seam;
+          // Sand darkens and shines where the water has just been.
+          wet = smoothstep(-.12, -.34, clayPosition.y);
+          diffuseColor.rgb = terrain / total * mix(1., .74, wet) * (1. - .1 * seam);
+        #endif`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
         // Heights in tiles: print ridges, pores, then the dents of a pressing thumb.
-        float relief = matte * (.0042 * fine.r + .0016 * fine.g + .024 * clayDents * broad.b);
+        float relief = matte * (.0042 * fine.r + .0016 * fine.g + .024 * clayDents * broad.b) + marks;
         vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
         vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
         float det = dot(dpx, r1);
         vec3 slope = sign(det) * (dFdx(relief) * r1 + dFdy(relief) * r2);
         normal = normalize(abs(det) * normal - slope);
-        diffuseColor.rgb *= 1. + matte * (.16 * (broad.a - .5) + .07 * (fine.g - .5) + .05 * (fine.r - .35));
-        roughnessFactor = mix(roughnessFactor * (.92 + .16 * fine.g), .16, clayGlaze);`)
+        diffuseColor.rgb *= 1. + matte * (.16 * mix(.45, 1., clayDents) * (broad.a - .5) + .07 * (fine.g - .5) + .05 * (fine.r - .35));
+        roughnessFactor = mix(roughnessFactor * (.92 + .16 * fine.g), .16, max(clayGlaze, .7 * wet));`)
       .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>
         // A broad grazing response approximates light scattered in the clay.
         float graze = 1. - max(dot(normal, geometryViewDir), 0.);
         reflectedLight.indirectDiffuse += diffuseColor.rgb * clayGraze * graze * graze * matte;
         reflectedLight.indirectSpecular += clayGlaze * clayGlaze * claySky * (.05 + .6 * graze * graze * graze);`);
   };
+  return mat;
+}
+
+/**
+ * Matte modelling clay. Vertex colours carry the pigment and the baked occlusion. The
+ * optional `_glaze` vertex attribute (0 clay, 1 wet resin) marks water and glazed fruit.
+ * `userData.look.sky` is the colour the glaze reflects and `look.graze` the colour the clay
+ * scatters at grazing angles; the stage sets both with the daylight. `look.dents` scales
+ * the broad pressing dents; the stage lowers it at island distance, where a dent would
+ * otherwise read as terrain relief.
+ */
+export function clayMaterial(): THREE.MeshStandardMaterial {
+  const look: Look = { stamp: makeStamp(), sky: { value: new THREE.Color(1, 1, 1) },
+    graze: { value: new THREE.Color(0.19, 0.085, 0.043) }, dents: { value: 1 } };
+  const mat = build(look);
+  mat.addEventListener("dispose", () => look.stamp.dispose());
+  return mat;
+}
+
+/**
+ * The island sheet. It shares the look of `clay` and draws each ground cover from the
+ * `coverA` / `coverB` vertex weights of `buildGround`, in the order of `covers` in field.ts.
+ */
+export function groundMaterial(clay: THREE.Material, pigments: readonly number[][]): THREE.MeshStandardMaterial {
+  const stamp = makeGroundStamp();
+  const mat = build(clay.userData.look as Look, { stamp, pigments });
+  mat.addEventListener("dispose", () => stamp.dispose());
   return mat;
 }
