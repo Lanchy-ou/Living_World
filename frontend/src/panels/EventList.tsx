@@ -1,18 +1,37 @@
 import { useMemo, useState } from "react";
-import type { ReplayStore } from "../replay/store.ts";
+import type { Filters, ReplayStore } from "../replay/store.ts";
+import type { ReplayBundle, WorldEvent } from "../replay/types.ts";
 import { useReplayState } from "../replay/useStore.ts";
 import { RawEvent } from "../debug/RawEvent.tsx";
-import { failureCode, filterEvents, summarize } from "./eventView.ts";
+import { FAILURES_FILTER_LABEL, failureCode, filterEvents, isFailureEvent, summarize } from "./eventView.ts";
 
 import { Dialogue } from "./Dialogue.tsx";
 import { eventPage } from "./eventPagination.ts";
 
 export function EventList({ store }: { store: ReplayStore }) {
   const { bundle, currentTick, filters, selectedEventId } = useReplayState(store);
-  const events = useMemo(
-    () => (bundle === null ? [] : filterEvents(bundle, filters)),
-    [bundle, filters],
+  if (bundle === null) return null;
+  return (
+    <EventListView
+      bundle={bundle} tick={currentTick} filters={filters} selectedEventId={selectedEventId}
+      onFilters={(next) => store.setFilters(next)} onSelect={(e) => store.selectEvent(e)}
+    />
   );
+}
+
+interface ViewProps {
+  bundle: ReplayBundle;
+  tick: number;
+  filters: Filters;
+  selectedEventId: string | null;
+  onFilters: (filters: Partial<Filters>) => void;
+  /** Selects the event, which seeks to its tick. */
+  onSelect: (event: WorldEvent) => void;
+}
+
+/** The whole run's event list with the §5.5 filters, the dialogue and raw JSON on demand. */
+export function EventListView({ bundle, tick: currentTick, filters, selectedEventId, onFilters, onSelect }: ViewProps) {
+  const events = useMemo(() => filterEvents(bundle, filters), [bundle, filters]);
   const [pageOverride, setPageOverride] = useState<{
     events: typeof events;
     tick: number;
@@ -23,7 +42,6 @@ export function EventList({ store }: { store: ReplayStore }) {
   // Discard the override so a later seek back cannot revive an old page.
   const pageMatches = pageOverride?.events === events && pageOverride.tick === currentTick;
   if (pageOverride !== null && !pageMatches) setPageOverride(null);
-  if (bundle === null) return null;
 
   const { rows: shown, pageIndex, pageCount, start } = eventPage(
     events,
@@ -47,7 +65,7 @@ export function EventList({ store }: { store: ReplayStore }) {
           <select
             aria-label="Filter by resident"
             value={filters.residentId ?? ""}
-            onChange={(e) => store.setFilters({ residentId: e.target.value === "" ? null : e.target.value })}
+            onChange={(e) => onFilters({ residentId: e.target.value === "" ? null : e.target.value })}
           >
             <option value="">All residents</option>
             {bundle.residents.map((r) => (
@@ -61,9 +79,9 @@ export function EventList({ store }: { store: ReplayStore }) {
           <input
             type="checkbox"
             checked={filters.failuresOnly}
-            onChange={(e) => store.setFilters({ failuresOnly: e.target.checked })}
+            onChange={(e) => onFilters({ failuresOnly: e.target.checked })}
           />{" "}
-          Failures and interruptions only
+          {FAILURES_FILTER_LABEL}
         </label>
       </div>
       <div className="events-body">
@@ -108,9 +126,9 @@ export function EventList({ store }: { store: ReplayStore }) {
                       className={[
                         e.tick === currentTick ? "current" : "",
                         e.event_id === selectedEventId ? "selected" : "",
-                        code !== null ? "failure" : "",
+                        isFailureEvent(e) ? "failure" : "",
                       ].join(" ")}
-                      onClick={() => store.selectEvent(e)}
+                      onClick={() => onSelect(e)}
                     >
                       <td>{e.tick}</td>
                       <td>{e.seq_in_tick}</td>
@@ -118,7 +136,7 @@ export function EventList({ store }: { store: ReplayStore }) {
                       <td>
                         {e.actor_id ?? "—"} → {e.target_id ?? "—"}
                       </td>
-                      <td>{summarize(e)}</td>
+                      <td>{summarize(e, bundle)}</td>
                       <td>{code ?? ""}</td>
                     </tr>
                   );

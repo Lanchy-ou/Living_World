@@ -4,6 +4,9 @@ import { deliveryId } from "../../p3/encoding.ts";
 import type { Inspection } from "./import.ts";
 import type { ShardRef } from "./generated/index.ts";
 import type { CallInspection, InspectionShard } from "./generated/shard.ts";
+import { FailedSpeechView, SpeechCard } from "./FailedSpeech.tsx";
+import { joinFeedback } from "./speechJoin.ts";
+import type { SpeechJoin } from "./speechJoin.ts";
 
 type Seek = (resident: string, tick: number) => void;
 
@@ -12,24 +15,21 @@ function Details({ title, value }: { title: string; value: unknown }) {
     <pre>{JSON.stringify(value, null, 2)}</pre></details>;
 }
 
-function FailedSpeech({ value, inspection }: {
-  value: Extract<InspectionShard, {family: "deliveries"}>; inspection: Inspection;
+/** The failed-speech join seen from one packet (§5.5); nothing when its feedback is no failure. */
+function PacketSpeech({ value, inspection, seek }: {
+  value: Extract<InspectionShard, {family: "deliveries"}>; inspection: Inspection; seek: Seek;
 }) {
-  const [details, setDetails] = useState<string | null>(null);
-  const packet = value.packet;
-  const feedback = packet.perception.last_utterance_feedback;
-  if (!feedback || feedback.utterance_id !== null || feedback.failure_code === null) return null;
-  async function show() {
-    try {
-      const attempts = await inspection.read(inspection.index.attempts);
-      if (attempts.family !== "attempts") return;
-      const submitted = attempts.submissions.find(s => s.actor_id === packet.actor_id &&
-        s.observed_tick + 1 === packet.observed_tick);
-      setDetails(submitted?.utterance ? JSON.stringify(submitted.utterance) : "Submission unavailable.");
-    } catch (error) { setDetails(String(error)); }
-  }
-  return <section><button onClick={() => void show()}>Show failed speech · {feedback.failure_code}</button>
-    {details !== null && <pre>{details}</pre>}</section>;
+  const [join, setJoin] = useState<SpeechJoin | null | "error">(null);
+  useEffect(() => {
+    let live = true;
+    // Import checked each index reference's family, and reading checks the shard's family.
+    inspection.read(inspection.index.attempts).then(
+      attempts => { if (live) setJoin(joinFeedback(value.packet, (attempts as Extract<InspectionShard, {family: "attempts"}>).submissions)); },
+      () => { if (live) setJoin("error"); });
+    return () => { live = false; };
+  }, [inspection, value]);
+  if (join === "error") return <p role="alert">Failed-speech join unresolved: the attempts record failed verification.</p>;
+  return join === null ? null : <SpeechCard join={join} seek={seek} />;
 }
 
 function CallDetails({ call }: { call: CallInspection }) {
@@ -103,6 +103,8 @@ export function InspectionDetail({ value, inspection, source, seek, follow }: {
         {value.calls.flatMap(c => c.adopted_citations.flatMap(binding => binding.valid.map(cite =>
           <section key={binding.call_id + cite.id}><h4>Cited · {cite.id}</h4>
             {cite.fragments.map((f, i) => <div key={i}>
+              {/* Import verified this fragment against the adopted attempt's sent manifest and stored part. */}
+              <p className="citation-attribution">Cited by {value.record.resident_id} · adopted attempt {binding.attempt + 1} of {binding.call_id} · sent part {f.sha256.slice(0, 12)}</p>
               <pre>{c.parts.find(p => p.sha256 === f.sha256)?.text}</pre>
               {f.memory_revision && revision(value.record.resident_id, f.memory_revision.store_version)}
             </div>)}</section>)))}
@@ -124,7 +126,7 @@ export function InspectionDetail({ value, inspection, source, seek, follow }: {
       {value.relabel_flags.map(f => <section key={f.flagged.id + ":" + f.store_version}><h4>Possible relabel · {f.flagged.id}</h4>
         <p>Overlapping told records · {f.overlaps.map(r => r.id).join(", ")}</p>{revision(value.resident_id, f.store_version)}</section>)}</>;
     case "revisions": return <>{value.records.map(r => <Details key={r.ref.id + r.ref.content_hash} title={r.ref.id + " · " + r.record.gist} value={r} />)}</>;
-    case "deliveries": return <><FailedSpeech value={value} inspection={inspection} />{jump(value.packet.actor_id, value.packet.observed_tick)}
+    case "deliveries": return <><PacketSpeech value={value} inspection={inspection} seek={seek} />{jump(value.packet.actor_id, value.packet.observed_tick)}
       {value.entries.map(e => <Details key={e.entry.id} title={e.entry.text} value={e}/>)}
       <Details title="Exact delivered packet" value={value.packet}/></>;
     case "consolidations": return <>{jump(value.record.resident_id, value.record.boundary_tick)}
@@ -153,12 +155,19 @@ export default function Viewer({ inspection, seek, initial }: { inspection: Insp
     ["Analysis", [index.metrics, index.cost, index.time_use, index.attempts]],
   ] as const;
   const [ref, setRef] = useState<ShardRef>(initial ?? index.decisions[0]?.shard ?? index.metrics);
+  const [view, setView] = useState<"records" | "speech">("records");
   const key = (r: ShardRef) => r.parts[0].name;
-  return <section className="p3-debug"><div className="p3-selectors"><label>Inspection record
+  return <section className="p3-debug"><div className="p3-selectors">
+    <div className="inspection-views" role="group" aria-label="Inspection view">
+      <button type="button" className="text-button" aria-pressed={view === "records"} onClick={() => setView("records")}>Records</button>
+      <button type="button" className="text-button" aria-pressed={view === "speech"} onClick={() => setView("speech")}>Failed speech</button>
+    </div>
+    {view === "records" && <label>Inspection record
     <select value={key(ref)} onChange={e => {
       const next = groups.flatMap(([, refs]) => refs).find(r => key(r) === e.target.value);
       if (next) setRef(next);
     }}>{groups.map(([label, refs]) => <optgroup key={label} label={label}>{refs.map(r =>
-      <option key={key(r)} value={key(r)}>{r.id}</option>)}</optgroup>)}</select></label></div>
-    <Detail key={key(ref)} source={ref} inspection={inspection} seek={seek} follow={setRef}/></section>;
+      <option key={key(r)} value={key(r)}>{r.id}</option>)}</optgroup>)}</select></label>}</div>
+    {view === "records" ? <Detail key={key(ref)} source={ref} inspection={inspection} seek={seek} follow={setRef}/> :
+      <FailedSpeechView inspection={inspection} seek={seek} />}</section>;
 }
