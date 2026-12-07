@@ -325,6 +325,10 @@ test("failed speech: feedback cases decide the join; nothing is guessed", () => 
   assert.deepEqual([unresolved.status, unresolved.failureCode, unresolved.utterance],
     ["unresolved", SPEECH.orphanFeedback.code, null]);
   assert.match(unresolved.reason, /No committed submission/);
+  const card = html(ui.SpeechCard, { join: unresolved });
+  assert.match(card, /Failed-speech join unresolved/);
+  assert.match(card, new RegExp(`feedback at boundary ${SPEECH.orphanFeedback.boundary + 1} · no committed submission`));
+  assert.doesNotMatch(card, /submitted at/);
   // A submission without an utterance one boundary earlier is not joined either.
   const silent = submissions.map((s) => ({ ...s, observed_tick: SPEECH.orphanFeedback.boundary, actor_id: SPEECH.orphanFeedback.actor, utterance: null }));
   assert.match(joinFeedback(orphan, silent).reason, /carries no utterance/);

@@ -31,7 +31,10 @@ export function SpeechCard({ join, seek }: { join: SpeechJoin; seek?: Seek }) {
       <header>
         <strong>{failed ? "Speech the system recorded as failed" : "Failed-speech join unresolved"}</strong>
         <span>
-          {join.speaker} · submitted at boundary {join.boundary} · feedback expected at {join.boundary + 1}
+          {join.speaker} ·{" "}
+          {join.turnId === null
+            ? `feedback at boundary ${join.boundary + 1} · no committed submission at ${join.boundary}`
+            : `submitted at boundary ${join.boundary} · feedback expected at ${join.boundary + 1}`}
         </span>
       </header>
       {join.utterance !== null && <Words utterance={join.utterance} />}

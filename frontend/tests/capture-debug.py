@@ -92,6 +92,15 @@ def run(page, width, label, output, ia_dir):
     shot(page, name("inspection"))
 
     if label == "after":
+        # The join seen from single packets: a resolved failure, and feedback with no submission.
+        page.get_by_role("button", name="Records", exact=True).click()
+        select = page.locator(".p3-selectors select")
+        for suffix, state, text in [(":0000000002:ella", "packet", "Speech the system recorded as failed"),
+                                    (":0000000005:mia", "packet-unresolved", "Failed-speech join unresolved")]:
+            select.select_option(select.locator("option", has_text=suffix).get_attribute("value"))
+            page.get_by_text(text).wait_for()
+            shot(page, name(state))
+
         # CV-T06: a bound IA loaded in Debug leaves Watch's DOM as it was.
         page.get_by_role("button", name="Close details").click()
         page.get_by_role("button", name="Close resident panel").click()
