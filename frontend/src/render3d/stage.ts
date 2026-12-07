@@ -112,7 +112,6 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     const next = store.getState().selectedResidentId;
     if (selection !== next) { rig.followId = null; selection = next; }
   });
-  let lastLevel: string | undefined;
   let animation = 0;
   const stats = { frames: 0, calls: 0, triangles: 0 };
   function draw(now: number) {
@@ -132,11 +131,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     if (!playing) interpolate = false;
     const clock = motionClock(tick, now - tickStart, speed, interpolate);
     for (const update of subscribers) update(clock);
-    if (rig.level !== lastLevel) {
-      props.setDistance(rig.level === "Island");
-      renderer.shadowMap.needsUpdate = true;
-      lastLevel = rig.level;
-    }
+    if (props.setView(rig)) renderer.shadowMap.needsUpdate = true;
     look.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.15, 1);
     const strength = lensStrength("Watch", rig.level, reduced.matches);
     renderer.info.reset();

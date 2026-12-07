@@ -40,14 +40,14 @@ def apple(name, mat):
     return b.finish(name, mat)
 
 
-def trunk(b, height, base, top, lean, seed):
+def trunk(b, height, base, top, lean, seed, *, segments=30, grooves=10, bark=("8E6549", "A9805F")):
     """A stout rolled trunk: root toes pressed out at the foot, bark scored with a tool."""
     rng = random.Random(seed)
     phase = rng.uniform(0, TAU)
     toes = [0.75 + 0.5 * rng.random() for _ in range(5)]
-    segments = 30
     rows, colors = [], []
-    for z in (-0.03, 0.0, 0.025, 0.06, 0.11, 0.18, 0.27, 0.38, 0.5, 0.62, height):
+    levels = (-0.03, 0.0, 0.025, 0.06, 0.11, 0.18, 0.27, 0.38, 0.5, 0.62)
+    for z in [z for z in levels if z < height - 0.06] + [height]:
         t = max(z, 0) / height
         radius = base + (top - base) * smooth(0, 1, t) ** 0.8
         flare = math.exp(-max(z, 0) / 0.075)
@@ -55,18 +55,18 @@ def trunk(b, height, base, top, lean, seed):
         for k in range(segments):
             a = TAU * k / segments
             toe = max(0.0, math.cos(5 * a + phase)) ** 1.6 * toes[int((5 * a + phase) / TAU + 0.5) % 5]
-            score = max(0.0, math.sin(10 * a + 4.2 * z + 1.3 * math.sin(5 * z + 2 * a))) ** 5
+            score = max(0.0, math.sin(grooves * a + 4.2 * z + 1.3 * math.sin(5 * z + 2 * a))) ** 5
             r = radius * (1 + flare * (0.25 + 0.85 * toe)) * (1 - 0.085 * score * (1 - 0.6 * flare))
             p = Vector((lean * z * z + 0.02 * math.sin(7 * z) + r * math.cos(a), r * math.sin(a), z))
             row.append(p)
-            bark = mix("8E6549", "A9805F", 0.5 + 0.5 * knead(p, 5, seed))
-            paint.append(mix(mix(bark, "5E4233", 0.75 * score), "7B6A4E", 0.5 * flare * (1 - toe)))
+            clay = mix(*bark, 0.5 + 0.5 * knead(p, 5, seed))
+            paint.append(mix(mix(clay, shade(bark[0], 0.62), 0.75 * score), "7B6A4E", 0.5 * flare * (1 - toe)))
         rows.append(row)
         colors.append(paint)
     b.rings(rows, colors)
 
 
-def fruit_tree(name, mat):
+def fruit_tree(name, mat, fruit):
     rng = random.Random(11)
     b = Sculpture()
     trunk(b, 0.74, 0.132, 0.09, 0.05, 11)
@@ -130,9 +130,11 @@ def fruit_tree(name, mat):
         origin = heart + d * 2
         hit, pos, _, _ = tree_ob.ray_cast(origin, -d)
         assert hit
-        fruit = apple(f"apple_{i}", mat)
-        fruit.parent = tree_ob
-        fruit.location = pos + d * 0.05 - Vector((0, 0, 0.068))
+        # Every apple on the tree is the same pressed ball as the one in a pile.
+        slot = bpy.data.objects.new(f"apple_{i}", fruit.data)
+        bpy.context.collection.objects.link(slot)
+        slot.parent = tree_ob
+        slot.location = pos + d * 0.05 - Vector((0, 0, 0.068))
     return tree_ob
 
 
@@ -299,115 +301,124 @@ def spring(mat):
     return b.finish("spring", mat)
 
 
-def tree(name, mat, seed, kind):
-    rng = random.Random(seed)
+def foliage(base, deep, light, heart, low, high, reach, seed):
+    """Leaf clay: sunlit tops are lighter, pieces deep in the crown stay dark."""
+    def paint(p, n):
+        height = smooth(low, high, p.z)
+        out = smooth(0.4 * reach, reach, (p - heart).length)
+        color = mix(deep, base, (0.3 + 0.7 * out) * (0.45 + 0.55 * height))
+        color = mix(color, light, 0.6 * height * smooth(-0.1, 0.8, n.z))
+        return shade(color, 1 + 0.08 * knead(p, 4.5, seed))
+    return paint
+
+
+def broadleaf(name, mat):
+    """An upright woodland crown: three rolled lobes under a coat of pressed puffs."""
+    rng = random.Random(12)
     b = Sculpture()
-    profile = [
-        (-0.045, 0.134),
-        (0.012, 0.135),
-        (0.12, 0.111),
-        (0.36, 0.098),
-        (0.57, 0.087),
-        (0.77, 0.061),
-    ]
-    b.rings(
-        [
-            [
-                (
-                    r * math.cos(TAU * k / 12) + 0.043 * z * z,
-                    r * math.sin(TAU * k / 12),
-                    z,
-                )
-                for k in range(12)
-            ]
-            for z, r in profile
-        ],
-        "946A52",
-    )
-    for sign in (-1, 1):
-        b.pellet(
-            (sign * 0.115, 0, 0.58),
-            (0.068, 0.066, 0.235),
-            "956347",
-            rot=(0, sign * 34, 0),
-        )
-    # Broad orchard crowns, columnar junipers and low, two-lobed woodland trees.
-    shapes = {
-        "orchard": [
-            (-0.28, 0.02, 0.92, 0.39, 0.38, 0.37),
-            (0.27, 0.03, 1.03, 0.42, 0.4, 0.46),
-            (-0.1, 0.07, 1.24, 0.41, 0.42, 0.38),
-            (0.02, -0.21, 1.0, 0.4, 0.31, 0.38),
-        ],
-        "juniper": [
-            (0, 0, 0.96, 0.405, 0.37, 0.68),
-            (0.025, 0.02, 1.49, 0.31, 0.29, 0.5),
-        ],
-        "pear": [
-            (-0.14, 0.02, 1.04, 0.34, 0.36, 0.56),
-            (0.20, 0.02, 0.92, 0.31, 0.32, 0.42),
-        ],
-        "round": [(0, 0, 1.04, 0.54, 0.48, 0.54)],
-    }
-    pigments = {
-        "orchard": ("8D9C48", "73863E"),
-        "juniper": ("35574E", "436451"),
-        "pear": ("4D6452", "576E54"),
-        "round": ("446753", "446753"),
-    }
-    for i, (x, y, z, w, d, h) in enumerate(shapes[kind]):
-        b.pellet(
-            (x, y, z),
-            (w, d, h),
-            pigments[kind][i % 2],
-            rot=(0, rng.uniform(-13, 13), 0),
-            segments=18,
-            bands=8,
-            lobes=5,
-            pinch=0.093,
-            taper=0.1,
-        )
-    # Pinched almond leaves are pressed into the outer clay on opposing sides.
-    # Use the actual surface so the leaves sit flush with different crown profiles.
-    canopy = BVHTree.FromPolygons(b.points, b.faces)
-    for i in range(5 if kind == "orchard" else 3):
-        a = -1.15 + i * 2.31
-        z = shapes[kind][0][2] + (0.11 if i % 2 else 0.20)
-        direction = Vector((math.cos(a), math.sin(a), 0.32)).normalized()
-        hit, _, _, _ = canopy.ray_cast(Vector((0, 0, z)) + direction * 2, -direction)
-        if hit is not None:
-            b.pellet(
-                hit + direction * 0.006,
-                (0.100, 0.035, 0.053),
-                {
-                    "orchard": "ABC077",
-                    "juniper": "537869",
-                    "pear": "657E60",
-                    "round": "68836A",
-                }[kind],
-                rot=(0, -28 if i % 2 else 26, math.degrees(a) + 90),
-                segments=10,
-                taper=0.20,
-            )
-    return b.finish(name, mat, 1)
+    trunk(b, 0.8, 0.105, 0.07, 0.03, 12, segments=14, grooves=6, bark=("7A5A48", "94735C"))
+    heart = Vector((0.02, 0, 1.1))
+    lobes = [(0.03, 0.0, 1.22, 0.4, 0.38, 0.36), (-0.2, 0.08, 0.98, 0.34, 0.32, 0.29),
+             (0.22, -0.06, 1.0, 0.34, 0.31, 0.3)]
+    greens = ("4D7C55", "457350", "56855A", "3F6B4C")
+    core = Sculpture()
+    for x, y, z, w, d, h in lobes:
+        for target in (b, core):
+            target.pellet((x, y, z), (w, d, h), foliage(greens[0], "2C5140", "8FB36C", heart, 0.75, 1.55, 0.5, 12),
+                          segments=14, bands=8, lobes=5, pinch=0.05, taper=0.1)
+    surface = BVHTree.FromPolygons(core.points, core.faces)
+    sizes = (0.2, 0.13, 0.17, 0.115, 0.22, 0.15)
+    for i, direction in enumerate(fibonacci(17, -0.3, 0.98)):
+        direction = (direction + 0.12 * Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0))).normalized()
+        hit, normal, _, _ = surface.ray_cast(heart + direction * 2, -direction)
+        size = sizes[i % len(sizes)] * rng.uniform(0.9, 1.1)
+        out = (normal + direction).normalized()
+        b.pellet(hit - out * size * 0.34, (size, size, size * 0.8),
+                 foliage(greens[i % 4], "2C5140", "8FB36C", heart, 0.75, 1.55, 0.5, 12 + i),
+                 aim=out, segments=10, bands=6, lobes=3, pinch=0.04, lump=0.006, lump_scale=9)
+    return b.finish(name, mat)
+
+
+def skirt(b, z, radius, height, lobes, phase, offset, seed):
+    """One tier of a conifer: a cone pressed out to a scalloped, drooping hem."""
+    def paint(p, n):
+        reach = math.hypot(p.x - offset[0], p.y - offset[1]) / radius
+        valley = max(0.0, -math.cos(lobes * math.atan2(p.y - offset[1], p.x - offset[0]) + phase)) ** 2
+        color = mix("244C44", "3D7464", smooth(0.15, 0.8, reach))
+        color = mix(color, "86AE92", 0.75 * smooth(0.78, 1.08, reach) * (1 - valley))
+        color = mix(color, "1F4039", 0.45 * valley * smooth(0.3, 0.9, reach))
+        return shade(color, 1 + 0.07 * knead(p, 5, seed))
+
+    segments = 4 * lobes
+    rows = []
+    # From the tucked underside out to the hem, then up the cone.
+    for r, up, wave in ((0.5, 0.1, 0.05), (1.0, 0.0, 0.17), (0.76, 0.3, 0.1), (0.44, 0.64, 0.04), (0.08, 1.0, 0.0)):
+        row = []
+        for k in range(segments):
+            a = TAU * k / segments
+            ripple = math.cos(lobes * a + phase)
+            f = radius * r * (1 + wave * ripple)
+            row.append((offset[0] + f * math.cos(a), offset[1] + f * math.sin(a),
+                        z + height * up - 0.45 * wave * height * ripple))
+        rows.append(row)
+    b.rings(rows, paint)
+
+
+def conifer(name, mat):
+    """Five stacked skirts on a slim trunk."""
+    rng = random.Random(13)
+    b = Sculpture()
+    trunk(b, 0.52, 0.075, 0.05, 0.0, 13, segments=12, grooves=6, bark=("6F5244", "8A6A57"))
+    tiers = [(0.4, 0.5, 0.52, 9), (0.74, 0.42, 0.5, 8), (1.06, 0.335, 0.46, 7), (1.35, 0.25, 0.43, 6), (1.6, 0.165, 0.42, 5)]
+    for i, (z, radius, height, lobes) in enumerate(tiers):
+        skirt(b, z, radius, height, lobes, rng.uniform(0, TAU),
+              (rng.uniform(-0.015, 0.015), rng.uniform(-0.015, 0.015)), 13 + i)
+    return b.finish(name, mat)
+
+
+def cypress(name, mat):
+    """A slender flame of upswept scales around a rolled core."""
+    rng = random.Random(14)
+    b = Sculpture()
+    trunk(b, 0.46, 0.085, 0.06, 0.02, 14, segments=12, grooves=6, bark=("80604A", "9A7A5E"))
+    heart = Vector((0.01, 0, 1.05))
+    leaf = foliage("6F8F4E", "3C5A3A", "B3C474", heart, 0.5, 1.8, 0.4, 14)
+    b.pellet((0.01, 0, 1.06), (0.25, 0.24, 0.66), leaf, taper=0.34, segments=14, bands=9)
+    count = 17
+    for i in range(count):
+        t = i / (count - 1)
+        a = i * 2.399963 + rng.uniform(-0.2, 0.2)
+        out = Vector((math.cos(a), math.sin(a), 0))
+        reach = 0.31 * math.sin(math.pi * (0.2 + 0.74 * t)) ** 0.8
+        size = 0.2 * (1 - 0.5 * t) * rng.uniform(0.9, 1.1)
+        b.pellet(heart + out * reach * 0.6 + Vector((0, 0, -0.5 + 1.08 * t ** 0.9)),
+                 (size * 0.8, size * 0.62, size * 1.3), leaf, aim=(out * 0.6 + Vector((0, 0, 1))).normalized(),
+                 taper=0.38, segments=10, bands=6, lump=0.005, lump_scale=10)
+    b.pellet(heart + Vector((0, 0, 0.74)), (0.06, 0.055, 0.13), "B3C474", taper=0.4, segments=8, bands=5)
+    return b.finish(name, mat)
+
+
+def blade(b, x, y, height, turn, bend, low, high, width=0.02, base=0.0):
+    """A grass blade pinched to a point and bent outward."""
+    path, colors = [], []
+    for i in range(5):
+        t = i / 4
+        path.append(((x + math.cos(turn) * bend * t * t, y + math.sin(turn) * bend * t * t, base + height * t - 0.012),
+                     width * (1 - 0.85 * t)))
+        colors.append(mix(low, high, t))
+    b.coil(path, colors, segments=5, squash=0.55)
 
 
 def cave(mat):
-    # Sweep a half-dome from the closed back over the lip and into the throat.
-    # Negative space continues behind the lip, visible even at the map pitch.
+    """A mound of pressed boulders over a dark throat, with an arch of pale stones."""
+    rng = random.Random(61)
     b = Sculpture()
+    # The earth under the stones sweeps from the closed back over the lip and into the
+    # throat, so negative space continues behind the lip at the map pitch.
     profiles = [
-        (0.05, 1.03, 0.05),
-        (0.76, 0.77, 0.66),
-        (1.17, 0.23, 1.05),
-        (1.18, -0.20, 1.08),
-        (0.97, -0.53, 0.93),
-        (0.76, -0.67, 0.77),
-        (0.61, -0.65, 0.64),
-        (0.55, -0.37, 0.52),
-        (0.48, -0.08, 0.37),
-        (0.33, 0.14, 0.27),
-        (0.035, 0.28, 0.20),
+        (0.05, 1.03, 0.05), (0.76, 0.77, 0.66), (1.17, 0.23, 1.05), (1.18, -0.20, 1.08),
+        (0.97, -0.53, 0.93), (0.76, -0.67, 0.77), (0.61, -0.65, 0.64), (0.55, -0.37, 0.52),
+        (0.48, -0.08, 0.37), (0.33, 0.14, 0.27), (0.035, 0.28, 0.20),
     ]
     n = 28
     rows = []
@@ -416,163 +427,172 @@ def cave(mat):
         for i in range(n):
             a = TAU * i / n
             z = math.sin(a)
-            row.append(
-                (
-                    w * math.cos(a) + 0.045 * z,
-                    y - 0.08 * z,
-                    h * z if z > 0 else 0.12 * z - 0.012,
-                )
-            )
+            row.append((w * math.cos(a) + 0.045 * z, y - 0.08 * z, h * z if z > 0 else 0.12 * z - 0.012))
         rows.append(row)
-    b.rings(
-        rows,
-        [
-            "B2A297",
-            "B2A297",
-            "B9ABA1",
-            "B9ABA1",
-            "C3A997",
-            "C7AB94",
-            "AD8E7B",
-            "866C60",
-            "544A45",
-            "3D3634",
-            "302C2A",
-        ],
-    )
-    # A raised, dark earthen floor remains visible through the lip from 45 degrees.
-    # The thin front apron follows the mouth contour and darkens inside the mound.
-    b.pellet((0, -0.42, 0.036), (0.58, 0.35, 0.068), "55483F", segments=24)
-    for x, y, z, w in [
-        (-0.38, 0.08, 0.98, 0.28),
-        (-0.13, 0.14, 1.02, 0.22),
-        (-0.62, 0.18, 0.90, 0.19),
-    ]:
-        b.pellet(
-            (x, y, z),
-            (w, w * 0.77, 0.076),
-            "91A177",
-            rot=(2, -18, 0),
-            lobes=4,
-            pinch=0.09,
-        )
-    for x, y, s in [(-0.98, -0.22, 0.31), (0.96, -0.19, 0.25), (-0.88, 0.14, 0.38)]:
-        b.pellet((x, y, 0.12), (s, s * 0.95, s * 0.75), "A99D90", lobes=3, pinch=0.05)
-    return b.finish("cave", mat, 1)
+    b.rings(rows, ["5F564F"] * 5 + ["6E5F54", "7C6455", "5C4A41", "3A3230", "282322", "1C1919"])
+    b.pellet((0, -0.42, 0.036), (0.58, 0.35, 0.068), "463B35", segments=24, core=0)
+    shell = BVHTree.FromPolygons(b.points, b.faces)
+    centre = Vector((0, 0.05, 0.25))
+    for i, direction in enumerate(fibonacci(26, 0.06, 0.99)):
+        if direction.y < -0.5 and direction.z < 0.8:
+            continue
+        hit, normal, _, _ = shell.ray_cast(centre + direction * 3, -direction)
+        size = rng.uniform(0.3, 0.42)
+        press = [((rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5), 1), rng.uniform(0.62, 0.8))]
+        for k in range(3):
+            a = TAU * (k + rng.random()) / 3
+            press.append(((math.cos(a), math.sin(a), rng.uniform(-0.2, 0.3)), rng.uniform(0.66, 0.85)))
+        b.pellet(hit + normal * size * 0.06, (size, size * rng.uniform(0.75, 0.95), size * 0.52),
+                 stone_paint(60 + i, *GREYS[i % 4]), aim=normal, segments=16, bands=8, press=press,
+                 lump=0.012, lump_scale=4, floor=0.0, core=0.5)
+    # The arch: nine pale voussoirs with a larger keystone.
+    for i in range(9):
+        a = math.radians(5 + 21.25 * i)
+        size = 0.21 if i == 4 else rng.uniform(0.155, 0.185)
+        pair = ("DCD0BE", "B8AB98") if i % 2 == 0 else ("CCBEAA", "A69988")
+        b.pellet((0.72 * math.cos(a), -0.7, 0.04 + 0.74 * math.sin(a)), (size, size * 0.8, size * 0.84),
+                 stone_paint(80 + i, *pair, moss="A9AEA0"), rot=(0, 90 - math.degrees(a), 0),
+                 press=[((0, -1, 0), 0.72), ((0, 0, 1), 0.8), ((0, 0, -1), 0.8)], segments=12, bands=7,
+                 lump=0.008, lump_scale=6, floor=0.0, core=0.5)
+    stone(b, (-1.06, -0.46, 0.13), (0.27, 0.23, 0.21), 91, *GREYS[1], turn=20, segments=16, bands=9, flats=4)
+    stone(b, (1.04, -0.5, 0.1), (0.21, 0.19, 0.16), 92, *GREYS[3], turn=-40, segments=14, bands=8, flats=3)
+    stone(b, (-0.8, -0.8, 0.055), (0.12, 0.1, 0.09), 93, *GREYS[0], segments=10, bands=6, flats=2)
+    cushions(b, 95, 10, (0, 0.1, 0.5), 2.4, size=0.12)
+    for x, y, z, turn in ((-0.5, 0.0, 0.93, 2.6), (-0.42, 0.06, 0.97, 1.2), (-0.56, 0.08, 0.92, 4.1), (0.62, -0.2, 0.86, 0.3),
+                          (0.56, -0.14, 0.9, 5.4)):
+        blade(b, x, y, 0.3, turn, 0.13, "6F9455", "A6C06D", width=0.035, base=z)
+    return b.finish("cave", mat)
 
 
 def plants(name, flower, mat):
+    rng = random.Random(len(name) * 7 + (3 if flower else 0))
     b = Sculpture()
     if name == "moss_clump":
-        for x, y, w, color in [(-0.14, 0, 0.20, "5C805D"),
-                               (0.08, 0.04, 0.24, "719164"),
-                               (0.16, -0.10, 0.14, "668764")]:
-            b.pellet(
-                (x, y, 0.008), (w, 0.70 * w, 0.037), color,
-                lobes=5, pinch=0.14, segments=14,
-                bands=4,
-            )
-    else:
-        for x, y, h, lean in [
-            (-0.033, 0.008, 0.08, -28),
-            (0.035, 0.012, 0.064, 33),
-            (0, -0.013, 0.10, 9),
-        ]:
-            b.pellet(
-                (x, y, h * 0.76),
-                (0.030, 0.019, h * 0.82),
-                "819B68",
-                rot=(19, lean, 0),
-                segments=10,
-                bands=6,
-                taper=0.16,
-            )
-        if flower:
-            b.pellet(
-                (0.014, -0.019, 0.105),
-                (0.012, 0.012, 0.087),
-                "879B64",
-                segments=8,
-                bands=5,
-            )
-            for i in range(5):
-                a = i * TAU / 5
-                b.pellet(
-                    (0.016 + 0.032 * math.cos(a), -0.02 + 0.032 * math.sin(a), 0.185),
-                    (0.041, 0.025, 0.020),
-                    flower,
-                    rot=(0, -15, i * 72),
-                    segments=7,
-                    bands=4,
-                )
-            b.pellet(
-                (0.016, -0.02, 0.195),
-                (0.021, 0.021, 0.017),
-                "B67C41",
-                segments=8,
-                bands=4,
-            )
+        # Cushions rolled from three greens and pressed down in a patch.
+        for x, y, w in [(-0.15, 0.02, 0.15), (0.06, 0.06, 0.18), (0.17, -0.1, 0.12), (-0.04, -0.12, 0.11),
+                        (-0.24, -0.1, 0.08), (0.24, 0.09, 0.075)]:
+            color = mix("54784F", "7E9C62", rng.random())
+
+            def paint(p, n, color=color):
+                return mix(shade(color, 0.86), mix(color, "A9BD72", 0.5), smooth(0.2, 0.95, n.z) * (0.6 + 0.4 * knead(p, 16, 2)))
+
+            b.pellet((x, y, w * 0.1), (w, w * 0.84, w * 0.5), paint, rot=(0, 0, rng.uniform(0, 180)),
+                     segments=12, bands=6, lump=0.01, lump_scale=16, floor=0.0, core=0.6)
+        for x, y, z in [(0.05, 0.07, 0.092), (0.1, 0.02, 0.085), (-0.14, 0.04, 0.078), (-0.18, -0.01, 0.07), (0.16, -0.09, 0.062)]:
+            b.pellet((x, y, z), (0.017, 0.017, 0.014), "C9D08A", segments=6, bands=4, core=0)
+        return b.finish(name, mat)
+    count = 5 if flower else 8
+    for i in range(count):
+        turn = TAU * (i + rng.uniform(-0.3, 0.3)) / count
+        r = rng.uniform(0.0, 0.03)
+        yellow = rng.random() < 0.25
+        blade(b, r * math.cos(turn), r * math.sin(turn), rng.uniform(0.1, 0.2) * (0.75 if flower else 1), turn,
+              rng.uniform(0.04, 0.1), "587F4A", "B9C56E" if yellow else "98B866")
+    if flower:
+        heart = "D9A441" if flower == "FAE4C4" else "A8642F"
+        for x, y, height, size in ((0.02, -0.02, 0.24, 1.0), (-0.045, 0.03, 0.17, 0.78)):
+            b.coil([((x * 0.3, y * 0.3, 0.0), 0.011), ((x * 0.8, y * 0.8, height * 0.6), 0.009), ((x, y, height), 0.009)],
+                   "6F9455", segments=5)
+            for k in range(5):
+                a = k * TAU / 5 + size
+                out = Vector((math.cos(a), math.sin(a), 0))
+                b.pellet(Vector((x, y, height + 0.008)) + out * 0.034 * size, (0.03 * size, 0.022 * size, 0.009 * size),
+                         lambda p, n, c=Vector((x, y, 0)): mix(mix(flower, heart, 0.35), flower, smooth(0.012, 0.04, (Vector((p.x, p.y, 0)) - c).length)),
+                         aim=(out * 0.5 + Vector((0, 0, 1))).normalized(), rot=(0, 0, 0), segments=8, bands=4, core=0)
+            b.pellet((x, y, height + 0.016), (0.017 * size, 0.017 * size, 0.013 * size), heart, segments=8, bands=4, core=0)
+        b.coil([((0.0, 0.0, 0.0), 0.009), ((0.03, 0.035, 0.1), 0.008)], "6F9455", segments=5)
+        b.pellet((0.032, 0.038, 0.112), (0.014, 0.014, 0.02), mix(flower, "6F9455", 0.35), segments=6, bands=4, core=0)
     return b.finish(name, mat)
 
 
-def coast_props(mat):
-    # A fluted bivalve and a tide-worn fork, both small enough to sit inside one tile.
-    shell = Sculpture()
-    rows = []
+def fan_shell(b, centre, size, turn, light, dark):
+    """A fluted bivalve: ribs fan out from the hinge and growth bands cross them."""
+    c, s = math.cos(turn), math.sin(turn)
+    rows, colors = [], []
     for i in range(9):
         t = i / 8
-        row = []
+        row, paint = [], []
         for j in range(25):
             a = -1.02 + 2.04 * j / 24
             rib = (1 + math.cos(6 * TAU * j / 24)) * 0.5
-            radius = 0.025 + t * (0.25 + 0.013 * rib)
-            row.append((radius * math.sin(a), radius * math.cos(a) - 0.15,
-                        0.012 + 0.052 * math.sin(t * math.pi) + 0.018 * rib * t))
+            radius = size * (0.1 + t * (1 + 0.052 * rib))
+            x, y = radius * math.sin(a), radius * math.cos(a) - 0.6 * size
+            row.append((centre[0] + c * x - s * y, centre[1] + s * x + c * y,
+                        size * (0.048 + 0.21 * math.sin(t * math.pi) + 0.072 * rib * t)))
+            band = 0.5 + 0.5 * math.cos(TAU * 2.6 * t * t)
+            paint.append(mix(mix(dark, light, 0.25 + 0.75 * rib * (0.4 + 0.6 * t)), dark, 0.3 * band * t))
         rows.append(row)
+        colors.append(paint)
     # The underside closes the fan across its two outer edges.
-    shell.rings([row + [(x, y, 0.003) for x, y, _ in reversed(row)] for row in rows],
-                ["BB8C71", "CFA28A"] + ["EDCCAE"] * 7)
+    b.rings([row + [(x, y, 0.003) for x, y, _ in reversed(row)] for row in rows],
+            [paint + [dark] * len(paint) for paint in colors])
+    hinge = (centre[0] + s * 0.56 * size, centre[1] - c * 0.56 * size, 0.045 * size + 0.01)
+    b.pellet(hinge, (0.13 * size, 0.09 * size, 0.07 * size), dark, rot=(0, 0, math.degrees(turn)), segments=8, bands=4, core=0)
+
+
+def coast_props(mat):
+    # Two shells and a tide-worn fork, each small enough to sit inside one tile.
+    shell = Sculpture()
+    fan_shell(shell, (0, 0, 0), 0.25, 0.0, "F3D9BD", "C58E73")
+    fan_shell(shell, (0.2, -0.16, 0), 0.12, 2.2, "EBC9B6", "A9788A")
+    shell.pellet((-0.2, -0.2, 0.02), (0.045, 0.04, 0.028), "B9B0A2", segments=8, bands=5, floor=0.0, core=0)
+
     wood = Sculpture()
-    # Rounded broken ends and a crooked fork distinguish the stick from a seed pod.
-    wood.rings([
-        [(x, y + r * math.cos(TAU * k / 12),
-          z + 0.79 * r * math.sin(TAU * k / 12)) for k in range(12)]
-        for x, y, z, r in [(-0.32, -0.025, 0.046, 0.034), (-0.30, -0.025, 0.046, 0.052),
-                           (-0.13, 0.003, 0.050, 0.060), (0.02, 0.033, 0.044, 0.052),
-                           (0.18, 0.013, 0.042, 0.046), (0.32, -0.024, 0.032, 0.031),
-                           (0.33, -0.024, 0.032, 0.017)]
-    ], ["CCB297", "B2977C", "A98D73", "AD9076", "B29679", "BA9E85", "D4BA97"])
-    wood.pellet((0.08, 0.105, 0.045), (0.155, 0.036, 0.037),
-                "A58970", rot=(2, -4, 51), taper=0.14)
+
+    def grain(p, n):
+        # Bleached wood: long streaks, pale broken ends.
+        streak = knead(Vector((p.x * 1.5, p.y * 34, p.z * 34)), 1.0, 5.0)
+        color = mix("9E8369", "CDB89A", 0.5 + 0.5 * streak)
+        color = mix(color, "DDCDB0", smooth(0.27, 0.34, abs(p.x)))
+        return mix(color, "8A735E", 0.5 * smooth(0.03, 0.0, p.z))
+
+    wood.coil([((-0.33, -0.03, 0.045), 0.03), ((-0.3, -0.028, 0.047), 0.05), ((-0.13, 0.003, 0.052), 0.058),
+               ((0.02, 0.03, 0.046), 0.051), ((0.18, 0.013, 0.044), 0.045), ((0.31, -0.024, 0.036), 0.032),
+               ((0.335, -0.027, 0.035), 0.018)], grain, segments=12, squash=0.82)
+    wood.coil([((0.0, 0.03, 0.046), 0.036), ((0.08, 0.1, 0.05), 0.032), ((0.17, 0.165, 0.05), 0.026),
+               ((0.2, 0.185, 0.05), 0.014)], grain, segments=8, squash=0.85)
+    wood.coil([((-0.16, 0.0, 0.06), 0.026), ((-0.19, -0.06, 0.07), 0.02), ((-0.2, -0.085, 0.072), 0.012)],
+              grain, segments=6)
+    wood.pellet((0.1, 0.02, 0.085), (0.024, 0.02, 0.012), "86705C", segments=8, bands=4, core=0)
     return [shell.finish("coast_shell", mat), wood.finish("coast_wood", mat)]
 
 
-def map_mesh(source, ratio):
-    # Collapse after the pigment bake so the map silhouette keeps the studio gradients.
+def level(source, suffix, ratio):
+    # Collapse after the pigment bake so the far silhouette keeps the studio gradients.
     ob = source.copy()
     ob.data = source.data.copy()
-    ob.name = source.name + "_map"
+    ob.name = source.name + suffix
     bpy.context.collection.objects.link(ob)
-    modifier = ob.modifiers.new("Island distance", "DECIMATE")
+    modifier = ob.modifiers.new("Distance level", "DECIMATE")
     modifier.ratio = ratio
     bpy.context.view_layer.objects.active = ob
     bpy.ops.object.modifier_apply(modifier=modifier.name)
+    ob.data.validate()
     return ob
+
+
+# Share of the sculpted triangles kept at Mid (`_mid`) and at Island (`_map`). The first
+# matching prefix applies; a landmark without a Mid share is drawn in full there.
+LEVELS = {"tree_fruit": (0.35, 0.1), "apple": (None, 0.2), "cave": (None, 0.16), "spring": (None, 0.2),
+          "tree_": (0.3, 0.06), "tuft": (0.5, 0.1), "rock_": (0.4, 0.13), "pebble": (0.5, 0.12),
+          "moss_": (0.45, 0.12), "coast_": (0.45, 0.12)}
 
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mat = clay_material()
+    fruit = apple("apple", mat)
     roots = [
-        fruit_tree("tree_fruit", mat),
-        tree("tree_round_a", mat, 12, "round"),
-        tree("tree_pine_a", mat, 13, "juniper"),
-        tree("tree_pine_b", mat, 14, "pear"),
+        fruit,
+        fruit_tree("tree_fruit", mat, fruit),
+        broadleaf("tree_round_a", mat),
+        conifer("tree_pine_a", mat),
+        cypress("tree_pine_b", mat),
         cave(mat),
     ]
     for name in ("rock_a", "rock_b", "rock_c", "pebble"):
         roots.append(rock(name, mat))
-    roots.extend([apple("apple", mat), spring(mat)])
+    roots.append(spring(mat))
     for name, flower in [
         ("tuft", None),
         ("tuft_flower_w", "FAE4C4"),
@@ -581,13 +601,11 @@ def build():
     ]:
         roots.append(plants(name, flower, mat))
     roots.extend(coast_props(mat))
-    ratios = {"tree_": 0.055, "tuft": 0.075, "rock_": 0.13, "pebble": 0.1,
-              "moss_": 0.16, "coast_": 0.18}
     for ob in roots:
-        if ob.name != "tree_fruit":
-            for prefix, ratio in ratios.items():
-                if ob.name.startswith(prefix):
-                    map_mesh(ob, ratio)
+        mid, far = next(shares for prefix, shares in LEVELS.items() if ob.name.startswith(prefix))
+        if mid:
+            level(ob, "_mid", mid)
+        level(ob, "_map", far)
 
     flask = Sculpture()
     flask.pellet((0, 0, 0.12), (0.12, 0.075, 0.13), "648C92")

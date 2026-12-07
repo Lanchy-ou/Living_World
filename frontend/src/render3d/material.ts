@@ -179,7 +179,8 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           // nudged by slow noise for a hand-cut edge, then sharpened into a narrow seam.
           float cover[7];
           cover[0] = clayCoverA.x; cover[1] = clayCoverA.y; cover[2] = clayCoverA.z; cover[3] = clayCoverA.w;
-          cover[4] = clayCoverB.x; cover[5] = clayCoverB.y; cover[6] = clayCoverB.z;
+          // The damp ring of a spring stays under its rim stones.
+          cover[4] = clayCoverB.x; cover[5] = .5 * clayCoverB.y; cover[6] = clayCoverB.z;
           vec2 wobble = texture2D(clayStamp, clayPosition.xz / 6.1).ba - .5;
           float total = 0., lead = 0., next = 0.;
           for (int i = 0; i < 7; i++) {
@@ -203,7 +204,7 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
             + cover[1] * clayPigments[1] * (1. + .07 * grain + .04 * plate)
             + cover[2] * clayPigments[2] * drift * (1. + .13 * stroke + .03 * grain)
             + cover[3] * clayPigments[3] * mix(vec3(1.), vec3(1.5, 1.22, .8), .5 * max(grain, 0.)) * (1. + .1 * plate - .1 * max(-grain, 0.))
-            + cover[4] * clayPigments[4] * (1. - .2 * score + .16 * plate + .05 * grain)
+            + cover[4] * clayPigments[4] * (1. - .16 * score + .18 * plate + .05 * grain)
             + cover[5] * clayPigments[5] * (1. + .12 * plate)
             + cover[6] * clayPigments[6] * (1. + .24 * plate + .1 * grain);
           marks = (cover[2] * .0016 * stroke - cover[4] * .006 * score) / total - .004 * seam;

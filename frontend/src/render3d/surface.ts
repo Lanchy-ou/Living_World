@@ -151,7 +151,8 @@ export function buildWater(field: TerrainField, look: Look) {
           rings+=exp(-pow((depth-at)/.016,2.))*sin(3.1416*phase)*smoothstep(-.05,.2,b.y+.1*a.y);
         }
         col=mix(col,mix(vec3(.3,.42,.5),vec3(.86,.95,.9),light),min(1.,lip+.22*rings));
-        float alpha=1.-.92*exp(-5.5*depth);
+        // The flat bed is hidden, so the sheet may end one tile past the map.
+        float alpha=mix(1.-.92*exp(-5.5*depth),1.,smoothstep(.45,.65,depth));
         gl_FragColor=vec4(col,max(alpha,.9*lip));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
