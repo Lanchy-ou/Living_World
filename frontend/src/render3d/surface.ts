@@ -137,8 +137,8 @@ export function buildWater(field: TerrainField, look: Look) {
         float sheen=smoothstep(-.05,.55,tilt.x*.8-tilt.y*.6)*(.5+.5*pow(max(dot(n,normalize(eye+vec3(-.2,.9,-.38))),0.),40.));
         // Absorption: turquoise over the sand, teal over the bank, a deeper blue offshore.
         vec3 shallow=mix(vec3(.04,.15,.2),vec3(.15,.5,.45),light);
-        vec3 body=mix(vec3(.009,.036,.066),vec3(.015,.118,.145),light);
-        vec3 deep=mix(vec3(.005,.018,.042),vec3(.008,.058,.094),light);
+        vec3 body=mix(vec3(.012,.047,.085),vec3(.019,.15,.182),light);
+        vec3 deep=mix(vec3(.008,.028,.06),vec3(.011,.08,.124),light);
         vec3 col=mix(mix(shallow,body,smoothstep(.0,.5,depth)),deep,shelf*smoothstep(.4,.66,depth));
         col*=1.+.13*(tilt.x-tilt.y);
         col+=sky*(.012+.036*sheen)*mix(.35,1.,light);
