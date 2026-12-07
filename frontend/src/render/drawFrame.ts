@@ -204,7 +204,7 @@ function drawSelection(ctx: Ctx2D, selection: NonNullable<Scene["selection"]>): 
 
 function drawGrid(ctx: Ctx2D, overlay: DebugOverlay): void {
   for (const line of overlay.lines) {
-    ctx.strokeStyle = line.major ? "rgba(255, 255, 255, 0.55)" : "rgba(255, 255, 255, 0.28)";
+    ctx.strokeStyle = line.major ? "rgba(58, 42, 34, 0.5)" : "rgba(58, 42, 34, 0.24)";
     ctx.lineWidth = 1;
     const at = snap(line.at) + 0.5;
     ctx.beginPath();
