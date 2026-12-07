@@ -5,8 +5,8 @@ import type { Inspection } from "./import.ts";
 import type { ShardRef } from "./generated/index.ts";
 import type { CallInspection, InspectionShard } from "./generated/shard.ts";
 import { FailedSpeechView, SpeechCard } from "./FailedSpeech.tsx";
-import { joinFeedback } from "./failedSpeech.ts";
-import type { SpeechJoin } from "./failedSpeech.ts";
+import { joinFeedback } from "./speechJoin.ts";
+import type { SpeechJoin } from "./speechJoin.ts";
 
 type Seek = (resident: string, tick: number) => void;
 

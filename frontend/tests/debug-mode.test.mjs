@@ -7,7 +7,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { inspectionRouter, makeLoader } from "../src/features/v2-inspection/import.ts";
-import { joinAllSpeech, joinFeedback, joinSubmission } from "../src/features/v2-inspection/failedSpeech.ts";
+import { joinAllSpeech, joinFeedback, joinSubmission } from "../src/features/v2-inspection/speechJoin.ts";
 import {
   FAILURES_FILTER_LABEL,
   filterEvents,

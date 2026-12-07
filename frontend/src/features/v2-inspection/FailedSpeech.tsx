@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { describeTerms } from "../../panels/eventView.ts";
-import { joinAllSpeech } from "./failedSpeech.ts";
-import type { SpeechJoin } from "./failedSpeech.ts";
+import { joinAllSpeech } from "./speechJoin.ts";
+import type { SpeechJoin } from "./speechJoin.ts";
 import type { Inspection } from "./import.ts";
 import type { Utterance } from "./generated/shard.ts";
 
