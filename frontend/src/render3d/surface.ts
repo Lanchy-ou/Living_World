@@ -130,7 +130,7 @@ export function buildWater(field: TerrainField, look: Look) {
         // The finer drift fades with distance, where it would only shimmer.
         vec2 wide=texture2D(stamp,vec2(.6*p.x+.8*p.y,.8*p.x-.6*p.y)/37.+time*vec2(.0006,-.0004)).ba-.5;
         float close=smoothstep(.1,.03,fwidth(p.x)+fwidth(p.y));
-        vec2 tilt=(a+b)*close+wide*(1.-.4*close);
+        vec2 tilt=(a+b)*close+wide*mix(.72,.6,close);
         vec3 n=normalize(vec3(tilt.x*.22,1.,tilt.y*.22));
         vec3 eye=isOrthographic ? vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2])
                                 : normalize(cameraPosition-world);

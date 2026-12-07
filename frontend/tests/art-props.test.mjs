@@ -98,6 +98,6 @@ test("ART-02 the ground and figure materials share the look of the stage's clay"
   assert.equal(sheet.userData.look, clay.userData.look);
   assert.equal(figure.userData.look, clay.userData.look);
   assert.equal(new Set([clay, sheet, figure].map(m => m.customProgramCacheKey())).size, 3);
-  for (const key of ["stamp", "sky", "graze", "dents"]) assert.ok(key in clay.userData.look);
+  for (const key of ["stamp", "sky", "graze", "dents", "prints"]) assert.ok(key in clay.userData.look);
   sheet.dispose(); figure.dispose(); clay.dispose();
 });

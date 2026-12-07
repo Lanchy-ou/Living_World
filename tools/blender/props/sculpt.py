@@ -66,61 +66,75 @@ def trunk(b, height, base, top, lean, seed, *, segments=30, grooves=10, bark=("8
     b.rings(rows, colors)
 
 
+def crown(b, heart, lobes, puffs, paint, seed):
+    """A few large rolled lobes carry the form. Small puffs are pressed deep into them
+    at `puffs` (direction from the heart, size), mostly along the outline."""
+    rng = random.Random(seed)
+    core = Sculpture()
+    for x, y, z, w, d, h in lobes:
+        rot = (rng.uniform(-8, 8), rng.uniform(-10, 10), rng.uniform(0, 360))
+        for target in (b, core):
+            target.pellet((x, y, z), (w, d, h), paint, rot=rot, segments=20, bands=11, lobes=5,
+                          pinch=0.04, taper=0.1, lump=0.016, lump_scale=3.0)
+    surface = BVHTree.FromPolygons(core.points, core.faces)
+    for direction, size in puffs:
+        hit, normal, _, _ = surface.ray_cast(heart + direction * 2, -direction)
+        out = (normal + direction).normalized()
+        b.pellet(hit - out * size * 0.5, (size, size, size * 0.8), paint, aim=out,
+                 segments=12, bands=7, lobes=3, pinch=0.04, lump=0.006, lump_scale=9)
+    return surface
+
+
 def fruit_tree(name, mat, fruit):
-    rng = random.Random(11)
     b = Sculpture()
     trunk(b, 0.74, 0.132, 0.09, 0.05, 11)
     # Three limbs fork under the crown; the camera sees them between trunk and leaves.
     for dx, dy, r in ((-0.26, -0.05, 0.06), (0.27, -0.02, 0.064), (0.02, 0.2, 0.05)):
         b.coil([((0.02, 0, 0.56), r * 1.25), ((0.02 + dx * 0.45, dy * 0.45, 0.74), r),
                 ((0.02 + dx, dy, 0.92), r * 0.8)], "8E6549", segments=10)
-    # A broad orchard dome: five main lobes, then smaller puffs pressed over them.
-    lobes = [
-        (-0.31, 0.03, 0.99, 0.35, 0.33, 0.29),
-        (0.32, 0.05, 1.04, 0.37, 0.35, 0.32),
-        (-0.02, 0.10, 1.25, 0.40, 0.38, 0.33),
-        (0.05, -0.25, 0.99, 0.36, 0.30, 0.29),
-        (0.00, 0.30, 1.02, 0.36, 0.30, 0.30),
-    ]
     heart = Vector((0, 0.02, 1.08))
 
-    def leaf(base_color):
-        def paint(p, n):
-            # Sunlit tops are yellower; pieces deep in the crown stay a cool olive.
-            height = smooth(0.8, 1.5, p.z)
-            out = smooth(0.2, 0.52, (p - heart).length)
-            color = mix("4F6E36", base_color, (0.3 + 0.7 * out) * (0.45 + 0.55 * height))
-            color = mix(color, "C3CC68", 0.6 * height * smooth(-0.1, 0.8, n.z))
-            return shade(color, 1 + 0.08 * knead(p, 4.5, 3.1))
-        return paint
+    def leaf(p, n):
+        # Sunlit tops are yellower; clay deep in the crown stays a cool olive.
+        height = smooth(0.8, 1.5, p.z)
+        out = smooth(0.2, 0.52, (p - heart).length)
+        color = mix("5B7A3A", "8FA247", (0.3 + 0.7 * out) * (0.45 + 0.55 * height))
+        color = mix(color, "C3CC68", 0.6 * height * smooth(-0.1, 0.8, n.z))
+        return shade(color, 1 + 0.06 * knead(p, 3.2, 3.1))
 
-    core = Sculpture()
-    for x, y, z, w, d, h in lobes:
-        for target in (b, core):
-            target.pellet((x, y, z), (w, d, h), leaf("8FA247"), rot=(0, rng.uniform(-10, 10), 0),
-                          segments=16, bands=9, lobes=5, pinch=0.05, taper=0.12)
-    surface = BVHTree.FromPolygons(core.points, core.faces)
-    sizes = (0.2, 0.125, 0.165, 0.105, 0.235, 0.14, 0.18, 0.115)
-    greens = ("93A548", "879C45", "9DAB4E", "7F9643", "A3B055")
-    for i, direction in enumerate(fibonacci(30, -0.38, 0.98)):
-        direction = (direction + 0.12 * Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0))).normalized()
-        hit, normal, _, _ = surface.ray_cast(heart + direction * 2, -direction)
-        size = sizes[i % len(sizes)] * rng.uniform(0.9, 1.1)
-        out = (normal + direction).normalized()
-        b.pellet(hit - out * size * 0.34, (size, size, size * 0.82), leaf(greens[i % len(greens)]),
-                 aim=out, segments=12, bands=7, lobes=3, pinch=0.04, lump=0.006, lump_scale=9)
-    # Leaf sprigs pinched from a lighter clay break the outline in a few places.
-    for azimuth, elevation in ((-150, 22), (-70, 58), (-12, 16), (60, 50)):
+    # A broad orchard dome of five rolled lobes: the cap, two cheeks, a front and a back.
+    lobes = [
+        (-0.01, 0.08, 1.27, 0.43, 0.41, 0.35),
+        (-0.37, 0.02, 1.0, 0.37, 0.35, 0.31),
+        (0.38, 0.05, 1.04, 0.39, 0.36, 0.33),
+        (0.04, -0.29, 0.99, 0.37, 0.31, 0.3),
+        (0.0, 0.33, 1.03, 0.37, 0.31, 0.31),
+    ]
+    # The landmark faces the map camera, which looks along +Y and down. Puffs scallop
+    # the circle of directions that camera sees edge-on; three more fill the front creases.
+    puffs = []
+    for degrees, lean, size in ((-22, 0.06, 0.16), (24, -0.05, 0.14), (58, 0.05, 0.175), (97, -0.04, 0.15),
+                                (131, 0.05, 0.17), (166, -0.06, 0.145), (203, 0.05, 0.165)):
+        t = math.radians(degrees)
+        direction = Vector((math.cos(t), 0.707 * math.sin(t) - 0.707 * lean, 0.707 * math.sin(t) + 0.707 * lean))
+        puffs.append((direction.normalized(), size))
+    for azimuth, elevation, size in ((-142, 34, 0.125), (-40, 36, 0.115), (-124, -4, 0.13)):
+        a, e = math.radians(azimuth), math.radians(elevation)
+        puffs.append((Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))), size))
+    surface = crown(b, heart, lobes, puffs, leaf, 11)
+    # Leaf pairs of a lighter clay are pressed flat onto the crown, not left standing.
+    for azimuth, elevation, roll in ((-118, 30, 20), (-66, 62, 100), (-30, 24, -40)):
         a, e = math.radians(azimuth), math.radians(elevation)
         direction = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
         hit, normal, _, _ = surface.ray_cast(heart + direction * 2, -direction)
-        side = direction.cross(Vector((0, 0, 1))).normalized()
-        for turn in (-0.8, 0.75):
-            tip = (direction * 0.55 + side * turn + Vector((0, 0, 0.3))).normalized()
-            b.pellet(hit + direction * 0.085 + tip * 0.05, (0.026, 0.046, 0.085),
-                     mix("AEC066", "C2CD78", 0.5 + 0.6 * turn), aim=tip, taper=0.3,
-                     segments=8, bands=6, core=0)
-    tree_ob = b.finish(name, mat)
+        flat = normal.to_track_quat("Z", "Y").to_matrix()
+        for side in (-1, 1):
+            turn = flat @ Matrix.Rotation(math.radians(roll + 32 * side), 3, "Z")
+            along = turn @ Vector((0, 1, 0))
+            b.pellet(hit + along * 0.058 + normal * 0.004, (0.031, 0.066, 0.014),
+                     mix("A9BC62", "BECB74", 0.5 + 0.5 * side),
+                     rot=tuple(math.degrees(v) for v in turn.to_euler()), segments=8, bands=5, core=0)
+    tree_ob = b.finish(name, mat, depth=0.8)
     for i in range(8):
         a = math.radians(-132 + i * 19)
         el = math.radians((12, 43, 2, 38, 7, 50, 18, 35)[i])
@@ -156,7 +170,7 @@ def stone_paint(seed, light, dark, moss="8E9B63", lichen="BDA862"):
     return paint
 
 
-def stone(b, center, size, seed, light, dark, *, turn=0.0, flats=6, segments=24, bands=13, moss="8E9B63"):
+def stone(b, center, size, seed, light, dark, *, turn=0.0, flats=6, segments=24, bands=13, moss="8E9B63", grow=0.0):
     rng = random.Random(seed)
     press = []
     for i in range(flats):
@@ -166,47 +180,31 @@ def stone(b, center, size, seed, light, dark, *, turn=0.0, flats=6, segments=24,
         press.append(((r * math.cos(a), r * math.sin(a), z), rng.uniform(0.56, 0.82)))
     b.pellet(center, size, stone_paint(seed, light, dark, moss), rot=(rng.uniform(-8, 8), rng.uniform(-10, 10), turn),
              segments=segments, bands=bands, press=press, lump=0.03 * min(size), lump_scale=1.6 / max(size),
-             floor=0.0, core=0.55)
+             floor=0.0, core=0.55, moss=grow)
 
 
-GREYS = [("C2B8AC", "958D86"), ("B3ADA6", "858487"), ("CDBFAE", "A39686"), ("ADADA8", "7F8384")]
-
-
-def cushions(b, seed, count, around, reach, size=0.05):
-    """Moss cushions rolled from a brighter green and pressed onto a rock."""
-    rng = random.Random(seed)
-    surface = BVHTree.FromPolygons(b.points, b.faces)
-    for _ in range(count):
-        a, z = rng.uniform(0, TAU), rng.uniform(0.2, 0.95)
-        r = math.sqrt(1 - z * z)
-        direction = Vector((r * math.cos(a), r * math.sin(a), z))
-        hit, normal, _, _ = surface.ray_cast(Vector(around) + direction * reach, -direction)
-        w = size * rng.uniform(0.75, 1.35)
-        b.pellet(hit - normal * w * 0.12, (w, w * 0.85, w * 0.5), mix("7C9753", "9BAF66", rng.random()),
-                 aim=normal, segments=10, bands=5, lump=0.006, lump_scale=14, core=0)
+# Cool slate greys: darker than the rocky ground, so a rock field holds at Island.
+GREYS = [("B5B1B6", "89858F"), ("A9A9B0", "7B7C88"), ("BEB5B4", "938A8E"), ("A4A7AC", "767C86")]
 
 
 def rock(name, mat):
     b = Sculpture()
     if name == "rock_a":
         # A boulder of two lumps pressed together, with a smaller stone leaning on it.
-        stone(b, (-0.1, 0.06, 0.2), (0.34, 0.3, 0.3), 21, *GREYS[0], turn=15, flats=4)
-        stone(b, (0.2, -0.04, 0.16), (0.27, 0.26, 0.24), 24, *GREYS[2], turn=-30, flats=4, segments=16, bands=9)
-        stone(b, (-0.38, -0.24, 0.09), (0.18, 0.15, 0.13), 22, *GREYS[1], turn=70, segments=14, bands=8, flats=3)
+        stone(b, (-0.1, 0.06, 0.2), (0.34, 0.3, 0.3), 21, *GREYS[0], turn=15, flats=4, grow=0.8)
+        stone(b, (0.2, -0.04, 0.16), (0.27, 0.26, 0.24), 24, *GREYS[2], turn=-30, flats=4, segments=16, bands=9, grow=0.8)
+        stone(b, (-0.38, -0.24, 0.09), (0.18, 0.15, 0.13), 22, *GREYS[1], turn=70, segments=14, bands=8, flats=3, grow=0.8)
         stone(b, (0.36, -0.3, 0.045), (0.085, 0.07, 0.06), 23, *GREYS[3], segments=10, bands=6, flats=2)
-        cushions(b, 25, 4, (0, 0, 0.2), 1.2)
     elif name == "rock_b":
         # A standing stone, taller than wide, with a cap lump and a low shoulder.
-        stone(b, (0, 0, 0.26), (0.27, 0.24, 0.36), 31, *GREYS[1], turn=-20, flats=5)
-        stone(b, (0.03, 0.02, 0.5), (0.2, 0.18, 0.16), 33, *GREYS[3], turn=25, flats=3, segments=16, bands=8)
-        stone(b, (0.28, -0.14, 0.1), (0.19, 0.16, 0.15), 32, *GREYS[0], turn=40, segments=14, bands=8, flats=3)
-        cushions(b, 35, 4, (0, 0, 0.3), 1.2)
+        stone(b, (0, 0, 0.26), (0.27, 0.24, 0.36), 31, *GREYS[1], turn=-20, flats=5, grow=0.8)
+        stone(b, (0.03, 0.02, 0.5), (0.2, 0.18, 0.16), 33, *GREYS[3], turn=25, flats=3, segments=16, bands=8, grow=0.8)
+        stone(b, (0.28, -0.14, 0.1), (0.19, 0.16, 0.15), 32, *GREYS[0], turn=40, segments=14, bands=8, flats=3, grow=0.8)
     elif name == "rock_c":
         # Two low overlapping ledges and a loose stone.
-        stone(b, (-0.05, 0.04, 0.085), (0.43, 0.3, 0.14), 41, *GREYS[2], turn=10, bands=8, flats=4)
-        stone(b, (0.14, -0.1, 0.16), (0.27, 0.21, 0.12), 42, *GREYS[0], turn=-35, segments=16, bands=8, flats=3)
+        stone(b, (-0.05, 0.04, 0.085), (0.43, 0.3, 0.14), 41, *GREYS[2], turn=10, bands=8, flats=4, grow=0.8)
+        stone(b, (0.14, -0.1, 0.16), (0.27, 0.21, 0.12), 42, *GREYS[0], turn=-35, segments=16, bands=8, flats=3, grow=0.8)
         stone(b, (-0.38, -0.22, 0.04), (0.08, 0.07, 0.055), 43, *GREYS[3], segments=10, bands=6, flats=2)
-        cushions(b, 45, 4, (0, 0, 0.1), 1.2)
     else:
         # A handful of river pebbles in three clays.
         for i, (x, y, w, d, h) in enumerate([(-0.1, 0.02, 0.12, 0.09, 0.062), (0.09, 0.07, 0.085, 0.07, 0.05),
@@ -313,30 +311,19 @@ def foliage(base, deep, light, heart, low, high, reach, seed):
 
 
 def broadleaf(name, mat):
-    """An upright woodland crown: three rolled lobes under a coat of pressed puffs."""
-    rng = random.Random(12)
+    """An upright woodland crown: a cap over three rolled lobes, with puffs in the creases."""
     b = Sculpture()
     trunk(b, 0.8, 0.105, 0.07, 0.03, 12, segments=14, grooves=6, bark=("7A5A48", "94735C"))
     heart = Vector((0.02, 0, 1.1))
-    lobes = [(0.03, 0.0, 1.22, 0.4, 0.38, 0.36), (-0.2, 0.08, 0.98, 0.34, 0.32, 0.29),
-             (0.22, -0.06, 1.0, 0.34, 0.31, 0.3)]
-    greens = ("4D7C55", "457350", "56855A", "3F6B4C")
-    core = Sculpture()
-    for x, y, z, w, d, h in lobes:
-        for target in (b, core):
-            target.pellet((x, y, z), (w, d, h), foliage(greens[0], "2C5140", "8FB36C", heart, 0.75, 1.55, 0.5, 12),
-                          segments=14, bands=8, lobes=5, pinch=0.05, taper=0.1)
-    surface = BVHTree.FromPolygons(core.points, core.faces)
-    sizes = (0.2, 0.13, 0.17, 0.115, 0.22, 0.15)
-    for i, direction in enumerate(fibonacci(17, -0.3, 0.98)):
-        direction = (direction + 0.12 * Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0))).normalized()
-        hit, normal, _, _ = surface.ray_cast(heart + direction * 2, -direction)
-        size = sizes[i % len(sizes)] * rng.uniform(0.9, 1.1)
-        out = (normal + direction).normalized()
-        b.pellet(hit - out * size * 0.34, (size, size, size * 0.8),
-                 foliage(greens[i % 4], "2C5140", "8FB36C", heart, 0.75, 1.55, 0.5, 12 + i),
-                 aim=out, segments=10, bands=6, lobes=3, pinch=0.04, lump=0.006, lump_scale=9)
-    return b.finish(name, mat)
+    lobes = [(0.02, 0.01, 1.3, 0.37, 0.36, 0.34), (-0.27, 0.13, 0.99, 0.34, 0.32, 0.3),
+             (0.3, 0.1, 1.02, 0.35, 0.32, 0.31), (0.02, -0.3, 0.97, 0.33, 0.31, 0.29)]
+    # The tree is turned at random where it stands, so the puffs sit in the creases:
+    # three between the lower lobes and three, off centre, where each meets the cap.
+    puffs = [(Vector((math.cos(a), math.sin(a), z)).normalized(), size)
+             for a, z, size in ((1.5, 0.05, 0.17), (3.7, 0.1, 0.155), (5.65, 0.0, 0.165),
+                                (0.77, 0.7, 0.17), (2.29, 0.75, 0.19), (5.11, 0.65, 0.16))]
+    crown(b, heart, lobes, puffs, foliage("4D7C55", "2F5642", "8FB36C", heart, 0.75, 1.55, 0.5, 12), 12)
+    return b.finish(name, mat, depth=0.8)
 
 
 def skirt(b, z, radius, height, lobes, phase, offset, seed):
@@ -448,7 +435,7 @@ def cave(mat):
             press.append(((math.cos(a), math.sin(a), rng.uniform(-0.2, 0.3)), rng.uniform(0.66, 0.85)))
         b.pellet(hit + normal * size * 0.06, (size, size * rng.uniform(0.75, 0.95), size * 0.52),
                  stone_paint(60 + i, *PALE[i % 3]), aim=normal, segments=16, bands=8, press=press,
-                 lump=0.012, lump_scale=4, floor=0.0, core=0.5)
+                 lump=0.012, lump_scale=4, floor=0.0, core=0.5, moss=0.75)
     # The arch: nine pale voussoirs with a larger keystone.
     for i in range(9):
         a = math.radians(5 + 21.25 * i)
@@ -458,10 +445,9 @@ def cave(mat):
                  stone_paint(80 + i, *pair, moss="A9AEA0"), rot=(0, 90 - math.degrees(a), 0),
                  press=[((0, -1, 0), 0.72), ((0, 0, 1), 0.8), ((0, 0, -1), 0.8)], segments=12, bands=7,
                  lump=0.008, lump_scale=6, floor=0.0, core=0.5)
-    stone(b, (-1.06, -0.46, 0.13), (0.27, 0.23, 0.21), 91, *GREYS[1], turn=20, segments=16, bands=9, flats=4)
-    stone(b, (1.04, -0.5, 0.1), (0.21, 0.19, 0.16), 92, *GREYS[3], turn=-40, segments=14, bands=8, flats=3)
+    stone(b, (-1.06, -0.46, 0.13), (0.27, 0.23, 0.21), 91, *GREYS[1], turn=20, segments=16, bands=9, flats=4, grow=0.8)
+    stone(b, (1.04, -0.5, 0.1), (0.21, 0.19, 0.16), 92, *GREYS[3], turn=-40, segments=14, bands=8, flats=3, grow=0.8)
     stone(b, (-0.8, -0.8, 0.055), (0.12, 0.1, 0.09), 93, *GREYS[0], segments=10, bands=6, flats=2)
-    cushions(b, 95, 10, (0, 0.1, 0.5), 2.4, size=0.12)
     for x, y, z, turn in ((-0.5, 0.0, 0.93, 2.6), (-0.42, 0.06, 0.97, 1.2), (-0.56, 0.08, 0.92, 4.1), (0.62, -0.2, 0.86, 0.3),
                           (0.56, -0.14, 0.9, 5.4)):
         blade(b, x, y, 0.3, turn, 0.13, "6F9455", "A6C06D", width=0.035, base=z)
@@ -575,6 +561,16 @@ def level(source, suffix, ratio):
     return ob
 
 
+def embolden(ob):
+    """At island distance the pool is one saturated turquoise, as plain as a map symbol.
+    A full glaze would mirror the sky there and wash the colour out."""
+    colors = ob.data.color_attributes["Pigment"].data
+    for item, wet in zip(colors, ob.data.attributes["_glaze"].data):
+        if wet.value > 0.5:
+            item.color = (*mix(tuple(item.color)[:3], "17A3B4", 0.8), 1)
+            wet.value = 0.35
+
+
 # Share of the sculpted triangles kept at Mid (`_mid`) and at Island (`_map`). The first
 # matching prefix applies; a landmark without a Mid share is drawn in full there.
 LEVELS = {"tree_fruit": (0.35, 0.22), "apple": (None, 0.2), "cave": (None, 0.16), "spring": (None, 0.2),
@@ -609,7 +605,9 @@ def build():
         mid, far = next(shares for prefix, shares in LEVELS.items() if ob.name.startswith(prefix))
         if mid:
             level(ob, "_mid", mid)
-        level(ob, "_map", far)
+        far = level(ob, "_map", far)
+        if ob.name == "spring":
+            embolden(far)
 
     flask = Sculpture()
     flask.pellet((0, 0, 0.12), (0.12, 0.075, 0.13), "648C92")

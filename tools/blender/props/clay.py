@@ -48,12 +48,14 @@ class Sculpture:
         self.faces = []
         self.colors = []
         self.glaze = []
+        self.moss = []
         self.owner = []
         self.solids = []
 
-    def rings(self, rows, pigment, closed=True, *, glaze=0.0, normals=None, owner=-1):
+    def rings(self, rows, pigment, closed=True, *, glaze=0.0, moss=0.0, normals=None, owner=-1):
         """Skin consecutive rings. `pigment` is one colour, one per ring, one per point
-        (a list of lists), or paint(point, normal)."""
+        (a list of lists), or paint(point, normal). `moss` is how readily moss takes
+        to the piece when the occlusion is baked."""
         offset = len(self.points)
         n = len(rows[0])
         for j, row in enumerate(rows):
@@ -70,6 +72,7 @@ class Sculpture:
                 self.points.append(p)
                 self.colors.append(tone(color))
                 self.glaze.append(glaze)
+                self.moss.append(moss)
                 self.owner.append(owner)
             if j:
                 for k in range(n):
@@ -99,6 +102,7 @@ class Sculpture:
         lump_scale=3.0,
         floor=None,
         glaze=0.0,
+        moss=0.0,
         core=0.9,
     ):
         """A rolled ball. `press` lists (direction, depth) thumb flats in the ball's own
@@ -143,7 +147,7 @@ class Sculpture:
         if core:
             owner = len(self.solids)
             self.solids.append((center, spin.transposed(), [r * core for r in radii]))
-        self.rings(rows, pigment, glaze=glaze, normals=normals, owner=owner)
+        self.rings(rows, pigment, glaze=glaze, moss=moss, normals=normals, owner=owner)
 
     def coil(self, path, pigment, *, segments=10, glaze=0.0, squash=1.0):
         """A rolled coil through (point, radius) pairs with rounded ends."""
@@ -179,7 +183,8 @@ class Sculpture:
         remap = {old: new for new, old in enumerate(used)}
         return used, [tuple(remap[i] for i in f) for f in faces]
 
-    def finish(self, name, mat, subdiv=0, *, ground=True):
+    def finish(self, name, mat, subdiv=0, *, ground=True, depth=1.0):
+        """Join the pieces into one object. `depth` scales the baked occlusion."""
         used, faces = self._visible()
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata([self.points[i] for i in used], [], faces)
@@ -188,9 +193,11 @@ class Sculpture:
             name="Pigment", type="FLOAT_COLOR", domain="POINT"
         )
         glaze = mesh.attributes.new(name="_glaze", type="FLOAT", domain="POINT")
-        for item, wet, i in zip(attr.data, glaze.data, used):
+        moss = mesh.attributes.new(name="moss", type="FLOAT", domain="POINT")
+        for item, wet, green, i in zip(attr.data, glaze.data, moss.data, used):
             item.color = (*self.colors[i], 1)
             wet.value = self.glaze[i]
+            green.value = self.moss[i]
         ob = bpy.data.objects.new(name, mesh)
         bpy.context.collection.objects.link(ob)
         ob.data.materials.append(mat)
@@ -201,13 +208,16 @@ class Sculpture:
             bpy.ops.object.modifier_apply(modifier=mod.name)
         for poly in ob.data.polygons:
             poly.use_smooth = True
-        bake_occlusion(ob.data, ground)
+        bake_occlusion(ob.data, ground, depth)
+        # Moss is a sculpting aid only; the drawable carries pigment and glaze.
+        ob.data.attributes.remove(ob.data.attributes["moss"])
         return ob
 
 
-def bake_occlusion(mesh, ground=True):
+def bake_occlusion(mesh, ground=True, depth=1.0):
     """Hemisphere rays darken seams between pieces (short reach), the undersides of
-    forms (long reach) and, for a piece that stands on the island, its foot."""
+    forms (long reach) and, for a piece that stands on the island, its foot. Where a
+    piece takes moss, it grows first in those seams and in ragged patches on top faces."""
     points = [v.co for v in mesh.vertices]
     polygons = [p.vertices[:] for p in mesh.polygons]
     low = min(p.z for p in points)
@@ -218,22 +228,31 @@ def bake_occlusion(mesh, ground=True):
         polygons.append((n, n + 1, n + 2, n + 3))
     bvh = BVHTree.FromPolygons(points, polygons)
     colors = mesh.color_attributes["Pigment"].data
+    moss = mesh.attributes["moss"].data
     rays = 12
-    for v, item in zip(mesh.vertices, colors):
+    for v, item, green in zip(mesh.vertices, colors, moss):
         n = v.normal
         x = n.orthogonal().normalized()
         y = n.cross(x)
-        occlusion = 0
-        for reach, weight in ((0.09 * size, 0.5), (0.36 * size, 0.5)):
+        reaches = []
+        for reach in (0.09 * size, 0.36 * size):
+            blocked = 0
             for i in range(rays):
                 z = (i + 0.5) / rays
                 a = i * 2.399963
                 ray = n * z + (x * math.cos(a) + y * math.sin(a)) * math.sqrt(1 - z * z)
                 hit = bvh.ray_cast(v.co + n * 0.001, ray, reach)[3]
                 if hit is not None:
-                    occlusion += weight * (1 - hit / reach) / rays
-        occlusion = min(1.0, 1.5 * occlusion)
+                    blocked += (1 - hit / reach) / rays
+            reaches.append(blocked)
+        occlusion = depth * min(1.0, 0.75 * sum(reaches))
         r, g, b, _ = item.color
+        if green.value:
+            seam = smooth(0.08, 0.3, reaches[0]) * smooth(-0.25, 0.45, n.z)
+            top = smooth(0.45, 0.9, n.z) * smooth(-0.2, 0.2, knead(v.co, 2.6, 17.0))
+            grown = green.value * smooth(0.3, 0.62, max(seam, top) + 0.4 * knead(v.co, 6.5, 31.0))
+            clay = mix(mix("5E7B46", "93AA5C", 0.5 + 0.9 * knead(v.co, 5, 3.0)), "4D6A3F", 0.45 * seam)
+            r, g, b = mix((r, g, b), clay, 0.92 * grown)
         item.color = (
             r * (1 - 0.56 * occlusion),
             g * (1 - 0.63 * occlusion),

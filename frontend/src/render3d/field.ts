@@ -1,7 +1,7 @@
 /** The importer admits exactly these symbols. Coordinates are tile units, with +z down a row. */
 const pigments = {
-  "~": 0xbb9d7a, ".": 0xe8cfa6, ",": 0x8fa575, W: 0x4f6551, "^": 0x9a938d,
-  S: 0x6f9580, C: 0x9a938d, F: 0x8fa575, M: 0x587958,
+  "~": 0xbb9d7a, ".": 0xe8cfa6, ",": 0x8fa575, W: 0x4f6551, "^": 0x938e95,
+  S: 0x6f9580, C: 0x938e95, F: 0x8fa575, M: 0x587958,
 };
 export type Symbol = keyof typeof pigments;
 export type Point = { x: number; z: number };

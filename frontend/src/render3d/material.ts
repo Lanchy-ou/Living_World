@@ -38,7 +38,7 @@ function makeStamp(): THREE.DataTexture {
     const r = Math.hypot(wrap(u - 0.31), wrap(v - 0.64));
     const whorl = Math.sin(2 * Math.PI * 88 * r + 3 * bend(v, u));
     const print = flow + (whorl - flow) * step(0.2, 0.11, r);
-    const ridges = step(-0.75, 0.75, print) * step(0.1, 0.7, handled(u, v));
+    const ridges = step(-0.75, 0.75, print) * step(0.55, 1.25, handled(u, v));
     const pores = (noise(x, y, 23) + noise((x + 1) % SIZE, y, 23) + noise(x, (y + 1) % SIZE, 23)) / 3;
     data.set([255 * ridges, 255 * pores, 255 * step(-1.6, 1.6, dents(u, v)),
       255 * step(-1.5, 1.5, knead(u, v))].map(Math.round), (x + y * SIZE) * 4);
@@ -108,6 +108,7 @@ export interface Look {
   sky: { value: THREE.Color };
   graze: { value: THREE.Color };
   dents: { value: number };
+  prints: { value: number };
 }
 
 function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][] }, figure = false) {
@@ -121,6 +122,7 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
     shader.uniforms.claySky = look.sky;
     shader.uniforms.clayGraze = look.graze;
     shader.uniforms.clayDents = look.dents;
+    shader.uniforms.clayPrints = look.prints;
     if (ground) {
       shader.uniforms.clayMarks = { value: ground.stamp };
       shader.uniforms.clayPigments = { value: ground.pigments.map(rgb => new THREE.Vector3(...rgb)) };
@@ -161,7 +163,7 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
       .replace("#include <common>", `#include <common>
         uniform sampler2D clayStamp;
         uniform vec3 claySky, clayGraze;
-        uniform float clayDents;
+        uniform float clayDents, clayPrints;
         varying vec3 clayPosition, clayNormal;
         varying float clayGlaze;
         #ifdef CLAY_GROUND
@@ -207,7 +209,7 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           vec4 mark = texture2D(clayMarks, clayPosition.xz / 3.1);
           float stroke = 2. * mark.r - 1., grain = 2. * mark.g - 1., score = mark.b, plate = mark.a - .5;
           // Kneaded grass drifts between a yellow and a blue green.
-          vec3 drift = mix(vec3(1.), mix(vec3(1.05, 1.01, .89), vec3(.95, 1., 1.05), broad.a), mix(.5, 1., clayDents));
+          vec3 drift = mix(vec3(1.), mix(vec3(1.05, 1.01, .89), vec3(.95, 1., 1.05), broad.a), mix(.35, .8, clayDents));
           vec3 terrain = cover[0] * clayPigments[0]
             + cover[1] * clayPigments[1] * (1. + .07 * grain + .04 * plate)
             + cover[2] * clayPigments[2] * drift * (1. + .13 * stroke + .03 * grain)
@@ -222,18 +224,24 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
         #endif`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
         // Heights in tiles: print ridges, pores, then the dents of a pressing thumb.
-        #ifdef CLAY_FIGURE
+        #if defined(CLAY_GROUND)
+          // The sheet was rolled flat: only its pores and the marks of its own tools remain.
+          float relief = matte * .0009 * fine.g + marks;
+          float tone = .05 * mix(.4, 1., clayDents) * (broad.a - .5) + .04 * (fine.g - .5);
+        #elif defined(CLAY_FIGURE)
           // A figure is smoothed by fingertips: finer prints, and only a trace of the dents.
-          float relief = matte * (.0026 * fine.r + .0012 * fine.g + .005 * broad.b);
+          float relief = matte * (.0016 * clayPrints * fine.r + .0012 * fine.g + .005 * broad.b);
+          float tone = .12 * (broad.a - .5) + .06 * (fine.g - .5) + .025 * clayPrints * (fine.r - .35);
         #else
-          float relief = matte * (.0042 * fine.r + .0016 * fine.g + .024 * clayDents * broad.b) + marks;
+          float relief = matte * (.0018 * clayPrints * fine.r + .0016 * fine.g + .014 * clayDents * broad.b);
+          float tone = .16 * mix(.45, 1., clayDents) * (broad.a - .5) + .07 * (fine.g - .5) + .025 * clayPrints * (fine.r - .35);
         #endif
         vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
         vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
         float det = dot(dpx, r1);
         vec3 slope = sign(det) * (dFdx(relief) * r1 + dFdy(relief) * r2);
         normal = normalize(abs(det) * normal - slope);
-        diffuseColor.rgb *= 1. + matte * (.16 * mix(.45, 1., clayDents) * (broad.a - .5) + .07 * (fine.g - .5) + .05 * (fine.r - .35));
+        diffuseColor.rgb *= 1. + matte * tone;
         roughnessFactor = mix(roughnessFactor * (.92 + .16 * fine.g), .16, max(clayGlaze, .7 * wet));`)
       .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>
         // A broad grazing response approximates light scattered in the clay.
@@ -250,11 +258,12 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
  * `userData.look.sky` is the colour the glaze reflects and `look.graze` the colour the clay
  * scatters at grazing angles; the stage sets both with the daylight. `look.dents` scales
  * the broad pressing dents; the stage lowers it at island distance, where a dent would
- * otherwise read as terrain relief.
+ * otherwise read as terrain relief. `look.prints` scales the thumb-print ridges, which
+ * the stage shows only near the Close stop. The ground sheet takes neither.
  */
 export function clayMaterial(): THREE.MeshStandardMaterial {
   const look: Look = { stamp: makeStamp(), sky: { value: new THREE.Color(1, 1, 1) },
-    graze: { value: new THREE.Color(0.19, 0.085, 0.043) }, dents: { value: 1 } };
+    graze: { value: new THREE.Color(0.19, 0.085, 0.043) }, dents: { value: 1 }, prints: { value: 1 } };
   const mat = build(look);
   mat.addEventListener("dispose", () => look.stamp.dispose());
   return mat;

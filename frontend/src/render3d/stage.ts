@@ -133,6 +133,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     for (const update of subscribers) update(clock);
     if (props.setView(rig)) renderer.shadowMap.needsUpdate = true;
     look.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.15, 1);
+    look.prints.value = THREE.MathUtils.clamp((rig.pxPerTile - 75) / 45, 0, 1);
     const strength = lensStrength("Watch", rig.level, reduced.matches);
     renderer.info.reset();
     lens.draw(renderer, scene, rig.camera, strength);

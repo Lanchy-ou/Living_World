@@ -2,8 +2,8 @@
   {
     "file": "props.glb",
     "script": "tools/blender/props/build.py",
-    "sha256": "dd79e4680ae5ff9f441da6d75542de06839aff743a5258af91085bbb1943fb7a",
-    "triangles": 55614,
+    "sha256": "ea5a732f20ca27826523f11ad31746c55eaa4881cfcefbeb543377a44d7a43fb",
+    "triangles": 50184,
     "licence": "project original"
   }
 ]
