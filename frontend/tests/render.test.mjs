@@ -429,11 +429,11 @@ test("PF-T10: status chip precedence and bubbles follow the recorded data", () =
   const interrupted = ["action_stopped", { action: "act", verb: "sleep", by:"world", reason: "FAINTED" }];
   const spoken = ["utterance_spoken", {text:"hello"}];
 
-  // order: dead, failed, active, interrupted, finished, none
+  // order: dead, failed, active, stopped, finished, none
   assert.deepEqual(scene([failed, interrupted, ok("eat")], { alive: false }), ["dead", "Dead", null, null]);
   assert.deepEqual(scene([interrupted, ok("eat"), failed], active("sleep")), ["failed", "Gathering failed: ITEM_TAKEN", "fail", "ITEM_TAKEN"]);
   assert.deepEqual(scene([interrupted, ok("eat")], active("sleep")), ["active", "Sleeping", "sleep", null]);
-  assert.deepEqual(scene([ok("eat"), interrupted]), ["interrupted", "Sleeping interrupted: FAINTED", null, "FAINTED"]);
+  assert.deepEqual(scene([ok("eat"), interrupted]), ["stopped", "Sleeping stopped: FAINTED", null, "FAINTED"]);
   assert.deepEqual(scene([spoken, ok("wait")]), ["finished", "Waiting (finished)", "talk", null]);
   assert.deepEqual(scene([]), ["none", "No action recorded", null, null]);
 

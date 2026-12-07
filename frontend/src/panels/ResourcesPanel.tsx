@@ -1,11 +1,17 @@
 import { frameAt } from "../replay/store.ts";
 import type { ReplayStore } from "../replay/store.ts";
+import type { ReplayBundle } from "../replay/types.ts";
 import { useReplayState } from "../replay/useStore.ts";
 import { resourcesView } from "./resourcesView.ts";
 
 export function ResourcesPanel({ store }: { store: ReplayStore }) {
   const { bundle, currentTick } = useReplayState(store);
   if (bundle === null) return null;
+  return <ResourcesView bundle={bundle} tick={currentTick} />;
+}
+
+/** Every recorded object of the frame at `tick`. */
+export function ResourcesView({ bundle, tick: currentTick }: { bundle: ReplayBundle; tick: number }) {
   const view = resourcesView(frameAt(bundle, currentTick));
   return (
     <section className="resources-panel" aria-label="Resources">

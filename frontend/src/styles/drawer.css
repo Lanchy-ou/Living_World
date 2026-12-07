@@ -172,3 +172,22 @@ input[type="number"] {
   margin-top: 10px;
   max-width: 70ch;
 }
+
+/* Inspection state (§5.5): Debug without a bound IA says so and stays usable. */
+.inspection-state {
+  margin-left: auto;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.no-inspection {
+  max-width: 640px;
+}
+
+.no-inspection p {
+  font-size: 0.9rem;
+}

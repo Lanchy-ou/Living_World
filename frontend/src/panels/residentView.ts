@@ -6,9 +6,26 @@ import type { ReplayBundle, ResidentFrame } from "../replay/types.ts";
 export const CONDITIONS = ["satiety", "hydration", "stamina", "health"] as const;
 export type ConditionName = (typeof CONDITIONS)[number];
 
+export type NeedThresholds = ReplayBundle["need_thresholds"];
+
+/** The run's recorded urgent threshold for a need (§8.3). Health has none. */
+export function needThreshold(name: ConditionName, thresholds: NeedThresholds): number | null {
+  return name === "health" ? null : thresholds[`urgent_${name}_below`];
+}
+
+/** §8.3 (D4): a need is low at or below its recorded threshold; health is never low. */
+export function isLowNeed(name: ConditionName, value: number, thresholds: NeedThresholds): boolean {
+  const threshold = needThreshold(name, thresholds);
+  return threshold !== null && value <= threshold;
+}
+
 export interface ConditionRow {
   name: ConditionName;
   value: number;
+  /** Recorded urgent threshold, or null for health. */
+  threshold: number | null;
+  /** At or below the recorded threshold. */
+  low: boolean;
   /** Bar width 0..1 from condition_bounds (never a hard-coded maximum). */
   fraction: number;
   /** Change from the previous tick; null at tick 0. */
@@ -55,6 +72,8 @@ export function residentView(bundle: ReplayBundle, tick: number, id: string): Re
     conditions: CONDITIONS.map((name) => ({
       name,
       value: now[name],
+      threshold: needThreshold(name, bundle.need_thresholds),
+      low: isLowNeed(name, now[name], bundle.need_thresholds),
       fraction: Math.min(1, Math.max(0, (now[name] - min) / span)),
       delta: before === undefined ? null : now[name] - before[name],
     })),

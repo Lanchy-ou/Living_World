@@ -66,7 +66,7 @@
 }
 
 .status-failed,
-.status-interrupted {
+.status-stopped {
   background: var(--danger-bg);
   color: var(--danger);
 }
@@ -101,7 +101,7 @@
 
 .condition dd {
   display: grid;
-  grid-template-columns: 1fr 48px 44px;
+  grid-template-columns: 1fr 44px 40px 26px;
   align-items: center;
   gap: 6px;
   margin: 0;
@@ -144,6 +144,23 @@
 .delta {
   font-size: 0.8rem;
   color: var(--ink-soft);
+}
+
+/* Low mark (§8.3): a word, not only a colour. */
+.low-mark {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--danger);
+  text-transform: uppercase;
+}
+
+.condition.low .bar {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.low-rule {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
 }
 
 .inventory {

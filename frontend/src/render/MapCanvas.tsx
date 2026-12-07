@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { CameraControls } from "../controls/CameraControls.tsx";
 import { FIT_ZOOM, frameAt } from "../replay/store.ts";
 import type { ReplayState, ReplayStore } from "../replay/store.ts";
 import { buildTerrainFrames, spriteImages } from "./atlas.ts";
-import { ZOOM_STEP, dragPan, panOf, zoomAt } from "./camera.ts";
+import { ZOOM_STEP, dragPan, panOf, screenToTile, zoomAt } from "./camera.ts";
 import type { Layout, Viewport } from "./camera.ts";
 import { drawFrame } from "./drawFrame.ts";
 import { buildScene, residentAt } from "./scene.ts";
@@ -36,6 +36,13 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
   const progress = useRef(1);
   const pointers = useRef(new Map<number, PointerInfo>());
   const gesture = useRef<{ startX: number; startY: number; moved: boolean; pinch: number | null } | null>(null);
+  // Debug grid, coordinates and IDs (§5.5). Display state only; on by default in this view.
+  const [overlay, setOverlay] = useState(true);
+  const [hoverTile, setHoverTile] = useState<{ x: number; y: number } | null>(null);
+  const overlayOn = useRef(overlay);
+  useEffect(() => {
+    overlayOn.current = overlay;
+  }, [overlay]);
 
   const terrain = useMemo(() => (bundle === null ? null : buildTerrainFrames(bundle.map)), [bundle]);
 
@@ -106,6 +113,7 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
         view.width,
         view.height,
         dpr,
+        overlayOn.current,
       ].join("|");
       if (key === lastKey) return;
       lastKey = key;
@@ -122,6 +130,7 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
         images: spriteImages,
         terrain: terrain.frames[phase as 0 | 1],
         pixelRatio: dpr,
+        overlay: overlayOn.current,
       });
     };
     raf = requestAnimationFrame(paint);
@@ -189,6 +198,15 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
     return residentAt(scene, point.x, point.y);
   }
 
+  function showTile(point: PointerInfo) {
+    const now = current();
+    if (now === null || now.state.bundle === null) return;
+    const { width, height } = now.state.bundle.map;
+    const t = screenToTile(now.layout, point.x, point.y);
+    const next = t.x >= 0 && t.y >= 0 && t.x < width && t.y < height ? t : null;
+    setHoverTile((shown) => (shown?.x === next?.x && shown?.y === next?.y ? shown : next));
+  }
+
   function pinchDistance(): number | null {
     const [a, b] = [...pointers.current.values()];
     return a === undefined || b === undefined ? null : Math.hypot(a.x - b.x, a.y - b.y);
@@ -212,8 +230,9 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
     const previous = pointers.current.get(e.pointerId);
     const g = gesture.current;
     if (previous === undefined || g === null) {
-      // Not dragging: show that a resident under the pointer can be clicked.
+      // Not dragging: show that a resident under the pointer can be clicked, and which tile it is.
       e.currentTarget.style.cursor = hit(point) === null ? "grab" : "pointer";
+      showTile(point);
       return;
     }
     pointers.current.set(e.pointerId, point);
@@ -312,6 +331,7 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onPointerLeave={() => setHoverTile(null)}
         onDoubleClick={(e) => zoomAround(ZOOM_STEP, localPoint(e))}
         onKeyDown={onKeyDown}
       />
@@ -319,6 +339,9 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
         onZoomIn={() => zoomAround(ZOOM_STEP, null)}
         onZoomOut={() => zoomAround(1 / ZOOM_STEP, null)}
         onFit={() => store.setCamera({ zoom: FIT_ZOOM, panX: 0, panY: 0, follow: false })}
+        overlay={overlay}
+        onOverlay={setOverlay}
+        hoverTile={hoverTile}
       />
     </div>
   );
