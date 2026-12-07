@@ -102,3 +102,98 @@ Open risks / deferred decisions:
 ```
 
 ## Handoff
+
+## Checkpoint (2026-12-07)
+
+Status: stopped at the mandatory checkpoint, waiting for the owner's verdict. Implementation
+commit `9e9cd25`; the fruit tree, the rock family (`rock_a`, `rock_b`, `rock_c`, `pebble`) and
+the spring are resculpted. The other components still have their `main` meshes; they already
+show the new material and light, because those are shared.
+
+### Sheets
+
+Left column `main` (`ce964b6`), right column this branch, same harness page, map, clock
+(14:00 and 23:00) and camera, 1600 × 1000, DPR 1. The Close and Mid sheets are native-pixel
+crops; the Island sheet is at half size.
+
+- [Fruit tree, Close, day and night](evidence/ART-02/checkpoint-tree-close-1600.webp) (an
+  empty tree and a tree with 8 apples)
+- [Rock family, Close, day and night](evidence/ART-02/checkpoint-rocks-close-1600.webp)
+- [Spring, Close, day and night](evidence/ART-02/checkpoint-spring-close-1600.webp)
+- [All three at Mid, day and night](evidence/ART-02/checkpoint-mid-1600.webp)
+- [Island, day and night](evidence/ART-02/checkpoint-island-1600.webp) (the 64 × 64 map of
+  `frontend/tests/fixtures/display-v2/dialogue.json`; supporting view, not asked for here)
+
+The Close and Mid sheets use a small study map defined in the harness, so that every
+component sits inside one Close frame. Reproduce with the dev server on port 5204 and
+`python frontend/tests/art/capture.py --chrome <chrome> --out docs/tasks/post-p3.5/evidence/ART-02`.
+
+### Techniques
+
+Material and light (renderer, all components):
+
+- Thumb prints at miniature scale. The stamp is a tileable 512 px height field with print
+  ridges (a flow and one whorl, only where the clay was "handled"), pores, broad pressing
+  dents and a kneaded pigment channel. It is sampled in world space on three planes at two
+  scales, the broad one turned so the repeats never line up. On `main` the stamp was finer
+  than a pixel and did not show.
+- A glaze channel: the vertex attribute `_glaze` lowers roughness, removes the stamp and
+  adds a sky reflection. The spring water and the apples use it.
+- Light rig: cool sky fill under a warm key, a rim light from behind the scene, and
+  grazing scatter that follows the daylight. Night is grey-blue moonlight; rocks no longer
+  turn violet (ENV-01's open remark).
+- The shadow map covers only what the camera shows and moves by whole texels, so Close and
+  Mid get sharp contact shadows instead of 21 texels per tile.
+
+Sculpting (Blender, `tools/blender/props/clay.py` and `sculpt.py`):
+
+- Forms are built from rolled pellets with thumb flats (soft pressed planes), uneven rolling
+  and a floor to sit on. Faces buried inside a neighbour are removed, which pays for the
+  extra forms.
+- Occlusion is baked at two reaches (seams between pieces, then undersides) and includes the
+  ground, so every piece darkens at its foot.
+- Pigment is painted per vertex from position and facing: sunlit crown tops yellower and
+  the heart of the crown a cool olive, two greys folded in layers on stone, moss where
+  rain would sit, a damp dark foot.
+- Fruit tree: five main lobes with thirty smaller puffs pressed over them, a trunk with
+  root toes and tool-scored bark, three limbs under the crown, leaf pairs at the outline.
+  Apples have a blush, a stem, a leaf and a light glaze. The reveal order and the eight
+  slots are unchanged.
+- Rocks: each specimen is two or three lumps pressed together with a leaning companion and
+  moss cushions; the pebble is a handful of three.
+- Spring: a pressed bank of damp earth, pale rim stones of uneven size (a few stacked),
+  a glazed water sheet tinted by depth around an off-centre source, rolled ripple rings,
+  two lily pads and a clump of reeds.
+
+### Measurements and checks
+
+- Island on the 64 × 64 fixture map, no residents: 423,222 triangles on `main`, 353,565
+  now, 43 draw calls both. Whole-island detail at Mid: 3.73 million on `main`, 2.89 million
+  now. `props.glb`: 51,508 triangles before, 47,673 now. No fps comparison yet; one headed
+  spot check at Mid gave about 96 fps against 108 on `main`.
+- Two `tools/blender/build.py` runs gave the same SHA-256 for both GLBs (`props.glb`
+  `ac85de16…60fe`); `residents.glb` is unchanged (`b49d7e26…2280`).
+- `pnpm --dir frontend lint`, `typecheck`, `build` and `test` pass (140 of 140). The
+  contract commands, the 1280 × 800 captures, the apple and pile cases and the greyscale
+  medians are not run yet; they belong to the final handoff.
+
+### Not done, and known issues
+
+- Components 1 (other trees), 4, 5, 6, 7 and 9 are untouched, and so are the tile-shaped
+  terrain edges and the stepped coast visible on the Island sheet.
+- The new spring and rocks are less bold than the old ones at Island on the large map; the
+  pale rim and the rock field still show, but they need a second look with the ground work.
+- The fruit tree and its apples have no island-distance copy yet. Detail meshes are drawn
+  for the whole island at Mid and Close, as on `main`; I plan view-limited instances and a
+  middle level before raising the woods trees.
+- The pressing dents on the ground are faded at Island so they do not read as relief. They
+  are still faintly visible there.
+
+### Questions for the owner
+
+1. Is this the right level and kind of detail (pressed puffs, thumb prints, moss cushions)
+   to carry over to the woods trees, cave, ground cover and coast?
+2. Are the thumb-print ridges on the ground the right strength at Close, or should the
+   ground stay calmer than the props?
+3. The spring now has reeds and lily pads. They are decoration inside the landmark. If they
+   could be read as a resource, I will remove them.
