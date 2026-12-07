@@ -4,6 +4,8 @@
 // what goes where; this file paints it in the fixed layer order of `SCENE_LAYERS`.
 import type { DisplayFrame, ReplayBundle } from "../replay/types.ts";
 import type { Layout } from "./camera.ts";
+import { debugOverlay } from "./debugOverlay.ts";
+import type { DebugOverlay, OverlayText } from "./debugOverlay.ts";
 import { buildScene, computeSprites } from "./scene.ts";
 import type { Label, Rect, Scene, SceneLayer } from "./scene.ts";
 import { terrainGrid } from "./terrainLayer.ts";
@@ -65,6 +67,8 @@ export interface DrawOptions {
   terrain?: TerrainImage | null;
   /** Device pixels per CSS pixel, used only to choose image smoothing. */
   pixelRatio?: number;
+  /** Draw the Debug grid, tile coordinates and resident IDs (§5.5). Off by default. */
+  overlay?: boolean;
   /** Called as each layer starts. For tests of the layer order; has no effect on drawing. */
   onLayer?: (layer: SceneLayer) => void;
 }
@@ -198,6 +202,39 @@ function drawSelection(ctx: Ctx2D, selection: NonNullable<Scene["selection"]>): 
   corners(ctx, r, arm);
 }
 
+function drawGrid(ctx: Ctx2D, overlay: DebugOverlay): void {
+  for (const line of overlay.lines) {
+    ctx.strokeStyle = line.major ? "rgba(255, 255, 255, 0.55)" : "rgba(255, 255, 255, 0.28)";
+    ctx.lineWidth = 1;
+    const at = snap(line.at) + 0.5;
+    ctx.beginPath();
+    if (line.axis === "x") {
+      ctx.moveTo(at, line.from);
+      ctx.lineTo(at, line.to);
+    } else {
+      ctx.moveTo(line.from, at);
+      ctx.lineTo(line.to, at);
+    }
+    ctx.stroke();
+  }
+}
+
+function drawOverlayText(ctx: Ctx2D, text: OverlayText): void {
+  const resident = text.kind === "resident";
+  const fontPx = resident ? 10 : 9;
+  const h = fontPx + 4;
+  const w = text.text.length * fontPx * 0.6 + 6;
+  ctx.font = `${resident ? 700 : 600} ${fontPx}px ${LABEL_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.globalAlpha = resident ? 0.92 : 0.78;
+  ctx.fillStyle = INK;
+  pill(ctx, snap(text.x - w / 2), snap(text.y - h / 2), snap(w), h);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = PAPER;
+  ctx.fillText(text.text, snap(text.x), snap(text.y) + 0.5);
+}
+
 export function drawFrame(
   ctx: Ctx2D,
   bundle: ReplayBundle,
@@ -213,8 +250,11 @@ export function drawFrame(
   });
   ctx.clearRect(0, 0, view.width, view.height);
 
+  const overlay = options.overlay === true ? debugOverlay(bundle.map, layout, view, scene.sprites) : null;
+
   layer("terrain");
   drawTerrain(ctx, bundle, layout, view, options);
+  if (overlay !== null) drawGrid(ctx, overlay);
 
   // Everything above the terrain is sprite art drawn at whole or enlarged sizes: keep it crisp.
   ctx.imageSmoothingEnabled = false;
@@ -250,6 +290,7 @@ export function drawFrame(
 
   layer("label");
   for (const l of scene.labels) drawLabel(ctx, l);
+  if (overlay !== null) for (const t of overlay.texts) drawOverlayText(ctx, t);
 
   layer("selection");
   if (scene.selection !== null) drawSelection(ctx, scene.selection);

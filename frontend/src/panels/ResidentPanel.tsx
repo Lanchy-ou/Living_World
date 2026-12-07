@@ -8,15 +8,17 @@ import { SpriteCanvas } from "../render/SpriteCanvas.tsx";
 import { residentStyle } from "../render/theme.ts";
 import { eventsOfFrame, frameAt } from "../replay/store.ts";
 import type { ReplayStore } from "../replay/store.ts";
-import type { WorldEvent } from "../replay/types.ts";
+import type { ReplayBundle, WorldEvent } from "../replay/types.ts";
 import { useReplayState } from "../replay/useStore.ts";
 import { activityOf, deathRecord } from "./activityView.ts";
-import { eventInvolvesResident, failureCode, summarize } from "./eventView.ts";
+import { eventInvolvesResident, isFailureEvent, summarize } from "./eventView.ts";
 import { SelfReports } from "./SelfReports.tsx";
 import { residentView } from "./residentView.ts";
 import type { ConditionName } from "./residentView.ts";
 
 const fmtDelta = (d: number | null): string => (d === null || d === 0 ? "" : d > 0 ? `+${d}` : `${d}`);
+/** Change since the previous tick: none at tick 0, "±0" when unchanged. */
+const fmtNeedDelta = (d: number | null): string => (d === 0 ? "±0" : fmtDelta(d));
 
 /** Display names for the four recorded condition fields. */
 const CONDITION_LABELS: Record<ConditionName, string> = {
@@ -42,7 +44,29 @@ interface Props {
 export function ResidentPanel({ store, onShowEvent, inspectReport }: Props) {
   const { bundle, currentTick, selectedResidentId, camera } = useReplayState(store);
   if (bundle === null || selectedResidentId === null) return null;
-  const view = residentView(bundle, currentTick, selectedResidentId);
+  return (
+    <ResidentPanelView
+      bundle={bundle} tick={currentTick} residentId={selectedResidentId} follow={camera.follow}
+      onClose={() => store.selectResident(null)} onFollow={(follow) => store.setCamera({ follow })}
+      onShowEvent={onShowEvent} inspectReport={inspectReport}
+    />
+  );
+}
+
+interface ViewProps {
+  bundle: ReplayBundle;
+  tick: number;
+  residentId: string;
+  follow: boolean;
+  onClose: () => void;
+  onFollow: (follow: boolean) => void;
+  onShowEvent: (event: WorldEvent) => void;
+  inspectReport?: (callId: string) => ReactNode;
+}
+
+/** The panel for one resident at one recorded tick (§5.3 Debug diagnostics). */
+export function ResidentPanelView({ bundle, tick: currentTick, residentId, follow, onClose, onFollow, onShowEvent, inspectReport }: ViewProps) {
+  const view = residentView(bundle, currentTick, residentId);
   if (view === null) return null;
   const index = bundle.residents.findIndex((r) => r.id === view.id);
   const style = residentStyle(index);
@@ -79,7 +103,7 @@ export function ResidentPanel({ store, onShowEvent, inspectReport }: Props) {
             {activity.label}
           </p>
         </div>
-        <button type="button" className="icon-button" aria-label="Close resident panel" onClick={() => store.selectResident(null)}>
+        <button type="button" className="icon-button" aria-label="Close resident panel" onClick={onClose}>
           <Icon name="close" />
         </button>
       </header>
@@ -91,9 +115,9 @@ export function ResidentPanel({ store, onShowEvent, inspectReport }: Props) {
       )}
 
       <SelfReports bundle={bundle} resident={bundle.residents[index]} tick={currentTick} inspectReport={inspectReport} />
-      <dl className="conditions">
+      <dl className="conditions" aria-describedby="low-rule">
         {conditions.map((c) => (
-          <div key={c.name} className="condition">
+          <div key={c.name} className={`condition${c.low ? " low" : ""}`}>
             <dt>{CONDITION_LABELS[c.name]}</dt>
             <dd>
               <div
@@ -107,11 +131,24 @@ export function ResidentPanel({ store, onShowEvent, inspectReport }: Props) {
                 <div className="bar-fill" style={{ width: `${c.fraction * 100}%` }} />
               </div>
               <span className="num value">{c.value}</span>
-              <span className="num delta">{fmtDelta(c.delta)}</span>
+              <span className="num delta" title={c.delta === null ? "Tick 0 has no previous tick" : "Change since the previous tick"}>
+                {fmtNeedDelta(c.delta)}
+              </span>
+              <span
+                className="low-mark"
+                title={c.threshold === null ? "No recorded threshold" : `Low at or below ${c.threshold}`}
+              >
+                {c.low ? "low" : ""}
+              </span>
             </dd>
           </div>
         ))}
       </dl>
+      <p className="quiet low-rule" id="low-rule">
+        Low: at or below the run&apos;s recorded threshold (satiety {bundle.need_thresholds.urgent_satiety_below},
+        hydration {bundle.need_thresholds.urgent_hydration_below}, stamina {bundle.need_thresholds.urgent_stamina_below}).
+        Health has no threshold.
+      </p>
 
       <div className="inventory" aria-label="Inventory">
         <span className="inventory-item" title="Recorded fruit count">
@@ -156,11 +193,11 @@ export function ResidentPanel({ store, onShowEvent, inspectReport }: Props) {
               <li key={e.event_id}>
                 <button
                   type="button"
-                  className={`event-link${failureCode(e) !== null ? " failure" : ""}`}
+                  className={`event-link${isFailureEvent(e) ? " failure" : ""}`}
                   onClick={() => onShowEvent(e)}
                   title="Open this event in the events view"
                 >
-                  <span className="event-type">{e.type}</span> {summarize(e)}
+                  <span className="event-type">{e.type}</span> {summarize(e, bundle)}
                 </button>
               </li>
             ))}
@@ -172,8 +209,8 @@ export function ResidentPanel({ store, onShowEvent, inspectReport }: Props) {
         <label className="toggle">
           <input
             type="checkbox"
-            checked={camera.follow}
-            onChange={(e) => store.setCamera({ follow: e.target.checked })}
+            checked={follow}
+            onChange={(e) => onFollow(e.target.checked)}
           />{" "}
           Follow on the map
         </label>

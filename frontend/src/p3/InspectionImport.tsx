@@ -29,7 +29,7 @@ export function InspectionNotice({ state, onDismiss }: { state: InspectionState;
   if (state.status === "idle") return null;
   if (state.status === "error") return (
     <div className="p3-notice p3-notice-error" role="alert">
-      <div><strong>Inspection import refused</strong><p>{state.message}</p></div>
+      <div><strong>No inspection loaded</strong><p>The inspection import was refused: {state.message}</p></div>
       <button type="button" className="text-button" onClick={onDismiss}>Dismiss</button>
     </div>
   );

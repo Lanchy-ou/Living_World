@@ -224,3 +224,50 @@
 .p3-attempts .p3-facts {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+
+/* Failed speech (§5.4 table, Debug only): typed face, dashed card. */
+.inspection-views {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.failed-speech-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.failed-speech {
+  padding: 8px 10px;
+  border: 2px dashed var(--ink-soft);
+  border-radius: 8px;
+  background: var(--paper);
+  font-family: "Courier Prime", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.failed-speech header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+
+.failed-speech.unresolved {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.failed-speech p {
+  margin: 4px 0;
+}
+
+.failed-speech-reason {
+  font-weight: 700;
+}
+
+.citation-attribution {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}

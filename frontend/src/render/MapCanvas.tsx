@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { CameraControls } from "../controls/CameraControls.tsx";
 import { FIT_ZOOM, frameAt } from "../replay/store.ts";
@@ -36,6 +36,12 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
   const progress = useRef(1);
   const pointers = useRef(new Map<number, PointerInfo>());
   const gesture = useRef<{ startX: number; startY: number; moved: boolean; pinch: number | null } | null>(null);
+  // Debug grid, coordinates and IDs (§5.5). Display state only; on by default in this view.
+  const [overlay, setOverlay] = useState(true);
+  const overlayOn = useRef(overlay);
+  useEffect(() => {
+    overlayOn.current = overlay;
+  }, [overlay]);
 
   const terrain = useMemo(() => (bundle === null ? null : buildTerrainFrames(bundle.map)), [bundle]);
 
@@ -106,6 +112,7 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
         view.width,
         view.height,
         dpr,
+        overlayOn.current,
       ].join("|");
       if (key === lastKey) return;
       lastKey = key;
@@ -122,6 +129,7 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
         images: spriteImages,
         terrain: terrain.frames[phase as 0 | 1],
         pixelRatio: dpr,
+        overlay: overlayOn.current,
       });
     };
     raf = requestAnimationFrame(paint);
@@ -319,6 +327,8 @@ export function MapCanvas({ store }: { store: ReplayStore }) {
         onZoomIn={() => zoomAround(ZOOM_STEP, null)}
         onZoomOut={() => zoomAround(1 / ZOOM_STEP, null)}
         onFit={() => store.setCamera({ zoom: FIT_ZOOM, panX: 0, panY: 0, follow: false })}
+        overlay={overlay}
+        onOverlay={setOverlay}
       />
     </div>
   );

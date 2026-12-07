@@ -154,10 +154,8 @@ try {
       select.value = [...select.options].find(o=>o.textContent.endsWith(':0000000001:ella')).value;
       select.dispatchEvent(new Event('change',{bubbles:true}));
     })()`);
-    await see("Show failed speech");
-    await evaluate(
-      "[...document.querySelectorAll('button')].find(b=>b.textContent.startsWith('Show failed speech')).click()",
-    );
+    // FE-05: the packet's failed-speech join shows as a card without a further click.
+    await see("Speech the system recorded as failed");
     await see("failed speech only");
   }
   console.log(
