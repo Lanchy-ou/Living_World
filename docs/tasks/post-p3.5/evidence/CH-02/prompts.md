@@ -51,7 +51,7 @@ mouth); do not draw licking lips or a tongue.
 Keep Hana’s single pouch on her anatomical right hip: viewer-left in front, nearest the viewer in a right-facing profile, viewer-right in back. Give the apron a front panel only, with a slim waist tie over visible grey trousers at the back.
 ```
 
-3. [Selected sheet, attempt 3](hana.png). The final line below replaced the attempt 2 line and specified the direction of both middle views. The pouch now stays on the same hip throughout the turn.
+3. [Attempt 3](candidates/hana-03.png) fixed the pouch by turning both middle views to the right. Gate 2 passed the sheet as a modelling and decal reference. The owner rejected it because the low bun disappeared behind the head in front view, making Hana's head too close to Ella's.
 
 ```text
 Character model sheet for a small 3D island simulation game. One young adult
@@ -80,16 +80,46 @@ mouth); do not draw licking lips or a tongue.
 Turn Hana toward the RIGHT edge of the page in BOTH middle views, nose pointing → so her right ear, right arm and right hip pouch face the camera. The single pouch appears on page-left in front view and page-right in back view. Use a front-only apron with a neck loop and a tied waist over visible trouser seat; keep the bun centered at the nape.
 ```
 
+4. [Selected sheet, attempt 4](hana.png), Revision 1. The three CH-00 sheets supplied the style references. Attempt 3 was the fourth image and supplied Hana's design. The prompt moved the bun to the crown in both rows and retained the corrections for the pouch, apron and hungry face.
+
+```text
+Character model sheet for a small 3D island simulation game. One young adult
+character shown four times on a plain warm-white background: front view, three-quarter
+view, side view and back view, full body, standing in a relaxed A-pose with arms
+slightly away from the body, all on the same baseline and at exactly the same scale,
+orthographic, no perspective. Stylised compact proportions: the head is about one third
+of the total height, simple rounded shapes, chunky hands and shoes, no fine folds.
+Flat clean colours with one soft shade per colour, thin dark outline, no texture, no
+gradients, no background scenery, no text on the figure.
+Below the full-body views, a row of five head close-ups facing front, same head shape,
+same hairline and same feature positions in all five: calm, happy, hungry, tired,
+worried. The face is simple: small solid oval eyes with a white highlight, short
+straight brow strokes, a small mouth line, a tiny or no nose. Express each mood only
+with brows, eye shape, mouth and small marks (a blush for happy, heavy lids for tired,
+a sweat drop for worried).
+
+The character is Hana: dark-brown hair with a short fringe and one round bun high on the back of the crown.
+The bun rises clearly above her head in front, including all five expression close-ups,
+and stays visible in the three-quarter, side and back views. She has light olive skin (#D9B48F), a plum-purple short-sleeved top
+(#6B4A6E), a canvas-coloured work apron from chest to knee with two front pockets
+(#CDBB98), dark grey trousers, brown shoes, a small brown tool pouch at the right hip.
+Careful, patient, focused.
+
+For hungry, draw a weak, droopy face (lowered brows, half-closed eyes, a small down-turned
+mouth); do not draw licking lips or a tongue.
+Turn Hana toward the RIGHT edge of the page in BOTH middle views, nose pointing → so her right ear, right arm and right hip pouch face the camera. The single pouch appears on page-left in front view and page-right in back view. Use a front-only apron with a neck loop and a tied waist over visible trouser seat. Edit the fourth reference (Hana) to move only her bun. Preserve her swept fringe, colours, clothing, pouch, ties and expressions. Leave enough margin for every bun to fit fully within its row.
+```
+
 | Checklist item | Result |
 | --- | --- |
-| Views and proportions | Pass. Crowns and soles align across the turn. Crown to chin takes about 31% of standing height. The arms clear the apron in front and rear views. |
-| CH-00 drawing style | Pass. Rounded hands and shoes, dark contours, broad softly shaded fills and oval eyes follow the references. |
-| Identity at thumbnail size | Pass. The straight canvas apron hem, plum sleeves and grey trouser legs distinguish Hana in the lineup. Her short fringe and dark low bun are clearest in the turned views. |
-| Five expressions | Pass. The swept fringe, bun, ears and chin keep their positions. The five heads show a quiet smile, a blushed grin, a small frown under drooping eyes, a slack mouth under heavy lids, and a worried mouth with a sweat drop. |
-| Agreement across views | Pass. The bun sits at the nape. The pouch appears viewer-left in front, on the visible hip in the right-facing views, and viewer-right from behind. The two front pockets turn away to reveal a waist knot and the trouser seat. |
-| Decal features | Pass. Brows, highlighted eyes, blush, mouth and sweat drop form separate flat marks, including the small downturned hungry mouth. |
-| Adult design and clothes | Pass. Hana shares the reference cast's young-adult proportions and wears work clothes, a two-pocket apron, tool pouch and brown shoes. The sheet is free of lettering and fantasy equipment. |
+| Views and proportions | Pass. The four figures share a shoe baseline and scale. Bun to chin is about 35% of standing height. The relaxed arms clear the apron in front and back. |
+| CH-00 drawing style | Pass. Dark outlines, softly shaded blocks of colour and small highlighted oval eyes match the reference sheets. |
+| Identity at thumbnail size | Pass. At 555 × 210 px the round bun rises above Hana's swept fringe. Ella's bob has a smooth crown and flares at the jaw. The plum sleeves and canvas apron remain distinct beside the other four residents. |
+| Five expressions | Pass. The bun, fringe, ears and jaw align across all five heads. Calm has a small smile, happy has a blushed grin, hungry has half-closed eyes and a downturned mouth, tired has level lids and a slack open mouth, and worried has raised inner brows and a sweat drop. |
+| Agreement across views | Pass. One round bun projects above the crown in front, behind it in both right-facing views and high at the centre in back. The pouch sits on Hana's right hip throughout. Two pockets face forward, and the back shows the waist bow over grey trousers. |
+| Decal features | Pass. Brows, highlighted eyes, mouth, blush strokes and sweat drop are simple distinct marks on a consistent face. |
+| Adult design and clothes | Pass. Hana keeps the cast's young-adult proportions, plum work top, canvas apron, brown shoes and tool pouch. All four figures are free of lettering and fantasy gear. |
 
 ## Cast comparison
 
-The [five front views](cast.png) show Ella, Mia, Ryan, Leo and Hana from left to right. Each crop retains the original pixel scale. The shoe soles share a baseline, preserving the relative heights across all five sheets. At 555 × 210 px the bob, braid, curls, upright tuft and apron hem remain legible alongside the five clothing palettes.
+The [five front views](cast.png) show Ella, Mia, Ryan, Leo and Hana from left to right. The crops retain the original pixel scale and share a shoe baseline. At 555 × 210 px the five head silhouettes read as a bob, a side braid, curls, an upright tuft and a high round bun.
