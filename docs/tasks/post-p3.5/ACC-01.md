@@ -123,3 +123,123 @@ Open risks / deferred decisions:
 - Use a fresh `--basetemp` for any pytest run on Windows (AGENTS.md).
 - Commit on `task/ACC-01-showcase-acceptance`; push; do not open a PR or merge.
 - Append the Handoff with the seven required fields when done.
+
+## Offline rehearsal (2026-12-08)
+
+The rehearsal ran the case on HEAD without a provider, using the harness's synthetic
+transport (every model answer is a schema-valid `wait`). Nothing was sent anywhere.
+
+- **The case is unchanged from M14.** The preflight on `be0076e` matches the M14 preflight
+  (`F:/p35-w1/ev06r3/runs/m14-ev06-ella-preflight.json`) field for field except
+  `implementation_commit` and `live_directory`. Pack, compat config, map, setup, seed,
+  profile hashes, prompt and schema hashes for all six call kinds, the pinned rehearsal and
+  the reserve are identical. `backend/`, `content/` and `uv.lock` do not differ between
+  `be0076e` and the card commit `2fc0390`.
+- `run --through 144 --implementation be0076e --out ../runs/acc01/rehearsal` paused at tick
+  144 in about one minute (exit 0).
+- Offline `replay` reached tick 144 with zero provider calls and zero uncommitted attempts.
+  World SHA-256 `b1ef66ad2601da0546b829d99911026bd543ec01c923d547694fa798e1d3e466`, store
+  SHA-256 `6c2896fcd0a96042fa3b8311de70e694b6df70e34b9a05b4d4ce8dd8e7d4858b`.
+- Two `export` runs into fresh directories gave the same replay (145 frames, ticks 0–144,
+  476,365 bytes, SHA-256 `7860b6e3fffb1368cc3427d7ada78912ec43430999260134208c8ac37536c072`)
+  and the same inspection index (`ef081b24b511335d64631b66f77222dc5104309b64f74dde24d0c8f227e6291c`),
+  with 144 decision records each.
+- The rehearsal replay loads in Watch on the dev server (port 5205, Chrome on the Intel
+  adapter, 1600 x 1000). Seeking to ticks 0, 36, 72, 108, 143 and 144 drew each tick with no
+  page or console error.
+
+**Naming.** The harness pins the M14 names. The run id inside the replay and seal is
+`m14-ev06-ella`, and the live output must be the preflight's one-time directory
+`F:/p35-w1/acc01/runs/m14-ev06-ella/`. They do not block the run, so they stay. The
+showcase exports will be `runs/acc01-showcase-a/` and `runs/acc01-showcase-b/`, with the
+display replay at `runs/acc01-showcase-a-source/replay.json`.
+
+## Owner release sheet (prepared 2026-12-08, not yet signed)
+
+| Item | Value |
+| --- | --- |
+| Implementation commit | `be0076e3cf1567cddacf158956b88b78c8749874` (main after FE-04; the backend is byte-identical at the card commit) |
+| Preflight SHA-256 | `8c8c39718d1e5bda74d52b87df47ffcca32556b89cd90e4e088354d2c49b487c` (`runs/acc01-showcase-preflight.json`, equal to `live_resident preflight --implementation be0076e`) |
+| Case | M14: Ella on the model (explorer profile, schema 0.2, memory on), Ryan and Mia on `rule-based-v0`, `compat-v1`, seed 20261108, `run --live --through 144` |
+| Provider, model alias, wire | `deepseek-responses`, alias `deepseek-flash`, counter model `DeepSeek-V4.1-Flash-1017`; DL-06 Responses wire, reasoning `none`, `max_output_tokens` 8,000, no streaming (unchanged; [M14 provider check](../p3.5/M14-provider-check.md)) |
+| Tariff, re-checked 2026-12-08 | The [official price page](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/), read on 2026-12-08: `deepseek-flash` resolves to DeepSeek-V4.1-Flash-1017. CNY per million tokens, off-peak / peak: cache hit 0.02 / 0.04, cache miss 1 / 2, output 4 / 8. Peak is 09:00–12:00 and 14:00–18:00 Beijing on weekdays that are not public holidays. Unchanged since 2026-11-24, and equal to the harness's pinned rates. |
+| Dispatch window | **Tuesday 2026-12-08, 19:00 inclusive to 24:00 exclusive Beijing** (11:00–16:00 UTC, `dispatch_on` 2026-12-08). Off-peak throughout. M14's whole 576-tick run took 20 minutes. |
+| Day-1 calls and attempts | Pinned EV-05 rehearsal slots for day 1: 47 attempts, 551,104 counted input tokens, 376,000 output tokens held. M14 live day 1 (2026-11-26): 105 logical calls, 107 attempts, 4 invalid outputs. HEAD offline rehearsal (Ella waits every tick, the heaviest shape): 144 decision calls, input 11,590–57,208 tokens per call, 4,951,755 in all. |
+| Central estimate | About CNY 0.2 off-peak. M14 live day 1 settled CNY 0.40553512 at peak rates, which are twice the off-peak rates. Live answers differ run to run. |
+| Reserve and the CNY 5.00 cap | See below. The guard holds day-1 liability at or under **CNY 4.110208**. |
+| Phase ledger | `runs/acc01-showcase-ledger.json`, SHA-256 `f65c92d011968ddc37384c422c0eecd77bf9682d69e2470a254ce1622848797c`. It is the sealed M14 evidence (`F:/p35-w1/ev06r3/runs/m14-ev06-ella/sanitized-evidence.json`) with the 576-tick run re-keyed `m14-ev06-ella-576` (as the tick-442 capture was before it) and one tariff row for 2026-12-08. Settled CNY 6.40381186, held CNY 0.133982, headroom CNY 13.46220614 under the harness's CNY 20 cap. |
+| Release | `runs/acc01-showcase-release.json`, SHA-256 `ff16ad7dd090e3f80ae55409b4ad3913cfa5a75b24aea6f1c966029c944e939d`, `max_cny` 12.707836. The harness's authority loader accepts it with this preflight and ledger. |
+
+**How the CNY 5.00 cap holds.** The harness was built for the four-day M14 run and cannot
+take a smaller release without a code change: it refuses a release whose `max_cny` is
+below the four-day rehearsal reserve, CNY 12.707836. The release therefore names CNY
+12.707836. The day-one bound comes from the runtime guard, unchanged code:
+
+- Before each attempt, the guard requires that settled cost, plus the peak-rate reserve of
+  every unsettled attempt, plus this attempt's reserve, plus the reserve of every rehearsed
+  slot not yet used from this game day onward, stays within CNY 12.707836.
+- During day 1, days 2–4 keep their full reserve of CNY 8.597628. Day 1 can therefore
+  commit at most CNY 4.110208, valued at peak uncached input and 8,000 output tokens
+  per attempt. A refusal ends the run at the next safe stop (`budget_stop`).
+- `--through 144` pauses the run at tick 144, and the window closes at 24:00 Beijing, so
+  a later resume needs a new release.
+
+So the paid step can cost at most CNY 4.110208, within the CNY 5.00 cap. The risk is a
+`budget_stop` before tick 144 if Ella acts much more often than in M14. The ledger lets
+the owner see it.
+
+### Owner command (do not run before the coordinator relays the go-ahead)
+
+Run this in a fresh PowerShell inside the window. The key goes into this process's
+environment only. The block reads it from the owner's `.env` the same way as the M14
+command, and removes it afterwards. If `DEEPSEEK_API_KEY` is already set in the session,
+the block uses that value.
+
+```powershell
+Set-Location -LiteralPath 'F:\p35-w1\acc01' -ErrorAction Stop
+$accStart = [DateTimeOffset]::Parse('2026-12-08T19:00:00+08:00')
+$accEnd = [DateTimeOffset]::Parse('2026-12-09T00:00:00+08:00')
+$accNow = [DateTimeOffset]::UtcNow
+if ($accNow -lt $accStart -or $accNow -ge $accEnd) {
+    throw 'Outside the signed ACC-01 window on 2026-12-08, 19:00-24:00 Beijing.'
+}
+$accReleaseHash = (Get-FileHash -LiteralPath 'runs/acc01-showcase-release.json' -ErrorAction Stop).Hash
+if ($accReleaseHash -ine 'ff16ad7dd090e3f80ae55409b4ad3913cfa5a75b24aea6f1c966029c944e939d') {
+    throw 'ACC-01 release differs from the verified authorization.'
+}
+$accLedgerHash = (Get-FileHash -LiteralPath 'runs/acc01-showcase-ledger.json' -ErrorAction Stop).Hash
+if ($accLedgerHash -ine 'f65c92d011968ddc37384c422c0eecd77bf9682d69e2470a254ce1622848797c') {
+    throw 'ACC-01 ledger differs from the verified authorization.'
+}
+try {
+    if (-not $env:DEEPSEEK_API_KEY) {
+        $accPattern = '^\s*(?:export\s+)?DEEPSEEK_API_KEY\s*=\s*(?:"(?<key>[^"]+)"|''(?<key>[^'']+)''|(?<key>[^#\s]+))(?:\s*#.*)?\s*$'
+        $accKeyLine = Select-String -LiteralPath 'E:\桌面\Living_World\.env' `
+            -Pattern $accPattern -ErrorAction Stop | Select-Object -Last 1
+        if ($null -eq $accKeyLine) { throw 'DEEPSEEK_API_KEY is missing or invalid.' }
+        $env:DEEPSEEK_API_KEY = $accKeyLine.Matches[0].Groups['key'].Value
+    }
+    uv run --offline --locked --no-env-file --no-sync --no-dev --directory backend `
+        python -m living_island.sim.v2.harness.live_resident run --live --through 144 `
+        --implementation be0076e3cf1567cddacf158956b88b78c8749874 `
+        --release ../runs/acc01-showcase-release.json `
+        --ledger ../runs/acc01-showcase-ledger.json --out ../runs/m14-ev06-ella
+    if ($LASTEXITCODE -ne 0) { throw "ACC-01 exited with code $LASTEXITCODE." }
+}
+finally {
+    Remove-Item -LiteralPath 'Env:\DEEPSEEK_API_KEY' -ErrorAction SilentlyContinue
+    Remove-Variable -Name accKeyLine -ErrorAction SilentlyContinue
+}
+```
+
+A normal finish prints `{"status":"paused","tick":144}` and exits 0. If the provider
+refuses or rate-limits, or the process is interrupted, it can be resumed in the same
+window. Replace the `uv run` line's arguments with
+`run --live --resume --through 144 --out ../runs/m14-ev06-ella` (resume takes its release,
+ledger and implementation from the capture). Never start a second fresh paid run without
+the owner.
+
+After the run, the executor works offline only: `replay`, two `export`s into fresh
+directories, the replay SHA-256 comparison and the settled cost from the published ledger.
+A different window or date needs a new tariff row, release and hashes. The executor
+regenerates them in a few minutes.
