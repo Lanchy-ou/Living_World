@@ -30,12 +30,16 @@
   overflow: hidden;
 }
 
-/* The bottom bar has a fixed height too: the timeline marks grow inside it, never around it. */
+/* The bottom bar has a fixed height too: the timeline marks scroll inside it, never grow
+   it. Debug keeps the height it had before the shared bar (54 px), so its map and panels
+   stay where they were; Watch has room for two rows of marks. */
 .bottombar {
   border-top: 2px solid var(--line);
-  height: 76px;
+  height: 54px;
+  padding-block: 0;
   overflow: hidden;
 }
+.app[data-mode="Watch"] .bottombar { height: 76px; }
 
 /* Watch has no top bar row: its mast floats over the map. The rows stay where they are. */
 .app > .topbar { grid-row: 1; }

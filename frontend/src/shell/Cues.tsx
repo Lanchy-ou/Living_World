@@ -50,10 +50,12 @@ const relative = (box: DOMRect, origin: DOMRect): Rect => ({
  * controls and open panels (elements marked `data-reserve`) and of the quantity badges.
  * A group with no free place for its bubble is tried again as its tag alone.
  */
-function layout(layer: HTMLElement, frame: SceneFrame) {
+function layout(layer: HTMLElement, frame: SceneFrame, scene: WatchScene) {
   const origin = layer.getBoundingClientRect();
-  const reserved = [...layer.closest(".watch")!.querySelectorAll("[data-reserve]")]
-    .map(node => relative(node.getBoundingClientRect(), origin)).concat(frame.badges);
+  const panels = [...layer.closest(".watch")!.querySelectorAll("[data-reserve]")]
+    .map(node => relative(node.getBoundingClientRect(), origin));
+  scene.reserve(panels);
+  const reserved = panels.concat(frame.badges);
   const nodes = new Map<string, HTMLElement>();
   for (const node of layer.querySelectorAll<HTMLElement>("[data-cue]")) {
     delete node.dataset.compact;
@@ -91,7 +93,7 @@ export function Cues({ cues, people, selectedId, scene, onOpen }: {
   onOpen: (id: string) => void;
 }) {
   const layer = useRef<HTMLDivElement>(null);
-  useEffect(() => scene?.onLayout(frame => layout(layer.current!, frame)), [scene]);
+  useEffect(() => scene?.onLayout(frame => layout(layer.current!, frame, scene)), [scene]);
   return (
     <div className="cue-layer" ref={layer}>
       <svg className="leaders" aria-hidden="true" focusable="false">

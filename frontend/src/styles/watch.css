@@ -177,29 +177,23 @@
   width: 21px;
   height: 21px;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--shirt) 82%, #16292d);
+  background: color-mix(in srgb, var(--shirt) 80%, #16292d);
   color: #fff;
   font: bold 15px/1 var(--serif);
 }
 .cue-tag[data-dead="true"] .letter { background: #5c6260; }
-.dead-mark { font: bold 16px/1 var(--mono); }
+.dead-mark { font: 700 18px/1 var(--sans); }
 .cue-icon, .cue-item, .low-pin { display: inline-flex; align-items: center; gap: 1px; }
 .cue-item code { font-size: 14px; }
 .low-pin { color: #854329; font: bold 15px/1 var(--mono); }
 .bubble {
-  max-width: 224px;
+  max-width: 236px;
   padding: 7px 11px 8px;
   border-radius: 9px 9px 9px 2px;
   text-align: left;
 }
 .bubble b { display: block; color: #7d3f29; font: 700 15px/1.35 var(--sans); }
-.bubble-words {
-  display: -webkit-box;
-  overflow: hidden;
-  font: 17px/1.3 var(--hand);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-}
+.bubble-words { display: block; font: 17px/1.3 var(--hand); overflow-wrap: anywhere; }
 .bubble:not([data-treatment="verbatim"]) .bubble-words { font: 15px/1.35 var(--mono); }
 .template-label {
   margin-right: 6px;
@@ -215,7 +209,7 @@
   top: calc(clamp(14px, 1.8vw, 28px) + 76px);
   right: var(--rim);
   z-index: 3;
-  width: clamp(290px, 22vw, 336px);
+  width: clamp(306px, 22vw, 336px);
   padding: 0 7px;
   border: 1px solid #94a5a1;
   border-radius: 8px;

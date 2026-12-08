@@ -59,6 +59,8 @@ def watch(page, width, output):
     page.get_by_role("button", name="Step forward").click()
     before = page.evaluate("performance.getEntriesByType('resource').length")
     page.get_by_role("button", name="Watch", exact=True).click()
+    # Watch opens in zh (FE-04). This script reads the English control names.
+    page.get_by_role("button", name="EN", exact=True).click()
     canvas = page.locator(".clay-stage canvas")
     page.wait_for_selector('.clay-stage canvas[data-tick="1"]')
     page.evaluate("document.fonts.ready")

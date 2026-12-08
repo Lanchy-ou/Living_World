@@ -56,7 +56,7 @@ export function ResidentCard({ bundle, tick, person, people, scene, dead, langua
                   <strong>{value}</strong>
                   <small>{copy.ofRange(bounds.max_value)}</small>
                   {low && <em>{card.lowLabel}</em>}
-                  {threshold !== null && <small className="need-threshold">{card.thresholdLabel} {threshold}</small>}
+                  {threshold !== null && <small className="need-threshold" title={card.thresholdLabel}>≤ {threshold}</small>}
                 </div>
               );
             })}

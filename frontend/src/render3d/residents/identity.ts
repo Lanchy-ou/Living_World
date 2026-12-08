@@ -30,6 +30,7 @@ export function rosterDesigns(roster: ReplayBundle["residents"]): ResidentDesign
     while (!letter || used.has(letter)) letter = alphabeticalTag(nextTag++);
     used.add(letter);
     const hue = (278 + nextHue++ * 137.508) % 360;
-    return { asset: "neutral", accent: `hsl(${hue}, 36%, 44%)`, letter };
+    // Dark enough for the white letter on every hue (the Watch letter tile, contrast 4.5).
+    return { asset: "neutral", accent: `hsl(${hue}, 36%, 40%)`, letter };
   });
 }

@@ -189,6 +189,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     /** Full-detail geometry of a prop, for a layer that draws carried items. */
     specimen: props.specimen,
     reword: props.reword,
+    keepClear: props.keepClear,
     badgeBoxes: () => props.badgeBoxes(rig),
     fadedScatter: props.faded,
     /**

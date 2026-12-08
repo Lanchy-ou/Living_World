@@ -29,12 +29,10 @@
 .entry footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 13px 8px; color: var(--muted); font-size: 15px; }
 
 /* A typed line (template, or a model line with no words) is a system record: ruled at the
-   left, square icon, mono header. */
+   left, with a square icon; its words are in the mono face. */
 .entry.talk:not([data-treatment="verbatim"]) { border-left: 4px solid #366361; }
 .entry.talk:not([data-treatment="verbatim"]) header { background: #e1eadd; }
 .entry.talk:not([data-treatment="verbatim"]) .type-icon { border-radius: 3px; }
-.entry:is(.agreement, .delivery) header strong,
-.entry.talk:not([data-treatment="verbatim"]) header strong { font-family: var(--mono); }
 .entry.talk[data-treatment="actOnly"] header { border-bottom-style: dashed; }
 
 /* Terms: a lined slip. */

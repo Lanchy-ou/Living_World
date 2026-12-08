@@ -166,6 +166,31 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
       groundBadge(x, z, wording.canteen(servings));
     }
   }
+  let clear: readonly ScreenBox[] = [], panels: readonly ScreenBox[] = [];
+  const touching = (a: ScreenBox, b: ScreenBox) =>
+    a.left < b.right + 2 && a.right > b.left - 2 && a.top < b.bottom + 2 && a.bottom > b.top - 2;
+  /**
+   * Where each badge goes for this camera. A badge sits on its anchor; when that would
+   * cover a head or another badge (a pile and a canteen on one tile) it is lifted clear.
+   * A badge that would lie under an interface panel is not shown: its item is there too.
+   */
+  function arrange(rig: MapCamera) {
+    const taken = [...clear];
+    return [...trees.map(t => t.badge), ...badges].map(badge => {
+      const {x, y, inside} = rig.project(badge.anchor.x, badge.anchor.y, badge.anchor.z);
+      // A badge that was out of view until now has no layout box yet.
+      const size = badge.size ?? { width: badge.node.offsetWidth, height: badge.node.offsetHeight };
+      if (!inside || !size.width) return { badge, x, y, inside };
+      badge.size = size;
+      const at = (bottom: number) =>
+        ({ left: x - size.width / 2, right: x + size.width / 2, top: bottom - size.height, bottom });
+      let box = at(y);
+      for (let lift = 6; lift <= 96 && taken.some(other => touching(box, other)); lift += 6) box = at(y - lift);
+      if (panels.some(panel => touching(box, panel))) return { badge, x, y, inside: false };
+      taken.push(box);
+      return { badge, x, y: box.bottom, inside, box };
+    });
+  }
   return {
     root, update,
     /** A prop's geometry at full detail, for pieces another layer draws (a carried apple). */
@@ -176,29 +201,17 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
       previousItems = "";
       if (shown) update(shown);
     },
+    /** Screen boxes the badges must not cover: this frame's heads, and the interface panels. */
+    keepClear(heads: readonly ScreenBox[], over: readonly ScreenBox[]) { clear = heads; panels = over; },
     project(rig: MapCamera) {
-      for (const {node, anchor} of [...trees.map(t => t.badge), ...badges]) {
-        const p = rig.project(anchor.x, anchor.y, anchor.z);
-        node.hidden = !p.inside;
-        node.style.left = p.x + "px";
-        node.style.top = p.y + "px";
+      for (const {badge: {node}, x, y, inside} of arrange(rig)) {
+        node.hidden = !inside;
+        node.style.left = x + "px";
+        node.style.top = y + "px";
       }
     },
     /** Stage-relative boxes of the badges in view, so map cues can keep clear of them. */
-    badgeBoxes(rig: MapCamera): ScreenBox[] {
-      const boxes: ScreenBox[] = [];
-      for (const badge of [...trees.map(t => t.badge), ...badges]) {
-        const p = rig.project(badge.anchor.x, badge.anchor.y, badge.anchor.z);
-        if (!p.inside) continue;
-        // A badge that was out of view until now has no layout box yet.
-        const size = badge.size ?? { width: badge.node.offsetWidth, height: badge.node.offsetHeight };
-        if (!size.width) continue;
-        badge.size = size;
-        const { width, height } = size;
-        boxes.push({ left: p.x - width / 2, right: p.x + width / 2, top: p.y - height, bottom: p.y });
-      }
-      return boxes;
-    },
+    badgeBoxes: (rig: MapCamera) => arrange(rig).flatMap(({box}) => box ? [box] : []),
     /** The whole island at one level: the `_map` copies, or every sculpt in full. */
     setDistance(island: boolean) {
       viewKey = "";

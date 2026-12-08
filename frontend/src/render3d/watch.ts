@@ -26,7 +26,7 @@ export interface SceneFrame {
 
 /**
  * The Watch scene: FE-01's stage with FE-02's residents in it. It draws recorded state
- * only. The DOM layer reads positions from `onLayout` and never writes back.
+ * only. The DOM layer reads positions from `onLayout`; it gives back only its panels' boxes (`reserve`).
  */
 export async function openWatch(canvas: HTMLCanvasElement, overlay: HTMLElement, store: ReplayStore,
   bundle: ReplayBundle, signal: AbortSignal, wording: QuantityLabels) {
@@ -50,17 +50,21 @@ export async function openWatch(canvas: HTMLCanvasElement, overlay: HTMLElement,
   stage.scene.add(figures.root);
   const { rig } = stage;
   const listeners = new Set<(frame: SceneFrame) => void>();
-  let views: ResidentView[] = [], last: SceneFrame | undefined;
+  let views: ResidentView[] = [], last: SceneFrame | undefined, panels: readonly ScreenBox[] = [];
   stage.onFrame(clock => {
     views = sample(clock.tick, clock.fraction, stage.reducedMotion());
     if (figures.apply(views)) stage.invalidateShadows();
     stage.fadeScatter(figures.boxes());
     const followed = rig.followId === null ? undefined : views.find(view => view.id === rig.followId);
     if (followed) rig.follow(followed.id, followed.position);
+    const heads = figures.heads(rig), reach = 0.3 * rig.pxPerTile;
+    // The quantity badges keep clear of the heads, like the cues (§5.2).
+    stage.keepClear(heads.filter(head => head.inside).map(({ x, y }) =>
+      ({ left: x - reach, right: x + reach, top: y - reach, bottom: y + reach })), panels);
     last = {
       tick: clock.tick, width: canvas.clientWidth, height: canvas.clientHeight,
       pxPerTile: rig.pxPerTile, level: rig.level, followId: rig.followId,
-      heads: figures.heads(rig), badges: stage.badgeBoxes(),
+      heads, badges: stage.badgeBoxes(),
     };
     for (const listener of listeners) listener(last);
   });
@@ -81,6 +85,8 @@ export async function openWatch(canvas: HTMLCanvasElement, overlay: HTMLElement,
       if (last) listener(last);
       return () => { listeners.delete(listener); };
     },
+    /** The interface panels over the map, in stage pixels: no quantity badge is shown under one. */
+    reserve(boxes: readonly ScreenBox[]) { panels = boxes; },
     /**
      * Keep a resident centred until the observer pans, zooms or selects again. Following
      * from the whole-island stop first moves to the middle stop, where a centre can move.
