@@ -1,0 +1,70 @@
+{
+ "served": "production build",
+ "replay": "F:/p35-w1/acc01/runs/acc01-showcase-a-source/replay.json",
+ "replay sha256": "eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62",
+ "frames": 145,
+ "last tick": 144,
+ "lowPower": true,
+ "headed": false,
+ "ticks": {
+  "day": 36,
+  "night": 84,
+  "speech in the six ticks to the day tick": 0,
+  "sleepers at the night tick": 3
+ },
+ "default": {
+  "opens in": [
+   "Watch",
+   "zh-CN"
+  ],
+  "tick before the switch": 96,
+  "tick in Debug": 96,
+  "residents in Debug": 3,
+  "tick back in Watch": 96
+ },
+ "play": {
+  "replay sha256": "eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62",
+  "playback at 16 ticks per second": {
+   "first": 0,
+   "last": 144,
+   "ticksShown": 145,
+   "seconds": 8.938,
+   "everyTickInOrder": true,
+   "outOfOrder": []
+  },
+  "seeks (backwards by 7, then every tick forwards)": 166
+ },
+ "privacy": {
+  "inspection files loaded": 721,
+  "Watch pages compared": 36,
+  "pages that changed": [],
+  "inspection identifiers in Watch text": []
+ },
+ "debug": {
+  "decision records": 89,
+  "first three listed": [
+   "ella:t000000",
+   "ella:t000001",
+   "ella:t000002"
+  ],
+  "opened": "ella:t000044",
+  "detail characters": 22939
+ },
+ "determinism": {
+  "tick": 36,
+  "same scene and overlay state after a reload and a seek away and back": true
+ },
+ "checks": {
+  "pages checked": {
+   "1600 zh island": 145,
+   "1600 zh mid": 145,
+   "1600 en island": 19,
+   "1600 en mid": 19,
+   "1280 zh island": 145,
+   "1280 zh mid": 145,
+   "1280 en island": 19,
+   "1280 en mid": 19
+  }
+ },
+ "failures": []
+}

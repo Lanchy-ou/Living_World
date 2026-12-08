@@ -1,0 +1,255 @@
+{
+  "deposit_clay_bank": {
+    "carried": []
+  },
+  "deposit_grass_patch": {
+    "carried": []
+  },
+  "deposit_stone_outcrop": {
+    "carried": []
+  },
+  "deposit_flint_scatter": {
+    "carried": []
+  },
+  "deposit_deadwood": {
+    "carried": []
+  },
+  "deposit_vine_tangle": {
+    "carried": []
+  },
+  "item_stone": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 126,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 126,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "item_flint_nodule": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 266,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 266,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "item_sharp_flake": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 108,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 108,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "item_branch": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 204,
+        "inside": 16,
+        "reach": 0.051
+      },
+      {
+        "label": "carried, side",
+        "points": 204,
+        "inside": 16,
+        "reach": 0.051
+      }
+    ]
+  },
+  "item_vine": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 490,
+        "inside": 6,
+        "reach": 0.021
+      },
+      {
+        "label": "carried, side",
+        "points": 490,
+        "inside": 6,
+        "reach": 0.021
+      }
+    ]
+  },
+  "item_grass_tuft": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 325,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 325,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "item_cord_grass": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 560,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 560,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "item_cord_vine": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 400,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 400,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "item_clay_lump": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 126,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 126,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "item_unfired_pot": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 320,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 320,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "item_clay_pot": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 320,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 320,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "item_stone_axe": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 434,
+        "inside": 16,
+        "reach": 0.041
+      },
+      {
+        "label": "carried, side",
+        "points": 434,
+        "inside": 16,
+        "reach": 0.041
+      }
+    ]
+  },
+  "item_rotten_fruit": {
+    "carried": [
+      {
+        "label": "carried",
+        "points": 373,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "carried, side",
+        "points": 373,
+        "inside": 0,
+        "reach": 0
+      }
+    ]
+  },
+  "deposits_full": {
+    "carried": []
+  },
+  "deposits_partial": {
+    "carried": []
+  },
+  "deposits_empty": {
+    "carried": []
+  },
+  "items_ground": {
+    "carried": []
+  },
+  "pair_cord": {
+    "carried": []
+  },
+  "pair_pot": {
+    "carried": []
+  },
+  "pair_fruit": {
+    "carried": []
+  },
+  "apart_stone": {
+    "carried": []
+  },
+  "apart_plants": {
+    "carried": []
+  }
+}

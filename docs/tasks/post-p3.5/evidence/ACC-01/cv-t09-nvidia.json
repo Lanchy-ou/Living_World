@@ -1,0 +1,75 @@
+{
+ "served": "production build",
+ "replay": "F:/p35-w1/acc01/runs/acc01-showcase-a-source/replay.json",
+ "replay sha256": "eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62",
+ "frames": 145,
+ "last tick": 144,
+ "lowPower": false,
+ "headed": true,
+ "ticks": {
+  "day": 36,
+  "night": 84,
+  "speech in the six ticks to the day tick": 0,
+  "sleepers at the night tick": 3
+ },
+ "budget": [
+  {
+   "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "headed": true,
+   "replay sha256": "eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62",
+   "size": "1600 x 1000, DPR 1",
+   "stop": "Island",
+   "speed": "16 ticks per second",
+   "runs": [
+    {
+     "displayRefreshHz": 163.9,
+     "sampledMs": 6004,
+     "renderedFrames": 989,
+     "fps": 164.7,
+     "animationFrames": 989,
+     "maxTriangles": 359976,
+     "maxDrawCalls": 77,
+     "firstTick": 0,
+     "lastTick": 96,
+     "ticksShown": 97,
+     "everyTickInOrder": true,
+     "outOfOrder": []
+    },
+    {
+     "displayRefreshHz": 163.9,
+     "sampledMs": 6000,
+     "renderedFrames": 990,
+     "fps": 165,
+     "animationFrames": 990,
+     "maxTriangles": 359976,
+     "maxDrawCalls": 77,
+     "firstTick": 0,
+     "lastTick": 96,
+     "ticksShown": 97,
+     "everyTickInOrder": true,
+     "outOfOrder": []
+    },
+    {
+     "displayRefreshHz": 163.9,
+     "sampledMs": 6006,
+     "renderedFrames": 991,
+     "fps": 165,
+     "animationFrames": 991,
+     "maxTriangles": 359976,
+     "maxDrawCalls": 77,
+     "firstTick": 0,
+     "lastTick": 96,
+     "ticksShown": 97,
+     "everyTickInOrder": true,
+     "outOfOrder": []
+    }
+   ],
+   "maxTriangles": 359976,
+   "maxDrawCalls": 77,
+   "lowestFps": 164.7,
+   "throttled samples": [],
+   "pass": true
+  }
+ ],
+ "failures": []
+}

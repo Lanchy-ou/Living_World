@@ -24,6 +24,14 @@ class QuietFiles(SimpleHTTPRequestHandler):
         pass
 
 
+def open_debug(page):
+    """The app opens in Watch, in zh (ACC-01). Switch to Debug; a build that opens in Debug stays there."""
+    page.wait_for_selector("main.app[data-mode]")
+    if page.locator('main.app[data-mode="Watch"]').count():
+        page.get_by_role("button", name="调试", exact=True).click()
+    page.wait_for_selector('main.app[data-mode="Debug"]')
+
+
 def shot(page, path):
     page.evaluate("document.fonts.ready")
     page.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
@@ -55,7 +63,7 @@ def run(page, width, label, output, ia_dir):
     if label == "after":
         # CV-T18: the tick survives a Watch/Debug round trip.
         before_ia = watch_dom(page, 3)
-        page.get_by_role("button", name="Debug", exact=True).click()
+        page.get_by_role("button", name="调试", exact=True).click()  # Watch is in zh
         page.locator(".roster-item").first.wait_for()
         assert page.get_by_role("spinbutton", name="Seek to tick").input_value() == "3"
         print(width, "tick 3 kept across Watch -> Debug")
@@ -108,7 +116,7 @@ def run(page, width, label, output, ia_dir):
         assert after_ia == before_ia, "Watch DOM changed after loading an IA"
         assert "failed-speech-sentinel" not in page.evaluate("document.body.innerText")
         print(width, "Watch DOM unchanged with the IA loaded")
-        page.get_by_role("button", name="Debug", exact=True).click()
+        page.get_by_role("button", name="调试", exact=True).click()  # Watch is in zh
 
 
 def main():
@@ -136,6 +144,7 @@ def main():
                         urlsplit(req.url).netloc not in ("", urlsplit(url).netloc) else None)
                 page.on("console", lambda msg: problems.append(msg.text) if msg.type == "error" else None)
                 page.goto(url)
+                open_debug(page)
                 run(page, width, args.label, args.output, args.ia_dir)
                 assert not problems, problems
                 page.close()

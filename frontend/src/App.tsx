@@ -32,7 +32,9 @@ const WatchShell = lazy(() => import("./shell/WatchShell.tsx"));
 const V2Inspection = lazy(() => import("./features/v2-inspection/Viewer.tsx"));
 
 export default function App() {
-  const [mode, setMode] = useState<"Watch" | "Debug">("Debug");
+  // The app opens in Watch (ACC-01). Both views read the one store, so a switch keeps the loaded
+  // replay and tick.
+  const [mode, setMode] = useState<"Watch" | "Debug">("Watch");
   const debug = mode === "Debug";
   // The interface language is display state (frontend-design-v0.2 §7). Debug stays English.
   const [language, setLanguage] = useState<Language>(defaultLanguage);
@@ -194,7 +196,7 @@ export default function App() {
             )}
           </>
         )}
-        {debug && v2.status === "error" && <InspectionNotice state={v2} onDismiss={inspectionImport.reset} />}
+        {debug && v2.status === "error" && <InspectionNotice message={v2.message} onDismiss={inspectionImport.reset} />}
         {debug && v2.status === "loading" && <p role="status">Opening inspection…</p>}
         {debug && error !== null && (
           <div className="error-layer">

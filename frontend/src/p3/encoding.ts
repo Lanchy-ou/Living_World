@@ -37,7 +37,6 @@ export async function sha256Bytes(bytes: ArrayBuffer | Uint8Array<ArrayBuffer>):
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-export const sameJson = (left: unknown, right: unknown): boolean => canonicalJson(left) === canonicalJson(right);
-export const padNumber = (number: number, width = 6): string => String(number).padStart(width, "0");
+const padNumber = (number: number, width = 6): string => String(number).padStart(width, "0");
 export const deliveryId = (runId: string, actor: string, tick: number): string =>
   `${runId}:perception:${padNumber(tick, 10)}:${actor}`;

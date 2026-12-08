@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Living Island: asset library specimens</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #335a63; font: 14px system-ui, sans-serif; }
+      canvas, #overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+      /* The stage's quantity badges belong to Watch; a specimen sheet carries no text. */
+      #overlay { display: none; }
+      nav { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; align-items: center;
+        padding: 6px 10px; border-radius: 8px; background: #fff9eb; color: #41382f; border: 1px solid #9c8d74; }
+      nav select, nav button { font: inherit; }
+      nav button[aria-pressed="true"] { font-weight: 700; }
+      #note { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 8px;
+        background: #fff9eb; color: #41382f; border: 1px solid #9c8d74; white-space: pre; }
+      body[data-bare="1"] nav, body[data-bare="1"] #note { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div id="overlay"></div>
+    <nav aria-label="Specimen">
+      <select id="set" aria-label="Set"></select>
+      <span id="levels"></span>
+      <span id="hours"></span>
+    </nav>
+    <div id="note"></div>
+    <script type="module" src="/src/specimens/main.ts"></script>
+  </body>
+</html>
