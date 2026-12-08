@@ -64,6 +64,10 @@ class Sculpt:
         self.p = person
         self.points, self.faces, self.colors = [], [], []
         self.head = False
+        # For posing (tools/blender/poses): the body part each point belongs to, and an
+        # optional hook that adds rings to a stack where a joint will bend it. The standing
+        # build sets no hook.
+        self.part, self.parts, self.refine = "trunk", [], None
 
     def position(self, x, depth, y):
         if self.head:
@@ -81,11 +85,14 @@ class Sculpt:
         return Vector((x * scale, -depth * scale, (self.p["sole"] - y) * scale))
 
     def rows(self, rings, color, caps=True):
+        if self.refine:
+            rings = self.refine(self, rings)
         start = len(self.points)
         n = len(rings[0])
         for j, ring in enumerate(rings):
             self.points.extend(self.position(*point) for point in ring)
             self.colors.extend([linear(color)] * n)
+            self.parts.extend(["head" if self.head else self.part] * n)
             if j:
                 for k in range(n):
                     a = start + (j - 1) * n
@@ -188,6 +195,7 @@ def clothes(s, name, shirt):
         def limb(sections, color, **kw):
             s.loft([(y, sign * x, d, w, r) for y, x, d, w, r in sections], color, **kw)
 
+        s.part = "leg", sign
         # Split one rounded hip section into two trouser legs. Above the
         # crotch the inner walls meet; below it the legs have separate sections.
         hip = {"ella": 61, "mia": 63, "ryan": 68, "leo": 66, "hana": 58}[name]
@@ -240,6 +248,7 @@ def clothes(s, name, shirt):
         limb([(sole - 17, foot_x, toe, w * .99, r * .99), (sole - 14, foot_x, toe, w, r),
               (sole - 3, foot_x, toe, w, r), (sole, foot_x, toe, w - 2, r - 2)], "5A4031", exponent=.7)
         hand = p["hand"]
+        s.part = shirt.part = "arm", sign
         arm = [(sleeve_y - 25, cuff - 9, 0, 22, 22), (sleeve_y, cuff - 2, 0, 25, 24),
               ((sleeve_y + hand) / 2 - 10, elbow - 7, 2, 23, 22),
               (hand - 71, elbow + 1, 3, 20, 21), (hand - 56, wrist - 10, 5, 18, 19),
@@ -264,6 +273,7 @@ def clothes(s, name, shirt):
             rings.append([(sign * x + rx * math.sin(a), rd * math.cos(a),
                            y + sign * tilt * math.sin(a)) for a in ANGLES])
         shirt.rows(rings, p["shirt"])
+    s.part = shirt.part = "trunk"
     return torso
 
 
@@ -624,11 +634,13 @@ def neckerchief(s, torso):
     cuff = p["arm"][1]
     sleeve = shoulder + 64
     for sign in (-1, 1):
+        s.part = "arm", sign
         s.rows([[(sign * cuff + rx * math.sin(a), rd * math.cos(a), y + sign * tilt * math.sin(a))
                  for a in ANGLES]
                 for y, rx, rd, tilt in [(sleeve - 18, 24.5, 39, -9), (sleeve - 16, 28, 42.5, -10),
                                         (sleeve + 1, 27.5, 42, -12), (sleeve + 3, 23, 38, -12)]],
                "DCA556")
+    s.part = "trunk"
 
 
 def apron(s, torso):
@@ -741,22 +753,25 @@ def fuse_curls(s, root, clay):
     rgb = linear(s.p["hair"])
     for item in colors.data:
         item.color = (*rgb, 1)
+    return hair
 
 
-def face_decal(s, name, sections, root):
-    """Duplicate the front section of the cheek mesh with a paint clearance."""
+def face_decal(s, name, sections, root, node=None, paint=None, place=None):
+    """Duplicate the front section of the cheek mesh with a paint clearance. A posed
+    figure passes its own node name, the paint its poses share and where its head is."""
     vertices, quads, uv = [], [], []
     for j, (y, _, d, rx, rd) in enumerate(sections):
         for col in range(23):
             a = math.tau * (col - 11) / 48
             x = rx * power(math.sin(a), .85)
             depth = d + rd * power(math.cos(a), .85)
-            vertices.append(s.position(x * 1.004, depth + .65, y))
+            at = s.position(x * 1.004, depth + .65, y)
+            vertices.append(place(at) if place else at)
             uv.append(((.5 + x / 200) / 5, (s.p["chin"] - y) / 180))
             k = len(vertices) - 1
             if col and j:
                 quads.append((k-24, k-1, k, k-23))
-    mesh = bpy.data.meshes.new(name + "-face")
+    mesh = bpy.data.meshes.new((node or name) + "-face")
     mesh.from_pydata(vertices, [], quads)
     mapping = mesh.uv_layers.new(name="Paint")
     for loop in mesh.loops:
@@ -766,6 +781,11 @@ def face_decal(s, name, sections, root):
     face = bpy.data.objects.new(mesh.name, mesh)
     bpy.context.collection.objects.link(face)
     face.parent = root
+    mesh.materials.append(paint or face_paint(name))
+    return face
+
+
+def face_paint(name):
     mat = bpy.data.materials.new(name + "-expressions")
     mat.use_nodes = True
     mat.surface_render_method = "BLENDED"
@@ -775,7 +795,7 @@ def face_decal(s, name, sections, root):
     bsdf.inputs["Roughness"].default_value = .96
     mat.node_tree.links.new(image.outputs["Color"], bsdf.inputs["Base Color"])
     mat.node_tree.links.new(image.outputs["Alpha"], bsdf.inputs["Alpha"])
-    mesh.materials.append(mat)
+    return mat
 
 
 def material():
@@ -797,60 +817,82 @@ def empty(name, parent=None, location=(0, 0, 0)):
     return obj
 
 
-def build(output):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    clay = material()
-    # Build the CH-01 flask once with a local origin at its grip.
+def people():
+    return {**PEOPLE, "neutral": {**PEOPLE["ella"], "shirt": "FFFFFF"}}
+
+
+def flask_sculpt():
+    """The CH-01 flask, with its local origin at its grip."""
     prop = Sculpt(PEOPLE["ella"])
     flask(prop)
     grip = prop.position(61, 17, 375)
     prop.points = [point - grip for point in prop.points]
-    canteen = prop.finish("ella-canteen", clay, None)
+    return prop
 
-    for name, p in {**PEOPLE, "neutral": {**PEOPLE["ella"], "shirt": "FFFFFF"}}.items():
+
+def figure(name, p, refine=None):
+    """Sculpt one figure without finishing it: its clay, the pieces that are meshes of their
+    own (the neutral shirt, Ryan's curls), the face sections and the anchor points. The
+    standing build finishes these as they are; a posed build moves their points first."""
+    s = Sculpt(p)
+    neutral = name == "neutral"
+    shirt = Sculpt(p) if neutral else s
+    s.refine = shirt.refine = refine
+    torso = clothes(s, "ella" if neutral else name, shirt)
+    if not neutral:
+        outfit(s, name, torso)
+    hand = p["arm"][-1]
+    anchors = {"apples-hand": s.position(-hand, 25, p["hand"] - 20),
+               "canteen-hand": s.position(hand, 25, p["hand"] - 20)}
+    s.head = True
+    sections = head(s, name)
+    anchors["head"] = s.position(0, 0, p["chin"] - p["skull"][2])
+    hair = None
+    if name == "ryan":
+        hair = Sculpt(p)
+        hair.head = True
+        curls(hair)
+    elif neutral:
+        # Plain rounded cap and fixed calm features, without a named hairstyle.
+        s.oval(0, -18, 93, 86, 79, 64, "665448")
+        for side in (-1, 1):
+            s.oval(side * 29, 88, 151, 5, 3, 6, "433630", n=12)
+        s.oval(0, 86, 181, 9, 3, 2, "815647", n=12)
+    elif name == "leo":
+        leo_hair(s)
+    elif name == "hana":
+        hana_hair(s)
+    else:
+        crop_hair(s, name)
+        hairstyle(s, name)
+    return {"clay": s, "shirt": shirt if neutral else None, "curls": hair, "sections": sections,
+            "anchors": anchors}
+
+
+def build(output):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    clay = material()
+    canteen = flask_sculpt().finish("ella-canteen", clay, None)
+
+    for name, p in people().items():
         root = empty(name)
-        s = Sculpt(p)
-        neutral = name == "neutral"
-        shirt = Sculpt(p) if neutral else s
-        torso = clothes(s, "ella" if neutral else name, shirt)
-        if neutral:
-            shirt.finish("neutral-shirt", clay.copy(), root)
-        else:
-            outfit(s, name, torso)
-
-        hand = p["arm"][-1]
-        empty(f"{name}-apples-hand", root, s.position(-hand, 25, p["hand"] - 20))
-        holder = empty(f"{name}-canteen-hand", root, s.position(hand, 25, p["hand"] - 20))
+        made = figure(name, p)
+        s, anchors = made["clay"], made["anchors"]
+        if made["shirt"]:
+            made["shirt"].finish("neutral-shirt", clay.copy(), root)
+        empty(f"{name}-apples-hand", root, anchors["apples-hand"])
+        holder = empty(f"{name}-canteen-hand", root, anchors["canteen-hand"])
         obj = canteen if name == "ella" else canteen.copy()
         if name != "ella":
             bpy.context.collection.objects.link(obj)
         obj.name = f"{name}-canteen"
         obj.parent = holder
-
-        s.head = True
-        sections = head(s, name)
-        empty(f"{name}-head", root, s.position(0, 0, p["chin"] - p["skull"][2]))
-        if name == "ryan":
-            hair = Sculpt(p)
-            hair.head = True
-            curls(hair)
-            fuse_curls(hair, root, clay)
-        elif neutral:
-            # Plain rounded cap and fixed calm features, without a named hairstyle.
-            s.oval(0, -18, 93, 86, 79, 64, "665448")
-            for side in (-1, 1):
-                s.oval(side * 29, 88, 151, 5, 3, 6, "433630", n=12)
-            s.oval(0, 86, 181, 9, 3, 2, "815647", n=12)
-        elif name == "leo":
-            leo_hair(s)
-        elif name == "hana":
-            hana_hair(s)
-        else:
-            crop_hair(s, name)
-            hairstyle(s, name)
+        empty(f"{name}-head", root, anchors["head"])
+        if made["curls"]:
+            fuse_curls(made["curls"], root, clay)
         s.finish(f"{name}-clay", clay, root)
-        if not neutral:
-            face_decal(s, name, sections, root)
+        if name != "neutral":
+            face_decal(s, name, made["sections"], root)
 
     bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB",
                               export_yup=True, export_animations=False)

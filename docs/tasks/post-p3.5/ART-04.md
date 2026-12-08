@@ -121,3 +121,54 @@ Open risks / deferred decisions:
   when it exists.
 - Commit on `task/ART-04-structures-poses`; push; do not open a PR or merge.
 - Append the Handoff with the seven required fields when done.
+
+## Checkpoint (2026-12-08): first sheets, waiting for the owner's verdict
+
+State at the mandatory checkpoint. This is not the Handoff; the work is not finished.
+
+- Built: the campfire (burning, embers, out; each with an unfired pot), the shelter site
+  (marked, stocked, worked, nearly done) and the shelter, in `library.glb` with catalogue
+  rows; the resident sculpt is posable; Ella has the five verb poses in `poses.glb`.
+- The committed `poses.glb` holds Ella only (1.77 MB, 71,204 triangles). It is a checkpoint
+  build, not the deliverable.
+- `residents.glb` and `props.glb` keep their SHA-256; `unchanged.py` reports 43 unchanged
+  nodes and 0 changed. Two builds of every family give the same SHA-256.
+- Sheets: `evidence/ART-04/` (`structure_campfire`, `structure_shelter_site`,
+  `structure_shelter`, the unlabelled `structures_campfire` and `structures_shelter`, the
+  greyscale fire sheets and `poses_ella`).
+- Frontend lint, typecheck, build and 189 unit tests pass. Not yet done: Mia, Ryan, Leo,
+  Hana and neutral in the committed pose file, the pose sheets of those figures, the
+  hand-crossing check for held items, the READMEs and the Handoff.
+
+### Size of `poses.glb` for all six figures: over the 8 MB line
+
+A trial build of all six figures (30 posed figures, each a whole mesh of its own) is
+8,511,628 bytes with 343,832 triangles. Every posed figure is within 15,000 triangles
+(largest: `ella-gather`, 14,776). The card says to stop and report above 8 MB.
+
+Proposed way down, not built yet: the head (skull, ears and hair) does not bend, and it is
+more than half of a figure's triangles. One head mesh per figure, placed by each pose with a
+transform, would bring the file to an estimated 4 to 5 MB. Cost: a posed figure's clay
+becomes two nodes (`<id>-<verb>-clay` for the body and a shared head mesh under
+`<id>-<verb>-head-clay`), and the head keeps the contact shading of the standing figure.
+Ryan's curls are already shared this way.
+
+### Questions for the owner and the coordinator
+
+1. `poses.glb` size: share the heads (about 4 to 5 MB), or accept about 8.5 MB.
+2. Shelter site work bands (proposal, in the catalogue's `when`): marked = no contents and
+   `work_done` 0; stocked = contents and `work_done` 0; worked = 1 to 15; nearly done = 16
+   to 23. The stocked look shows the full set of materials whatever the contents are.
+3. Shelter form: four posts and a leaning grass roof, open on every side, so a sleeper is
+   seen from the map camera. Two sleepers fit under the roof without touching. Three overlap
+   in the present lying pose, whose arms are held out; the catalogue has places for one, two
+   and three. A sleeper at the back is partly under the eave from the map camera.
+4. Fire at night: the flames and the painted glow are clay, so they dim with the stage light
+   at night. Burning, embers and out stay apart by shape and tone, but a fire does not look
+   lit after dark. A warm light or an unlit material for flames needs a change outside this
+   task (the stage light rig and material are read-only here).
+5. Build pose: the arms cannot reach above the head of these figures, so a beam held
+   overhead would pass through the hair. The pose holds a branch upright as a post, hands at
+   about 0.89 of a tile, the body turned to the post.
+6. Canteen and apples in a pose: only `gather` keeps the flask (left hand). The other verbs
+   use both hands, so a carried flask or apples are not shown during them.

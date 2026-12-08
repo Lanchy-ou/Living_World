@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue  # noqa: E402
 
 #: Close-stop budgets of asset-library-plan-v0.1 §2.5.
-BUDGET = {"deposit": 6000, "item": 1500}
+BUDGET = {"deposit": 6000, "structure": 6000, "item": 1500}
 
 
 def main():
@@ -34,7 +34,7 @@ def main():
     nodes = {node["name"]: meshes[node["mesh"]] for node in gltf["nodes"] if "mesh" in node}
     specimens = catalogue.rows(nodes.get)
     for row in specimens:
-        budget = BUDGET["deposit" if row["archetype"] == "deposit" else "item"]
+        budget = BUDGET[row["group"]]
         per_piece = row["triangles"]["close"] // row.get("slots", 1)
         assert per_piece <= budget, f"{row['node']}: {per_piece} triangles, budget {budget}"
     record = [{"file": asset.name, "script": catalogue.SCRIPT, "sha256": hashlib.sha256(data).hexdigest(),

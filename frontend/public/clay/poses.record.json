@@ -1,0 +1,141 @@
+[
+  {
+    "file": "poses.glb",
+    "script": "tools/blender/poses/build.py",
+    "sha256": "128f296068714e50392380e8a14beec6cac6cdaf43a1871d1b33744cc146b26c",
+    "triangles": 71096,
+    "licence": "project original",
+    "figures": [
+      {
+        "node": "ella-gather",
+        "figure": "ella",
+        "verb": "gather",
+        "rules": [
+          "gather_deposit"
+        ],
+        "anchors": [
+          "ella-gather-head",
+          "ella-gather-canteen-hand"
+        ],
+        "holds": [],
+        "triangles": 14776,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ella-strike",
+        "figure": "ella",
+        "verb": "strike",
+        "rules": [
+          "knap_flake"
+        ],
+        "anchors": [
+          "ella-strike-head",
+          "ella-strike-tool-hand",
+          "ella-strike-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "ella-strike-hold-stone",
+            "anchor": "ella-strike-tool-hand",
+            "file": "library.glb",
+            "mesh": "item_stone"
+          },
+          {
+            "node": "ella-strike-hold-flint_nodule",
+            "anchor": "ella-strike-work-hand",
+            "file": "library.glb",
+            "mesh": "item_flint_nodule"
+          }
+        ],
+        "triangles": 14176,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ella-combine",
+        "figure": "ella",
+        "verb": "combine",
+        "rules": [
+          "twist_cord",
+          "make_stone_axe",
+          "bind_snaps",
+          "shape_pot"
+        ],
+        "anchors": [
+          "ella-combine-head",
+          "ella-combine-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "ella-combine-hold-cord_grass",
+            "anchor": "ella-combine-work-hand",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          },
+          {
+            "node": "ella-combine-hold-stone_axe",
+            "anchor": "ella-combine-work-hand",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 13900,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ella-build",
+        "figure": "ella",
+        "verb": "build",
+        "rules": [
+          "mark_shelter_site"
+        ],
+        "anchors": [
+          "ella-build-head",
+          "ella-build-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "ella-build-hold-branch",
+            "anchor": "ella-build-work-hand",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          }
+        ],
+        "triangles": 13876,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ella-light",
+        "figure": "ella",
+        "verb": "light",
+        "rules": [
+          "light_fire",
+          "feed_fire"
+        ],
+        "anchors": [
+          "ella-light-head",
+          "ella-light-tool-hand"
+        ],
+        "holds": [
+          {
+            "node": "ella-light-hold-branch",
+            "anchor": "ella-light-tool-hand",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          }
+        ],
+        "triangles": 14368,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      }
+    ]
+  }
+]

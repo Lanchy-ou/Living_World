@@ -12,7 +12,7 @@ import type { SpecimenSet } from "./sets.ts";
 /** `Detail` is a gallery-only enlargement for judging a sculpt; Watch has no such stop. */
 export interface View { level: Distance | "Detail"; hour: number; piece?: number }
 /** Height of the Detail frame in tiles. */
-const DETAIL = { item: 1.44, deposit: 2.6 };
+const DETAIL = { item: 1.44, deposit: 2.6, pose: 1.9 };
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 const base = import.meta.env.BASE_URL;
 const load = async (file: string) => (await new GLTFLoader().loadAsync(base + "clay/" + file)).scene;
@@ -33,9 +33,10 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   const state = { bundle, currentTick: 0, playing: false, speed: 1, selectedResidentId: null };
   const store = { getState: () => state, subscribe: () => () => {} } as unknown as ReplayStore;
   const wording = { fruit: String, canteen: String, stock: (_: string, stock: number) => String(stock) };
-  const [stage, library, residents] = await Promise.all([
+  const posing = set.pieces.some(piece => piece.kind === "posed");
+  const [stage, library, residents, poses] = await Promise.all([
     openStage(canvas, overlay, store, bundle, new AbortController().signal, wording),
-    load("library.glb"), load("residents.glb")]);
+    load("library.glb"), load("residents.glb"), posing ? load("poses.glb") : undefined]);
   if (!stage) throw new Error("the stage did not open");
   const { rig, scene, clay } = stage;
   // The plot is plain: the island's own scatter is not drawn around the specimens.
@@ -59,14 +60,15 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
     levelled.push({ mesh, name, shape });
     return mesh;
   }
-  function resident(asset: string, turn: number) {
-    const model = residents.getObjectByName(asset)!.clone(true);
+  /** A standing resident of residents.glb, or a posed one of poses.glb with its flask shown. */
+  function resident(asset: string, turn: number, from: THREE.Object3D = residents) {
+    const model = from.getObjectByName(asset)!.clone(true);
     model.traverse(node => {
-      if (node.name.endsWith("-canteen")) node.visible = false;
+      if (node.name.endsWith("-canteen") && from === residents) node.visible = false;
       if (!(node instanceof THREE.Mesh) || node.name.endsWith("-face")) return;
       node.castShadow = node.receiveShadow = true;
       node.material = figure;
-      if (node.name === "neutral-shirt") {
+      if (node.name.startsWith("neutral") && node.name.endsWith("-shirt")) {
         node.material = figureMaterial(clay);
         node.material.color.set("#7a5a9c");
       }
@@ -122,6 +124,40 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
         ground.add(body);
         break;
       }
+      case "shelter": {
+        ground.add(clayMesh(piece.node, "library"));
+        const slots = piece.sleepers.map((_, i) =>
+          library.getObjectByName(`${piece.slots}_${piece.sleepers.length}_slot_${i}`)!);
+        piece.sleepers.forEach((asset, i) => {
+          // Lying as in the Watch scene: on the back, the body's length centred on the slot.
+          const body = resident(asset, 0), bed = new THREE.Group();
+          const size = new THREE.Box3().setFromObject(body);
+          body.rotation.x = -Math.PI / 2;
+          body.position.set(0, -size.min.z, size.max.y / 2);
+          copy(slots[i], bed);
+          bed.add(body);
+          ground.add(bed);
+        });
+        break;
+      }
+      case "posed": {
+        const body = resident(piece.node, piece.turn, poses);
+        for (const hold of piece.holds) {
+          const item = clayMesh(hold.mesh, "library");
+          body.getObjectByName(hold.node)!.add(item);
+          carried.push({ label: `${piece.label}: ${hold.mesh}`, item, body });
+        }
+        ground.add(body);
+        if (piece.target) {
+          // What the verb is done to stands in front of the figure, where it faces.
+          const target = clayMesh(piece.target.node, "library"), turn = piece.turn * Math.PI / 180;
+          target.position.set(Math.sin(turn) * piece.target.reach, 0, Math.cos(turn) * piece.target.reach);
+          body.position.set(-target.position.x / 2, 0, -target.position.z / 2);
+          target.position.multiplyScalar(0.5);
+          ground.add(target);
+        }
+        break;
+      }
       case "resident": ground.add(resident(piece.resident, 0)); break;
       // The stage planted the fruit tree on this tile.
       case "tree": break;
@@ -140,7 +176,8 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   const focus = view.piece === undefined ? plot.centre : plot.standing[view.piece];
   rig.stop(view.level === "Detail" ? "Close" : view.level);
   if (view.level === "Detail") {
-    rig.height = set.id.startsWith("item") || set.id.startsWith("pair") ? DETAIL.item : DETAIL.deposit;
+    rig.height = set.id.startsWith("item") || set.id.startsWith("pair") ? DETAIL.item
+      : set.id.startsWith("poses") ? DETAIL.pose : DETAIL.deposit;
     rig.resize(canvas.clientWidth, canvas.clientHeight);
   }
   if (view.level !== "Island") {

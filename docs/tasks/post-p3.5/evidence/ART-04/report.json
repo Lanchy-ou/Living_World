@@ -1,0 +1,57 @@
+{
+  "structure_campfire": {
+    "carried": []
+  },
+  "structure_shelter_site": {
+    "carried": []
+  },
+  "structure_shelter": {
+    "carried": []
+  },
+  "structures_campfire": {
+    "carried": []
+  },
+  "structures_shelter": {
+    "carried": []
+  },
+  "poses_ella": {
+    "carried": [
+      {
+        "label": "strike: item_stone",
+        "points": 126,
+        "inside": 28,
+        "reach": 0.068
+      },
+      {
+        "label": "strike: item_flint_nodule",
+        "points": 266,
+        "inside": 33,
+        "reach": 0.059
+      },
+      {
+        "label": "combine (cord_grass): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "combine (stone_axe): item_stone_axe",
+        "points": 434,
+        "inside": 1,
+        "reach": 0.109
+      },
+      {
+        "label": "build: item_branch",
+        "points": 204,
+        "inside": 0,
+        "reach": 0
+      },
+      {
+        "label": "light: item_branch",
+        "points": 204,
+        "inside": 22,
+        "reach": 0.166
+      }
+    ]
+  }
+}

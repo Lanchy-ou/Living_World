@@ -1,7 +1,7 @@
 """Capture evidence sheets of the asset library from the specimen gallery.
 
 Requires Playwright, Pillow and Chrome. Start the dev server first:
-`pnpm --dir frontend exec vite --host 127.0.0.1 --port 5206 --strictPort`.
+`pnpm --dir frontend exec vite --host 127.0.0.1 --port 5206 --strictPort` (pass another port with `--url`).
 
 Each sheet shows one gallery set at the Close, Mid and Island stops, by day and at night,
 in frames of 1600 x 1000 CSS pixels cropped to the plot. Close and Mid are shown at their
@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 SIZE = (1600, 1000)
 HOURS = (("day", 14), ("night", 23))
 #: Sets shown without a legend, for naming a specimen from its look alone.
-BLIND = ("deposits_", "items_ground")
+BLIND = ("deposits_", "items_ground", "structures_")
 PAPER, INK = (255, 249, 235), (40, 34, 28)
 
 
@@ -113,7 +113,7 @@ def main():
                 rows.append(flow(island + [tag(p.resize((p.width * 4, p.height * 4), Image.NEAREST),
                                                f"Island x4, {time}") for p, (time, _) in zip(island, HOURS)], 1500))
             # The library's own pieces up close; the props that stand beside them for scale are left out.
-            own = [i for i, kind in enumerate(entry["kinds"]) if kind in ("specimen", "pile", "carried")
+            own = [i for i, kind in enumerate(entry["kinds"]) if kind in ("specimen", "pile", "carried", "shelter", "posed")
                    or (kind == "prop" and name.startswith(("pair_", "apart_")))]
             details = [frame(page, args.url, name, "Detail", 14, i) for i in own]
             rows.append(flow([tag(details[0], "Detail (gallery only), day")] + details[1:], 1500))

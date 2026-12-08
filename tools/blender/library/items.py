@@ -191,13 +191,15 @@ def straw(b, root, tip, lift, seed, *, width=0.0085):
     b.coil(path, colors, segments=5, squash=0.6)
 
 
-def grass_tuft():
-    """A handful of dry grass: stalks gathered at the root end, fanning at the ears."""
+def grass_tuft(stalks=13):
+    """A handful of dry grass: stalks gathered at the root end, fanning at the ears. A heap
+    of tufts inside a structure is sculpted with fewer stalks to each."""
     rng = random.Random(351)
     b = Sculpture()
-    for i in range(13):
+    middle = (stalks - 1) / 2
+    for i in range(stalks):
         row, layer = i % 5, i // 5
-        spread = (i - 6) / 6
+        spread = (i - middle) / middle
         root = (-0.13 + rng.uniform(-0.012, 0.012), 0.012 * spread + rng.uniform(-0.004, 0.004), 0.01 + 0.011 * layer)
         tip = (0.13 + rng.uniform(-0.025, 0.02), 0.075 * spread + rng.uniform(-0.008, 0.008),
                0.008 + 0.008 * layer + 0.004 * (row % 2))

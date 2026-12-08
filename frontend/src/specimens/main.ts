@@ -2,16 +2,17 @@
 // linked from the app. The production build has one entry, index.html, and never includes it.
 import type { Distance } from "../render3d/description.ts";
 import { openGallery } from "./gallery.ts";
-import { specimenSets, type CatalogueRow } from "./sets.ts";
+import { specimenSets, type CatalogueRow, type PoseRow } from "./sets.ts";
 
 const query = new URLSearchParams(location.search);
 const base = import.meta.env.BASE_URL;
 const json = async (path: string) => (await fetch(base + path)).json();
 // The island of the present scene gives the gallery its Island stop and its coast.
-const [[record], fixture] = await Promise.all([
+const [[record], [posed], fixture] = await Promise.all([
   json("clay/library.record.json") as Promise<[{ specimens: CatalogueRow[] }]>,
+  json("clay/poses.record.json") as Promise<[{ figures: PoseRow[] }]>,
   json("tests/fixtures/display-v2/dialogue.json") as Promise<{ map: { rows: string[] } }>]);
-const sets = specimenSets(record.specimens);
+const sets = specimenSets(record.specimens, posed.figures);
 const set = sets.find(candidate => candidate.id === query.get("set")) ?? sets[0];
 const levels: (Distance | "Detail")[] = ["Island", "Mid", "Close", "Detail"];
 const level = levels.find(name => name === query.get("level")) ?? "Close";
