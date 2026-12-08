@@ -108,16 +108,41 @@ Status: `READY_FOR_REVIEW`. All nine components were taken through render, look,
 coordinator's verdict (owner: "continue as you advise") kept the direction, the fruit tree's
 trunk, roots and apples and the spring as built, and asked for five changes. They are done
 and listed under Checkpoint verdict below; the acceptance list was run again afterwards.
+Gate 2 then asked for three look changes (owner: "rework as you advise"); they are done and
+listed under Gate 2 rework.
 
 ### Checkpoint verdict
 
 | Change asked | What was done |
 | --- | --- |
-| 1. Thumb prints too strong; the ground much calmer than the props | The ground sheet takes no print ridges and no pressing dents: only faint pores and the marks of its own tools (combed grass, scored rock plates, the seam between clays). Its pigment drift is about a third of before. On props the ridges are less than half as high, cover about a fifth of the surface in place of about a third, and fade out below the Close stop (`look.prints`). |
+| 1. Thumb prints too strong; the ground much calmer than the props | The ground sheet takes no print ridges and no pressing dents: only faint pores and the marks of its own tools (combed grass, scored rock plates, since replaced by cracks in the Gate 2 rework, the seam between clays). Its pigment drift is about a third of before. On props the ridges are less than half as high, cover about a fifth of the surface in place of about a third, and fade out below the Close stop (`look.prints`). |
 | 2. Moss as stuck-on dots | The pressed cushions on rocks and on the cave are gone. Moss is painted with the occlusion bake: it grows where the short-reach occlusion finds a seam or hollow and in ragged noise patches on top faces, darker in the seams, and blends into the stone. The spring is unchanged. |
 | 3. Fruit tree crown as bubble wrap; leaf pairs as horns | The crown is five large rolled lobes (was five hidden lobes under 30 puffs of similar size) with ten small puffs: seven along the outline the map camera sees edge-on and three in the front creases. One leaf paint covers the whole crown and the baked occlusion is 0.8 of full, so values change smoothly. The leaf pairs lie flat on the crown. Trunk, roots and apples are as at the checkpoint. The woodland broadleaf follows the same rule (a cap, three lobes, six puffs in the creases). |
 | 4. Island barely changed; stepped coast | The coast and every cover edge are smooth hand-cut contours at Island (terrain field, ground tessellation and bank, see What changed), inside the flat-top rule: tile centres keep their height. The Island sheet shows it against `main`. |
 | 5. Island boldness of the spring and the rock fields; the fruit tree's island copy | The island-distance copy of the spring has one saturated turquoise pool with a lower glaze, so it does not mirror the sky into a pale disc. Rocks are a cool slate, darker than the rocky ground, whose pigment is cooler too. `tree_fruit_map` is the fruit tree's island copy. |
+
+### Gate 2 rework (round 2)
+
+Gate 2 on `78f0486` passed everything except three look items (§2.1 rounded natural forms,
+and "No implied rules": nothing may suggest construction). The work is on top of the
+coordinator's merge of `main` (`78f0486`), in `9454252` and `57d9872`.
+
+| Change asked | What was done |
+| --- | --- |
+| 1. Rocky ground reads as laid paving | The joint network is gone. The rock mark of the ground stamp is now a few long hairline cracks that open and close along their length, plus short ones in places, with no closed cells and no even-width seams. Under them the rock clay carries scattered grit (the pore channel at a second, turned scale, in tone and in relief) and a slow drift of value. Rock keeps its value step from grass: 23.6 apart by day at Island (21.1 before, 13.7 on `main`). |
+| 2. The cave reads as a built stone hut | The arch of nine voussoirs and the keystone are removed, with the boulder skin that read as coursed masonry. The cave is one soft mound of pale kneaded clay that folds smoothly into a deep round mouth, dark to the back, with a damp foot, painted moss on its top and seven boulders of different sizes heaped against its shoulders and foot, three loose stones and four blades of grass. The mouth stays findable at Island by day and at night (Island sheet). |
+| 3. The sea's blotches read as camouflage | The swell is broader and much fainter: its three drifting layers repeat over 27, 19 and 61 tiles (were 9.7, 6.1 and 37), its effect on value is 4 % (was 13 %), and the sheen is a thin, even gloss at well under half its former strength. The depth gradient, the meniscus line, the step with the tick and the night look are as before. |
+
+Only the sheets named by Gate 2 were captured again: 2 rocks, 4 cave, 7 water, Island and
+Island in greyscale. The other sheets are from the round before, so the sea, the cave and
+the rocky ground in their backgrounds are the earlier ones. `legibility.py`, the frontend
+commands and the type regeneration were run again; the numbers below are from this round.
+
+One finding of this round is about the machine, not the branch. On the NVIDIA adapter a
+still scene is not perfectly stable: about one frame in ten differs from the usual one in
+4 to 80 pixels by one colour level, on `main` and on this branch alike (400 consecutive
+frames read from the WebGL buffer at each stop). On the Intel adapter all 400 frames are
+identical at every stop for both. See Determinism and the follow-ups.
 
 ### What changed
 
@@ -131,19 +156,18 @@ two-reach occlusion with a ground plane).
    upswept scales (`tree_pine_b`). Trunks have root toes and scored bark. The three woodland
    species use three green families, all darker and cooler than the orchard green.
 2. Rocks: boulders of pressed stones with folded slate greys, damp feet, and moss grown
-   in the seams and on top faces. Rocky ground is drawn as scored plates in the ground
-   material.
+   in the seams and on top faces. Rocky ground is cracked clay with scattered grit, drawn in
+   the ground material.
 3. Spring (checkpoint): an earth bank, pale rim stones, a glazed pool tinted by depth.
-4. Cave: an earth shell that sweeps into a dark throat, covered with pale pressed boulders,
-   an arch of nine voussoirs with a keystone, side stones, moss grown between the boulders
-   and a few blades of grass.
+4. Cave: a soft mound of pale clay that folds into a deep round mouth, with boulders heaped
+   against its shoulders, loose stones, moss painted on its top and a few blades of grass.
 5. Ground cover: tufts of bent blades, flowers with cupped two-tone petals and a bud, moss
    cushions with pale tips. Grass, beach, woods floor, rock and moss each have their own
    marks in the ground material.
 6. Coast: a ribbed fan shell with growth bands and a smaller second shell, a grained fork
    of driftwood with pale broken ends. The bank is a rolled shoulder with a smooth outline.
 7. Water: poured resin, clear over the sand at the bank, teal over the slope and a deeper
-   blue offshore, with a pale meniscus line at the shore and slow sheen.
+   blue offshore, with a pale meniscus line at the shore and a faint, broad swell.
 8. Clay material and light: a 512 px stamp (prints, pores, pressing dents, kneaded pigment)
    sampled in world space at two scales (props show the prints near Close only; the ground
    takes pores alone), a `_glaze` attribute for wet surfaces, a cool sky
@@ -219,20 +243,20 @@ included, in the Island view of `dialogue.json`:
 | Size, time | Version | woods | sea | moss | rock | grass | beach |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1600 x 1000, day | `main` | 88.1 | 79.0 | 131.1 | 171.3 | 185.0 | 219.0 |
-| 1600 x 1000, day | this branch | 72.3 | 85.0 | 114.2 | 161.7 | 182.8 | 216.6 |
+| 1600 x 1000, day | this branch | 72.3 | 84.0 | 114.2 | 159.2 | 182.8 | 216.6 |
 | 1600 x 1000, night | `main` | 35.8 | 35.0 | 57.9 | 85.1 | 98.0 | 146.4 |
-| 1600 x 1000, night | this branch | 25.2 | 32.2 | 45.1 | 75.0 | 94.9 | 141.7 |
+| 1600 x 1000, night | this branch | 25.2 | 32.0 | 45.1 | 74.9 | 94.9 | 141.7 |
 | 1280 x 800, day | `main` | 89.7 | 79.0 | 135.0 | 171.0 | 185.0 | 219.0 |
-| 1280 x 800, day | this branch | 75.2 | 85.0 | 116.3 | 158.8 | 182.8 | 216.4 |
+| 1280 x 800, day | this branch | 75.2 | 84.0 | 116.3 | 157.6 | 182.8 | 216.4 |
 | 1280 x 800, night | `main` | 35.6 | 34.9 | 58.4 | 84.8 | 98.0 | 146.2 |
-| 1280 x 800, night | this branch | 25.7 | 32.2 | 46.2 | 74.2 | 94.9 | 141.6 |
+| 1280 x 800, night | this branch | 25.7 | 32.0 | 46.2 | 72.2 | 94.9 | 141.6 |
 
 Woods are now the darkest class and the sea the second; the other four keep the order of
-`main`. The closest pair is woods and sea: 12.7 apart by day at 1600 x 1000 (9.1 on `main`)
-and 9.8 at 1280 x 800 (10.7 on `main`); at night 7.0 and 6.5 (0.8 and 0.7 on `main`). They
+`main`. The closest pair is woods and sea: 11.7 apart by day at 1600 x 1000 (9.1 on `main`)
+and 8.8 at 1280 x 800 (10.7 on `main`); at night 6.8 and 6.3 (0.8 and 0.7 on `main`). They
 never read as each other, because the sea is flat and blue and the woods are textured
-crowns. Rock and grass are 21.1 apart by day (13.7 on `main`); on the small `gallery` map
-15.6 (10.9 on `main`). The spring, the cave mouth and every fruit tree, the empty one
+crowns. Rock and grass are 23.6 apart by day (13.7 on `main`); on the small `gallery` map
+19.8 (10.9 on `main`). The spring, the cave mouth and every fruit tree, the empty one
 included (stock 0 is the tree left of centre in the Island sheet), are findable at Island by
 day and at night: the spring is a saturated turquoise pool in a pale ring, the cave a dark
 mouth in a pale mound, the fruit trees the only yellow-green crowns.
@@ -241,11 +265,16 @@ mouth in a pale mound, the fruit trees the only yellow-green crowns.
 3. CV-T03 passes unchanged. The apples on the tree now share the mesh of the pile apple.
 
 **Determinism.** Two runs of `tools/blender/build.py` gave the same hashes:
-`props.glb` `ab108c54a966d3ccafb020ec9f531ccd095270739af08da6115c46b10bb6f52c` (50,184
-triangles, 1,436,820 bytes; `main` 51,508 triangles, 1,201,808 bytes) and `residents.glb`
+`props.glb` `e0a61606f0e85d1336464db62ae01b90b8d4995d1c55760dcca6de1c9afcef42` (46,541
+triangles, 1,336,536 bytes; `main` 51,508 triangles, 1,201,808 bytes) and `residents.glb`
 `b49d7e26f7b69475af828589cb4cd28bdfc44006d946420bce02a3e914c42280` (unchanged). The asset
-record tests pass. Two fresh page loads of the same tick and camera gave identical pixels
-at Island, Mid and Close (SHA-256 of the RGB frame). The water moves only with the tick.
+record tests pass. The water moves only with the tick, and no input of the frame depends on
+wall time. On the Intel adapter, fresh page loads of the same tick and camera gave identical
+pixels at Island, Mid and Close (three loads each), and 400 consecutive frames of one still
+page were identical at each stop. On the NVIDIA adapter the same reading finds several frame
+states that differ in 4 to 80 pixels by one colour level, for `main` (Island and Close) and
+for this branch (all three stops), so an exact comparison there fails now and then
+whichever version is drawn.
 
 **Budgets (§3.3).** `perf.py`, headed Chrome, 1600 x 1000, DPR 1, 165 Hz display (frame
 rate is capped by the display). Triangles are the renderer's own count and include the
@@ -254,21 +283,24 @@ The machine has two adapters; the table is the Intel Iris Xe (`--chrome-arg=--fo
 
 | View | Version | Triangles | Draw calls | fps (Iris Xe) |
 | --- | --- | --- | --- | --- |
-| Island, `dialogue.json` (64 x 64, 3 residents) | `main` | 462,030 | 53 | 165.1 |
-| Island, `dialogue.json` | this branch | 224,212 | 53 | 165.2 |
-| Island, `replay.json` (12 x 6, 7 frames, 3 residents) | `main` | 65,472 | 21 | 164.9 |
-| Island, `replay.json` | this branch | 48,671 | 21 | 165.1 |
-| Mid, `dialogue.json` | `main` | 3,755,313 | 25 | 113.1 |
-| Mid, `dialogue.json` | this branch | 239,531 | 23 | 157.4 |
-| Close in the woods, `dialogue.json` | `main` | 3,725,965 | 22 | 99.2 |
-| Close in the woods, `dialogue.json` | this branch | 273,985 | 18 | 137.2 |
+| Island, `dialogue.json` (64 x 64, 3 residents) | `main` | 462,030 | 53 | 165.0 |
+| Island, `dialogue.json` | this branch | 223,710 | 53 | 164.4 |
+| Island, `replay.json` (12 x 6, 7 frames, 3 residents) | `main` | 65,472 | 21 | 165.2 |
+| Island, `replay.json` | this branch | 48,169 | 21 | 165.2 |
+| Mid, `dialogue.json` | `main` | 3,755,313 | 25 | 111.0 |
+| Mid, `dialogue.json` | this branch | 239,531 | 23 | 150.7 |
+| Close in the woods, `dialogue.json` | `main` | 3,725,965 | 22 | 94.0 |
+| Close in the woods, `dialogue.json` | this branch | 273,985 | 18 | 123.0 |
 
-`main` is over the 400,000 budget at Island on this map; this branch is under it with
-residents. On the NVIDIA RTX 3070, which Chrome now picks by default on this machine (the
-runs of the first handoff were on the Intel adapter), every row of both versions runs at
-the 165 Hz cap. Each resident
-stays at most 14,200 triangles (GLB unchanged). In the production build the bundled replay
-ran at 164.8 fps with at most 14,190 triangles at 16 ticks per second.
+The table is one run of the Gate 2 rework round, with other sessions at work on the
+machine; the round before read 157.4 at Mid and 137.2 at Close for this branch (113.1 and
+99.2 for `main`). `main` is over the 400,000 budget at Island on this map; this branch is
+under it with residents. On the NVIDIA RTX 3070, which Chrome now picks by default on this
+machine (the runs of the first handoff were on the Intel adapter), every row of both
+versions ran at the 165 Hz cap in the round before; that run and the production-build run
+were not repeated in this round. Each resident stays at most 14,200 triangles (GLB
+unchanged). In the production build the bundled replay ran at 164.8 fps with at most
+14,190 triangles at 16 ticks per second (round before).
 
 **Debug's flat view.** Unchanged. No file under `frontend/src` outside `render3d/` changed.
 `python frontend/tests/capture-clay.py --production` compares Debug pixel by pixel with the
@@ -311,13 +343,13 @@ The capture page shows the wiring in `harness.js`.
 | `pnpm --dir frontend typecheck` | exit 0 |
 | `pnpm --dir frontend build` | exit 0 |
 | `pnpm --dir frontend run test:schema` | exit 0, 17 + 3 checks |
-| `pnpm --dir frontend run test` | exit 0, 145 of 145 (140 on `main` plus 5 new) |
+| `pnpm --dir frontend run test` | exit 0, 159 of 159 after the merge of `main` (5 of them new in this task) |
 | `uv run --directory backend --locked python ../scripts/gen_types.py`, `gen_p3_inspection_types.py`, `gen_v2_inspection_types.py`, then `git diff --exit-code` | all exit 0, no diff |
 | `python tools/blender/build.py --blender <Blender 5.2.5>` twice | exit 0, same hashes |
-| `python frontend/tests/art/capture.py --chrome <chrome> --out docs/tasks/post-p3.5/evidence/ART-02` | exit 0, both sizes, no console errors |
-| `python frontend/tests/art/legibility.py --chrome <chrome>` | exit 0 |
-| `python frontend/tests/art/perf.py --chrome <chrome>`, and again with `--chrome-arg=--force_low_power_gpu` | exit 0 |
-| `python frontend/tests/capture-clay.py --chrome <chrome> --production` | exit 0 at the first handoff; exit 1 now on the NVIDIA adapter, for this branch and for the earlier passing commit alike; passes with the Intel adapter (see Debug's flat view) |
+| `python frontend/tests/art/capture.py --chrome <chrome> --out docs/tasks/post-p3.5/evidence/ART-02` | exit 0, both sizes, no console errors; in the Gate 2 rework round with `--only 2-rocks 4-cave 7-water island` |
+| `python frontend/tests/art/legibility.py --chrome <chrome> --grey <evidence folder>` | exit 0 |
+| `python frontend/tests/art/perf.py --chrome <chrome>`, and again with `--chrome-arg=--force_low_power_gpu` | exit 0 (Gate 2 rework round: the Intel run only) |
+| `python frontend/tests/capture-clay.py --chrome <chrome> --production` | exit 0 at the first handoff; exit 1 now on the NVIDIA adapter, for this branch and for the earlier passing commit alike; passes with the Intel adapter (see Debug's flat view). Not run again in the Gate 2 rework round: Gate 2 accepted the adapter difference, and no file outside `render3d/` changed |
 | Backend checks (`ruff`, `mypy`, `lint-imports`, `pytest`) | `NOT_RUN`: no backend file changed, and the brief excludes backend pytest while FE-05 shares the machine |
 
 The capture scripts need the dev server:
@@ -342,9 +374,14 @@ The capture scripts need the dev server:
 7. `capture-clay.py --production` no longer passes on this machine's default adapter; the
    cause is the machine, not the branch (see Debug's flat view). Gate 2 on another machine,
    or with the Intel adapter, should see it pass.
-8. The sheets, the greyscale medians and the frame-identity check of this round were
-   captured on the NVIDIA adapter (before and after columns alike); the frame rates in the
-   table on the Intel one.
+8. The sheets and the greyscale medians were captured on the NVIDIA adapter (before and
+   after columns alike); the frame rates in the table and the frame-identity result on the
+   Intel one.
+9. In the Gate 2 rework round only sheets 2, 4, 7, Island and Island in greyscale were
+   captured again, as asked. The other sheets show the earlier sea, cave and rocky ground
+   behind their subjects.
+10. `perf.py` now brings the page to the front before each reading. On this shared desktop
+    the Chrome window was hidden during two runs and the page then drew once a second.
 
 ### Open questions
 
@@ -360,24 +397,27 @@ The capture scripts need the dev server:
    the same range; measured views are at or below 275,000.
 5. The spec does not say whether water may move between ticks. Assumption: no, so that the
    same tick and camera give the same frame (CV-T13).
-6. Rocky ground now reads as scored plates. It is the strongest new pattern on the ground
-   and a matter of taste; one line in `material.ts` softens it.
-7. `props.glb` grew by 0.23 MB (level copies and the glaze attribute). The spec has no
+6. Closed by Gate 2: the scored plates of the rocky ground read as paving and are replaced
+   by cracked clay with grit (Gate 2 rework, item 1).
+7. `props.glb` grew by 0.13 MB (level copies and the glaze attribute). The spec has no
    transfer budget for assets.
 
 Follow-ups outside this task (not changed here): on `dialogue.json` the placement hash
 yields no `tuft_flower_w`; a coast prop can sit half over the bank; both belong to the
-placement rules.
+placement rules. `frontend/tests/capture-clay.py` compares frames exactly; on an NVIDIA
+adapter a still Watch frame can differ from the next in a few pixels by one colour level
+(`main` included), so its exact checks can fail there at random. A tolerance of one level
+on a few pixels, or a pinned adapter, would make it stable; that script belongs to FE-01.
 
 ### Required fields
 
-1. `base_commit` / `result_commit` = `ce964b60f8693883f1675b135482cb14017ac346` / `cb3b56ba4263ddb9c0eadb660554cd48a7c9ab7d` (implementation and evidence; the following commit records this handoff). The first handoff was `93e0fde` / `f6672b9`.
+1. `base_commit` / `result_commit` = `ce964b60f8693883f1675b135482cb14017ac346` / `57d9872bfdb37b98d96863c8261b3c43ceda6aa2` (implementation and evidence of the Gate 2 rework, on top of the merge of `main` at `78f0486`; the following commit records this handoff). Earlier handoffs: `93e0fde` / `f6672b9` (first) and `cb3b56b` / `1084c5a` (checkpoint verdict).
 2. `status` = `READY_FOR_REVIEW`.
 3. `scope_changed` = no. The renderer changes in Deviations 3 and 4 stay inside the allowed files.
-4. `human_interventions` = 3: the session was restarted once to switch the model (owner request), the owner approved the mandatory checkpoint, and the coordinator relayed the owner's verdict with five changes.
-5. `rework_rounds` = 1: the checkpoint verdict's five changes, made after the first handoff at `f6672b9`. No Gate 2 round yet.
-6. `verification` = the table under Commands and results; `NOT_RUN`: backend checks. `capture-clay.py` passes only with the Intel adapter on this machine.
-7. `open_questions` = the seven items above, none blocking.
+4. `human_interventions` = 4: the session was restarted once to switch the model (owner request), the owner approved the mandatory checkpoint, the coordinator relayed the owner's verdict with five changes, and the owner approved the Gate 2 rework.
+5. `rework_rounds` = 2: the checkpoint verdict's five changes, made after the first handoff at `f6672b9`; then the three look changes of Gate 2 (`CHANGES_REQUESTED` on `78f0486`).
+6. `verification` = the table under Commands and results; `NOT_RUN`: backend checks, and in the Gate 2 rework round `capture-clay.py`, the NVIDIA frame-rate run and the production-build run. `capture-clay.py` passes only with the Intel adapter on this machine.
+7. `open_questions` = the seven items above (item 6 closed by Gate 2), none blocking.
 
 ## Checkpoint (2026-12-07)
 
