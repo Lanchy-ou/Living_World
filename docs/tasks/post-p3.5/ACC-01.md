@@ -331,3 +331,61 @@ The existing checks also pass on the new default: `capture-watch.py --production
 `capture-debug.py --label after`. `capture-clay.py` was not run. It writes into FE-01's
 committed evidence, and its references need the Intel adapter, which the script cannot
 select. Its change is the same `open_debug` helper.
+
+## Showcase run (2026-12-08)
+
+**Who started it.** The owner approved the release on 2026-12-08 ("批准今晚跑") and then
+authorized the coordinator to run the paid command ("你来做吧，授权给你"). The
+coordinator ran the Owner command block above unchanged (saved with a UTF-8 BOM, run
+with `powershell -File`) from 20:28 Beijing, inside the window. The executor never ran a
+live command, never handled the key and made no provider call.
+
+**Run.** The run ended normally with `{"status":"paused","tick":144}`, exit 0.
+
+- Dispatches ran from 12:28:51 to 12:32:02 UTC (20:28–20:32 Beijing), all on 2026-12-08,
+  off-peak.
+- 89 logical calls and 93 attempts, all `decision`. Four attempts returned invalid output
+  (`ella:t000001`, `t000011`, `t000016`, `t000030`, attempt 0 each), and each retry
+  returned a valid answer, so there was no rule fallback.
+- No recall, morning or consolidation call came due on day 1.
+- Sent input bounds were 11,590–71,145 tokens. Usage: 1,446,909 input tokens (1,340,032
+  cache hits, 106,877 misses) and 13,650 output tokens.
+
+**Settled cost: CNY 0.18827764.** All 93 attempts settled, nothing is held, and no
+attempt is unbounded. That is under the day-1 guard bound of CNY 4.110208 and the CNY 5.00
+cap. In the phase ledger: settled CNY 6.59208950, held CNY 0.133982 (the original M14
+hold), headroom CNY 13.27392850 under the harness's CNY 20 cap. The figures come from the
+capture's own ledger bundle, projected offline, which is byte-identical to the export's
+`sanitized-evidence.json` (`1372e4a2…`). A paused run does not write `ledger.md` into the
+capture, so the executor rendered it to `runs/acc01-showcase-ledger.md`.
+
+**Offline replay.** Reached tick 144 with zero provider calls and zero uncommitted
+attempts. World SHA-256 `062a6900a4d8276836c9d16695af3ab34d26d446a5f8b6a84d22ef5a0556d3b7`,
+store SHA-256 `d460fef7a1687eea06335fc1189183318d6b95b22606dc1d39aef6c5d923820b`.
+
+**Determinism.** Two exports into fresh directories (`runs/acc01-showcase-a` and `-b`) give
+byte-identical outputs:
+
+| Artifact | SHA-256 (both exports) |
+| --- | --- |
+| `-source/replay.json`, the showcase replay (display/0.2, 145 frames, 565,259 bytes) | `eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62` |
+| `index.json` of the inspection archive (89 decisions, 721 files) | `dde4b5f38bc582429f80358e91511d2d29ea42033bfaf174e6ad53bd9a5f800b` |
+| `-source/finished.json` | `1923f9a5d04396e16d0021143204320e257fff2eec2992ac8c577ef6a5697cc3` |
+| `-source/capture.json` (raw audit through seq 2469, paused, 0 uncommitted attempts) | `0c4234df72546363c87d2b6b1626d167f665bcd8575516618ae9cc98366bf8b8` |
+
+| Capture file under `runs/m14-ev06-ella/` | SHA-256 |
+| --- | --- |
+| `resident.sqlite` (raw audit) | `81d37add0d4bb25f25d27213bdbd6346831a7d0244a7c113650601b9bd50cdc2` |
+| `checkpoints/144.json` | `e2c6e7b314f7f68b37e016ba9cf7271aec2812e3e0c273342b471c44d7f57688` |
+| `preflight.json`, `release.json`, `ledger-base.json` | equal to the signed inputs: `8c8c3971…`, `ff16ad7d…`, `f65c92d0…` |
+
+**What the day shows.** All three residents are alive at tick 144. Ella:
+
+- explored from the spring, gathered fruit nine times, ate twice and drank three times;
+- slept twice: ticks 62–84 (16:20–20:00) and from tick 131 (03:50) to the end;
+- had eight failed actions: six `INVALID_TARGET`, one `OUT_OF_REACH`, one `PATH_BLOCKED`;
+- left 84 self-reports (intention and reason) in the replay.
+
+Mia and Ryan followed their rules and slept at night. **Nobody spoke on day 1**: the
+replay has no `utterance_spoken` event, so Watch's dialogue stack and full record are
+empty throughout.

@@ -366,6 +366,8 @@ def main():
     parser.add_argument("--inspection", help="The inspection export directory (index.json and shards)")
     parser.add_argument("--url", help="A running viewer; by default the local dist is served on a free port")
     parser.add_argument("--low-power", action="store_true", help="Use the integrated adapter (--force_low_power_gpu)")
+    parser.add_argument("--high-performance", action="store_true",
+                        help="Use the discrete adapter (--force_high_performance_gpu); without a flag Chrome may pick either")
     parser.add_argument("--headed", action="store_true", help="A visible window, paced to the display refresh")
     parser.add_argument("--repeat", type=int, default=3, help="CV-T09 samples")
     parser.add_argument("--decision", help="The decision record the debug section opens (default: the middle one)")
@@ -395,7 +397,8 @@ def main():
         # paces its frames to the display.
         flags = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding"] if args.headed else []
         browser = playwright.chromium.launch(executable_path=args.chrome, headless=not args.headed,
-                                             args=flags + (["--force_low_power_gpu"] if args.low_power else []))
+                                             args=flags + (["--force_low_power_gpu"] if args.low_power else [])
+                                             + (["--force_high_performance_gpu"] if args.high_performance else []))
         for name in sections:
             try:
                 SECTIONS[name](browser, args, report, failures)
