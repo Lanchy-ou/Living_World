@@ -1478,3 +1478,45 @@ recorded data or world rules.
 Follow-ups for the placement rules (not changed by ART-02): on the
 `dialogue.json` fixture the placement hash yields no `tuft_flower_w`, and a
 coast prop can sit half over the bank.
+
+## OQ-FE-04-1: Watch integration assumptions
+
+**Entered at FE-04 Gate 2 (2026-12-08).** FE-04 made these smallest reversible
+assumptions where frontend-design-v0.2 and display-envelope-v0.2 are silent.
+None changes recorded data. Items 1 and 7 go to the owner at ACC-01.
+
+1. **Debug language (§5.1).** Debug stays English; the 中文/EN switch is
+   shown in Watch only, and the shared playback bar is English in Debug.
+2. **Dead resident's card (§5.3).** The portrait in expression cell 0, greyed,
+   "Dead" in place of the expression caption, and the last recorded values.
+3. **Bubble length (§4.5).** A bubble shows the recorded words in full (no
+   ellipsis, since clipped text is not allowed); a template line shows its
+   template text; an act-only line shows only its header.
+4. **Record time (§5.4).** Day and clock time, with the tick as the title; the
+   thread list gives ticks.
+5. **Item names in terms and deliveries.** The recorded archetype id (for
+   example "canteen") in both languages, in the mono face. Only the frame's
+   fruit and canteen have translated names.
+6. **Refusal notice.** The validator's English message under a translated
+   heading.
+7. **Tick box on the bar (§5.1).** Kept in Watch, as the exact way to enter a
+   tick; remove it if Watch should show time only.
+8. **Roster portraits.** Expression cell 0, like the map figures; the
+   need-based expression shows in the resident card only.
+9. **Quantity badges (§5.2).** A badge is lifted up to 96 px to clear heads
+   and other badges, and is hidden while it would lie under a panel. §5.2
+   gives the rule for pins only.
+10. **Mid on small maps.** FE-01's camera stops are fixed heights, so on the
+    64 x 64 fixture residents at Mid are about 50 px tall at 1600 px; they are
+    told apart by shirt colour and letter.
+11. **Need thresholds.** A need cell writes the threshold as "≤ 3000" with
+    "Recorded threshold" as its title; the sentence under the grid states the
+    three values.
+12. **Selection opens the card.** Selecting a resident on the map or the roster
+    opens the resident card; follow is a separate toggle on the roster card,
+    and following from the Island stop moves to Mid first.
+
+Known small defects, not changed by FE-04: at 1280 px the inspection state
+chip in Debug's top bar cuts the last status chip earlier than before
+("Cant…"); three occupants on one landmark tile stand 0.19 tile apart under
+the specified `halfSpan`.
