@@ -401,3 +401,33 @@ Written here only; `docs/spec/open-questions.md` is not edited by this task.
    sheets by a reviewer.
 7. `open_questions`: the ten above. 1 to 4 and 7 are for the scene task (FE-06); 5, 6 and
    8 to 10 need a decision by the owner or the coordinator.
+
+## Gate 2 review
+
+Reviewer: Claude (coordinator), independent of the executor. Reviewed `e000f16`
+merged locally with `main` at `081fb96`, in a separate worktree, on 2026-12-08.
+
+**Verdict: PASS.**
+
+| Check | Result |
+|---|---|
+| Locked installs, `lint`, `typecheck`, `build`, `test:schema` | exit 0 (lint: 0 errors, the 5 known warnings in generated files) |
+| `pnpm --dir frontend run test` after the build | 189 pass, 0 fail |
+| The three type generators, then `git status` | no change |
+| `tools/blender/build.py`, two fresh builds | identical SHA-256 for all four GLBs, equal to the committed files: `library.glb` `b9efdf12...`, `poses.glb` `01483e6c...`; `residents.glb` and `props.glb` equal to `main` |
+| `dist/` after the build | no script or page names `library.glb`, `poses.glb` or the specimen page |
+
+Scope: every file is in the card's list. `residents/sculpt.py` was restructured to
+be posable and the standing build stays byte-identical. The three scope changes in
+the required fields (shelter width, build stance, split head) are the owner's
+checkpoint verdict.
+
+Look and naming: on the unlabelled sheets all three fire states (also at night and
+in greyscale), the four site stages and the shelter are named. On `stances_ella`
+(unlabelled, shuffled) light, strike, build, gather and combine are named at Mid;
+the reworked build stance now reads apart from combine. One lying resident lies
+wholly between the enlarged shelter's posts; two lie side by side.
+
+Open questions entered in `docs/spec/open-questions.md` as OQ-ART-04-1 (the
+handoff's items, with item 9 of the handoff settled by the owner). Coordinator
+calls: `cut` may share `strike`, and the in-line posts stay as the owner saw them.
