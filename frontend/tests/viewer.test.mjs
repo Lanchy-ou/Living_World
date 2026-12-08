@@ -183,13 +183,13 @@ test("held transfer endpoints match resident filters, free text never matches", 
 test("FE-T05: summaries restate payload fields and clicking an event seeks to its tick", () => {
   const bundle = failedScene();
   const failed = bundle.events.find((e) => e.type === "action_failed");
-  assert.equal(summarize(failed), "gather failed · ITEM_TAKEN");
+  assert.equal(summarize(failed, bundle), "gather failed · ITEM_TAKEN");
   const store = new ReplayStore();
   store.load(bundle);
   store.selectEvent(failed);
   assert.equal(store.getState().currentTick, failed.tick);
   assert.equal(store.getState().selectedEventId, failed.event_id);
-  for (const e of bundle.events) assert.ok(summarize(e).length > 0, e.type);
+  for (const e of bundle.events) assert.ok(summarize(e, bundle).length > 0, e.type);
 });
 
 test("FE-T06: a 1,009-frame bundle loads and seeks to the last tick", () => {

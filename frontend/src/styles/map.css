@@ -89,3 +89,12 @@
   color: var(--ink-soft);
   text-decoration: line-through;
 }
+
+/* Debug: the recorded tile under the pointer (§5.5 tile coordinates). */
+.hover-tile {
+  align-self: center;
+  min-width: 82px;
+  padding: 0 6px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}

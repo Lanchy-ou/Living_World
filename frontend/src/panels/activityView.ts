@@ -37,7 +37,7 @@ export function actionLabel(actionType: string): string {
   return ACTION_LABELS[actionType] ?? actionType;
 }
 
-export type ActivityKind = "dead" | "active" | "finished" | "failed" | "interrupted" | "none";
+export type ActivityKind = "dead" | "active" | "finished" | "failed" | "stopped" | "none";
 
 export interface Activity {
   kind: ActivityKind;
@@ -47,7 +47,7 @@ export interface Activity {
   emote: EmoteName | null;
   /** Recorded action type, when one applies. */
   actionType: string | null;
-  /** Authoritative failure code or interruption reason, as recorded. */
+  /** Authoritative failure code or stop reason, as recorded. */
   code: string | null;
 }
 
@@ -98,13 +98,13 @@ export function activityOf(bundle: ReplayBundle, tick: number, residentId: strin
     };
   }
 
-  const interrupted = events.find(e => e.type === "action_stopped");
-  if (interrupted) {
-    const type = interrupted.payload.verb ?? interrupted.payload.action;
-    const code = failureCode(interrupted);
+  const stopped = events.find(e => e.type === "action_stopped");
+  if (stopped) {
+    const type = stopped.payload.verb ?? stopped.payload.action;
+    const code = failureCode(stopped);
     return {
-      kind: "interrupted",
-      label: `${actionLabel(type)} interrupted: ${code}`,
+      kind: "stopped",
+      label: `${actionLabel(type)} stopped: ${code}`,
       emote: eventEmote,
       actionType: type,
       code,

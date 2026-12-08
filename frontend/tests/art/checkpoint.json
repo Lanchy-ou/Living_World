@@ -1,0 +1,21 @@
+[
+  {"name": "checkpoint-tree-close", "params": {"map": "study", "badges": "0", "level": "Close", "x": 10, "z": 6.5},
+   "crop": [0.5, 0.4, 0.62, 0.62],
+   "cells": [{"label": "fruit tree, Close, day", "params": {"hour": 14}},
+             {"label": "fruit tree, Close, night", "params": {"hour": 23}}]},
+  {"name": "checkpoint-rocks-close", "params": {"map": "study", "badges": "0", "level": "Close", "x": 9.3, "z": 3.4},
+   "crop": [0.5, 0.47, 0.6, 0.56],
+   "cells": [{"label": "rock family, Close, day", "params": {"hour": 14}},
+             {"label": "rock family, Close, night", "params": {"hour": 23}}]},
+  {"name": "checkpoint-spring-close", "params": {"map": "study", "badges": "0", "level": "Close", "x": 5.5, "z": 5.4},
+   "crop": [0.5, 0.45, 0.3, 0.32],
+   "cells": [{"label": "spring, Close, day", "params": {"hour": 14}},
+             {"label": "spring, Close, night", "params": {"hour": 23}}]},
+  {"name": "checkpoint-mid", "params": {"map": "study", "badges": "0", "level": "Mid", "x": 8.5, "z": 4.8},
+   "crop": [0.5, 0.47, 0.68, 0.6],
+   "cells": [{"label": "Mid, day", "params": {"hour": 14}},
+             {"label": "Mid, night", "params": {"hour": 23}}]},
+  {"name": "checkpoint-island", "params": {"badges": "0", "level": "Island"}, "scale": 0.5,
+   "cells": [{"label": "Island, day", "params": {"hour": 14}},
+             {"label": "Island, night", "params": {"hour": 23}}]}
+]

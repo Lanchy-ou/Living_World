@@ -1428,3 +1428,53 @@ lines, independent transfer marks and optional observer-only failed speech.
 It recommends keeping generic inventory, a mood selector, bilateral trade
 terms and new private logging outside DE-02. Any extension to frozen world or
 agent semantics needs a separate decision. [DE-01 choices D3–D5](../tasks/post-p3.5/DE-01-proposal.md#owner-decisions)
+
+## OQ-FE-05-1: Debug assumptions for inspection, transfers and failures
+
+**Entered at FE-05 Gate 2 (2026-12-07).** FE-05 made these smallest reversible
+assumptions where frontend-design-v0.2 and display-envelope-v0.2 are silent.
+None changes recorded data.
+
+1. **Corrupted shard.** Import checks the index and the part names and sizes;
+   shard digests are checked when a shard is read (DE-02). A size-changing
+   corruption is refused at import and Debug shows "No inspection loaded". A
+   same-size corruption imports, and only the affected record or join reports
+   the digest mismatch, as unresolved. Verifying every shard digest at import
+   would make both cases refuse.
+2. **Null feedback after a committed utterance.** WAP §7.1 delivers the
+   speaker's feedback at *t+1*, so a null `last_utterance_feedback` there
+   contradicts the record. The failed-speech join shows it as unresolved.
+3. **Death drop.** §5.4 names the death drop without a field test. A `drop`
+   whose `caused_by_event_ids` include the holder's `resident_died` row is a
+   death drop; any other drop is an ordinary drop.
+4. **Failures filter.** §5.5 lists only `action_failed` and `action_stopped`. A
+   non-applied `act_settled` row is excluded from the filter and keeps its
+   failed check in the Code column.
+5. **Failed-speech placement.** §5.4 says "Debug only" without a place. The
+   cards live in the inspection view (all joins, and per packet), not in the
+   public dialogue list.
+
+Debug interface language stays English until ACC-01 asks the owner (FE-05
+card, open risks).
+
+## OQ-ART-02-1: Look assumptions from the component quality pass
+
+**Entered at ART-02 Gate 2 (2026-12-08).** ART-02 made these smallest
+reversible assumptions where frontend-design-v0.2 is silent. None changes
+recorded data or world rules.
+
+1. **Thumb prints "at Close only".** Print ridges on props fade in between 75
+   and 120 px per tile (Mid is 53 to 67 px, Close 123 to 154 px at the two
+   supported sizes). The ground takes no prints.
+2. **Budgets at Mid and Close.** §3.3 sets a triangle budget for Island only.
+   Mid and Close are kept in the same range (measured at or below 275,000).
+3. **Water between ticks.** The sea and the spring move only with the
+   recorded tick, so the same tick and camera give the same frame (CV-T13).
+4. **Asset size.** `props.glb` grew from 1.20 MB to about 1.4 MB (distance
+   copies and the glaze attribute). The spec has no transfer budget for assets.
+5. **Decoration inside landmarks.** Reeds and lily pads in the spring and a few
+   grass blades on the cave are decoration of the landmark, not resources.
+
+Follow-ups for the placement rules (not changed by ART-02): on the
+`dialogue.json` fixture the placement hash yields no `tuft_flower_w`, and a
+coast prop can sit half over the bank.
