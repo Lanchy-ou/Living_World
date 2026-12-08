@@ -1,0 +1,54 @@
+"""Sculpt the library specimens, bake local occlusion and export them as one GLB."""
+
+import math
+import sys
+from pathlib import Path
+
+import bpy
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "props")]
+import catalogue  # noqa: E402
+import deposits  # noqa: E402
+import items  # noqa: E402
+from clay import clay_material  # noqa: E402
+from sculpt import level  # noqa: E402  (the props family's distance copies)
+
+# Share of the sculpted triangles kept at Mid (`_mid`) and at Island (`_map`), as for the
+# props scatter: a deposit has both copies; an item, like the apple, is drawn in full at Mid.
+DEPOSIT_LEVELS = (0.45, 0.14)
+ITEM_LEVEL = 0.3
+
+
+def empty(name, parent=None, location=(0, 0, 0), rotation=(0, 0, 0), scale=1.0):
+    ob = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(ob)
+    ob.parent = parent
+    ob.location = location
+    ob.rotation_euler = tuple(math.radians(v) for v in rotation)
+    ob.scale = (scale, scale, scale)
+    return ob
+
+
+def build(path):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    mat = clay_material()
+    for kind, *_ in catalogue.DEPOSITS:
+        for state in catalogue.DEPOSIT_STATES:
+            ob = deposits.SCULPTS[kind](state).finish(catalogue.deposit_node(kind, state), mat)
+            level(ob, "_mid", DEPOSIT_LEVELS[0])
+            level(ob, "_map", DEPOSIT_LEVELS[1])
+    for specimen, *_ in catalogue.ITEMS:
+        node = catalogue.item_node(specimen)
+        ob = items.SCULPTS[specimen]().finish(node, mat)
+        level(ob, "_map", ITEM_LEVEL)
+        pile = empty(node + "_pile")
+        for i, (x, y, z, turn, tilt) in enumerate(items.PILES.get(specimen, items.COMPACT)):
+            empty(f"{node}_pile_slot_{i}", pile, (x, y, z), (tilt[0], tilt[1], turn))
+        offset, rotation, scale = items.CARRY.get(specimen, items.HELD)
+        empty(node + "_carry", None, offset, rotation, scale)
+    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_attributes=True)
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[sys.argv.index("--") + 1]))
