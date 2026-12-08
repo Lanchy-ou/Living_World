@@ -1,0 +1,670 @@
+{
+ "served": "production build",
+ "lowPower": false,
+ "privacy": {
+  "Watch pages compared before and after loading the archive": 18,
+  "pages that changed": [],
+  "pages with the private sentinel": [],
+  "the sentinel is shown in Debug's failed speech view": true
+ },
+ "layout": {
+  "1600-zh-map": {
+   "texts": 69,
+   "lowestContrast": 5.92,
+   "pins": 3
+  },
+  "1600-zh-older": {
+   "texts": 122,
+   "lowestContrast": 5.49,
+   "pins": 3
+  },
+  "1600-zh-card-ryan": {
+   "texts": 58,
+   "lowestContrast": 5.82,
+   "pins": 0
+  },
+  "1600-zh-record": {
+   "texts": 114,
+   "lowestContrast": 5.49,
+   "pins": 0
+  },
+  "1600-zh-record-broadcast": {
+   "texts": 48,
+   "lowestContrast": 5.72,
+   "pins": 0
+  },
+  "1600-en-map": {
+   "texts": 69,
+   "lowestContrast": 5.92,
+   "pins": 3
+  },
+  "1600-en-older": {
+   "texts": 122,
+   "lowestContrast": 5.49,
+   "pins": 3
+  },
+  "1600-en-card-ryan": {
+   "texts": 58,
+   "lowestContrast": 5.82,
+   "pins": 0
+  },
+  "1600-en-record": {
+   "texts": 114,
+   "lowestContrast": 5.49,
+   "pins": 0
+  },
+  "1600-en-record-broadcast": {
+   "texts": 48,
+   "lowestContrast": 5.72,
+   "pins": 0
+  },
+  "1280-zh-map": {
+   "texts": 69,
+   "lowestContrast": 5.92,
+   "pins": 3
+  },
+  "1280-zh-older": {
+   "texts": 122,
+   "lowestContrast": 5.49,
+   "pins": 3
+  },
+  "1280-zh-card-ryan": {
+   "texts": 58,
+   "lowestContrast": 5.82,
+   "pins": 0
+  },
+  "1280-zh-record": {
+   "texts": 114,
+   "lowestContrast": 5.49,
+   "pins": 0
+  },
+  "1280-zh-record-broadcast": {
+   "texts": 48,
+   "lowestContrast": 5.72,
+   "pins": 0
+  },
+  "1280-en-map": {
+   "texts": 69,
+   "lowestContrast": 5.92,
+   "pins": 3
+  },
+  "1280-en-older": {
+   "texts": 122,
+   "lowestContrast": 5.49,
+   "pins": 3
+  },
+  "1280-en-card-ryan": {
+   "texts": 58,
+   "lowestContrast": 5.82,
+   "pins": 0
+  },
+  "1280-en-record": {
+   "texts": 114,
+   "lowestContrast": 5.49,
+   "pins": 0
+  },
+  "1280-en-record-broadcast": {
+   "texts": 48,
+   "lowestContrast": 5.72,
+   "pins": 0
+  }
+ },
+ "needs": {
+  "1600-tick-2": [
+   [
+    "satiety",
+    "3000",
+    "true"
+   ],
+   [
+    "hydration",
+    "9000",
+    "false"
+   ],
+   [
+    "stamina",
+    "9000",
+    "false"
+   ],
+   [
+    "health",
+    "10000",
+    "false"
+   ],
+   [
+    "hungry",
+    "2"
+   ]
+  ],
+  "1600-tick-3": [
+   [
+    "satiety",
+    "2999",
+    "true"
+   ],
+   [
+    "hydration",
+    "9000",
+    "false"
+   ],
+   [
+    "stamina",
+    "9000",
+    "false"
+   ],
+   [
+    "health",
+    "10000",
+    "false"
+   ],
+   [
+    "hungry",
+    "2"
+   ]
+  ],
+  "1600-tick-10": [
+   [
+    "satiety",
+    "2999",
+    "true"
+   ],
+   [
+    "hydration",
+    "9000",
+    "false"
+   ],
+   [
+    "stamina",
+    "2500",
+    "true"
+   ],
+   [
+    "health",
+    "10000",
+    "false"
+   ],
+   [
+    "hungry",
+    "2"
+   ]
+  ],
+  "1600-tick-11": [
+   [
+    "satiety",
+    "9000",
+    "false"
+   ],
+   [
+    "hydration",
+    "9000",
+    "false"
+   ],
+   [
+    "stamina",
+    "9000",
+    "false"
+   ],
+   [
+    "health",
+    "0",
+    "false"
+   ],
+   [
+    "calm",
+    "0"
+   ]
+  ],
+  "1280-tick-2": [
+   [
+    "satiety",
+    "3000",
+    "true"
+   ],
+   [
+    "hydration",
+    "9000",
+    "false"
+   ],
+   [
+    "stamina",
+    "9000",
+    "false"
+   ],
+   [
+    "health",
+    "10000",
+    "false"
+   ],
+   [
+    "hungry",
+    "2"
+   ]
+  ],
+  "1280-tick-3": [
+   [
+    "satiety",
+    "2999",
+    "true"
+   ],
+   [
+    "hydration",
+    "9000",
+    "false"
+   ],
+   [
+    "stamina",
+    "9000",
+    "false"
+   ],
+   [
+    "health",
+    "10000",
+    "false"
+   ],
+   [
+    "hungry",
+    "2"
+   ]
+  ],
+  "1280-tick-10": [
+   [
+    "satiety",
+    "2999",
+    "true"
+   ],
+   [
+    "hydration",
+    "9000",
+    "false"
+   ],
+   [
+    "stamina",
+    "2500",
+    "true"
+   ],
+   [
+    "health",
+    "10000",
+    "false"
+   ],
+   [
+    "hungry",
+    "2"
+   ]
+  ],
+  "1280-tick-11": [
+   [
+    "satiety",
+    "9000",
+    "false"
+   ],
+   [
+    "hydration",
+    "9000",
+    "false"
+   ],
+   [
+    "stamina",
+    "9000",
+    "false"
+   ],
+   [
+    "health",
+    "0",
+    "false"
+   ],
+   [
+    "calm",
+    "0"
+   ]
+  ]
+ },
+ "lowestContrast": 5.49,
+ "busy": {
+  "1600": {
+   "ticks": 12,
+   "levels": [
+    "Island",
+    "Close"
+   ],
+   "pinsPerTick": 5,
+   "mostBubblesAtOnce": 5
+  },
+  "1280": {
+   "ticks": 12,
+   "levels": [
+    "Island",
+    "Close"
+   ],
+   "pinsPerTick": 5,
+   "mostBubblesAtOnce": 5
+  }
+ },
+ "placement": {
+  "rest at tile centres (tick 0)": true,
+  "landmark stand points, off the tile centre (tick 1)": true,
+  "sleeper lies and the resident sharing the cave tile stands apart (tick 2)": true,
+  "faded scatter per tick (the walk through the woods is ticks 2 to 4)": [
+   0,
+   0,
+   3,
+   5,
+   3,
+   2,
+   1,
+   0
+  ],
+  "hand apples at fruit 0, 2 and 3": [
+   0,
+   2,
+   2
+  ],
+  "canteen with 2 servings, with 0, after the handover, on its new holder": [
+   true,
+   true,
+   false,
+   true
+  ],
+  "corpse lies greyed (tick 6)": true,
+  "two standing residents and the remains share the spring tile (tick 7): distance between the two": 0.194,
+  "the unknown resident uses the neutral figure (D7)": true,
+  "contact shadow scale: upright, lying": [
+   [
+    0.27,
+    0.2
+   ],
+   [
+    0.3,
+    0.58
+   ]
+  ],
+  "tags at tick 7 (the dead resident carries the mark)": [
+   "E3",
+   "M",
+   "N×",
+   "R"
+  ],
+  "badges at tick 7 (tree stock, dropped fruit pile and canteen)": [
+   "3",
+   "水果 × 3",
+   "水壶 · 0 份"
+  ]
+ },
+ "recognition": {
+  "1600": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "1280": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "interaction": {
+  "selection keeps the camera": true,
+  "selection keeps playback running": true,
+  "follow ends on pan, zoom and reselection": [
+   [
+    "pan",
+    "ella",
+    null
+   ],
+   [
+    "zoom",
+    "ella",
+    null
+   ],
+   [
+    "reselect",
+    "ella",
+    null
+   ]
+  ],
+  "seeking back in Watch": {
+   "tick 5": {
+    "records": 7,
+    "marks": 7,
+    "hearing rows": 2
+   },
+   "tick 1": {
+    "records": 2,
+    "marks": 2,
+    "hearing rows": 2
+   },
+   "own words at ticks 0 and 1": {
+    "0": [
+     "Fetch water.\n自时刻 0 起",
+     "The bottle is here.\n时刻 0"
+    ],
+    "1": [
+     "当前没有生效的意图",
+     "这一刻没有记录理由"
+    ]
+   },
+   "holders before and after the handover (ticks 2, 3)": {
+    "2": [
+     "ryan:canteen"
+    ],
+    "3": [
+     "ella:canteen"
+    ]
+   }
+  },
+  "Debug bar marks at tick 1 (whole run)": 7,
+  "reduced motion: lens strength, largest walking bob": [
+   "0",
+   0
+  ],
+  "full motion: lens strength, largest walking bob": [
+   "2",
+   0.03499844554881325
+  ]
+ },
+ "determinism": {
+  "same state after seeking away and back, and after two reloads": true,
+  "scene pixels that differ between the three loads": {
+   "pixels": 6,
+   "largest channel difference": 1,
+   "first places": [
+    [
+     1046,
+     176
+    ],
+    [
+     1207,
+     270
+    ],
+    [
+     326,
+     273
+    ],
+    [
+     1261,
+     387
+    ],
+    [
+     1525,
+     851
+    ],
+    [
+     105,
+     860
+    ]
+   ]
+  },
+  "page pixels that differ between the three loads": {
+   "pixels": 4,
+   "largest channel difference": 1,
+   "first places": [
+    [
+     1046,
+     176
+    ],
+    [
+     326,
+     273
+    ],
+    [
+     1261,
+     387
+    ],
+    [
+     1525,
+     851
+    ]
+   ]
+  },
+  "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "debug": {
+  "1600": {
+   "top bar, stage and bottom bar boxes before": [
+    [
+     0,
+     0,
+     1600,
+     50
+    ],
+    [
+     0,
+     50,
+     1600,
+     896
+    ],
+    [
+     0,
+     946,
+     1600,
+     54
+    ]
+   ],
+   "after": [
+    [
+     0,
+     0,
+     1600,
+     50
+    ],
+    [
+     0,
+     50,
+     1600,
+     896
+    ],
+    [
+     0,
+     946,
+     1600,
+     54
+    ]
+   ],
+   "stage pixel difference": null
+  },
+  "1280": {
+   "top bar, stage and bottom bar boxes before": [
+    [
+     0,
+     0,
+     1280,
+     50
+    ],
+    [
+     0,
+     50,
+     1280,
+     696
+    ],
+    [
+     0,
+     746,
+     1280,
+     54
+    ]
+   ],
+   "after": [
+    [
+     0,
+     0,
+     1280,
+     50
+    ],
+    [
+     0,
+     50,
+     1280,
+     696
+    ],
+    [
+     0,
+     746,
+     1280,
+     54
+    ]
+   ],
+   "stage pixel difference": null
+  }
+ },
+ "performance": {
+  "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "runs": {
+   "replay.json Island": {
+    "ticks": 6,
+    "passes": 8,
+    "fps": 160.9,
+    "maxTriangles": 90096,
+    "maxDrawCalls": 35
+   },
+   "replay.json Mid": {
+    "ticks": 6,
+    "passes": 8,
+    "fps": 161.3,
+    "maxTriangles": 116115,
+    "maxDrawCalls": 36
+   },
+   "replay.json Close": {
+    "ticks": 6,
+    "passes": 8,
+    "fps": 145.7,
+    "maxTriangles": 127663,
+    "maxDrawCalls": 36
+   },
+   "dialogue.json Island": {
+    "ticks": 5,
+    "passes": 8,
+    "fps": 159.5,
+    "maxTriangles": 359148,
+    "maxDrawCalls": 73
+   },
+   "dialogue.json Mid": {
+    "ticks": 5,
+    "passes": 8,
+    "fps": 163.9,
+    "maxTriangles": 365443,
+    "maxDrawCalls": 50
+   },
+   "dialogue.json Close": {
+    "ticks": 5,
+    "passes": 8,
+    "fps": 164.4,
+    "maxTriangles": 252227,
+    "maxDrawCalls": 35
+   },
+   "busy Island": {
+    "ticks": 13,
+    "passes": 8,
+    "fps": 143.4,
+    "maxTriangles": 130886,
+    "maxDrawCalls": 63
+   },
+   "busy Mid": {
+    "ticks": 13,
+    "passes": 8,
+    "fps": 153,
+    "maxTriangles": 172357,
+    "maxDrawCalls": 64
+   },
+   "busy Close": {
+    "ticks": 13,
+    "passes": 8,
+    "fps": 150.2,
+    "maxTriangles": 202101,
+    "maxDrawCalls": 60
+   }
+  }
+ },
+ "failures": []
+}
