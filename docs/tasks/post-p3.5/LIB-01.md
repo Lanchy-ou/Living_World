@@ -120,3 +120,23 @@ branch `task/LIB-01-dev-library-files`, based on `2a56388` (ART-04 tip). Not pus
    mypy, import-linter, pytest (no backend change).
 7. `open_questions`: mark OQ-ART-03-1 item 1 and OQ-ART-04-1 item 8 resolved; merge
    order ART-04 then LIB-01.
+
+## Gate 2 review
+
+Reviewer: Claude (coordinator), independent of the executor. Reviewed `1ca5b9a`
+merged locally with `main` at `2b1fbfc` (after ART-04), in a separate worktree, on
+2026-12-09.
+
+**Verdict: PASS.**
+
+| Check | Result |
+|---|---|
+| Locked installs, `lint`, `typecheck`, `build`, `test:schema` | exit 0 |
+| `pnpm --dir frontend run test` after the build | 190 pass, 0 fail |
+| The three type generators, then `git status` | no change |
+| `tools/blender/build.py` twice, with `--out` and `--specimens-out` in fresh folders | identical SHA-256 for all four GLBs, equal to the committed files |
+| `dist/` after the build | `dist/clay/` holds only `props.*` and `residents.*`; no `library*` or `poses*` file anywhere |
+
+The change is a move plus path updates; the four files are byte-identical. The new
+test fails if a library or pose file returns under `public/`. OQ-ART-03-1 item 1
+and OQ-ART-04-1 item 8 are marked resolved in `docs/spec/open-questions.md`.
