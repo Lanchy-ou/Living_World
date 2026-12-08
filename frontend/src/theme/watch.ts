@@ -23,6 +23,9 @@ export const residentAccents = {
   ella: { letter: "E", shirt: "#a4543b" },
   mia: { letter: "M", shirt: "#2e6464" },
   ryan: { letter: "R", shirt: "#5f7689" },
+  // Leo's mustard shirt (#c4932f in clay) is darkened here so the white tile letter reaches 4.5:1.
+  leo: { letter: "L", shirt: "#ae8229" },
+  hana: { letter: "H", shirt: "#6b4a6e" },
 } as const;
 
 export const textPairs = {

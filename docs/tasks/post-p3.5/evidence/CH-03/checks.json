@@ -1,0 +1,96 @@
+{
+ "served": "production build",
+ "lowPower": true,
+ "day mid": {
+  "each resident uses its own figure": true,
+  "all five stand": true,
+  "tags": [
+   "E",
+   "H",
+   "L",
+   "M",
+   "R"
+  ]
+ },
+ "night mid": {
+  "each resident uses its own figure": true,
+  "all five stand": true,
+  "tags": [
+   "E",
+   "H",
+   "L",
+   "M",
+   "R"
+  ]
+ },
+ "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "loads": {
+  "Leo carries two apples": true,
+  "Hana carries two apples and the canteen": true
+ },
+ "asleep": {
+  "leo lies, greyed only when dead": true,
+  "hana lies, greyed only when dead": true,
+  "leo lift above the ground": 0.1693,
+  "hana lift above the ground": 0.1706
+ },
+ "dead": {
+  "leo lies, greyed only when dead": true,
+  "hana lies, greyed only when dead": true,
+  "leo lift above the ground": 0.1693,
+  "hana lift above the ground": 0.1706
+ },
+ "roster": {
+  "letters": [
+   "E",
+   "H",
+   "L",
+   "M",
+   "R"
+  ],
+  "five cards": true
+ },
+ "card leo": {
+  "expressions at ticks 0, 1, 2 and 4": [
+   [
+    "calm",
+    "0"
+   ],
+   [
+    "hungry",
+    "2"
+   ],
+   [
+    "worried",
+    "4"
+   ],
+   [
+    "tired",
+    "3"
+   ]
+  ],
+  "the portrait wears the recorded-need expression": true
+ },
+ "card hana": {
+  "expressions at ticks 0, 1, 2 and 4": [
+   [
+    "calm",
+    "0"
+   ],
+   [
+    "tired",
+    "3"
+   ],
+   [
+    "hungry",
+    "2"
+   ],
+   [
+    "worried",
+    "4"
+   ]
+  ],
+  "the portrait wears the recorded-need expression": true
+ },
+ "failures": []
+}

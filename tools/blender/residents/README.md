@@ -8,10 +8,10 @@ single-threaded sculpt/export settings. The build has no Python package dependen
 python tools/blender/residents/build.py --blender <executable> --out frontend/public/clay
 ```
 
-`residents.record.json` records the GLB's SHA-256 and its 71,016 indexed triangles.
+`residents.record.json` records the GLB's SHA-256 and its 70,196 indexed triangles.
 Each mesh contributes once to that total. The build and asset test also traverse each
 resident root to enforce the 15,000-triangle budget. Counting the shared canteen on
-each figure gives 14,200 triangles for Ella, 13,268 for Mia, 11,700 for Ryan, 13,572
+each figure gives 14,200 triangles for Ella, 13,268 for Mia, 11,700 for Ryan, 12,752
 for Leo, 13,220 for Hana and 7,636 for the neutral figure. The checked-in PNG strips
 in `paint/` are the source of record for the face paint. The Ella, Mia and Ryan strips
 come from CH-01. `paint.py` draws the Leo and Hana strips as flat shapes with Pillow
@@ -60,3 +60,13 @@ With `--task CH-03` the command sets Leo and Hana beside their CH-02 design shee
 the cast drawing. It reads the sheets from Git (`--sheets <revision>`, by default
 `origin/task/CH-02-resident-sheets`) and writes to
 `docs/tasks/post-p3.5/evidence/CH-03/`.
+
+## Checking a rebuild
+
+`unchanged.py` compares two GLB files node by node: transforms, vertex attributes,
+indices, material values and embedded paint. Use it when adding a figure to show that
+the existing ones kept their geometry and paint.
+
+```sh
+python tools/blender/residents/unchanged.py <before.glb> <after.glb>
+```
