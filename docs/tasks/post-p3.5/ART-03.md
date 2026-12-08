@@ -100,3 +100,55 @@ Open risks / deferred decisions:
 - Preview port 5206 for the dev server.
 - Commit on `task/ART-03-asset-library`; push; do not open a PR or merge.
 - Append the Handoff with the seven required fields when done.
+
+## Checkpoint (2026-12-08)
+
+Stopped here for the owner's verdict, as the working rules require. This is not the
+Handoff; that follows after the verdict.
+
+First sheets exist for every specimen, not only the twelve the checkpoint asks for: the six
+deposits in all three states and the thirteen item specimens (ground, pile, carried). They
+are in [evidence/ART-03](evidence/ART-03/), made by `frontend/tests/library-capture.py` from
+the gallery on the Intel Iris Xe adapter at 1600 x 1000.
+
+- Start with [deposits_full](evidence/ART-03/deposits_full.webp) and
+  [items_ground](evidence/ART-03/items_ground.webp). Both have no labels, so they can be
+  used for the naming check. Left to right: clay bank, grass patch, stone outcrop, flint
+  scatter, deadwood, vine tangle; and stone, flint nodule, sharp flake, branch, vine, grass
+  tuft, grass cord, vine cord, clay lump, unfired pot, clay pot, stone axe, rotten fruit.
+- One sheet per deposit kind (`deposit_<kind>`: full, partial, empty beside the fruit tree,
+  a rock and a resident) and per item (`item_<specimen>`: ground, pile of three, carried
+  seen from the front and from the side).
+- `pair_cord`, `pair_pot` and `pair_fruit` with their greyscale copies, and `apart_stone`
+  and `apart_plants`, which stand the library beside the present rocks, tufts and woods
+  scatter.
+- Each sheet has Close, Mid and Island rows by day and by night, and a `Detail` row. Detail
+  is a gallery-only close-up: an item is about 30 pixels wide at the Close stop.
+
+Measured on this build (SHA-256 `9069d22b...`, the same from two builds): 76,574 triangles
+in the file; the largest deposit at Close is the full flint scatter with 4,982 (budget
+6,000) and the largest item is the grass cord with 1,096 (budget 1,500).
+`evidence/ART-03/report.json` holds the hand check: no point of a carried pot, stone, lump,
+flake, cord, tuft or fruit lies inside the resident's body; the branch, vine and axe have 6
+to 16 points inside the closed hand, none farther than 0.05 tile from the hand anchor.
+
+Look choices that touch a rule, for the owner to confirm or change:
+
+1. Cord has two specimens, a pale grass cord and a dark vine cord, because a cord takes
+   its material from its fibre (starter-content §5.4). The look does not show which is
+   stronger.
+2. The pot is small and plain, sized for one serving, and has no state with water in it.
+3. The stone axe has no wear state.
+4. The grass has no seed heads, so that it does not read as food. The empty grass patch
+   shows stubble with green shoots, and the empty deadwood keeps its log with a few twigs,
+   to say "will come back". The empty clay bank is a dry cracked pan with no water.
+5. The rotten fruit is the weakest piece so far: a slumped brown apple with mould spots.
+
+Two points outside the look:
+
+- `library.glb` is in `frontend/public/clay/`, the path this card fixes, so a production
+  build copies it to `dist/clay/` although no production module fetches it. The build has
+  no specimen page. Keeping the file out of `dist/` needs another folder or a change to
+  `vite.config.ts`, which this task may not edit.
+- The gallery reads the island outline from `tests/fixtures/display-v2/dialogue.json`
+  through the dev server, so that its Island stop is the real one.

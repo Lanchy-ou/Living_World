@@ -333,12 +333,13 @@ def rotten_fruit():
     b.pellet((0.007, -0.005, 0.112), (0.026, 0.026, 0.01), "35241D", segments=8, bands=4)
     b.coil([((0.007, -0.005, 0.108), 0.007), ((0.013, -0.005, 0.124), 0.006), ((0.03, 0.0, 0.13), 0.005)], "3A2A20",
            segments=6)
-    for azimuth, elevation, size in ((-75, 40, 0.03), (160, 48, 0.024), (15, 22, 0.022), (-140, 12, 0.018)):
+    for azimuth, elevation, size in ((-70, 36, 0.021), (-100, 58, 0.014), (-38, 20, 0.013), (160, 48, 0.019),
+                                     (15, 22, 0.017), (-150, 14, 0.015)):
         a, e = math.radians(azimuth), math.radians(elevation)
         out = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
         at = centre + Vector((out.x * radii[0], out.y * radii[1], out.z * radii[2])) * 0.9
         b.pellet(at, (size, size * 0.85, size * 0.4), lambda p, n, at=at, size=size: mix(
-            "E2E6D6", "9FAA8C", smooth(0.3 * size, 1.1 * size, (p - at).length)), aim=out, segments=10, bands=5, core=0)
+            "D3DAC2", "8C9A76", smooth(0.3 * size, 1.1 * size, (p - at).length)), aim=out, segments=8, bands=4, core=0)
     return b
 
 

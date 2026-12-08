@@ -163,7 +163,8 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
 
   /**
    * Share of a carried item's points that lie inside the resident's body: enclosed by its
-   * clay in all six axis directions. A gripped item has a few such points in the hand.
+   * clay in all six axis directions. A gripped item has a few such points in the hand:
+   * `reach` is how far, in tiles, the farthest of them lies from the hand anchor.
    */
   function crossings() {
     scene.updateMatrixWorld(true);
@@ -180,12 +181,16 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
         }
       });
       const points = item.geometry.getAttribute("position");
-      let inside = 0;
+      const hand = item.parent!.getWorldPosition(new THREE.Vector3());
+      let inside = 0, reach = 0;
       for (let i = 0; i < points.count; i++) {
         at.fromBufferAttribute(points, i).applyMatrix4(item.matrixWorld);
-        if (axes.every(axis => { ray.set(at, axis); return ray.intersectObjects(shell, false).length > 0; })) inside++;
+        if (axes.every(axis => { ray.set(at, axis); return ray.intersectObjects(shell, false).length > 0; })) {
+          inside++;
+          reach = Math.max(reach, at.distanceTo(hand));
+        }
       }
-      return { label, points: points.count, inside };
+      return { label, points: points.count, inside, reach: Math.round(reach * 1000) / 1000 };
     });
   }
   return { stage, plot, box, crossings };

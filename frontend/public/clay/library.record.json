@@ -2,8 +2,8 @@
   {
     "file": "library.glb",
     "script": "tools/blender/library/build.py",
-    "sha256": "e35ba8c5bd61a62193d79e419c7a712cc92623147c7329fea22599ee885a09d2",
-    "triangles": 76556,
+    "sha256": "9069d22bca1ee1070b54ecaaad8e10899d8c455e97a241b39f3162889a5c6378",
+    "triangles": 76574,
     "licence": "project original",
     "specimens": [
       {
@@ -1026,9 +1026,9 @@
         "material": "rotten_fruit",
         "state": "ground",
         "triangles": {
-          "close": 778,
-          "mid": 778,
-          "map": 232
+          "close": 792,
+          "mid": 792,
+          "map": 236
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -1043,9 +1043,9 @@
         "mesh": "item_rotten_fruit",
         "slots": 3,
         "triangles": {
-          "close": 2334,
-          "mid": 2334,
-          "map": 696
+          "close": 2376,
+          "mid": 2376,
+          "map": 708
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -1060,9 +1060,9 @@
         "mesh": "item_rotten_fruit",
         "anchor": "<asset>-apples-hand",
         "triangles": {
-          "close": 778,
-          "mid": 778,
-          "map": 232
+          "close": 792,
+          "mid": 792,
+          "map": 236
         },
         "pack": "starter-v1",
         "file": "library.glb",
