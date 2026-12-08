@@ -30,10 +30,19 @@
   overflow: hidden;
 }
 
+/* The bottom bar has a fixed height too: the timeline marks grow inside it, never around it. */
 .bottombar {
   border-top: 2px solid var(--line);
+  height: 76px;
   overflow: hidden;
 }
+
+/* Watch has no top bar row: its mast floats over the map. The rows stay where they are. */
+.app > .topbar { grid-row: 1; }
+.app > .stage { grid-row: 2; }
+.app > .bottombar { grid-row: 3; }
+.app[data-mode="Watch"] { background: var(--deep); }
+.watch-opening { position: absolute; top: 40%; width: 100%; text-align: center; color: var(--stock); }
 
 .brand {
   flex: none;

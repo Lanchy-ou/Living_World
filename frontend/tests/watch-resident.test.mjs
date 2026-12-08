@@ -5,7 +5,6 @@ import { needDisplay, ownWords, residentCard } from "../src/watch/resident.ts";
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/display-v2/dialogue.json", import.meta.url)));
 const recorded = { urgent_satiety_below: 21, urgent_hydration_below: 44, urgent_stamina_below: 13 };
-const bounds = { min_value: 0, max_value: 200 };
 const healthy = { health: 200, hydration: 200, satiety: 200, stamina: 200 };
 
 test("CV-T05a dated words survive reason-only and continue rows, clear and backwards seeks", () => {
@@ -30,37 +29,25 @@ test("CV-T05a dated words survive reason-only and continue rows, clear and backw
 });
 
 test("CV-T08 each boundary immediately below, equal and above, with health and expression precedence", () => {
-  for (const thresholds of [recorded, null]) {
-    const boundaries = thresholds
-      ? { health: null, hydration: 44, satiety: 21, stamina: 13 }
-      : { health: 60, hydration: 60, satiety: 60, stamina: 80 };
-    for (const [key, boundary] of Object.entries(boundaries)) {
-      for (const delta of [-1, 0, 1]) {
-        const value = boundary === null ? 0 : boundary + delta;
-        const display = needDisplay({ ...healthy, [key]: value }, bounds, thresholds, "en");
-        const cell = display.needs.find((cell) => cell.key === key);
-        const low = boundary !== null && (thresholds ? delta <= 0 : delta < 0);
-        assert.deepEqual([cell.value, cell.low], [value, low], key);
-        assert.equal(
-          display.expression,
-          low
-            ? { health: "worried", hydration: "worried", satiety: "hungry", stamina: "tired" }[key]
-            : "calm",
-        );
-        assert.equal(display.caption, "Based on needs");
-        assert.equal(display.lowLabel, "Low");
-        assert.equal(display.thresholdLabel, thresholds ? "Recorded threshold" : "Display constant");
-      }
+  const boundaries = { health: null, hydration: 44, satiety: 21, stamina: 13 };
+  for (const [key, boundary] of Object.entries(boundaries)) {
+    for (const delta of [-1, 0, 1]) {
+      const value = boundary === null ? 0 : boundary + delta;
+      const display = needDisplay({ ...healthy, [key]: value }, recorded, "en");
+      const cell = display.needs.find((cell) => cell.key === key);
+      const low = boundary !== null && delta <= 0;
+      assert.deepEqual([cell.value, cell.low], [value, low], key);
+      assert.equal(
+        display.expression,
+        low ? { hydration: "worried", satiety: "hungry", stamina: "tired" }[key] : "calm",
+      );
+      assert.equal(display.caption, "Based on needs");
+      assert.equal(display.lowLabel, "Low");
+      assert.equal(display.thresholdLabel, "Recorded threshold");
     }
-    assert.equal(
-      needDisplay({ ...healthy, stamina: 0, satiety: 0 }, bounds, thresholds).expression,
-      "hungry",
-    );
-    assert.equal(
-      needDisplay({ ...healthy, satiety: 0, hydration: 0 }, bounds, thresholds).expression,
-      "worried",
-    );
   }
+  assert.equal(needDisplay({ ...healthy, stamina: 0, satiety: 0 }, recorded).expression, "hungry");
+  assert.equal(needDisplay({ ...healthy, satiety: 0, hydration: 0 }, recorded).expression, "worried");
 });
 
 test("card reads the configured controller, action, four need cells and exact carried quantities at its tick", () => {
@@ -89,8 +76,8 @@ test("card reads the configured controller, action, four need cells and exact ca
   }
   const state = replay.frames[1].residents[2];
   state.active_action.action_type = "pack-specific-verb";
-  assert.equal(residentCard(replay, ryan, 1, null).actionLabel, "pack-specific-verb");
+  assert.equal(residentCard(replay, ryan, 1, recorded).actionLabel, "pack-specific-verb");
   state.alive = false;
   state.active_action = null;
-  assert.equal(residentCard(replay, ryan, 1, null, "en").actionLabel, "Dead");
+  assert.equal(residentCard(replay, ryan, 1, recorded, "en").actionLabel, "Dead");
 });

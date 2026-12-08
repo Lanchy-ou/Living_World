@@ -7,11 +7,11 @@ import { describeFrame, lensStrength, motionClock, type FrameClock } from "./des
 import { coverPigments, terrainField } from "./field.ts";
 import { makeLens } from "./lens.ts";
 import { clayMaterial, groundMaterial } from "./material.ts";
-import { disposeLibrary, makeProps } from "./props.ts";
+import { disposeLibrary, makeProps, type QuantityLabels } from "./props.ts";
 import { buildGround, buildWater } from "./surface.ts";
 
 export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement, store: ReplayStore,
-  bundle: ReplayBundle, signal: AbortSignal) {
+  bundle: ReplayBundle, signal: AbortSignal, wording: QuantityLabels) {
   const library = (await new GLTFLoader().loadAsync(import.meta.env.BASE_URL + "clay/props.glb")).scene;
   if (signal.aborted) { disposeLibrary(library); return; }
   let renderer: THREE.WebGLRenderer;
@@ -33,7 +33,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments);
   const look = clay.userData.look;
   const ground = buildGround(field, sheet), water = buildWater(field, look);
-  const props = makeProps(library, field, bundle.frames[0], clay, overlay);
+  const props = makeProps(library, field, bundle.frames[0], clay, overlay, wording);
   const lens = makeLens();
   const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight();
   const rim = new THREE.DirectionalLight(), sun = new THREE.DirectionalLight();
@@ -112,8 +112,12 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     const next = store.getState().selectedResidentId;
     if (selection !== next) { rig.followId = null; selection = next; }
   });
-  let animation = 0;
+  let animation = 0, strength = 0;
   const stats = { frames: 0, calls: 0, triangles: 0 };
+  function paint() {
+    renderer.info.reset();
+    lens.draw(renderer, scene, rig.camera, strength);
+  }
   function draw(now: number) {
     const { currentTick: tick, playing, speed, bundle: current } = store.getState();
     if (current !== bundle) return;
@@ -134,9 +138,8 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     if (props.setView(rig)) renderer.shadowMap.needsUpdate = true;
     look.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.15, 1);
     look.prints.value = THREE.MathUtils.clamp((rig.pxPerTile - 75) / 45, 0, 1);
-    const strength = lensStrength("Watch", rig.level, reduced.matches);
-    renderer.info.reset();
-    lens.draw(renderer, scene, rig.camera, strength);
+    strength = lensStrength("Watch", rig.level, reduced.matches);
+    paint();
     props.project(rig);
     stats.frames++;
     stats.calls = renderer.info.render.calls;
@@ -178,6 +181,45 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     },
     fadeScatter(poses: readonly THREE.Box3[]) {
       if (props.fadeScatter(poses)) renderer.shadowMap.needsUpdate = true;
+    },
+    /** The observer's motion preference: no lens, no bob. The view has no camera easing. */
+    reducedMotion: () => reduced.matches,
+    /** A figure moved or changed: draw the sun's shadow map again with the next frame. */
+    invalidateShadows() { renderer.shadowMap.needsUpdate = true; },
+    /** Full-detail geometry of a prop, for a layer that draws carried items. */
+    specimen: props.specimen,
+    reword: props.reword,
+    badgeBoxes: () => props.badgeBoxes(rig),
+    fadedScatter: props.faded,
+    /**
+     * Draw an isolated scene (a resident portrait) at `width` x `height` CSS pixels and copy
+     * it into a 2D canvas. The scene is drawn in a corner of the map's own buffer, copied,
+     * and the map is painted again in the same task, so it never reaches the screen. The
+     * clay look is set to daylight for the copy: a portrait does not follow the map's clock.
+     */
+    capture(subject: THREE.Scene, camera: THREE.Camera, width: number, height: number, into: HTMLCanvasElement) {
+      const ratio = renderer.getPixelRatio(), w = Math.round(width * ratio), h = Math.round(height * ratio);
+      if (w > canvas.width || h > canvas.height) return;
+      const pending = renderer.shadowMap.needsUpdate;
+      const graze = look.graze.value.clone(), prints = look.prints.value, dents = look.dents.value;
+      look.graze.value.setRGB(0.19, 0.085, 0.043);
+      look.prints.value = 0;
+      look.dents.value = 1;
+      renderer.shadowMap.needsUpdate = false;
+      renderer.setViewport(0, 0, width, height);
+      renderer.setScissor(0, 0, width, height);
+      renderer.setScissorTest(true);
+      renderer.render(subject, camera);
+      into.width = w;
+      into.height = h;
+      into.getContext("2d")!.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, canvas.clientWidth, canvas.clientHeight);
+      look.graze.value.copy(graze);
+      look.prints.value = prints;
+      look.dents.value = dents;
+      renderer.shadowMap.needsUpdate = pending;
+      paint();
     },
   };
 }

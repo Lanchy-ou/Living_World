@@ -396,7 +396,7 @@ test("CV-T06 Watch models take no inspection and never carry its private words",
   const replay = source.bundle;
   for (const { tick } of replay.frames) {
     const watch = JSON.stringify({
-      cards: replay.residents.map((r) => residentCard(replay, r, tick, null)),
+      cards: replay.residents.map((r) => residentCard(replay, r, tick, replay.need_thresholds)),
       dialogue: dialogueRecord(replay.events, tick),
       marks: seekMarks(replay.events, tick, "watch"),
     });

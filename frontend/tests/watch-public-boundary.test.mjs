@@ -33,7 +33,7 @@ test("CV-T06 a bound IA archive contributes no private field to cards, public re
   for (const { tick } of bundle.frames) {
     function watch(replay) {
       return {
-        cards: replay.residents.map((r) => residentCard(replay, r, tick, null)),
+        cards: replay.residents.map((r) => residentCard(replay, r, tick, replay.need_thresholds)),
         dialogue: dialogueRecord(replay.events, tick),
         timeline: seekMarks(replay.events, tick, "watch"),
       };
