@@ -513,3 +513,38 @@ Sculpting (Blender, `tools/blender/props/clay.py` and `sculpt.py`):
    ground stay calmer than the props?
 3. The spring now has reeds and lily pads. They are decoration inside the landmark. If they
    could be read as a resource, I will remove them.
+
+## Gate 2 review (Claude Code, 2026-12-08)
+
+Result: PASS after one Gate 2 rework round. Reviewed the implementation through `9454252`,
+the sheets `57d9872` and the handoff `ffa3293`, against the card, frontend-design-v0.2 §2,
+§3.2, §3.3 and §4.6, and the owner's checkpoint verdict.
+
+- Round 1 (`1084c5a`, after `main` was merged as `78f0486`): the checkpoint verdict's five
+  changes were done. CHANGES_REQUESTED on three look items under §2.1 and "No implied
+  rules": rocky ground read as laid paving, the cave's voussoir arch and keystone read as a
+  built doorway, and the sea's blotches read as camouflage at Mid. The owner approved the
+  rework.
+- Round 2: the rocky ground is cracked clay with grit, the cave is a soft mound with heaped
+  boulders and a dark mouth, and the sea is a calm depth gradient with the shore line kept.
+  Island findability of the spring, the cave mouth and the fruit trees holds by day and at
+  night.
+- Scope: only allowed files changed; `residents.glb` and its script are untouched; Debug's
+  flat view is unchanged. The `capture-clay.py` pixel comparison differs only on this
+  machine's NVIDIA adapter, for `main` too; it passes on the Intel adapter. Accepted as a
+  machine difference.
+- Budgets: Island on the 64 x 64 fixture with residents is about 224,000 triangles
+  (`main` 462,000, over budget); Mid and Close are far below `main`.
+- Independent checks on `ffa3293`: frontend lint (0 errors, the five existing warnings in
+  generated files), typecheck, build, schema smoke, tests 159 of 159, type regeneration
+  clean; two Blender builds give the committed hashes (`props.glb` `e0a61606…ef42`,
+  `residents.glb` `b49d7e26…2280`).
+- Open questions entered as OQ-ART-02-1 in `docs/spec/open-questions.md`. Open question 6
+  (scored plates) is resolved by the rework; open question 3 (conifer forms) needs no
+  decision.
+
+Carried to FE-04: give resident meshes `figureMaterial(stage.clay)` (the neutral shirt
+takes a clone with its accent colour), keep the face decal's own material, and set
+`castShadow`; `harness.js` shows the wiring.
+
+Status ACCEPTED for a pull request to `main`.
