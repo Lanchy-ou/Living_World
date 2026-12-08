@@ -24,7 +24,7 @@ export function layPlot(set: SpecimenSet, island: readonly string[]) {
     if (piece.kind === "tree") { x = Math.floor(x) + 0.5; z = Math.floor(z) + 0.5; }
     return { piece, x, z };
   });
-  const rows = island.map(row => [...row].map(symbol => symbol === "~" || symbol === "." ? symbol : ","));
+  const rows = island.map(row => [...row].map((symbol): string => symbol === "~" || symbol === "." ? symbol : ","));
   if (set.terrain === "woods") {
     const half = total / 2 + 1;
     rows.forEach((row, j) => row.forEach((symbol, i) => {

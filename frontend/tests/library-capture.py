@@ -74,6 +74,7 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:5206")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--only", nargs="*", help="Set ids to capture (default: every set)")
+    parser.add_argument("--detail-only", action="store_true", help="Only the Detail row, for a quick look")
     parser.add_argument("--grey", nargs="*", default=[], help="Set ids that also get a greyscale sheet")
     parser.add_argument("--gpu", choices=("default", "low-power"), default="low-power",
                         help="low-power selects the integrated adapter, the budget's reference")
@@ -91,28 +92,32 @@ def main():
         page.wait_for_selector("body[data-ready='1']", timeout=60000)
         sets = page.evaluate("window.specimens.sets.map(s => ({ id: s.id, title: s.title,"
                              " labels: s.pieces.map(p => p.label), kinds: s.pieces.map(p => p.kind) }))")
-        report = {}
+        # A partial capture updates the sets it names and keeps the rest of the report.
+        kept = args.out / "report.json"
+        report = json.loads(kept.read_text(encoding="utf8")) if args.only and kept.exists() else {}
         for entry in sets:
             name = entry["id"]
             if args.only and name not in args.only:
                 continue
-            shots = {}
-            for level in ("Island", "Mid", "Close"):
-                for time, hour in HOURS:
-                    shots[level, time] = frame(page, args.url, name, level, hour)
-            # The page still shows Close: read the hand check there.
-            report[name] = {"carried": page.evaluate("window.specimens.crossings()")}
-            width = max(shots["Close", "day"].width, 900)
-            island = [shots["Island", time] for time, _ in HOURS]
-            rows = [tag(shots["Close", time], f"Close, {time}") for time, _ in HOURS]
-            rows.append(flow([tag(shots["Mid", time], f"Mid, {time}") for time, _ in HOURS], width))
-            rows.append(flow(island + [tag(p.resize((p.width * 4, p.height * 4), Image.NEAREST), f"Island x4, {time}")
-                                       for p, (time, _) in zip(island, HOURS)], width))
+            rows = []
+            if not args.detail_only:
+                shots = {}
+                for level in ("Island", "Mid", "Close"):
+                    for time, hour in HOURS:
+                        shots[level, time] = frame(page, args.url, name, level, hour)
+                # The page still shows Close: read the hand check there.
+                report[name] = {"carried": page.evaluate("window.specimens.crossings()")}
+                island = [shots["Island", time] for time, _ in HOURS]
+                rows = [tag(shots["Close", time], f"Close, {time}") for time, _ in HOURS]
+                rows.append(flow([tag(shots["Mid", time], f"Mid, {time}") for time, _ in HOURS], 1500))
+                rows.append(flow(island + [tag(p.resize((p.width * 4, p.height * 4), Image.NEAREST),
+                                               f"Island x4, {time}") for p, (time, _) in zip(island, HOURS)], 1500))
             # The library's own pieces up close; the props that stand beside them for scale are left out.
             own = [i for i, kind in enumerate(entry["kinds"]) if kind in ("specimen", "pile", "carried")
                    or (kind == "prop" and name.startswith(("pair_", "apart_")))]
             details = [frame(page, args.url, name, "Detail", 14, i) for i in own]
-            rows.append(flow([tag(details[0], "Detail (gallery only), day")] + details[1:], width))
+            rows.append(flow([tag(details[0], "Detail (gallery only), day")] + details[1:], 1500))
+            width = max(row.width for row in rows)
             blind = name.startswith(BLIND)
             legend = name if blind else f"{name} ({entry['title']}), left to right: " + " | ".join(entry["labels"])
             rows = [row if row.width == width else flow([row], width) for row in rows]
@@ -128,7 +133,7 @@ def main():
             if name in args.grey:
                 sheet.convert("L").save(args.out / f"{name}-grey.webp", quality=args.quality, method=6)
         browser.close()
-    (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+    kept.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     assert not problems, problems
 
 

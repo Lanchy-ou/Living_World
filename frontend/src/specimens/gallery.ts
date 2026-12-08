@@ -11,9 +11,8 @@ import type { SpecimenSet } from "./sets.ts";
 
 /** `Detail` is a gallery-only enlargement for judging a sculpt; Watch has no such stop. */
 export interface View { level: Distance | "Detail"; hour: number; piece?: number }
-/** Height of the Detail frame in tiles, and how far each kind of piece rises above the ground. */
+/** Height of the Detail frame in tiles. */
 const DETAIL = { item: 1.44, deposit: 2.6 };
-const rise = { specimen: 0.75, pile: 0.75, prop: 0.75, carried: 1.25, resident: 1.25, tree: 2.0 } as const;
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 const base = import.meta.env.BASE_URL;
 const load = async (file: string) => (await new GLTFLoader().loadAsync(base + "clay/" + file)).scene;
@@ -60,7 +59,7 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
     levelled.push({ mesh, name, shape });
     return mesh;
   }
-  function resident(asset: string, x: number, z: number, turn: number) {
+  function resident(asset: string, turn: number) {
     const model = residents.getObjectByName(asset)!.clone(true);
     model.traverse(node => {
       if (node.name.endsWith("-canteen")) node.visible = false;
@@ -72,15 +71,32 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
         node.material.color.set("#7a5a9c");
       }
     });
-    model.position.set(x, 0, z);
-    model.rotation.y = YAW + turn * Math.PI / 180;
-    root.add(model);
+    // The ground group already faces the map camera.
+    model.rotation.y = turn * Math.PI / 180;
     return model;
   }
   const copy = (from: THREE.Object3D, to: THREE.Object3D) => {
     to.position.copy(from.position); to.quaternion.copy(from.quaternion); to.scale.copy(from.scale);
   };
   const carried: { label: string; item: THREE.Mesh; body: THREE.Object3D }[] = [];
+  /**
+   * The corners of a piece's box in the world. The box is measured in the piece's own
+   * frame, which is turned to the camera, so its projection stays tight.
+   */
+  function corners(ground: THREE.Group, fixed?: THREE.Box3) {
+    ground.updateWorldMatrix(true, true);
+    const local = fixed ?? new THREE.Box3(), inverse = ground.matrixWorld.clone().invert(), part = new THREE.Box3();
+    if (!fixed) ground.traverse(node => {
+      if (!(node instanceof THREE.Mesh) || !node.visible) return;
+      node.geometry.computeBoundingBox();
+      local.union(part.copy(node.geometry.boundingBox!).applyMatrix4(inverse.clone().multiply(node.matrixWorld)));
+    });
+    const { min, max } = local;
+    return [min.x, max.x].flatMap(x => [min.y, max.y].flatMap(y => [min.z, max.z].map(z =>
+      new THREE.Vector3(x, y, z).applyMatrix4(ground.matrixWorld))));
+  }
+  /** Box corners of each standing piece, in the order of the plot. */
+  const bounds: THREE.Vector3[][] = [];
   for (const { piece, x, z } of plot.standing) {
     const ground = new THREE.Group();
     ground.position.set(x, 0, z);
@@ -98,16 +114,20 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
         }
         break;
       case "carried": {
-        const body = resident(piece.resident, x, z, piece.turn);
+        const body = resident(piece.resident, piece.turn);
         const item = clayMesh(piece.mesh, "library");
         copy(library.getObjectByName(piece.node)!, item);
         body.getObjectByName(piece.resident + "-apples-hand")!.add(item);
         carried.push({ label: piece.label, item, body });
+        ground.add(body);
         break;
       }
-      case "resident": resident(piece.resident, x, z, 0); break;
+      case "resident": ground.add(resident(piece.resident, 0)); break;
+      // The stage planted the fruit tree on this tile.
       case "tree": break;
     }
+    bounds.push(corners(ground, piece.kind === "tree"
+      ? new THREE.Box3(new THREE.Vector3(-0.75, 0, -0.6), new THREE.Vector3(0.75, 1.75, 0.6)) : undefined));
   }
 
   let shown: Distance | undefined;
@@ -130,16 +150,15 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
 
   /** The box of the plot, or of one of its pieces, on the stage in CSS pixels, for a capture to crop to. */
   function box(index?: number) {
-    const pieces = index === undefined ? plot.standing : [plot.standing[index]];
-    const centre = index === undefined ? plot.centre : pieces[0];
-    const half = index === undefined ? plot.half + 0.25 : pieces[0].piece.room / 2 + 0.05;
-    const above = Math.max(...pieces.map(({ piece }) => rise[piece.kind]));
-    const cos = Math.cos(YAW), sin = Math.sin(YAW), xs: number[] = [], ys: number[] = [];
-    for (const along of [-half, half]) for (const [toward, y] of [[0.6, 0], [-0.5, above]]) {
-      const at = rig.project(centre.x + cos * along + sin * toward, y, centre.z - sin * along + cos * toward);
+    const xs: number[] = [], ys: number[] = [];
+    for (const corner of index === undefined ? bounds.flat() : bounds[index]) {
+      const at = rig.project(corner.x, corner.y, corner.z);
       xs.push(at.x); ys.push(at.y);
     }
-    return { left: Math.min(...xs), top: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys) };
+    // Room for the cast shadow and a little ground around the piece.
+    const pad = 0.16 * rig.pxPerTile;
+    return { left: Math.min(...xs) - pad, top: Math.min(...ys) - pad, right: Math.max(...xs) + 1.6 * pad,
+      bottom: Math.max(...ys) + pad };
   }
 
   /**

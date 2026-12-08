@@ -16,7 +16,7 @@ RAW_CLAY = ("AD6C49", "8C5337")
 FIRED_CLAY = ("E6AB7A", "D29262")
 STRAW = ("93894E", "E6CF86", "D9BA6A")
 BARK = ("8F6E50", "AB8763")
-VINE = ("7C8B3F", "98A650")
+VINE = ("8E9A45", "B0B95C")
 LEAF = ("4F7F3C", "78A44E")
 
 
@@ -147,7 +147,7 @@ def leaf(b, at, out, size, seed):
         return mix(LEAF[0], LEAF[1], 0.5 + 0.5 * knead(p, 18, seed))
 
     b.pellet(at + out * size * 0.8, (size * 0.72, size, size * 0.17), paint,
-             aim=(Vector((0, 0, 1)) + out * 0.35).normalized(), rot=(0, 0, 0), segments=8, bands=4,
+             aim=(Vector((0, 0, 1)) + out * 0.35).normalized(), rot=(0, 0, 0), segments=8, bands=3,
              lobes=2, pinch=0.16, core=0)
 
 
@@ -162,23 +162,22 @@ def vine():
     """One length of vine, loosely looped as it was pulled down, with its leaves on."""
     b = Sculpture()
     points = []
-    for i in range(15):
-        t = i / 14
-        a = -0.6 + 1.55 * TAU * t
-        r = 0.085 + 0.045 * t + 0.012 * math.sin(5 * t * TAU)
-        points.append((r * math.cos(a) - 0.01, 0.82 * r * math.sin(a), 0.014 + 0.016 * (0.5 + 0.5 * math.sin(a * 1.5 + 1))))
-    points.append((0.2, -0.1, 0.012))
-    points.append((0.27, -0.13, 0.011))
+    for i in range(25):
+        t = i / 24
+        a = -0.6 + 1.7 * TAU * t
+        r = 0.075 + 0.05 * t
+        points.append((r * math.cos(a) - 0.01, 0.84 * r * math.sin(a), 0.014 + 0.018 * (0.5 + 0.5 * math.sin(a * 0.5 + 1))))
+    points += [(0.2, -0.08, 0.012), (0.27, -0.12, 0.011), (0.3, -0.105, 0.011)]
     path = arc(points, 2)
-    b.coil([(p, 0.0125 - 0.004 * i / (len(path) - 1)) for i, p in enumerate(path)], vine_paint(341), segments=7)
-    for k, i in enumerate((3, 10, 17, 24, 30)):
+    b.coil([(p, 0.0135 - 0.005 * i / (len(path) - 1)) for i, p in enumerate(path)], vine_paint(341), segments=6)
+    for k, i in enumerate((5, 15, 26, 37, 50)):
         p = path[i]
         out = Vector((p.x, p.y, 0)).normalized() * (1 if k % 2 else -0.6) + Vector((0.3, -0.4, 0))
-        leaf(b, p + Vector((0, 0, 0.012)), out, 0.034, 341 + k)
+        leaf(b, p + Vector((0, 0, 0.012)), out, 0.036, 341 + k)
     return b
 
 
-def straw(b, root, tip, lift, seed, *, width=0.0085, head=False):
+def straw(b, root, tip, lift, seed, *, width=0.0085):
     """One dry stalk from root to tip, bowed up by `lift`."""
     root, tip = Vector(root), Vector(tip)
     path, colors = [], []
@@ -188,8 +187,6 @@ def straw(b, root, tip, lift, seed, *, width=0.0085, head=False):
         path.append((p, width * (1 - 0.6 * t)))
         colors.append(mix(STRAW[0], STRAW[2] if seed % 3 == 0 else STRAW[1], smooth(0.0, 0.7, t)))
     b.coil(path, colors, segments=5, squash=0.6)
-    if head:
-        b.pellet(tip, (0.011, 0.011, 0.026), "B99450", aim=(tip - root).normalized(), segments=6, bands=4, core=0)
 
 
 def grass_tuft():
@@ -202,7 +199,7 @@ def grass_tuft():
         root = (-0.13 + rng.uniform(-0.012, 0.012), 0.012 * spread + rng.uniform(-0.004, 0.004), 0.01 + 0.011 * layer)
         tip = (0.13 + rng.uniform(-0.025, 0.02), 0.075 * spread + rng.uniform(-0.008, 0.008),
                0.008 + 0.008 * layer + 0.004 * (row % 2))
-        straw(b, root, tip, 0.004 + 0.006 * layer, 351 + i, head=i % 3 == 0)
+        straw(b, root, tip, 0.004 + 0.006 * layer, 351 + i)
     return b
 
 
@@ -321,24 +318,27 @@ def stone_axe():
 
 
 def rotten_fruit():
-    """Fruit after the rot (§5.6 `fruit_rots`): the island's apple, slumped, dark and
-    dull, with pale mould. The fresh apple of props.glb is untouched."""
+    """Fruit after the rot (§5.6 `fruit_rots`): the island's apple, shrunk and sagging,
+    brown and dull, with soft patches of pale mould. The fresh apple of props.glb is
+    untouched."""
     b = Sculpture()
-
-    def mould(p):
-        return smooth(0.18, 0.34, knead(p, 21, 5)) * smooth(0.02, 0.07, p.z)
+    centre, radii = Vector((0, 0, 0.056)), (0.088, 0.085, 0.062)
 
     def skin(p, n):
-        color = mix("4D3526", "684B33", 0.5 + 0.5 * knead(p, 9, 401))
-        color = mix(color, "2C211E", 0.75 * smooth(0.05, 0.4, knead(p, 6, 402)))
-        return mix(color, "D3D8C4", 0.92 * mould(p))
+        color = mix("6A4429", "86592F", 0.5 + 0.5 * knead(p, 7, 401))
+        return mix(color, "35241D", 0.8 * smooth(-0.1, 0.3, knead(p, 4.5, 402)))
 
-    b.pellet((0, 0, 0.047), (0.09, 0.087, 0.054), skin, lobes=5, pinch=0.1, taper=-0.1, segments=14, bands=8,
-             press=[((0.25, -0.15, 1), 0.7), ((-0.7, 0.5, 0.3), 0.8)], lump=0.009, lump_scale=15, floor=0.0)
-    b.coil([((0.012, -0.006, 0.082), 0.007), ((0.02, -0.004, 0.097), 0.006), ((0.036, 0.004, 0.102), 0.005)],
-           "3A2A20", segments=6)
-    for x, y, z, r in ((-0.03, -0.045, 0.079, 0.016), (0.045, 0.02, 0.078, 0.013), (-0.052, 0.03, 0.062, 0.011)):
-        b.pellet((x, y, z), (r, r, r * 0.7), "DDE1CF", segments=6, bands=4, lump=0.003, lump_scale=40, core=0)
+    # The apple's own ball, let down on its foot and leaning.
+    b.pellet(centre, radii, skin, rot=(8, 6, 0), lobes=5, pinch=0.05, taper=-0.1, segments=18, bands=10, floor=0.0)
+    b.pellet((0.007, -0.005, 0.112), (0.026, 0.026, 0.01), "35241D", segments=8, bands=4)
+    b.coil([((0.007, -0.005, 0.108), 0.007), ((0.013, -0.005, 0.124), 0.006), ((0.03, 0.0, 0.13), 0.005)], "3A2A20",
+           segments=6)
+    for azimuth, elevation, size in ((-75, 40, 0.03), (160, 48, 0.024), (15, 22, 0.022), (-140, 12, 0.018)):
+        a, e = math.radians(azimuth), math.radians(elevation)
+        out = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
+        at = centre + Vector((out.x * radii[0], out.y * radii[1], out.z * radii[2])) * 0.9
+        b.pellet(at, (size, size * 0.85, size * 0.4), lambda p, n, at=at, size=size: mix(
+            "E2E6D6", "9FAA8C", smooth(0.3 * size, 1.1 * size, (p - at).length)), aim=out, segments=10, bands=5, core=0)
     return b
 
 
@@ -362,17 +362,20 @@ PILES = {
     "cord_vine": [(-0.08, -0.05, 0, 0, (0, 0)), (0.085, -0.02, 0, 140, (0, 0)), (0.0, 0.04, 0.04, 255, (4, 0))],
 }
 
-#: How an item sits at a resident's hand anchor: offset from the anchor in the resident's
-#: frame (X to its left hand side, -Y its front, Z up), rotation (degrees, XYZ) and scale.
-#: Small things are held like the apple of the present scene, at the same scale.
-HELD = ((0.0, -0.06, -0.05), (0, 0, 0), 0.6)
+#: How an item is held at a resident's hand anchor: the point of the item (in its own
+#: frame) that the hand closes on, its rotation (degrees, XYZ) in the resident's frame
+#: (-Y its front, Z up; the anchor is on its -X side) and its scale. Small things are held
+#: like the apple of the present scene, at the same scale; long things point forward and
+#: down from the fist; loops and pots hang from it.
+PALM = (0.0, -0.03, -0.03)
+HELD = ((0.0, 0.07, 0.05), (0, 0, 0), 0.6)
 CARRY = {
-    "branch": ((-0.02, -0.07, -0.04), (0, -28, 82), 0.62),
-    "vine": ((-0.03, -0.03, -0.1), (78, 0, 20), 0.62),
-    "grass_tuft": ((-0.02, -0.06, -0.045), (0, -34, 80), 0.62),
-    "cord_grass": ((-0.035, -0.02, -0.085), (82, 0, 12), 0.62),
-    "cord_vine": ((-0.035, -0.02, -0.09), (82, 0, 12), 0.62),
-    "unfired_pot": ((-0.075, -0.035, -0.13), (0, 0, 0), 0.62),
-    "clay_pot": ((-0.075, -0.035, -0.13), (0, 0, 0), 0.62),
-    "stone_axe": ((-0.035, -0.1, -0.05), (0, -62, 86), 0.62),
+    "branch": ((-0.13, 0.0, 0.024), (0, 24, -90), 0.62),
+    "grass_tuft": ((-0.1, 0.0, 0.015), (0, 30, -90), 0.62),
+    "vine": ((-0.01, 0.1, 0.02), (90, 0, 90), 0.62),
+    "cord_grass": ((0.0, 0.068, 0.02), (90, 0, 90), 0.62),
+    "cord_vine": ((0.0, 0.068, 0.025), (90, 0, 90), 0.62),
+    "unfired_pot": ((0.058, 0.0, 0.166), (0, 0, 0), 0.62),
+    "clay_pot": ((0.058, 0.0, 0.166), (0, 0, 0), 0.62),
+    "stone_axe": ((-0.1, 0.0, 0.02), (90, 20, -90), 0.62),
 }

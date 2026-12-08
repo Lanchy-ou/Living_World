@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy
+from mathutils import Euler, Vector
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "props")]
@@ -45,8 +46,9 @@ def build(path):
         pile = empty(node + "_pile")
         for i, (x, y, z, turn, tilt) in enumerate(items.PILES.get(specimen, items.COMPACT)):
             empty(f"{node}_pile_slot_{i}", pile, (x, y, z), (tilt[0], tilt[1], turn))
-        offset, rotation, scale = items.CARRY.get(specimen, items.HELD)
-        empty(node + "_carry", None, offset, rotation, scale)
+        grip, rotation, scale = items.CARRY.get(specimen, items.HELD)
+        turn = Euler(tuple(math.radians(v) for v in rotation)).to_matrix()
+        empty(node + "_carry", None, Vector(items.PALM) - turn @ (Vector(grip) * scale), rotation, scale)
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_attributes=True)
 
 

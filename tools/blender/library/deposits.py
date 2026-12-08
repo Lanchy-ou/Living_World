@@ -6,6 +6,7 @@ import math
 import random
 
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 import items
 from kit import TAU, Sculpture, arc, blade, knead, merge, mix, placed, shade, sheet, smooth
@@ -56,8 +57,9 @@ def clay_bank(state):
 
     sheet(b, oval(0.44, 0.37, 0.05, 1.0), height, paint, rings=11, segments=40,
           glaze=lambda p: 0.0 if not left else 0.12 + 0.3 * smooth(0.2, 0.6, dug(p.x, p.y)))
-    lumps = {"full": [(-0.2, -0.33, 0, 1.0, 30), (0.24, -0.3, 0, 0.9, 110), (-0.02, -0.4, 0, 0.8, 200)],
-             "partial": [(0.26, -0.33, 0, 0.9, 110)], "empty": []}[state]
+    # Dug lumps set down in a small heap beside the bite.
+    lumps = {"full": [(0.3, -0.36, 0, 1.0, 30), (0.42, -0.25, 0, 0.9, 110), (0.36, -0.3, 0.075, 0.85, 200)],
+             "partial": [(0.38, -0.3, 0, 0.95, 110)], "empty": []}[state]
     for i, (x, y, z, scale, turn) in enumerate(lumps):
         items.clay_lump_into(b, (x, y, z), scale, 110 + i, turn)
     return b
@@ -85,19 +87,15 @@ def grass_patch(state):
             bend, golden = rng.uniform(0.05, 0.15), rng.random() < 0.35
             if i < share * count:
                 blade(b, x, y, tall, a, bend, items.STRAW[0], items.STRAW[2] if golden else items.STRAW[1], width=0.021)
-                if i % 4 == 0:
-                    tip = Vector((x + math.cos(a) * bend, y + math.sin(a) * bend, tall - 0.012))
-                    b.pellet(tip, (0.013, 0.013, 0.034), "B48E4A", aim=Vector((math.cos(a) * 0.5, math.sin(a) * 0.5, 1)),
-                             segments=6, bands=4, core=0)
-            elif i % 2 == 0:
+            elif i % 3:
                 # Stubble: a short cut stalk with a pale end.
-                blade(b, x, y, rng.uniform(0.045, 0.075), a, 0.006, "8F8650", "F0E2B0", width=0.022)
+                blade(b, x, y, rng.uniform(0.07, 0.11), a, 0.008, "8F8650", "F0E2B0", width=0.034)
     if state == "empty":
         for i in range(11):
             a = 2.4 * i
             r = 0.08 + 0.26 * ((i * 0.37) % 1)
-            blade(b, r * math.cos(a), 0.88 * r * math.sin(a), rng.uniform(0.08, 0.13), a + 1, 0.035,
-                  "5F9442", "A9D06C", width=0.019)
+            blade(b, r * math.cos(a), 0.88 * r * math.sin(a), rng.uniform(0.11, 0.17), a + 1, 0.045,
+                  "5F9442", "A9D06C", width=0.026)
     return b
 
 
@@ -193,42 +191,77 @@ def deadwood(state):
 
 
 def vine_tangle(state):
-    """Vines looping out of an old root crown, thick with leaves. Pulled out, they leave
-    the crown and a few cut stubs; vine does not grow back in this pack."""
+    """A low leafy mound with thick vines winding over it and trailing off across the
+    ground. The vines are what a resident takes: pulled out, they leave the thinned mound,
+    then the bare root crown with cut stubs. Vine does not grow back in this pack."""
     rng = random.Random(201)
     b = Sculpture()
+    left = {"full": 1.0, "partial": 0.5, "empty": 0.0}[state]
+    wide, high = 0.19 + 0.1 * left, 0.05 + 0.1 * left
 
     def crown(p, n):
         return mix(mix("5B4838", "76604A", 0.5 + 0.5 * knead(p, 8, 202)), "3F342B", 0.5 * smooth(0.05, 0.0, p.z))
 
-    b.pellet((0, 0.02, 0.05), (0.17, 0.15, 0.085), crown, segments=16, bands=7, lobes=5, pinch=0.12, lump=0.012,
-             lump_scale=7, floor=0.0)
-    total = 14
-    count = {"full": total, "partial": 6, "empty": 0}[state]
+    def foliage(p, n):
+        color = mix("2F5530", "4A7A3C", 0.5 + 0.5 * knead(p, 9, 204))
+        return mix(color, "6E9A4C", 0.45 * smooth(0.2, 0.9, n.z))
+
+    if not left:
+        b.pellet((0, 0.02, 0.04), (0.15, 0.13, 0.075), crown, segments=16, bands=7, lobes=5, pinch=0.14, lump=0.012,
+                 lump_scale=7, floor=0.0)
+    else:
+        # The leaf mass: a few rolled cushions, as the island's woods are rolled lobes.
+        for x, y, r in ((0.0, 0.02, 1.0), (-0.6, 0.15, 0.62), (0.58, 0.1, 0.66), (0.1, -0.55, 0.6), (-0.3, -0.42, 0.5)):
+            cx, cy, size = x * wide, y * wide, r * wide
+            b.pellet((cx, cy, 0.3 * high * r), (size, size * 0.9, high * (0.55 + 0.45 * r)), foliage,
+                     rot=(0, 0, rng.uniform(0, 180)), segments=14, bands=7, lobes=5, pinch=0.07, lump=0.012,
+                     lump_scale=6, floor=0.0, core=0.75)
+    surface = BVHTree.FromPolygons(b.points, b.faces)
+
+    def top(x, y):
+        """Height of the mound's surface over the ground."""
+        hit = surface.ray_cast(Vector((x, y, 2)), Vector((0, 0, -1)))[0]
+        return hit.z if hit else 0.0
+
     paint = items.vine_paint(203)
+    total = 6
+    count = round(total * left)
     for i in range(total):
-        a = TAU * i / total * 2.618 + rng.uniform(-0.25, 0.25)
-        swing = rng.uniform(-0.9, 0.9)
-        reach, rise = rng.uniform(0.3, 0.42), rng.uniform(0.16, 0.32)
-        out = Vector((math.cos(a), math.sin(a), 0))
-        side = Vector((math.cos(a + swing), math.sin(a + swing), 0))
-        landing = side * reach
-        landing.y *= 0.9
-        points = [out * 0.07 + Vector((0, 0.02, 0.06)), out * 0.13 + side * 0.06 + Vector((0, 0.02, rise)),
-                  landing * 0.72 + Vector((0, 0, rise * 0.55)), landing + Vector((0, 0, 0.014))]
+        # A vine starts near the crown, winds half way round the mound and runs out over
+        # the ground, where it ends in a curl.
+        a0 = TAU * i / total + rng.uniform(-0.3, 0.3)
+        sweep = rng.uniform(2.4, 3.6) * (1 if i % 2 else -1)
+        reach = rng.uniform(0.4, 0.47)
         if i >= count:
-            if i % 3 == 0:
-                # A cut stub with a pale end.
-                stub = arc(points[:2], 3)[:3]
-                b.coil([(p, 0.014) for p in stub], ["7C8B3F", "8E9A4A", "DAD3A0"], segments=6)
+            if state == "empty" or i % 2:
+                foot = Vector((0.11 * math.cos(a0), 0.1 * math.sin(a0), 0.03))
+                b.coil([(foot, 0.017), (foot * 1.4 + Vector((0, 0, 0.045)), 0.016), (foot * 1.75 + Vector((0, 0, 0.07)), 0.015)],
+                       ["7C8B3F", "8E9A4A", "DDD6A4"], segments=6)
             continue
-        loop = arc(points, 4)
-        b.coil([(p, 0.0155 - 0.005 * k / (len(loop) - 1)) for k, p in enumerate(loop)], paint, segments=6)
-        for k in (4, 7, 10):
-            if rng.random() < 0.8:
-                p = loop[k]
-                items.leaf(b, p + Vector((0, 0, 0.012)), (side + Vector((rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6), 0))),
-                           rng.uniform(0.036, 0.048), 210 + 5 * i + k)
+        path = []
+        steps = 22
+        for k in range(steps + 1):
+            t = k / steps
+            a = a0 + sweep * t
+            r = 0.05 + (reach - 0.05) * t ** 0.8 + 0.02 * math.sin(7 * t + i)
+            x, y = r * math.cos(a), 0.9 * r * math.sin(a)
+            path.append((Vector((x, y, top(x, y) + 0.012)), 0.021 - 0.008 * t))
+        # The curl at the end.
+        end, heading = path[-1][0], a0 + sweep + (1.57 if sweep > 0 else -1.57)
+        for k in range(1, 7):
+            turn = heading + (1 if sweep > 0 else -1) * 0.85 * k
+            end = end + Vector((math.cos(turn), math.sin(turn), 0)) * (0.034 - 0.004 * k)
+            path.append((Vector((end.x, end.y, 0.012)), 0.011 - 0.001 * k))
+        b.coil(path, paint, segments=6)
+        for k in (3, 7, 11, 15, 19):
+            if rng.random() < 0.9:
+                p = path[k][0]
+                out = Vector((p.x, p.y, 0)).normalized().cross(Vector((0, 0, 1))) * (1 if k % 2 else -1)
+                items.leaf(b, p + Vector((0, 0, 0.014)), out + Vector((p.x, p.y, 0)), rng.uniform(0.042, 0.058), 210 + 7 * i + k)
+    if state == "empty":
+        for i, (x, y) in enumerate(((0.2, -0.16), (-0.24, 0.05), (0.05, 0.24))):
+            b.pellet((x, y, 0.008), (0.04, 0.03, 0.006), "8A7A4A", rot=(0, 0, 60 * i), segments=8, bands=4, lobes=2,
+                     pinch=0.16, core=0)
     return b
 
 

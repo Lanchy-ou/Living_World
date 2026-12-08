@@ -5,8 +5,10 @@ import { test } from "node:test";
 
 const dir = new URL("../public/clay/", import.meta.url);
 const read = name => readFileSync(new URL(name, dir));
+const fields = ["file", "licence", "script", "sha256", "triangles"];
 function verify(entry, load = read) {
-  assert.deepEqual(Object.keys(entry).sort(), ["file", "licence", "script", "sha256", "triangles"]);
+  // The library's record also carries its catalogue; library.test.mjs checks those rows.
+  assert.deepEqual(Object.keys(entry).sort(), entry.file === "library.glb" ? [...fields, "specimens"].sort() : fields);
   assert.equal(entry.licence, "project original");
   assert.equal(createHash("sha256").update(load(entry.file)).digest("hex"), entry.sha256);
   assert.ok(Number.isSafeInteger(entry.triangles) && entry.triangles > 0);
