@@ -13,7 +13,7 @@ export function createReplayWithSource(
     onError,
   });
   return {
-    file: (file: LocalInspectionFile) => request(file.name, async () => {
+    file: (file: Pick<LocalInspectionFile, "name" | "arrayBuffer">) => request(file.name, async () => {
       let bytes: ArrayBuffer | null = null;
       const result = await readReplayFile({
         text: async () => {

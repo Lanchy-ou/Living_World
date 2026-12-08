@@ -598,3 +598,51 @@ CV-T15) and §14 (D6), and the release sheet.
 
 Status ACCEPTED for a pull request to `main`. Merge waits for the owner's Gate 3
 signature and answers to decisions 1–4.
+
+## Owner Gate 3 signature (2026-12-08)
+
+The owner signed Gate 3 for the clay viewer plan on 2026-12-08, relayed by the
+coordinator: "签字，4 项按建议" (signed; all four decisions as recommended).
+
+1. **D6:** keep the flat Canvas Debug view as Debug's map.
+2. **Debug interface language:** Debug stays English only.
+3. **Tick box:** keep the tick box in Watch's playback bar.
+4. **Bundled example:** the showcase replay becomes the bundled example, fetched on demand.
+
+Decisions 1–3 keep the current code. Decision 4 is done on this branch:
+
+- `frontend/public/examples/showcase-day1.json` is the showcase replay, byte-identical to
+  the export (SHA-256 `eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62`,
+  565,259 bytes, LF only).
+- `frontend/src/replay/loader.ts` no longer imports `tests/fixtures/display-v2/replay.json`.
+  The example is fetched from `EXAMPLE_URL` (`<base>examples/showcase-day1.json`) only when
+  the button is pressed, under the name "showcase-day1.json (recorded v2 example)". A
+  failed fetch shows the HTTP status in the existing load error. `p3/loadState.ts` accepts
+  any file-like object with `name` and `arrayBuffer`. The fixture stays for the tests.
+- `frontend/tests/bundled-example.test.mjs` (3 tests) does three things. It pins the
+  file's SHA-256, checks that the file validates as display/0.2 with 145 frames and the
+  residents ella, mia and ryan, and checks that only the loader names it, through
+  `fetch(EXAMPLE_URL)`, with no import. It then checks that the build copies the file
+  unchanged to `dist/examples/` and that no `dist/assets` JS or CSS file contains a
+  marker string from the replay (Ella's first self-report reason). The dist test is
+  skipped when there is no build. It runs in `pnpm run test` after `build`.
+- `frontend/tests/capture-showcase.py` gains an `example` section, run on the production
+  build with the Iris Xe. Before the click there were no requests for the file; the
+  click made exactly one, and the last tick was 144. The showcase inspection archive
+  loads in Debug against the example. The `default` section passed again: the app opens
+  in Watch in zh-CN, and tick 96 holds across the switch. The report is
+  [example.json](evidence/ACC-01/example.json).
+- `frontend/tests/capture-clay.py` (FE-01's reference captures) now loads the p1_07
+  fixture through the Replay file input. The example no longer shows the scene its
+  references were taken from, and the file name in the bar now differs from the
+  references. `frontend/tests/lib/watch-browser.mjs` (the manual DE-02 check) now opens
+  Debug first and expects the new example name and "Tick 144". Neither script was
+  rerun here.
+
+Checks on the decision 4 tree:
+
+- `pnpm --dir frontend lint`: 0 errors, the five existing warnings in generated files.
+- `typecheck` and `build` pass.
+- `test:schema` passes: 17 checks and 3 checks.
+- `test` passes 172 of 172 (169 before, plus the 3 new tests).
+- The three type generators followed by `git status` leave no generated diff.

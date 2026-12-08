@@ -93,11 +93,15 @@ try {
   });
   await send("Runtime.enable");
   await send("Page.navigate", { url: server.resolvedUrls.local[0] });
+  // The app opens in Watch, in zh (ACC-01); this script checks Debug.
+  await see("调试");
+  await click("调试");
   await see("Watch a recorded island");
+  // The bundled example is the ACC-01 showcase replay (Gate 3 decision 4), fetched on demand.
   await click("Example");
-  await see("replay.json (recorded v2 example)");
+  await see("showcase-day1.json (recorded v2 example)");
   await click("Last tick");
-  await see("Tick 6");
+  await see("Tick 144");
   await click("First tick");
   await see("Tick 0");
   const fixture = (name) => resolve("tests/fixtures/display-v2", name);

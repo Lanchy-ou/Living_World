@@ -1,0 +1,34 @@
+{
+ "served": "production build",
+ "replay": "F:/p35-w1/acc01/runs/acc01-showcase-a-source/replay.json",
+ "replay sha256": "eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62",
+ "frames": 145,
+ "last tick": 144,
+ "lowPower": true,
+ "headed": false,
+ "ticks": {
+  "day": 36,
+  "night": 84,
+  "speech in the six ticks to the day tick": 0,
+  "sleepers at the night tick": 3
+ },
+ "example": {
+  "requested before the click": [],
+  "requested by the click": [
+   "http://127.0.0.1:56893/examples/showcase-day1.json"
+  ],
+  "last tick": 144,
+  "the showcase inspection archive loads against the example": true
+ },
+ "default": {
+  "opens in": [
+   "Watch",
+   "zh-CN"
+  ],
+  "tick before the switch": 96,
+  "tick in Debug": 96,
+  "residents in Debug": 3,
+  "tick back in Watch": 96
+ },
+ "failures": []
+}

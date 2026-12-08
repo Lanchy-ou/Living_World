@@ -10,6 +10,8 @@ helpers it reuses. It serves the built `dist` on a free local port (production b
 
 Sections:
   default      the app opens in Watch; Watch -> Debug -> Watch keeps the replay and the tick
+  example      the Example button fetches public/examples/showcase-day1.json only when pressed, and
+               the showcase's inspection archive loads against it (with --inspection)
   budget       CV-T09: 1600 x 1000, DPR 1, Island, 16 ticks/s, sampled over 6 s
   play         CV-T15: play tick 0 to the last tick at 16 ticks/s, then seek through every tick
   captures     CV-T15: both sizes, zh and en, day and night; Island, Mid with follow, a card per
@@ -355,7 +357,34 @@ def section_determinism(browser, args, report, failures):
     v.page.close()
 
 
-SECTIONS = {"default": section_default, "budget": section_budget, "play": section_play, "captures": section_captures,
+def section_example(browser, args, report, failures):
+    """Gate 3 decision 4: the Example button fetches the showcase replay on demand."""
+    v = viewer(browser, args.url, (1600, 1000))
+    page = v.page
+    requests = []
+    page.on("request", lambda r: requests.append(r.url))
+    page.goto(args.url)
+    page.wait_for_selector('main.app[data-mode="Watch"]')
+    before = [u for u in requests if "showcase-day1" in u]
+    page.get_by_role("button", name="示例", exact=True).click()
+    page.wait_for_function("document.querySelector('.clay-stage canvas')?.watchScene !== undefined", timeout=60000)
+    fetched = [u for u in requests if "showcase-day1" in u]
+    last = int(page.get_by_role("spinbutton", name="跳转到时刻").get_attribute("max"))
+    v.seek(last)
+    facts = {"requested before the click": before, "requested by the click": fetched, "last tick": last}
+    if args.inspection:
+        page.get_by_role("button", name="调试", exact=True).click()
+        page.get_by_label("Inspection files").set_input_files(inspection_files(args.inspection))
+        page.get_by_text("Inspection loaded", exact=True).wait_for(timeout=120000)
+        facts["the showcase inspection archive loads against the example"] = True
+    report["example"] = facts
+    if before or len(fetched) != 1 or last != args.last:
+        failures.append({"where": "example", **facts})
+    failures.extend({"where": "example console", "problem": p} for p in v.problems)
+    page.close()
+
+
+SECTIONS = {"default": section_default, "example": section_example, "budget": section_budget, "play": section_play, "captures": section_captures,
             "checks": section_checks, "privacy": section_privacy, "debug": section_debug, "determinism": section_determinism}
 
 

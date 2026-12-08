@@ -27,7 +27,10 @@ def shot(page):
 
 
 def debug(page, width, output, baseline):
-    page.get_by_role("button", name="Example", exact=True).click()
+    # FE-01's references show the p1_07 fixture, the bundled example until ACC-01 made the showcase
+    # replay the example. Load the fixture by file instead (the file name in the bar differs).
+    page.get_by_label("Replay file", exact=True).set_input_files(
+        str(Path(__file__).parent / "fixtures/display-v2/replay.json"))
     page.locator(".roster-item").first.wait_for()
     panels = []
     for state in ("map", "resident", "events"):
