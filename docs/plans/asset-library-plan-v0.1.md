@@ -1,8 +1,9 @@
 # Asset library plan v0.1
 
-Status: proposed by Claude Code on 2026-12-08, at the owner's request. The owner decided
-that the world asset library is built ahead of need, not only when a run needs it.
-Nothing here changes a frozen spec; the decisions in §6 are the owner's.
+Status: accepted by the owner on 2026-12-08 ("都同意你的，执行吧": all of §6 as proposed).
+Proposed by Claude Code the same day, at the owner's request. The owner decided that the
+world asset library is built ahead of need, not only when a run needs it. Nothing here
+changes a frozen spec.
 
 ## 1. Goal
 
@@ -70,11 +71,12 @@ needs the owner.
 
 ## 5. Proposed tasks
 
-Starts after ACC-01 merges, since ACC-01 may still remove files under `frontend/public/`.
+ACC-01's changes (as of `68cc001`) touch no file ART-03 owns and remove nothing under
+`frontend/public/`, so ART-03 starts beside it from `be0076e`.
 
 | Order | Task | Scope | Depends on |
 |---|---|---|---|
-| 1 | ART-03 | Catalogue and specimen gallery; the 6 deposit kinds and the 12 items (Tier A) | ACC-01 merged |
+| 1 | ART-03 | Catalogue and specimen gallery; the 6 deposit kinds and the 12 items (Tier A) | none (disjoint from ACC-01) |
 | 1 | CH-02 | Design sheets for the `bold` and `maker` residents, for owner approval | none (sheets only) |
 | 2 | ART-04 | The 3 structures with their states, and the starter-verb poses | ART-03 (catalogue) |
 | 2 | CH-03 | The two new residents in clay, face atlases, into `residents.glb` | CH-02 approved |
@@ -83,12 +85,15 @@ Starts after ACC-01 merges, since ACC-01 may still remove files under `frontend/
 ART-03 and CH-02 own disjoint files, so they can run at the same time. Until DE-04 and
 FE-06 exist, Tier A assets are seen only in the specimen gallery.
 
-## 6. Owner decisions
+## 6. Owner decisions (2026-12-08)
 
-1. Accept the rule "library is not scene" (§2.1).
-2. The order in §5, or a different one.
-3. Whether the new residents get names now (Ella, Mia and Ryan were named with their
-   sheets) or at CH-02.
-4. Whether Tier C studies start now, and which first.
+1. The rule "library is not scene" (§2.1): accepted.
+2. The order in §5: accepted.
+3. New residents' names: proposed with the CH-02 sheets and approved with them.
+4. Tier C studies: not started now; they wait until Tier A and B are in the library.
 5. Executors: Claude Code sessions; Fable 5.2 for look work (as ART-02 and FE-04), Opus 5.5
    for catalogue and tooling.
+
+Open: CH-00 made its sheets with Codex's built-in image generation (owner decision,
+2026-11-30). Claude Code sessions cannot generate images, so CH-02 needs the owner to
+choose how its sheets are made.
