@@ -364,3 +364,40 @@ library is not in the scene, so no frame time was measured.
    `NOT_RUN`: backend ruff, mypy, import-linter and pytest (no backend change); frame-time
    measurement (the library is not in the scene).
 7. `open_questions`: 6, listed above; none blocks review.
+
+## Gate 2 review
+
+Reviewer: Claude (coordinator), independent of the executor. Reviewed `bee8c77`
+in a separate worktree on 2026-12-08.
+
+**Verdict: PASS.**
+
+Independent checks, with locked dependencies:
+
+| Check | Result |
+|---|---|
+| `pnpm --dir frontend install --frozen-lockfile`, `uv sync --directory backend --locked` | exit 0 |
+| `pnpm --dir frontend lint` | exit 0, 0 errors (5 warnings in generated files, present on `main`) |
+| `pnpm --dir frontend typecheck`, `build`, `run test:schema` | exit 0 |
+| `pnpm --dir frontend run test` | exit 0, 183 pass |
+| The three type generators, then `git diff` | no change |
+| `python tools/blender/build.py --blender <Blender 5.2.5> --out <dir>`, twice | exit 0; `library.glb` `21266ee5...`, `props.glb` and `residents.glb` equal to the committed files in both builds |
+| `library.record.json` from both builds | equal to the committed file except line endings (the builder writes CRLF on Windows, as the props family does; `.gitattributes` stores LF) |
+| `dist/` after the build | no script or page names `library.glb` or the specimen page |
+
+Scope: every changed file is in the card's allowed list. `asset-record.test.mjs`
+is extended only to accept the library's `specimens` field. No render3d,
+vite config, spec or Watch/Debug file changed.
+
+Look: the final sheets carry out the five checkpoint changes. The clay bank is a
+turf bank with a cut clay face and dug lumps; the flint is nodules half buried
+in small chalk patches; the deposits have no hard base plates; the rotten fruit
+is the props apple slumped, brown and spotted; the unfired pot is matte clay and
+the fired pot lighter terracotta, also in greyscale. Naming from the Mid sheet
+without labels: all six deposits in all three states are named. Items are named
+at Close; at Mid the small stone items and the grass tuft and grass cord are
+told apart by colour and outline only (open question 6 below).
+
+Open questions entered in `docs/spec/open-questions.md` as OQ-ART-03-1, items
+1 to 5 from the handoff and item 6 from this review. Deviations 1 to 7 are
+accepted.
