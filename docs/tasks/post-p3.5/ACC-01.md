@@ -243,3 +243,45 @@ After the run, the executor works offline only: `replay`, two `export`s into fre
 directories, the replay SHA-256 comparison and the settled cost from the published ledger.
 A different window or date needs a new tariff row, release and hashes. The executor
 regenerates them in a few minutes.
+
+## Watch default and superseded code (items 4 and 5)
+
+Done before the paid run, while the owner's window was pending (coordinator relay,
+2026-12-08). Commit `9be3db2`.
+
+**Default.** `App.tsx` starts in Watch. Watch and Debug read the one `ReplayStore`, so the
+switch keeps the loaded replay and tick. Shown in the browser
+(`capture-showcase.py`, section `default`, on the rehearsal replay): the page opens with
+`data-mode="Watch"` and `lang="zh-CN"`, and tick 96 stays tick 96 through
+Watch → Debug → Watch with three residents in Debug's roster. A node test of the default
+was tried and dropped: `App` cannot be rendered on the server, because its store hook has
+no server snapshot, and changing the source for a test is outside this item.
+
+The browser scripts that assumed Debug at load now switch to it first with a small
+`open_debug(page)` helper, which works on a build of either default (`capture-watch.py`
+privacy and the Debug before/after check, `capture-debug.py`, `capture-clay.py`).
+`capture-watch.py` no longer clicks "Watch" on open. In `capture-debug.py`, Watch's Debug
+button is now clicked by its zh name, 调试: Watch opens in zh (FE-04), so the English name
+could not match.
+
+**Removed, and how each was shown unreachable.**
+
+| Removed | Why nothing reaches it |
+| --- | --- |
+| `p3/CharacterInspection.tsx`, `p3/CognitionSources.tsx`, `p3/DecisionInspection.tsx`, `p3/useShard.ts`, `p3/schemas.ts`, `p3/cognitionView.ts`, `p3/joins.ts` | An import walk from `main.tsx` (static, dynamic and CSS imports) reaches none of them. Their last importer, `App.tsx`, dropped them in `dad500f`, when the inspection router started accepting only `ia/0.1` archives. `cognitionView.ts` and the loader were reached only by `tests/p3-inspection.test.mjs`. |
+| The P3 v1 loader in `p3/inspection.ts` (`createInspectionLoader`, `SHARD_LIMIT`, `VerifiedInspection`, `ReplayFileSource`) | Only the tests above used it. The file keeps `LocalInspectionFile`, which the replay load and the v2 import use. |
+| `createInspectionImport` and `InspectionState` in `p3/loadState.ts` | Used only by one test in `p3-inspection-loading.test.mjs`. App uses the v2 `inspectionRouter`. |
+| The idle, loading and ready branches of `InspectionNotice` | App renders the notice only when the v2 import state is `error`. It now takes the message. |
+| `sameJson` in `p3/encoding.ts`; `padNumber` no longer exported | `sameJson` was used only by `joins.ts`. `padNumber` is used only inside `encoding.ts`. |
+| 12 `p3-*` CSS rules in `styles/inspection.css` and the 650 px block in `styles/responsive.css` | Their classes appear in no `.ts`/`.tsx` file after the removal. A scan of every class selector in `src/**/*.css` against the source found these only. The other unmatched names are built at run time (`status-${kind}`, `bar-${name}`). |
+| `tests/p3-inspection.test.mjs` (8 tests) and one test in `p3-inspection-loading.test.mjs` | They tested only the removed code. Unit tests: 178 on `be0076e`, 169 now, all passing. |
+
+Kept on purpose:
+
+- Debug's flat Canvas view, its sprites and welcome faces: D6 is the owner's call at Gate 3.
+- The generated P3 types in `src/p3/generated/`: `scripts/gen_p3_inspection_types.py`
+  writes them in contract CI and is outside this task's files. They are now imported by
+  nothing. See the open questions.
+- `public/clay/*`: all four files are loaded by Watch. The old pixel-art Watch had no
+  assets of its own left; FE-04 had already removed its paths and the display-constant
+  fallback.
