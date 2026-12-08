@@ -1521,6 +1521,26 @@ chip in Debug's top bar cuts the last status chip earlier than before
 ("Cant…"); three occupants on one landmark tile stand 0.19 tile apart under
 the specified `halfSpan`.
 
+## OQ-ACC-01-1: Showcase run and acceptance follow-ups
+
+**Entered at ACC-01 Gate 2 (2026-12-08).** Raised by ACC-01; none blocks the clay
+viewer. None changes recorded data.
+
+1. **Live harness for post-P3.5 runs.** The live resident harness requires a release
+   `max_cny` of at least the four-day rehearsal reserve and charges every run to the
+   P3.5 phase ledger (CNY 20 cap constant). The one-day showcase was released that way,
+   with the runtime guard bounding day 1 at CNY 4.110208 (settled CNY 0.18827764). A
+   later task could give the harness a per-run horizon and a post-P3.5 ledger.
+2. **P3 inspection type generation.** After ACC-01 removed the P3 v1 inspection views,
+   `frontend/src/p3/generated/`, `scripts/gen_p3_inspection_types.py` and the
+   `gen:p3-types` script serve nothing in the app. Retiring them touches `scripts/` and
+   contract CI.
+3. **GPU adapter in evidence scripts.** Chrome on the reference machine picks either
+   adapter when no flag is given. Evidence scripts should always name one
+   (`--force_low_power_gpu` for the Iris Xe reference).
+4. **No speech in the showcase.** The one-day showcase has no utterance, so real-run
+   dialogue has not been shown end to end in Watch. Fixtures cover dialogue (FE-04).
+
 ## OQ-ART-03-1: Asset library assumptions
 
 **Entered at ART-03 Gate 2 (2026-12-08).** ART-03 made these smallest

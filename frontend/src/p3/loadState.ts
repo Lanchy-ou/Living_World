@@ -1,6 +1,6 @@
 import { createReplayLoadCoordinator, readReplayFile } from "../replay/loadCoordinator.ts";
 import type { LoadResult, ReplayBundle, ReplayError } from "../replay/types.ts";
-import type { LocalInspectionFile, ReplayFileSource, VerifiedInspection } from "./inspection.ts";
+import type { LocalInspectionFile } from "./inspection.ts";
 
 export function createReplayWithSource(
   validateText: (text: string) => LoadResult,
@@ -13,7 +13,7 @@ export function createReplayWithSource(
     onError,
   });
   return {
-    file: (file: LocalInspectionFile) => request(file.name, async () => {
+    file: (file: Pick<LocalInspectionFile, "name" | "arrayBuffer">) => request(file.name, async () => {
       let bytes: ArrayBuffer | null = null;
       const result = await readReplayFile({
         text: async () => {
@@ -25,41 +25,5 @@ export function createReplayWithSource(
       return result;
     }),
     example: request,
-  };
-}
-
-export type InspectionState =
-  | { status: "idle" }
-  | { status: "loading" }
-  | { status: "ready"; value: VerifiedInspection }
-  | { status: "error"; message: string };
-
-export function createInspectionImport(
-  load: (files: readonly LocalInspectionFile[], replay: ReplayFileSource, signal: AbortSignal) => Promise<VerifiedInspection>,
-  setState: (state: InspectionState) => void,
-) {
-  let active: AbortController | null = null;
-  return {
-    reset() {
-      active?.abort();
-      active = null;
-      setState({ status: "idle" });
-    },
-    async select(files: readonly LocalInspectionFile[], replay: ReplayFileSource) {
-      active?.abort();
-      const request = new AbortController();
-      active = request;
-      setState({ status: "loading" });
-      try {
-        const value = await load(files, replay, request.signal);
-        if (!request.signal.aborted) setState({ status: "ready", value });
-      } catch (error) {
-        if (!request.signal.aborted) {
-          setState({ status: "error", message: error instanceof Error ? error.message : "Unable to verify these files." });
-        }
-      } finally {
-        if (active === request) active = null;
-      }
-    },
   };
 }

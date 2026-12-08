@@ -12,6 +12,14 @@ from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
 
+def open_debug(page):
+    """The app opens in Watch, in zh (ACC-01). Switch to Debug; a build that opens in Debug stays there."""
+    page.wait_for_selector("main.app[data-mode]")
+    if page.locator('main.app[data-mode="Watch"]').count():
+        page.get_by_role("button", name="调试", exact=True).click()
+    page.wait_for_selector('main.app[data-mode="Debug"]')
+
+
 def shot(page):
     page.evaluate("document.fonts.ready")
     page.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
@@ -19,7 +27,10 @@ def shot(page):
 
 
 def debug(page, width, output, baseline):
-    page.get_by_role("button", name="Example", exact=True).click()
+    # FE-01's references show the p1_07 fixture, the bundled example until ACC-01 made the showcase
+    # replay the example. Load the fixture by file instead (the file name in the bar differs).
+    page.get_by_label("Replay file", exact=True).set_input_files(
+        str(Path(__file__).parent / "fixtures/display-v2/replay.json"))
     page.locator(".roster-item").first.wait_for()
     panels = []
     for state in ("map", "resident", "events"):
@@ -157,6 +168,7 @@ def main():
                     urlsplit(req.url).netloc not in ("", urlsplit(args.url).netloc) else None)
             page.on("console", lambda msg: problems.append(msg.text) if msg.type == "error" else None)
             page.goto(args.url)
+            open_debug(page)
             debug(page, width, output, args.baseline)
             if not args.baseline:
                 watch(page, width, output)

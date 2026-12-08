@@ -12,13 +12,6 @@
   }
 }
 
-@media (max-width: 650px) {
-  .p3-split,
-  .p3-attempts .p3-facts {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 1500px) {
   .file-name {
     display: none;

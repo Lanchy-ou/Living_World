@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createInspectionImport, createReplayWithSource } from "../src/p3/loadState.ts";
+import { createReplayWithSource } from "../src/p3/loadState.ts";
 import { exampleText, validator } from "./lib/env.mjs";
 
 const raw = new TextEncoder().encode("\ufeff" + exampleText + "\n").buffer;
@@ -35,36 +35,4 @@ test("latest replay selection alone delivers its exact original bytes", async ()
   assert.equal(loaded.length, 2);
   assert.equal(loaded[1].name, "Example");
   assert.equal(loaded[1].bytes, null);
-});
-
-test("inspection publication is latest-only and invalidated by a newly accepted replay", async () => {
-  const states = [];
-  const requests = [];
-  const replay = { name: "current replay" };
-  const importer = createInspectionImport((files, source, signal) => {
-    const deferred = Promise.withResolvers();
-    requests.push({ files, source, signal, deferred });
-    return deferred.promise;
-  }, (state) => states.push(state));
-  const slow = importer.select(["old"], replay);
-  const current = importer.select(["current"], replay);
-  assert.equal(requests[0].source, replay);
-  assert.equal(requests[0].signal.aborted, true);
-  assert.equal(requests[1].signal.aborted, false);
-  requests[0].deferred.resolve("old data");
-  await slow;
-  assert.deepEqual(states.at(-1), { status: "loading" });
-  requests[1].deferred.resolve("verified current data");
-  await current;
-  assert.deepEqual(states.at(-1), { status: "ready", value: "verified current data" });
-  const invalid = importer.select(["invalid"], replay);
-  requests[2].deferred.reject(new Error("wrong replay bytes"));
-  await invalid;
-  assert.deepEqual(states.at(-1), { status: "error", message: "wrong replay bytes" });
-  const unbound = importer.select(["stale"], replay);
-  importer.reset();
-  assert.equal(requests[3].signal.aborted, true);
-  requests[3].deferred.resolve("prior replay data");
-  await unbound;
-  assert.deepEqual(states.at(-1), { status: "idle" });
 });
