@@ -16,6 +16,7 @@ The GLB is a specimen library in tile units with Y up. All root origins are at g
 
 The library is not the scene. No production module reads `library.glb`; only the development page `frontend/specimens.html` shows it (`pnpm --dir frontend dev`, then open `/specimens.html`). `frontend/tests/library-capture.py` photographs that page into contact sheets.
 
+- The clay bank, the grass patch and the flint scatter have bare ground under them. It has no edge: towards its rim it takes the grass pigment of `frontend/src/render3d/field.ts` (`GRASS` in `library/kit.py`, to be changed together) and slips under the ground. All three stand on grass tiles in `starter-v1`.
 - A deposit is `deposit_<kind>_<state>`, with `<state>` one of `full`, `partial` and `empty`. Each has a `_mid` and a `_map` copy. The build refuses a deposit above 6,000 triangles.
 - An item is `item_<specimen>` with a `_map` copy; like the apple, it is drawn in full at Mid. `cord` has two specimens, `cord_grass` and `cord_vine`, because a cord takes its material from its fibre. The build refuses an item above 1,500 triangles.
 - `item_<specimen>_pile` is an empty with three child transforms, `item_<specimen>_pile_slot_0` through `_slot_2`, for a ground pile of up to three of the item's mesh.
