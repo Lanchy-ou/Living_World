@@ -18,7 +18,7 @@ test("CV-T20: resident record matches the committed GLB and its rendered triangl
   const gltf = JSON.parse(bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)));
   const nodes = gltf.nodes;
   const roots = gltf.scenes[gltf.scene].nodes.map(i => nodes[i]);
-  assert.deepEqual(roots.map(r => r.name).sort(), ["ella", "mia", "neutral", "ryan"]);
+  assert.deepEqual(roots.map(r => r.name).sort(), ["ella", "hana", "leo", "mia", "neutral", "ryan"]);
   const meshTriangles = gltf.meshes.map(mesh => {
     let total = 0;
     for (const prim of mesh.primitives) {
@@ -45,6 +45,6 @@ test("CV-T20: resident record matches the committed GLB and its rendered triangl
     assert.ok(part("canteen").mesh !== undefined);
     assert.ok(part(root.name === "neutral" ? "shirt" : "face").mesh !== undefined);
   }
-  assert.equal(gltf.images.length, 3);
+  assert.equal(gltf.images.length, 5);
   assert.ok(gltf.images.every(image => image.bufferView !== undefined));
 });
