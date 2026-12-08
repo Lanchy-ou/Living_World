@@ -80,7 +80,15 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   const copy = (from: THREE.Object3D, to: THREE.Object3D) => {
     to.position.copy(from.position); to.quaternion.copy(from.quaternion); to.scale.copy(from.scale);
   };
-  const carried: { label: string; item: THREE.Mesh; body: THREE.Object3D }[] = [];
+  /** Held items, each with the figure's own meshes and the hand anchor it hangs from. */
+  const carried: { label: string; item: THREE.Mesh; clay: THREE.Mesh[]; hand: THREE.Object3D }[] = [];
+  const clayOf = (body: THREE.Object3D) => {
+    const meshes: THREE.Mesh[] = [];
+    body.traverse(node => {
+      if (node instanceof THREE.Mesh && node.visible && !node.name.endsWith("-face")) meshes.push(node);
+    });
+    return meshes;
+  };
   /**
    * The corners of a piece's box in the world. The box is measured in the piece's own
    * frame, which is turned to the camera, so its projection stays tight.
@@ -117,10 +125,10 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
         break;
       case "carried": {
         const body = resident(piece.resident, piece.turn);
-        const item = clayMesh(piece.mesh, "library");
+        const item = clayMesh(piece.mesh, "library"), hand = body.getObjectByName(piece.resident + "-apples-hand")!;
         copy(library.getObjectByName(piece.node)!, item);
-        body.getObjectByName(piece.resident + "-apples-hand")!.add(item);
-        carried.push({ label: piece.label, item, body });
+        carried.push({ label: piece.label, item, clay: clayOf(body), hand });
+        hand.add(item);
         ground.add(body);
         break;
       }
@@ -141,11 +149,11 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
         break;
       }
       case "posed": {
-        const body = resident(piece.node, piece.turn, poses);
+        const body = resident(piece.node, piece.turn, poses), clay = clayOf(body);
         for (const hold of piece.holds) {
-          const item = clayMesh(hold.mesh, "library");
-          body.getObjectByName(hold.node)!.add(item);
-          carried.push({ label: `${piece.label}: ${hold.mesh}`, item, body });
+          const item = clayMesh(hold.mesh, "library"), at = body.getObjectByName(hold.node)!;
+          at.add(item);
+          carried.push({ label: `${piece.label}: ${hold.mesh}`, item, clay, hand: at.parent! });
         }
         ground.add(body);
         if (piece.target) {
@@ -199,35 +207,38 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   }
 
   /**
-   * Share of a carried item's points that lie inside the resident's body: enclosed by its
-   * clay in all six axis directions. A gripped item has a few such points in the hand:
-   * `reach` is how far, in tiles, the farthest of them lies from the hand anchor.
+   * How far a held item is inside the figure that holds it. A point is inside when the
+   * figure's clay encloses it in all six axis directions. A gripped item has a few such
+   * points in the hand: `reach` is how far, in tiles, the farthest of them lies from the
+   * hand anchor (which is between the hands where both hold one thing). `head` counts the
+   * points inside the head and hair alone: an item must not cross the face.
    */
   function crossings() {
     scene.updateMatrixWorld(true);
     const ray = new THREE.Raycaster(), at = new THREE.Vector3();
     const axes = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(v => new THREE.Vector3(...v));
     const solid = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
-    return carried.map(({ label, item, body }) => {
-      const shell: THREE.Mesh[] = [];
-      body.traverse(node => {
-        if (node instanceof THREE.Mesh && node !== item && node.visible && !node.name.endsWith("-face")) {
-          const twin = new THREE.Mesh(node.geometry, solid);
-          twin.matrixWorld.copy(node.matrixWorld);
-          shell.push(twin);
-        }
-      });
-      const points = item.geometry.getAttribute("position");
-      const hand = item.parent!.getWorldPosition(new THREE.Vector3());
-      let inside = 0, reach = 0;
+    const twin = (mesh: THREE.Mesh) => {
+      const made = new THREE.Mesh(mesh.geometry, solid);
+      made.matrixWorld.copy(mesh.matrixWorld);
+      return made;
+    };
+    const within = (shell: THREE.Mesh[]) =>
+      axes.every(axis => { ray.set(at, axis); return ray.intersectObjects(shell, false).length > 0; });
+    return carried.map(({ label, item, clay, hand }) => {
+      const shell = clay.map(twin);
+      // A posed figure's head is a mesh of its own; a standing figure's is part of its clay.
+      const skull = clay.filter(mesh => /-(head-clay|curls)$/.test(mesh.name)).map(twin);
+      const points = item.geometry.getAttribute("position"), palm = hand.getWorldPosition(new THREE.Vector3());
+      let inside = 0, head = 0, reach = 0;
       for (let i = 0; i < points.count; i++) {
         at.fromBufferAttribute(points, i).applyMatrix4(item.matrixWorld);
-        if (axes.every(axis => { ray.set(at, axis); return ray.intersectObjects(shell, false).length > 0; })) {
-          inside++;
-          reach = Math.max(reach, at.distanceTo(hand));
-        }
+        if (!within(shell)) continue;
+        inside++;
+        reach = Math.max(reach, at.distanceTo(palm));
+        if (skull.length && within(skull)) head++;
       }
-      return { label, points: points.count, inside, reach: Math.round(reach * 1000) / 1000 };
+      return { label, points: points.count, inside, head, reach: Math.round(reach * 1000) / 1000 };
     });
   }
   return { stage, plot, box, crossings };

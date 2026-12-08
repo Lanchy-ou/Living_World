@@ -22,8 +22,8 @@ export interface PoseRow {
   node: string;
   figure: string;
   verb: string;
-  /** The library items the verb puts in the figure's hands, each under its own hold node. */
-  holds: { node: string; mesh: string }[];
+  /** The library items its rules put in the figure's hands, each under its own hold node. */
+  holds: { node: string; mesh: string; rule: string }[];
   triangles: number;
 }
 
@@ -89,33 +89,44 @@ export function specimenSets(rows: readonly CatalogueRow[], poses: readonly Pose
   const fires = of("campfire"), stages = of("shelter_site"), [shelter] = of("shelter");
   const occupied = structures.find(row => row.slots)!;
   const asleep = (sleepers: string[], label: string): Piece =>
-    ({ kind: "shelter", node: shelter.node, slots: occupied.node, sleepers, room: 1.5, label });
+    ({ kind: "shelter", node: shelter.node, slots: occupied.node, sleepers, room: 1.8, label });
   sets.push({ id: "structure_campfire", title: "campfire (fire_state, with and without an unfired pot)", terrain: "grass",
     pieces: [...fires.map(row => specimen(row, 1.0)), ...tall] });
   sets.push({ id: "structure_shelter_site", title: "shelter_site (contents and work_done of 24), then the shelter",
-    terrain: "grass", pieces: [...stages.map(row => specimen(row, 1.4)), specimen(shelter, 1.4, "shelter"), ...tall] });
+    terrain: "grass", pieces: [...stages.map(row => specimen(row, 1.5)), specimen(shelter, 1.5, "shelter"), ...tall] });
   sets.push({ id: "structure_shelter", title: "shelter (built; with sleepers)", terrain: "grass", pieces: [
-    specimen(shelter, 1.5), asleep(["ella"], "one asleep"), asleep(["ryan", "mia"], "two asleep"),
+    specimen(shelter, 1.8), asleep(["ella"], "one asleep"), asleep(["ryan", "mia"], "two asleep"),
     asleep(["leo", "hana", "neutral"], "three asleep"), ...tall] });
   // Without labels: the fire states and the building stages, to be named from their look.
   sets.push({ id: "structures_campfire", title: "campfire states", terrain: "grass",
     pieces: fires.map(row => specimen(row, 1.0)) });
   sets.push({ id: "structures_shelter", title: "shelter site stages and the shelter", terrain: "grass",
-    pieces: [...stages, shelter].map(row => specimen(row, 1.4)) });
-  // One sheet per figure: every verb with its items in hand, turned three quarters to the
-  // observer, beside the standing figure. Combine is shown with each thing it makes.
+    pieces: [...stages, shelter].map(row => specimen(row, 1.7)) });
+  // One sheet per figure: every stance with the items of one rule in hand, turned three
+  // quarters to the observer, beside the standing figure.
   for (const figure of new Set(poses.map(row => row.figure))) {
-    const posed = (verb: string, room: number, hold?: string, target?: { node: string; reach: number }): Piece[] => {
+    const posed = (verb: string, room: number, rule?: string, target?: { node: string; reach: number }): Piece[] => {
       const row = poses.find(candidate => candidate.figure === figure && candidate.verb === verb)!;
-      const holds = row.holds.filter(item => !hold || item.mesh === hold);
+      const holds = row.holds.filter(item => item.rule === rule);
       return [{ kind: "posed", node: row.node, figure, turn: 50, holds, target, room,
-        label: verb + (hold ? ` (${hold.replace("item_", "")})` : "") }];
+        label: verb + (rule ? ` (${rule})` : "") }];
     };
     sets.push({ id: "poses_" + figure, title: `${figure} in the starter verbs`, terrain: "grass", pieces: [
       ...posed("gather", 1.5, undefined, { node: "deposit_stone_outcrop_full", reach: 0.62 }),
-      ...posed("strike", 0.95), ...posed("combine", 0.9, "item_cord_grass"), ...posed("combine", 0.9, "item_stone_axe"),
-      ...posed("build", 0.95), ...posed("light", 1.5, undefined, { node: "structure_campfire_burning", reach: 0.62 }),
+      ...posed("strike", 0.95, "knap_flake"),
+      ...posed("strike", 1.5, "cut_wood_with_axe", { node: "deposit_deadwood_full", reach: 0.66 }),
+      ...posed("combine", 0.9, "twist_cord"), ...posed("combine", 0.9, "make_stone_axe"),
+      ...posed("build", 0.95, "mark_shelter_site"),
+      ...posed("light", 1.5, "light_fire", { node: "structure_campfire_burning", reach: 0.62 }),
       { kind: "resident", resident: figure, room: 0.8, label: "standing" }] });
+    // Without labels and in another order: the five stances of one figure, to be named from their look.
+    if (figure === "ella") {
+      sets.push({ id: "stances_" + figure, title: "five stances", terrain: "grass", pieces: [
+        ...posed("light", 1.5, "light_fire", { node: "structure_campfire_burning", reach: 0.62 }),
+        ...posed("strike", 0.95, "knap_flake"), ...posed("build", 0.95, "mark_shelter_site"),
+        ...posed("gather", 1.5, undefined, { node: "deposit_stone_outcrop_full", reach: 0.62 }),
+        ...posed("combine", 0.9, "twist_cord")] });
+    }
   }
   for (const state of ["full", "partial", "empty"]) {
     sets.push({ id: "deposits_" + state, title: `six deposits, ${state}`, terrain: "grass",

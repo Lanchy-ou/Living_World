@@ -69,13 +69,16 @@ POSES = {
     "combine": {
         "waist": [("x", 6)], "neck": [("x", 12)],
         **both(hip=[("x", -6)], knee=[("x", 12)]),
-        **both(shoulder=[("x", -34), ("y", -6)], elbow=[("x", -96), ("z", 44)]),
+        **both(shoulder=[("x", -30), ("y", -6)], elbow=[("x", -80), ("z", 44)]),
     },
-    # Both arms up at the top of a post, at the height of a shelter's frame, the body turned
-    # to the post and the head back to look at it.
+    # Leaning into the work with one foot forward, both hands on a post that stands in
+    # front of the figure, the head down to the hands.
     "build": {
-        "waist": [("x", -4), ("z", 46)], "neck": [("x", -12), ("z", -30)],
-        **both(shoulder=[("x", -128), ("z", 30)], elbow=[("x", -12)]),
+        "pelvis": [("x", 10)], "waist": [("x", 16)], "neck": [("x", -10)],
+        ("hip", RIGHT): [("x", -32)], ("knee", RIGHT): [("x", 26)],
+        ("hip", LEFT): [("x", 14)], ("knee", LEFT): [("x", 8)],
+        ("shoulder", RIGHT): [("x", -100), ("z", 26)], ("elbow", RIGHT): [("x", -12)],
+        ("shoulder", LEFT): [("x", -88), ("z", -26)], ("elbow", LEFT): [("x", -14)],
     },
     # Crouched on both feet with the knees apart, leaning in; the right hand low and forward
     # at the fire, the left on its knee.

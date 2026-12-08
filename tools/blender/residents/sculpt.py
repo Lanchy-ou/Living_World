@@ -756,22 +756,20 @@ def fuse_curls(s, root, clay):
     return hair
 
 
-def face_decal(s, name, sections, root, node=None, paint=None, place=None):
-    """Duplicate the front section of the cheek mesh with a paint clearance. A posed
-    figure passes its own node name, the paint its poses share and where its head is."""
+def face_decal(s, name, sections, root):
+    """Duplicate the front section of the cheek mesh with a paint clearance."""
     vertices, quads, uv = [], [], []
     for j, (y, _, d, rx, rd) in enumerate(sections):
         for col in range(23):
             a = math.tau * (col - 11) / 48
             x = rx * power(math.sin(a), .85)
             depth = d + rd * power(math.cos(a), .85)
-            at = s.position(x * 1.004, depth + .65, y)
-            vertices.append(place(at) if place else at)
+            vertices.append(s.position(x * 1.004, depth + .65, y))
             uv.append(((.5 + x / 200) / 5, (s.p["chin"] - y) / 180))
             k = len(vertices) - 1
             if col and j:
                 quads.append((k-24, k-1, k, k-23))
-    mesh = bpy.data.meshes.new((node or name) + "-face")
+    mesh = bpy.data.meshes.new(name + "-face")
     mesh.from_pydata(vertices, [], quads)
     mapping = mesh.uv_layers.new(name="Paint")
     for loop in mesh.loops:
@@ -781,11 +779,6 @@ def face_decal(s, name, sections, root, node=None, paint=None, place=None):
     face = bpy.data.objects.new(mesh.name, mesh)
     bpy.context.collection.objects.link(face)
     face.parent = root
-    mesh.materials.append(paint or face_paint(name))
-    return face
-
-
-def face_paint(name):
     mat = bpy.data.materials.new(name + "-expressions")
     mat.use_nodes = True
     mat.surface_render_method = "BLENDED"
@@ -795,7 +788,8 @@ def face_paint(name):
     bsdf.inputs["Roughness"].default_value = .96
     mat.node_tree.links.new(image.outputs["Color"], bsdf.inputs["Base Color"])
     mat.node_tree.links.new(image.outputs["Alpha"], bsdf.inputs["Alpha"])
-    return mat
+    mesh.materials.append(mat)
+    return face
 
 
 def material():

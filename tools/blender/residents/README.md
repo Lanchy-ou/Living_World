@@ -44,6 +44,30 @@ the body when lying. For a lying figure, rotate the body onto its back (local X
 rotation −π/2), centre its length around the pose position and lift its back onto
 the ground. Apply yaw around world Y. The contact shadow stays on the ground.
 
+## Posed figures
+
+`poses.glb` (built by `tools/blender/poses/build.py`) holds every figure in the stance of
+each starter verb. A root is `<id>-<verb>`, with `<verb>` one of `gather`, `strike`,
+`combine`, `build` and `light`. It stands as the standing figure does: at its local
+origin, its lowest point at Y=0, front along +Z, the middle of its ankles where the
+standing figure's is. `strike` is also the stance of `cut`.
+
+| Node under each root (replace `<pose>` with `<id>-<verb>`) | Use |
+| --- | --- |
+| `<pose>-clay` | The body without the head, with baked pigments and contact shading. One mesh per pose. |
+| `<pose>-head-clay` | The head and hair. One mesh per figure (`<id>-head-clay`), shown by each pose under that pose's head transform. It keeps the contact shading of the standing figure. |
+| `<pose>-face` (named designs) | The cheek decal, one mesh and one paint material per figure, under the same transform as the head. The atlas and its use are those of `<id>-face`. |
+| `<pose>-curls` (Ryan) | The curl mesh of the figure, under the head's transform. |
+| `<pose>-shirt` (neutral) | Shirt and sleeves in the pose, with white pigment, as `neutral-shirt`. |
+| `<pose>-head` | The head anchor, as `<id>-head`. |
+| `<pose>-tool-hand` | `strike` and `light`: the right hand, turning with it. It holds the hammer stone or the axe, or the stick at the fire. |
+| `<pose>-work-hand` | `strike`: the left hand, turning with it. `combine` and `build`: the middle between both hands. In `combine` it turns with the chest; in `build` it stays upright, because the post it holds stands on the ground. |
+| `<pose>-canteen-hand` → `<pose>-canteen` | `gather` only: the left hand with the flask. The other stances use both hands, so they show no flask and no apples. |
+| `<pose>-hold-<specimen>` | An empty under a hand anchor with the transform of one library item (`item_<specimen>` of `library.glb`) in that hand. `poses.record.json` lists them per figure with the rule each belongs to. |
+
+The clay parts take the figure material; anything whose name ends in `-face` keeps its
+paint. A scene that greys a figure greys `-clay`, `-head-clay`, `-curls` and `-shirt`.
+
 ## Comparison sheets
 
 The optional evidence command uses Pillow in the host Python. It imports each

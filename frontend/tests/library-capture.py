@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 SIZE = (1600, 1000)
 HOURS = (("day", 14), ("night", 23))
 #: Sets shown without a legend, for naming a specimen from its look alone.
-BLIND = ("deposits_", "items_ground", "structures_")
+BLIND = ("deposits_", "items_ground", "structures_", "stances_")
 PAPER, INK = (255, 249, 235), (40, 34, 28)
 
 
@@ -135,6 +135,10 @@ def main():
         browser.close()
     kept.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     assert not problems, problems
+    # A held item must not cross the face: none of its points may lie inside a head.
+    crossed = [f"{name}: {item['label']}" for name, entry in report.items() for item in entry["carried"]
+               if item.get("head")]
+    assert not crossed, crossed
 
 
 if __name__ == "__main__":

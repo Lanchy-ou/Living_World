@@ -12,7 +12,7 @@ The GLB is a specimen library in tile units with Y up. All root origins are at g
 
 ## Library
 
-`library.glb` is the asset library of the frozen `starter-v1` content pack: the six deposit kinds and the twelve item archetypes, as clay specimens with the same conventions as the props (tile units, Y up, origins at ground contact, baked seam occlusion, the `_glaze` attribute). `library/build.py` builds it and writes `library.record.json`, which also holds the catalogue: one row per specimen with its pack, archetype or instance kind, state, node, script, triangles per distance copy and licence. `library/catalogue.py` lists the world ids, `library/deposits.py` and `library/items.py` hold the sculpts, and `library/kit.py` adds the shared shapes to `props/clay.py`.
+`library.glb` is the asset library of the frozen `starter-v1` content pack: the six deposit kinds, the twelve item archetypes and the three structure archetypes, as clay specimens with the same conventions as the props (tile units, Y up, origins at ground contact, baked seam occlusion, the `_glaze` attribute). `library/build.py` builds it and writes `library.record.json`, which also holds the catalogue: one row per specimen with its pack, archetype or instance kind, state, node, script, triangles per distance copy and licence. `library/catalogue.py` lists the world ids, `library/deposits.py`, `library/items.py` and `library/structures.py` hold the sculpts, and `library/kit.py` adds the shared shapes to `props/clay.py`.
 
 The library is not the scene. No production module reads `library.glb`; only the development page `frontend/specimens.html` shows it (`pnpm --dir frontend dev`, then open `/specimens.html`). `frontend/tests/library-capture.py` photographs that page into contact sheets.
 
@@ -21,3 +21,20 @@ The library is not the scene. No production module reads `library.glb`; only the
 - An item is `item_<specimen>` with a `_map` copy; like the apple, it is drawn in full at Mid. `cord` has two specimens, `cord_grass` and `cord_vine`, because a cord takes its material from its fibre. The build refuses an item above 1,500 triangles.
 - `item_<specimen>_pile` is an empty with three child transforms, `item_<specimen>_pile_slot_0` through `_slot_2`, for a ground pile of up to three of the item's mesh.
 - `item_<specimen>_carry` is an empty holding the transform of the item's mesh under a resident's hand anchor `<asset>-apples-hand`.
+- Every catalogue row has a `group`: `deposit`, `item` or `structure`.
+- A structure is `structure_<archetype>_<state>` with a `_mid` and a `_map` copy, and its row says in `when` which recorded values show that state. The build refuses a structure above 6,000 triangles.
+- `structure_campfire_<state>` has the three words of `fire_state` (`burning`, `embers`, `out`), each also as `<state>_pot` with the one unfired pot a fire can hold. Flames and glow are painted clay with a little glaze: nothing moves and nothing emits light.
+- `structure_shelter_site_<stage>` has four stages: `marked` (no contents, `work_done` 0), `stocked` (contents, `work_done` 0), `worked` (`work_done` 1 to 15) and `nearly_done` (16 to 23, of the 24 that finish it). The content pack fixes no bands; these are a proposal recorded in the ART-04 handoff. `stocked` shows the full set of materials whatever the contents are.
+- `structure_shelter_built` is four posts and a leaning grass roof, open on every side. It is wider than its tile (about 1.34 tiles from eave to eave), so that a resident, who is a tile long, lies wholly between the posts.
+- `structure_shelter_built_sleepers` is an empty with the places where residents lie under the roof: child transforms `structure_shelter_built_sleepers_<count>_slot_<i>` for `<count>` sleepers, one to three, each the middle of a lying body with its turn. One or two lie clear of each other; three overlap in the present lying pose.
+
+## Poses
+
+`poses.glb` holds the five named residents and the neutral figure in the stances of the starter verbs: `gather`, `strike` (which also shows `cut`), `combine`, `build` and `light`. `poses/build.py` builds it and writes `poses.record.json`, whose `figures` rows list each posed figure with its verb, the rules it shows, its anchors, its triangles and the library items the gallery puts in its hands.
+
+- A posed figure is the standing sculpt of `residents/sculpt.py` with its points moved, not a new sculpt. The residents sculpt tags every point with its body part; `poses/rig.py` reads the joints from the standing figure and holds the joint angles of each stance in `POSES`. A point turns about the joints of its part by a share that rises smoothly across the joint, and the bent figure is finished as the standing one is, so its contact shading is baked in the pose. To change a stance, change its angles; every figure gets it.
+- The head does not bend. Each figure has one head mesh, one face decal and (Ryan) one mass of curls, cut from the standing figure, and its five stances show those same meshes under their own transforms. The record's `triangles` counts each stored mesh once (219,848); a row's `triangles` counts what that figure draws, head included, against the 15,000-triangle resident budget.
+- `residents.glb` does not change when the poses do: `residents/build.py` and `poses/build.py` run the same sculpt, and the standing build adds no rings and moves no point.
+- `python tools/blender/poses/build.py --blender <executable> --out <directory> --only ella` builds a subset for a quick look. The committed file holds all six figures.
+- The node contract of a posed figure is in `residents/README.md`.
+- Like the library, the poses are not the scene: no production module reads `poses.glb`, and only the specimen gallery shows it (sets `poses_<figure>`).

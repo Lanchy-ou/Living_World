@@ -143,10 +143,13 @@ def campfire(state, pot):
     return b
 
 
-# The shelter stands on four posts at the corners of its tile, the two in front as tall as
-# a resident can reach and the two behind lower, so the roof leans back and the front stays
-# open to an observer. (x, y, height) of each post top.
-POSTS = [(-0.46, -0.4, 1.0), (0.46, -0.4, 1.0), (-0.46, 0.42, 0.6), (0.46, 0.42, 0.6)]
+# The shelter stands on four posts, the two in front as tall as a resident can reach and
+# the two behind lower, so the roof leans back and the front stays open to an observer. It
+# is a little wider than its tile: a resident is a tile long and lies wholly between the
+# posts. (x, y, height) of each post top.
+WIDE = 0.6
+POSTS = [(-WIDE, -0.4, 1.0), (WIDE, -0.4, 1.0), (-WIDE, 0.42, 0.6), (WIDE, 0.42, 0.6)]
+EAVE = WIDE + 0.07
 
 
 def roof(y):
@@ -176,10 +179,10 @@ def plot(b, marked, seed):
 
     def paint(p, n):
         trodden = mix(GRASS, "A7A777", 0.6 + 0.3 * knead(p, 6, seed + 1))
-        worn = smooth(0.0, 0.5, knead(p, 3, seed + 2)) * smooth(0.45, 0.2, math.hypot(p.x, p.y))
+        worn = smooth(0.0, 0.5, knead(p, 3, seed + 2)) * smooth(0.45, 0.2, math.hypot(p.x * 0.8, p.y))
         return mix(trodden, "9C8C68", 0.4 * worn)
 
-    soft(b, oval(0.5, 0.48, 0.035, 0.3), lambda x, y, t: 0.006 * (1 - t ** 3), paint, seed=seed + 3, rings=7,
+    soft(b, oval(WIDE + 0.04, 0.48, 0.035, 0.3), lambda x, y, t: 0.006 * (1 - t ** 3), paint, seed=seed + 3, rings=7,
          segments=26, broken=0.1)
 
 
@@ -257,7 +260,7 @@ def thatch(b, front, back, seed):
     def paint(p, n):
         # One tone to each bundle, as the tufts were of different grass: every other
         # station of the mat is the crown of a bundle.
-        station = round((p.x + 0.53) / 1.06 * (stations - 1))
+        station = round((p.x + EAVE) / (2 * EAVE) * (stations - 1))
         bundle = knead(Vector((station // 2 * 0.37, 0, 0)), 1.0, seed + 4)
         color = mix(items.STRAW[1], items.STRAW[2], 0.5 + 0.5 * knead(p, 9, seed))
         color = mix(color, items.STRAW[0], 0.8 * smooth(-0.1, 0.5, bundle))
@@ -269,8 +272,8 @@ def thatch(b, front, back, seed):
 
     rows = []
     for i in range(stations):
-        x = -0.53 + 1.06 * i / (stations - 1)
-        sag = 0.035 * (1 - min(1.0, abs(x) / 0.46) ** 2) * (1 - 0.6 * smooth(0.12, 0.0, abs(x)))
+        x = -EAVE + 2 * EAVE * i / (stations - 1)
+        sag = 0.035 * (1 - min(1.0, abs(x) / WIDE) ** 2) * (1 - 0.6 * smooth(0.12, 0.0, abs(x)))
         # Every other station is the crown of a bundle.
         crown = 0.011 * (i % 2) + 0.012 * knead(Vector((x, 0, 0)), 9, seed + 2)
         ragged = 0.03 * knead(Vector((x, 0, 0)), 26, seed + 3) + 0.012 * (i % 2)
@@ -292,7 +295,7 @@ def thatch(b, front, back, seed):
     # Loose ends hanging over the front edge, and a few lying on the cover.
     for i in range(24):
         hanging = i % 4 != 3
-        x = -0.5 + 1.0 * (i + rng.uniform(0.1, 0.9)) / 24
+        x = (EAVE - 0.03) * (2 * (i + rng.uniform(0.1, 0.9)) / 24 - 1)
         y = front - 0.05 if hanging else rng.uniform(front + 0.05, back - 0.05)
         root = Vector((x, y + 0.07, roof(y + 0.07) + 0.03))
         drop = rng.uniform(0.06, 0.13) if hanging else 0.02
@@ -348,11 +351,11 @@ def shelter():
 
 
 #: Where one, two or three sleepers lie under the roof: (x, y, turn in degrees) of the
-#: middle of each body. A body is a tile long, so it lies across the shelter with its head
-#: inside the front posts and its boots past them; heads point left and right in turn. Two
-#: lie clear of each other. Three are closer than their arms are wide.
+#: middle of each body. A body is a tile long and lies across the shelter, wholly between
+#: the posts; heads point left and right in turn. Two lie clear of each other. Three are
+#: closer than their arms are wide.
 SLEEPERS = {
-    1: [(0.07, 0.0, 90)],
-    2: [(0.07, -0.2, 90), (-0.07, 0.24, -90)],
-    3: [(0.07, -0.27, 90), (-0.07, 0.02, -90), (0.07, 0.31, 90)],
+    1: [(0.0, 0.0, 90)],
+    2: [(0.0, -0.2, 90), (0.0, 0.24, -90)],
+    3: [(0.0, -0.27, 90), (0.0, 0.02, -90), (0.0, 0.31, 90)],
 }

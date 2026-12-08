@@ -110,9 +110,11 @@ test("ART-03 every library mesh stands on the ground at its origin and carries t
       const { min, max } = gltf.accessors[attributes.POSITION];
       // Y is up. A sheet folds its rim just under the ground; nothing floats or sinks.
       assert.ok(min[1] > -0.03 && min[1] < 0.012, `${node.name} stands at ${min[1]}`);
-      // Tile units: a deposit or a structure stays within its tile, an item within half of one.
+      // Tile units: a deposit or a campfire stays within its tile, an item within half of one.
+      // The shelter is wider than its tile, so that a sleeper lies between its posts.
       const reach = Math.max(-min[0], max[0], -min[2], max[2]);
-      assert.ok(reach < (node.name.startsWith("item_") ? 0.34 : 0.56), `${node.name} reaches ${reach}`);
+      const limit = node.name.startsWith("item_") ? 0.34 : node.name.startsWith("structure_shelter") ? 0.72 : 0.56;
+      assert.ok(reach < limit, `${node.name} reaches ${reach}`);
     }
   }
 });

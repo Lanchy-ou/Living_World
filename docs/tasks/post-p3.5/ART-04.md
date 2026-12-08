@@ -172,3 +172,18 @@ Ryan's curls are already shared this way.
    about 0.89 of a tile, the body turned to the post.
 6. Canteen and apples in a pose: only `gather` keeps the flask (left hand). The other verbs
    use both hands, so a carried flask or apples are not shown during them.
+
+### Owner verdict on the checkpoint (2026-12-08)
+
+The owner's words, relayed by the coordinator: "全部按建议" (all as recommended).
+
+1. `poses.glb`: one head mesh per figure, shared by its poses and placed by a transform.
+   Target about 4 to 5 MB for six figures. The node contract goes in the residents README.
+2. Shelter site bands: accepted as proposed. They stay an open question in the Handoff.
+3. Shelter: a little larger, so that one lying figure is wholly inside the posts. Placing a
+   third sleeper belongs to the later scene task; an open question.
+4. Night fire: the painted glow stays. A real warm light for a burning fire at night is an
+   open question for the scene task (FE-06). The stage light and material are not touched.
+5. Build pose: reworked. The body leans forward, both hands steady an upright post and a
+   loop of cord sits at the hands. It must read apart from combine at Mid.
+6. Canteen and apples hidden in the two-handed poses (all but gather): accepted.

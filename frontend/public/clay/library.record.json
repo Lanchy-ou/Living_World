@@ -2,8 +2,8 @@
   {
     "file": "library.glb",
     "script": "tools/blender/library/build.py",
-    "sha256": "ee9662c9f29be54c8f435569bef978118d6d8eb40c5676a78a470ba0a08dd821",
-    "triangles": 145680,
+    "sha256": "b9efdf12dc45cad5d68466912d9a6c60f8c331c10545cc7e5f1334aaf6d1bf82",
+    "triangles": 145678,
     "licence": "project original",
     "specimens": [
       {
@@ -1282,7 +1282,7 @@
         "triangles": {
           "close": 5820,
           "mid": 2618,
-          "map": 772
+          "map": 770
         },
         "pack": "starter-v1",
         "file": "library.glb",
