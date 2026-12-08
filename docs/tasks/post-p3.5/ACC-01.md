@@ -285,3 +285,49 @@ Kept on purpose:
 - `public/clay/*`: all four files are loaded by Watch. The old pixel-art Watch had no
   assets of its own left; FE-04 had already removed its paths and the display-constant
   fallback.
+
+## Measurement scripts, tried on the rehearsal replay
+
+`frontend/tests/capture-showcase.py` runs CV-T09 and CV-T15 on a recorded replay
+(`--replay`) and its inspection export (`--inspection`) against the production build. It
+reuses `capture-watch.py`'s viewer, page checks and capture helpers. Sections:
+
+- `default`
+- `budget`, CV-T09: headed with `--headed`, three 6 s samples, display refresh measured.
+  Samples throttled by a covered window are refused.
+- `play`: 16 ticks/s from tick 0 to the last, then seeking through every tick.
+- `captures`: both sizes, zh and en, a day tick with the most recent speech and a night
+  tick with the most sleepers.
+- `checks`: capture-watch's overlap, clipping, contrast and scroll checks, at every tick
+  at Island and at Mid with follow.
+- `privacy`: Watch pages before and after the archive is loaded in Debug, plus a scan
+  for inspection identifiers.
+- `debug`: one decision record opened.
+- `determinism`.
+
+Dry run on the rehearsal replay `7860b6e3…` (Ella waits every tick, so it shows no
+speech). These numbers only show the scripts work. The verdict comes from the showcase
+replay.
+
+| Section | Result |
+| --- | --- |
+| default | Opens in Watch, zh; tick 96 kept through Watch → Debug → Watch |
+| budget, Intel Iris Xe, headed | 360,814 triangles, 79 draw calls; 149.3, 143.2 and 139.7 fps at a 163.9 Hz refresh; ticks 0–96 shown in order |
+| budget, NVIDIA RTX 3070, headed | 360,814 triangles, 79 draw calls; 162.5, 165.1 and 165.0 fps |
+| play | 145 ticks in order in 8.9 s; 166 seeks |
+| captures | Day tick 36, night tick 90 (two sleepers); 8 sheets |
+| checks | 656 pages, no finding |
+| privacy | 811 inspection files; 38 Watch pages unchanged; no identifier in Watch |
+| debug | 144 decision records; `ella:t000072` opened |
+| determinism | Same state after a reload and a seek away and back |
+| console | No errors |
+
+The first headed Intel attempt ran with the window covered, so Chrome gave it about one
+frame a second. The script now brings the page to front, turns off Chrome's backgrounding of
+covered windows (vsync still paces the frames), and refuses a sample under 30 Hz.
+
+The existing checks also pass on the new default: `capture-watch.py --production
+--low-power` (privacy, layout, busy, placement, recognition, interaction, determinism) and
+`capture-debug.py --label after`. `capture-clay.py` was not run. It writes into FE-01's
+committed evidence, and its references need the Intel adapter, which the script cannot
+select. Its change is the same `open_debug` helper.
