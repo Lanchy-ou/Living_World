@@ -7,8 +7,10 @@ const dir = new URL("../public/clay/", import.meta.url);
 const read = name => readFileSync(new URL(name, dir));
 const fields = ["file", "licence", "script", "sha256", "triangles"];
 function verify(entry, load = read) {
-  // The library's record also carries its catalogue; library.test.mjs checks those rows.
-  assert.deepEqual(Object.keys(entry).sort(), entry.file === "library.glb" ? [...fields, "specimens"].sort() : fields);
+  // The library's record also carries its catalogue and the pose file's its figures;
+  // library.test.mjs and poses.test.mjs check those rows.
+  const rows = { "library.glb": "specimens", "poses.glb": "figures" }[entry.file];
+  assert.deepEqual(Object.keys(entry).sort(), rows ? [...fields, rows].sort() : fields);
   assert.equal(entry.licence, "project original");
   assert.equal(createHash("sha256").update(load(entry.file)).digest("hex"), entry.sha256);
   assert.ok(Number.isSafeInteger(entry.triangles) && entry.triangles > 0);

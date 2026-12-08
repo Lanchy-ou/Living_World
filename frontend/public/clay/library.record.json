@@ -2,12 +2,13 @@
   {
     "file": "library.glb",
     "script": "tools/blender/library/build.py",
-    "sha256": "21266ee56328578c3383783ab44e538912440aa01232475fc277c408c3415ffe",
-    "triangles": 88704,
+    "sha256": "b9efdf12dc45cad5d68466912d9a6c60f8c331c10545cc7e5f1334aaf6d1bf82",
+    "triangles": 145678,
     "licence": "project original",
     "specimens": [
       {
         "node": "deposit_clay_bank_full",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "clay_bank",
         "holds": "clay_lump",
@@ -31,6 +32,7 @@
       },
       {
         "node": "deposit_clay_bank_partial",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "clay_bank",
         "holds": "clay_lump",
@@ -54,6 +56,7 @@
       },
       {
         "node": "deposit_clay_bank_empty",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "clay_bank",
         "holds": "clay_lump",
@@ -77,6 +80,7 @@
       },
       {
         "node": "deposit_grass_patch_full",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "grass_patch",
         "holds": "grass_tuft",
@@ -101,6 +105,7 @@
       },
       {
         "node": "deposit_grass_patch_partial",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "grass_patch",
         "holds": "grass_tuft",
@@ -125,6 +130,7 @@
       },
       {
         "node": "deposit_grass_patch_empty",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "grass_patch",
         "holds": "grass_tuft",
@@ -149,6 +155,7 @@
       },
       {
         "node": "deposit_stone_outcrop_full",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "stone_outcrop",
         "holds": "stone",
@@ -172,6 +179,7 @@
       },
       {
         "node": "deposit_stone_outcrop_partial",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "stone_outcrop",
         "holds": "stone",
@@ -195,6 +203,7 @@
       },
       {
         "node": "deposit_stone_outcrop_empty",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "stone_outcrop",
         "holds": "stone",
@@ -218,6 +227,7 @@
       },
       {
         "node": "deposit_flint_scatter_full",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "flint_scatter",
         "holds": "flint_nodule",
@@ -242,6 +252,7 @@
       },
       {
         "node": "deposit_flint_scatter_partial",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "flint_scatter",
         "holds": "flint_nodule",
@@ -266,6 +277,7 @@
       },
       {
         "node": "deposit_flint_scatter_empty",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "flint_scatter",
         "holds": "flint_nodule",
@@ -290,6 +302,7 @@
       },
       {
         "node": "deposit_deadwood_full",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "deadwood",
         "holds": "branch",
@@ -314,6 +327,7 @@
       },
       {
         "node": "deposit_deadwood_partial",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "deadwood",
         "holds": "branch",
@@ -338,6 +352,7 @@
       },
       {
         "node": "deposit_deadwood_empty",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "deadwood",
         "holds": "branch",
@@ -362,6 +377,7 @@
       },
       {
         "node": "deposit_vine_tangle_full",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "vine_tangle",
         "holds": "vine",
@@ -386,6 +402,7 @@
       },
       {
         "node": "deposit_vine_tangle_partial",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "vine_tangle",
         "holds": "vine",
@@ -410,6 +427,7 @@
       },
       {
         "node": "deposit_vine_tangle_empty",
+        "group": "deposit",
         "archetype": "deposit",
         "kind": "vine_tangle",
         "holds": "vine",
@@ -434,6 +452,7 @@
       },
       {
         "node": "item_stone",
+        "group": "item",
         "archetype": "stone",
         "material": "stone",
         "state": "ground",
@@ -449,6 +468,7 @@
       },
       {
         "node": "item_stone_pile",
+        "group": "item",
         "archetype": "stone",
         "material": "stone",
         "state": "pile",
@@ -466,6 +486,7 @@
       },
       {
         "node": "item_stone_carry",
+        "group": "item",
         "archetype": "stone",
         "material": "stone",
         "state": "carried",
@@ -483,6 +504,7 @@
       },
       {
         "node": "item_flint_nodule",
+        "group": "item",
         "archetype": "flint_nodule",
         "material": "flint",
         "state": "ground",
@@ -498,6 +520,7 @@
       },
       {
         "node": "item_flint_nodule_pile",
+        "group": "item",
         "archetype": "flint_nodule",
         "material": "flint",
         "state": "pile",
@@ -515,6 +538,7 @@
       },
       {
         "node": "item_flint_nodule_carry",
+        "group": "item",
         "archetype": "flint_nodule",
         "material": "flint",
         "state": "carried",
@@ -532,6 +556,7 @@
       },
       {
         "node": "item_sharp_flake",
+        "group": "item",
         "archetype": "sharp_flake",
         "material": "flint",
         "state": "ground",
@@ -547,6 +572,7 @@
       },
       {
         "node": "item_sharp_flake_pile",
+        "group": "item",
         "archetype": "sharp_flake",
         "material": "flint",
         "state": "pile",
@@ -564,6 +590,7 @@
       },
       {
         "node": "item_sharp_flake_carry",
+        "group": "item",
         "archetype": "sharp_flake",
         "material": "flint",
         "state": "carried",
@@ -581,6 +608,7 @@
       },
       {
         "node": "item_branch",
+        "group": "item",
         "archetype": "branch",
         "material": "wood",
         "state": "ground",
@@ -596,6 +624,7 @@
       },
       {
         "node": "item_branch_pile",
+        "group": "item",
         "archetype": "branch",
         "material": "wood",
         "state": "pile",
@@ -613,6 +642,7 @@
       },
       {
         "node": "item_branch_carry",
+        "group": "item",
         "archetype": "branch",
         "material": "wood",
         "state": "carried",
@@ -630,6 +660,7 @@
       },
       {
         "node": "item_vine",
+        "group": "item",
         "archetype": "vine",
         "material": "vine",
         "state": "ground",
@@ -645,6 +676,7 @@
       },
       {
         "node": "item_vine_pile",
+        "group": "item",
         "archetype": "vine",
         "material": "vine",
         "state": "pile",
@@ -662,6 +694,7 @@
       },
       {
         "node": "item_vine_carry",
+        "group": "item",
         "archetype": "vine",
         "material": "vine",
         "state": "carried",
@@ -679,6 +712,7 @@
       },
       {
         "node": "item_grass_tuft",
+        "group": "item",
         "archetype": "grass_tuft",
         "material": "grass",
         "state": "ground",
@@ -694,6 +728,7 @@
       },
       {
         "node": "item_grass_tuft_pile",
+        "group": "item",
         "archetype": "grass_tuft",
         "material": "grass",
         "state": "pile",
@@ -711,6 +746,7 @@
       },
       {
         "node": "item_grass_tuft_carry",
+        "group": "item",
         "archetype": "grass_tuft",
         "material": "grass",
         "state": "carried",
@@ -728,6 +764,7 @@
       },
       {
         "node": "item_cord_grass",
+        "group": "item",
         "archetype": "cord",
         "material": "grass",
         "state": "ground",
@@ -743,6 +780,7 @@
       },
       {
         "node": "item_cord_grass_pile",
+        "group": "item",
         "archetype": "cord",
         "material": "grass",
         "state": "pile",
@@ -760,6 +798,7 @@
       },
       {
         "node": "item_cord_grass_carry",
+        "group": "item",
         "archetype": "cord",
         "material": "grass",
         "state": "carried",
@@ -777,6 +816,7 @@
       },
       {
         "node": "item_cord_vine",
+        "group": "item",
         "archetype": "cord",
         "material": "vine",
         "state": "ground",
@@ -792,6 +832,7 @@
       },
       {
         "node": "item_cord_vine_pile",
+        "group": "item",
         "archetype": "cord",
         "material": "vine",
         "state": "pile",
@@ -809,6 +850,7 @@
       },
       {
         "node": "item_cord_vine_carry",
+        "group": "item",
         "archetype": "cord",
         "material": "vine",
         "state": "carried",
@@ -826,6 +868,7 @@
       },
       {
         "node": "item_clay_lump",
+        "group": "item",
         "archetype": "clay_lump",
         "material": "clay",
         "state": "ground",
@@ -841,6 +884,7 @@
       },
       {
         "node": "item_clay_lump_pile",
+        "group": "item",
         "archetype": "clay_lump",
         "material": "clay",
         "state": "pile",
@@ -858,6 +902,7 @@
       },
       {
         "node": "item_clay_lump_carry",
+        "group": "item",
         "archetype": "clay_lump",
         "material": "clay",
         "state": "carried",
@@ -875,6 +920,7 @@
       },
       {
         "node": "item_unfired_pot",
+        "group": "item",
         "archetype": "unfired_pot",
         "material": "clay",
         "state": "ground",
@@ -890,6 +936,7 @@
       },
       {
         "node": "item_unfired_pot_pile",
+        "group": "item",
         "archetype": "unfired_pot",
         "material": "clay",
         "state": "pile",
@@ -907,6 +954,7 @@
       },
       {
         "node": "item_unfired_pot_carry",
+        "group": "item",
         "archetype": "unfired_pot",
         "material": "clay",
         "state": "carried",
@@ -924,6 +972,7 @@
       },
       {
         "node": "item_clay_pot",
+        "group": "item",
         "archetype": "clay_pot",
         "material": "fired_clay",
         "state": "ground",
@@ -939,6 +988,7 @@
       },
       {
         "node": "item_clay_pot_pile",
+        "group": "item",
         "archetype": "clay_pot",
         "material": "fired_clay",
         "state": "pile",
@@ -956,6 +1006,7 @@
       },
       {
         "node": "item_clay_pot_carry",
+        "group": "item",
         "archetype": "clay_pot",
         "material": "fired_clay",
         "state": "carried",
@@ -973,6 +1024,7 @@
       },
       {
         "node": "item_stone_axe",
+        "group": "item",
         "archetype": "stone_axe",
         "material": "flint",
         "state": "ground",
@@ -988,6 +1040,7 @@
       },
       {
         "node": "item_stone_axe_pile",
+        "group": "item",
         "archetype": "stone_axe",
         "material": "flint",
         "state": "pile",
@@ -1005,6 +1058,7 @@
       },
       {
         "node": "item_stone_axe_carry",
+        "group": "item",
         "archetype": "stone_axe",
         "material": "flint",
         "state": "carried",
@@ -1022,6 +1076,7 @@
       },
       {
         "node": "item_rotten_fruit",
+        "group": "item",
         "archetype": "rotten_fruit",
         "material": "rotten_fruit",
         "state": "ground",
@@ -1037,6 +1092,7 @@
       },
       {
         "node": "item_rotten_fruit_pile",
+        "group": "item",
         "archetype": "rotten_fruit",
         "material": "rotten_fruit",
         "state": "pile",
@@ -1054,6 +1110,7 @@
       },
       {
         "node": "item_rotten_fruit_carry",
+        "group": "item",
         "archetype": "rotten_fruit",
         "material": "rotten_fruit",
         "state": "carried",
@@ -1063,6 +1120,203 @@
           "close": 678,
           "mid": 678,
           "map": 202
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_campfire_burning",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "burning",
+        "when": "fuel.ticks_left > 3",
+        "triangles": {
+          "close": 2540,
+          "mid": 1142,
+          "map": 354
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_campfire_burning_pot",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "burning_pot",
+        "when": "fuel.ticks_left > 3",
+        "triangles": {
+          "close": 3300,
+          "mid": 1484,
+          "map": 462
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original",
+        "holds": "unfired_pot"
+      },
+      {
+        "node": "structure_campfire_embers",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "embers",
+        "when": "1 <= fuel.ticks_left <= 3",
+        "triangles": {
+          "close": 1702,
+          "mid": 764,
+          "map": 238
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_campfire_embers_pot",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "embers_pot",
+        "when": "1 <= fuel.ticks_left <= 3",
+        "triangles": {
+          "close": 2338,
+          "mid": 1052,
+          "map": 326
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original",
+        "holds": "unfired_pot"
+      },
+      {
+        "node": "structure_campfire_out",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "out",
+        "when": "fuel.ticks_left == 0 (the fire stays only while its spill is blocked)",
+        "triangles": {
+          "close": 1316,
+          "mid": 591,
+          "map": 184
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_campfire_out_pot",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "out_pot",
+        "when": "fuel.ticks_left == 0 (the fire stays only while its spill is blocked)",
+        "triangles": {
+          "close": 1952,
+          "mid": 877,
+          "map": 272
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original",
+        "holds": "unfired_pot"
+      },
+      {
+        "node": "structure_shelter_site_marked",
+        "group": "structure",
+        "archetype": "shelter_site",
+        "state": "marked",
+        "when": "contents empty and work_done == 0",
+        "triangles": {
+          "close": 1264,
+          "mid": 568,
+          "map": 176
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_site_stocked",
+        "group": "structure",
+        "archetype": "shelter_site",
+        "state": "stocked",
+        "when": "contents not empty and work_done == 0",
+        "triangles": {
+          "close": 5768,
+          "mid": 2594,
+          "map": 782
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_site_worked",
+        "group": "structure",
+        "archetype": "shelter_site",
+        "state": "worked",
+        "when": "1 <= work_done <= 15",
+        "triangles": {
+          "close": 4760,
+          "mid": 2142,
+          "map": 642
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_site_nearly_done",
+        "group": "structure",
+        "archetype": "shelter_site",
+        "state": "nearly_done",
+        "when": "16 <= work_done <= 23",
+        "triangles": {
+          "close": 5820,
+          "mid": 2618,
+          "map": 770
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_built",
+        "group": "structure",
+        "archetype": "shelter",
+        "state": "built",
+        "when": "the shelter exists",
+        "triangles": {
+          "close": 5158,
+          "mid": 2320,
+          "map": 698
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_built_sleepers",
+        "group": "structure",
+        "archetype": "shelter",
+        "state": "occupied",
+        "when": "a resident sleeps on the shelter's tile",
+        "mesh": "structure_shelter_built",
+        "slots": 3,
+        "triangles": {
+          "close": 5158,
+          "mid": 2320,
+          "map": 698
         },
         "pack": "starter-v1",
         "file": "library.glb",

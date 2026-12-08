@@ -1590,3 +1590,36 @@ rules.
    rule yields only calm, hungry, tired and worried.
 4. **Stale comment.** `frontend/src/render3d/figures.ts` names the roots as
    `ella`, `mia`, `ryan` and `neutral` in a comment; the code needs no change.
+
+## OQ-ART-04-1: Structures and pose follow-ups
+
+**Entered at ART-04 Gate 2 (2026-12-08).** None changes recorded data or world
+rules. The owner settled the checkpoint questions "all as recommended".
+
+1. **Shelter site bands.** The library shows marked (no contents, `work_done`
+   0), stocked (contents, `work_done` 0), worked (1 to 15) and nearly done (16
+   to 23) of `work_required` 24; stocked shows the full material set whatever
+   the contents. Accepted by the owner; the display envelope or scene task has
+   to carry or derive the band.
+2. **Third sleeper.** One or two residents lie under the shelter roof; three
+   overlap in the present lying pose. `sleep_in_shelter` allows distance 0 to 1,
+   so where a third lies is for the scene task.
+3. **Fire light at night.** Flames and glow are painted clay and dim with the
+   stage light. Whether a burning fire gets a real warm light is for the scene
+   task (FE-06).
+4. **Shelter wider than its tile.** Posts 1.2 tiles apart, roof 1.34 tiles
+   wide, so it reaches into the neighbouring tiles. The scene task decides what
+   may stand there.
+5. **Posts in line from the map camera.** In the worked stage each back post
+   stands behind a front post; left as the owner saw it.
+6. **`cut` shares the `strike` stance** (raised axe). A stance of its own would
+   add about 0.9 MB.
+7. **Facing of a posed figure.** Some stances hide the raised hand or the post
+   from some directions; the scene task chooses the turn.
+8. **Library files in the production build.** `library.glb` and `poses.glb`
+   (9.7 MB together) are copied to `dist/clay/` although nothing in the
+   production build fetches them. Keeping them out needs a folder move or a
+   `vite.config.ts` change (see OQ-ART-03-1 item 1).
+9. **Verbs without a stance or held item of their own.** `combine` stands for
+   every combine rule and `light` for lighting and feeding a fire;
+   `bind_snaps`, `shape_pot` and `feed_fire` have no held item in the record.

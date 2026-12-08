@@ -12,7 +12,7 @@ import type { SpecimenSet } from "./sets.ts";
 /** `Detail` is a gallery-only enlargement for judging a sculpt; Watch has no such stop. */
 export interface View { level: Distance | "Detail"; hour: number; piece?: number }
 /** Height of the Detail frame in tiles. */
-const DETAIL = { item: 1.44, deposit: 2.6 };
+const DETAIL = { item: 1.44, deposit: 2.6, pose: 1.9 };
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 const base = import.meta.env.BASE_URL;
 const load = async (file: string) => (await new GLTFLoader().loadAsync(base + "clay/" + file)).scene;
@@ -33,9 +33,10 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   const state = { bundle, currentTick: 0, playing: false, speed: 1, selectedResidentId: null };
   const store = { getState: () => state, subscribe: () => () => {} } as unknown as ReplayStore;
   const wording = { fruit: String, canteen: String, stock: (_: string, stock: number) => String(stock) };
-  const [stage, library, residents] = await Promise.all([
+  const posing = set.pieces.some(piece => piece.kind === "posed");
+  const [stage, library, residents, poses] = await Promise.all([
     openStage(canvas, overlay, store, bundle, new AbortController().signal, wording),
-    load("library.glb"), load("residents.glb")]);
+    load("library.glb"), load("residents.glb"), posing ? load("poses.glb") : undefined]);
   if (!stage) throw new Error("the stage did not open");
   const { rig, scene, clay } = stage;
   // The plot is plain: the island's own scatter is not drawn around the specimens.
@@ -59,14 +60,15 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
     levelled.push({ mesh, name, shape });
     return mesh;
   }
-  function resident(asset: string, turn: number) {
-    const model = residents.getObjectByName(asset)!.clone(true);
+  /** A standing resident of residents.glb, or a posed one of poses.glb with its flask shown. */
+  function resident(asset: string, turn: number, from: THREE.Object3D = residents) {
+    const model = from.getObjectByName(asset)!.clone(true);
     model.traverse(node => {
-      if (node.name.endsWith("-canteen")) node.visible = false;
+      if (node.name.endsWith("-canteen") && from === residents) node.visible = false;
       if (!(node instanceof THREE.Mesh) || node.name.endsWith("-face")) return;
       node.castShadow = node.receiveShadow = true;
       node.material = figure;
-      if (node.name === "neutral-shirt") {
+      if (node.name.startsWith("neutral") && node.name.endsWith("-shirt")) {
         node.material = figureMaterial(clay);
         node.material.color.set("#7a5a9c");
       }
@@ -78,7 +80,15 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   const copy = (from: THREE.Object3D, to: THREE.Object3D) => {
     to.position.copy(from.position); to.quaternion.copy(from.quaternion); to.scale.copy(from.scale);
   };
-  const carried: { label: string; item: THREE.Mesh; body: THREE.Object3D }[] = [];
+  /** Held items, each with the figure's own meshes and the hand anchor it hangs from. */
+  const carried: { label: string; item: THREE.Mesh; clay: THREE.Mesh[]; hand: THREE.Object3D }[] = [];
+  const clayOf = (body: THREE.Object3D) => {
+    const meshes: THREE.Mesh[] = [];
+    body.traverse(node => {
+      if (node instanceof THREE.Mesh && node.visible && !node.name.endsWith("-face")) meshes.push(node);
+    });
+    return meshes;
+  };
   /**
    * The corners of a piece's box in the world. The box is measured in the piece's own
    * frame, which is turned to the camera, so its projection stays tight.
@@ -115,11 +125,45 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
         break;
       case "carried": {
         const body = resident(piece.resident, piece.turn);
-        const item = clayMesh(piece.mesh, "library");
+        const item = clayMesh(piece.mesh, "library"), hand = body.getObjectByName(piece.resident + "-apples-hand")!;
         copy(library.getObjectByName(piece.node)!, item);
-        body.getObjectByName(piece.resident + "-apples-hand")!.add(item);
-        carried.push({ label: piece.label, item, body });
+        carried.push({ label: piece.label, item, clay: clayOf(body), hand });
+        hand.add(item);
         ground.add(body);
+        break;
+      }
+      case "shelter": {
+        ground.add(clayMesh(piece.node, "library"));
+        const slots = piece.sleepers.map((_, i) =>
+          library.getObjectByName(`${piece.slots}_${piece.sleepers.length}_slot_${i}`)!);
+        piece.sleepers.forEach((asset, i) => {
+          // Lying as in the Watch scene: on the back, the body's length centred on the slot.
+          const body = resident(asset, 0), bed = new THREE.Group();
+          const size = new THREE.Box3().setFromObject(body);
+          body.rotation.x = -Math.PI / 2;
+          body.position.set(0, -size.min.z, size.max.y / 2);
+          copy(slots[i], bed);
+          bed.add(body);
+          ground.add(bed);
+        });
+        break;
+      }
+      case "posed": {
+        const body = resident(piece.node, piece.turn, poses), clay = clayOf(body);
+        for (const hold of piece.holds) {
+          const item = clayMesh(hold.mesh, "library"), at = body.getObjectByName(hold.node)!;
+          at.add(item);
+          carried.push({ label: `${piece.label}: ${hold.mesh}`, item, clay, hand: at.parent! });
+        }
+        ground.add(body);
+        if (piece.target) {
+          // What the verb is done to stands in front of the figure, where it faces.
+          const target = clayMesh(piece.target.node, "library"), turn = piece.turn * Math.PI / 180;
+          target.position.set(Math.sin(turn) * piece.target.reach, 0, Math.cos(turn) * piece.target.reach);
+          body.position.set(-target.position.x / 2, 0, -target.position.z / 2);
+          target.position.multiplyScalar(0.5);
+          ground.add(target);
+        }
         break;
       }
       case "resident": ground.add(resident(piece.resident, 0)); break;
@@ -140,7 +184,8 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   const focus = view.piece === undefined ? plot.centre : plot.standing[view.piece];
   rig.stop(view.level === "Detail" ? "Close" : view.level);
   if (view.level === "Detail") {
-    rig.height = set.id.startsWith("item") || set.id.startsWith("pair") ? DETAIL.item : DETAIL.deposit;
+    rig.height = set.id.startsWith("item") || set.id.startsWith("pair") ? DETAIL.item
+      : set.id.startsWith("poses") ? DETAIL.pose : DETAIL.deposit;
     rig.resize(canvas.clientWidth, canvas.clientHeight);
   }
   if (view.level !== "Island") {
@@ -162,35 +207,38 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   }
 
   /**
-   * Share of a carried item's points that lie inside the resident's body: enclosed by its
-   * clay in all six axis directions. A gripped item has a few such points in the hand:
-   * `reach` is how far, in tiles, the farthest of them lies from the hand anchor.
+   * How far a held item is inside the figure that holds it. A point is inside when the
+   * figure's clay encloses it in all six axis directions. A gripped item has a few such
+   * points in the hand: `reach` is how far, in tiles, the farthest of them lies from the
+   * hand anchor (which is between the hands where both hold one thing). `head` counts the
+   * points inside the head and hair alone: an item must not cross the face.
    */
   function crossings() {
     scene.updateMatrixWorld(true);
     const ray = new THREE.Raycaster(), at = new THREE.Vector3();
     const axes = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(v => new THREE.Vector3(...v));
     const solid = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
-    return carried.map(({ label, item, body }) => {
-      const shell: THREE.Mesh[] = [];
-      body.traverse(node => {
-        if (node instanceof THREE.Mesh && node !== item && node.visible && !node.name.endsWith("-face")) {
-          const twin = new THREE.Mesh(node.geometry, solid);
-          twin.matrixWorld.copy(node.matrixWorld);
-          shell.push(twin);
-        }
-      });
-      const points = item.geometry.getAttribute("position");
-      const hand = item.parent!.getWorldPosition(new THREE.Vector3());
-      let inside = 0, reach = 0;
+    const twin = (mesh: THREE.Mesh) => {
+      const made = new THREE.Mesh(mesh.geometry, solid);
+      made.matrixWorld.copy(mesh.matrixWorld);
+      return made;
+    };
+    const within = (shell: THREE.Mesh[]) =>
+      axes.every(axis => { ray.set(at, axis); return ray.intersectObjects(shell, false).length > 0; });
+    return carried.map(({ label, item, clay, hand }) => {
+      const shell = clay.map(twin);
+      // A posed figure's head is a mesh of its own; a standing figure's is part of its clay.
+      const skull = clay.filter(mesh => /-(head-clay|curls)$/.test(mesh.name)).map(twin);
+      const points = item.geometry.getAttribute("position"), palm = hand.getWorldPosition(new THREE.Vector3());
+      let inside = 0, head = 0, reach = 0;
       for (let i = 0; i < points.count; i++) {
         at.fromBufferAttribute(points, i).applyMatrix4(item.matrixWorld);
-        if (axes.every(axis => { ray.set(at, axis); return ray.intersectObjects(shell, false).length > 0; })) {
-          inside++;
-          reach = Math.max(reach, at.distanceTo(hand));
-        }
+        if (!within(shell)) continue;
+        inside++;
+        reach = Math.max(reach, at.distanceTo(palm));
+        if (skull.length && within(skull)) head++;
       }
-      return { label, points: points.count, inside, reach: Math.round(reach * 1000) / 1000 };
+      return { label, points: points.count, inside, head, reach: Math.round(reach * 1000) / 1000 };
     });
   }
   return { stage, plot, box, crossings };

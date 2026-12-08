@@ -12,11 +12,13 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "props")]
 import catalogue  # noqa: E402
 import deposits  # noqa: E402
 import items  # noqa: E402
+import structures  # noqa: E402
 from clay import clay_material  # noqa: E402
 from sculpt import level  # noqa: E402  (the props family's distance copies)
 
 # Share of the sculpted triangles kept at Mid (`_mid`) and at Island (`_map`), as for the
-# props scatter: a deposit has both copies; an item, like the apple, is drawn in full at Mid.
+# props scatter: a deposit or a structure has both copies; an item, like the apple, is drawn
+# in full at Mid.
 DEPOSIT_LEVELS = (0.45, 0.14)
 ITEM_LEVEL = 0.3
 
@@ -49,6 +51,20 @@ def build(path):
         grip, rotation, scale = items.CARRY.get(specimen, items.HELD)
         turn = Euler(tuple(math.radians(v) for v in rotation)).to_matrix()
         empty(node + "_carry", None, Vector(items.PALM) - turn @ (Vector(grip) * scale), rotation, scale)
+    for archetype, state, holds, _ in catalogue.STRUCTURES:
+        if archetype == "campfire":
+            sculpture = structures.campfire(state.removesuffix("_pot"), bool(holds))
+        elif archetype == "shelter_site":
+            sculpture = structures.shelter_site(state)
+        else:
+            sculpture = structures.shelter()
+        ob = sculpture.finish(catalogue.structure_node(archetype, state), mat)
+        level(ob, "_mid", DEPOSIT_LEVELS[0])
+        level(ob, "_map", DEPOSIT_LEVELS[1])
+    sleepers = empty(catalogue.structure_node("shelter", "built") + "_sleepers")
+    for count, slots in structures.SLEEPERS.items():
+        for i, (x, y, turn) in enumerate(slots):
+            empty(f"{sleepers.name}_{count}_slot_{i}", sleepers, (x, y, 0), (0, 0, turn))
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_attributes=True)
 
 

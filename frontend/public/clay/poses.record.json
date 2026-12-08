@@ -1,0 +1,917 @@
+[
+  {
+    "file": "poses.glb",
+    "script": "tools/blender/poses/build.py",
+    "sha256": "01483e6cb5e37cfd214487823830fc0614dd71c3917b564cf1df028a62568eda",
+    "triangles": 219848,
+    "licence": "project original",
+    "figures": [
+      {
+        "node": "ella-gather",
+        "figure": "ella",
+        "verb": "gather",
+        "rules": [
+          "gather_deposit"
+        ],
+        "anchors": [
+          "ella-gather-head",
+          "ella-gather-canteen-hand"
+        ],
+        "holds": [],
+        "triangles": 14776,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ella-strike",
+        "figure": "ella",
+        "verb": "strike",
+        "rules": [
+          "knap_flake",
+          "cut_wood_with_axe"
+        ],
+        "anchors": [
+          "ella-strike-head",
+          "ella-strike-tool-hand",
+          "ella-strike-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "ella-strike-hold-stone",
+            "anchor": "ella-strike-tool-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_stone"
+          },
+          {
+            "node": "ella-strike-hold-flint_nodule",
+            "anchor": "ella-strike-work-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_flint_nodule"
+          },
+          {
+            "node": "ella-strike-hold-stone_axe",
+            "anchor": "ella-strike-tool-hand",
+            "rule": "cut_wood_with_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 14176,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ella-combine",
+        "figure": "ella",
+        "verb": "combine",
+        "rules": [
+          "twist_cord",
+          "make_stone_axe",
+          "bind_snaps",
+          "shape_pot"
+        ],
+        "anchors": [
+          "ella-combine-head",
+          "ella-combine-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "ella-combine-hold-cord_grass",
+            "anchor": "ella-combine-work-hand",
+            "rule": "twist_cord",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          },
+          {
+            "node": "ella-combine-hold-stone_axe",
+            "anchor": "ella-combine-work-hand",
+            "rule": "make_stone_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 13900,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ella-build",
+        "figure": "ella",
+        "verb": "build",
+        "rules": [
+          "mark_shelter_site"
+        ],
+        "anchors": [
+          "ella-build-head",
+          "ella-build-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "ella-build-hold-branch",
+            "anchor": "ella-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          },
+          {
+            "node": "ella-build-hold-cord_grass",
+            "anchor": "ella-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          }
+        ],
+        "triangles": 14068,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ella-light",
+        "figure": "ella",
+        "verb": "light",
+        "rules": [
+          "light_fire",
+          "feed_fire"
+        ],
+        "anchors": [
+          "ella-light-head",
+          "ella-light-tool-hand"
+        ],
+        "holds": [
+          {
+            "node": "ella-light-hold-branch",
+            "anchor": "ella-light-tool-hand",
+            "rule": "light_fire",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          }
+        ],
+        "triangles": 14368,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "mia-gather",
+        "figure": "mia",
+        "verb": "gather",
+        "rules": [
+          "gather_deposit"
+        ],
+        "anchors": [
+          "mia-gather-head",
+          "mia-gather-canteen-hand"
+        ],
+        "holds": [],
+        "triangles": 13920,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "mia-strike",
+        "figure": "mia",
+        "verb": "strike",
+        "rules": [
+          "knap_flake",
+          "cut_wood_with_axe"
+        ],
+        "anchors": [
+          "mia-strike-head",
+          "mia-strike-tool-hand",
+          "mia-strike-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "mia-strike-hold-stone",
+            "anchor": "mia-strike-tool-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_stone"
+          },
+          {
+            "node": "mia-strike-hold-flint_nodule",
+            "anchor": "mia-strike-work-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_flint_nodule"
+          },
+          {
+            "node": "mia-strike-hold-stone_axe",
+            "anchor": "mia-strike-tool-hand",
+            "rule": "cut_wood_with_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 13208,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "mia-combine",
+        "figure": "mia",
+        "verb": "combine",
+        "rules": [
+          "twist_cord",
+          "make_stone_axe",
+          "bind_snaps",
+          "shape_pot"
+        ],
+        "anchors": [
+          "mia-combine-head",
+          "mia-combine-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "mia-combine-hold-cord_grass",
+            "anchor": "mia-combine-work-hand",
+            "rule": "twist_cord",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          },
+          {
+            "node": "mia-combine-hold-stone_axe",
+            "anchor": "mia-combine-work-hand",
+            "rule": "make_stone_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 12896,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "mia-build",
+        "figure": "mia",
+        "verb": "build",
+        "rules": [
+          "mark_shelter_site"
+        ],
+        "anchors": [
+          "mia-build-head",
+          "mia-build-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "mia-build-hold-branch",
+            "anchor": "mia-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          },
+          {
+            "node": "mia-build-hold-cord_grass",
+            "anchor": "mia-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          }
+        ],
+        "triangles": 13212,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "mia-light",
+        "figure": "mia",
+        "verb": "light",
+        "rules": [
+          "light_fire",
+          "feed_fire"
+        ],
+        "anchors": [
+          "mia-light-head",
+          "mia-light-tool-hand"
+        ],
+        "holds": [
+          {
+            "node": "mia-light-hold-branch",
+            "anchor": "mia-light-tool-hand",
+            "rule": "light_fire",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          }
+        ],
+        "triangles": 13476,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ryan-gather",
+        "figure": "ryan",
+        "verb": "gather",
+        "rules": [
+          "gather_deposit"
+        ],
+        "anchors": [
+          "ryan-gather-head",
+          "ryan-gather-canteen-hand"
+        ],
+        "holds": [],
+        "triangles": 12276,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ryan-strike",
+        "figure": "ryan",
+        "verb": "strike",
+        "rules": [
+          "knap_flake",
+          "cut_wood_with_axe"
+        ],
+        "anchors": [
+          "ryan-strike-head",
+          "ryan-strike-tool-hand",
+          "ryan-strike-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "ryan-strike-hold-stone",
+            "anchor": "ryan-strike-tool-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_stone"
+          },
+          {
+            "node": "ryan-strike-hold-flint_nodule",
+            "anchor": "ryan-strike-work-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_flint_nodule"
+          },
+          {
+            "node": "ryan-strike-hold-stone_axe",
+            "anchor": "ryan-strike-tool-hand",
+            "rule": "cut_wood_with_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 11676,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ryan-combine",
+        "figure": "ryan",
+        "verb": "combine",
+        "rules": [
+          "twist_cord",
+          "make_stone_axe",
+          "bind_snaps",
+          "shape_pot"
+        ],
+        "anchors": [
+          "ryan-combine-head",
+          "ryan-combine-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "ryan-combine-hold-cord_grass",
+            "anchor": "ryan-combine-work-hand",
+            "rule": "twist_cord",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          },
+          {
+            "node": "ryan-combine-hold-stone_axe",
+            "anchor": "ryan-combine-work-hand",
+            "rule": "make_stone_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 11400,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ryan-build",
+        "figure": "ryan",
+        "verb": "build",
+        "rules": [
+          "mark_shelter_site"
+        ],
+        "anchors": [
+          "ryan-build-head",
+          "ryan-build-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "ryan-build-hold-branch",
+            "anchor": "ryan-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          },
+          {
+            "node": "ryan-build-hold-cord_grass",
+            "anchor": "ryan-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          }
+        ],
+        "triangles": 11568,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "ryan-light",
+        "figure": "ryan",
+        "verb": "light",
+        "rules": [
+          "light_fire",
+          "feed_fire"
+        ],
+        "anchors": [
+          "ryan-light-head",
+          "ryan-light-tool-hand"
+        ],
+        "holds": [
+          {
+            "node": "ryan-light-hold-branch",
+            "anchor": "ryan-light-tool-hand",
+            "rule": "light_fire",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          }
+        ],
+        "triangles": 11868,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "leo-gather",
+        "figure": "leo",
+        "verb": "gather",
+        "rules": [
+          "gather_deposit"
+        ],
+        "anchors": [
+          "leo-gather-head",
+          "leo-gather-canteen-hand"
+        ],
+        "holds": [],
+        "triangles": 13376,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "leo-strike",
+        "figure": "leo",
+        "verb": "strike",
+        "rules": [
+          "knap_flake",
+          "cut_wood_with_axe"
+        ],
+        "anchors": [
+          "leo-strike-head",
+          "leo-strike-tool-hand",
+          "leo-strike-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "leo-strike-hold-stone",
+            "anchor": "leo-strike-tool-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_stone"
+          },
+          {
+            "node": "leo-strike-hold-flint_nodule",
+            "anchor": "leo-strike-work-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_flint_nodule"
+          },
+          {
+            "node": "leo-strike-hold-stone_axe",
+            "anchor": "leo-strike-tool-hand",
+            "rule": "cut_wood_with_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 12740,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "leo-combine",
+        "figure": "leo",
+        "verb": "combine",
+        "rules": [
+          "twist_cord",
+          "make_stone_axe",
+          "bind_snaps",
+          "shape_pot"
+        ],
+        "anchors": [
+          "leo-combine-head",
+          "leo-combine-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "leo-combine-hold-cord_grass",
+            "anchor": "leo-combine-work-hand",
+            "rule": "twist_cord",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          },
+          {
+            "node": "leo-combine-hold-stone_axe",
+            "anchor": "leo-combine-work-hand",
+            "rule": "make_stone_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 12380,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "leo-build",
+        "figure": "leo",
+        "verb": "build",
+        "rules": [
+          "mark_shelter_site"
+        ],
+        "anchors": [
+          "leo-build-head",
+          "leo-build-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "leo-build-hold-branch",
+            "anchor": "leo-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          },
+          {
+            "node": "leo-build-hold-cord_grass",
+            "anchor": "leo-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          }
+        ],
+        "triangles": 12644,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "leo-light",
+        "figure": "leo",
+        "verb": "light",
+        "rules": [
+          "light_fire",
+          "feed_fire"
+        ],
+        "anchors": [
+          "leo-light-head",
+          "leo-light-tool-hand"
+        ],
+        "holds": [
+          {
+            "node": "leo-light-hold-branch",
+            "anchor": "leo-light-tool-hand",
+            "rule": "light_fire",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          }
+        ],
+        "triangles": 12932,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "hana-gather",
+        "figure": "hana",
+        "verb": "gather",
+        "rules": [
+          "gather_deposit"
+        ],
+        "anchors": [
+          "hana-gather-head",
+          "hana-gather-canteen-hand"
+        ],
+        "holds": [],
+        "triangles": 13948,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "hana-strike",
+        "figure": "hana",
+        "verb": "strike",
+        "rules": [
+          "knap_flake",
+          "cut_wood_with_axe"
+        ],
+        "anchors": [
+          "hana-strike-head",
+          "hana-strike-tool-hand",
+          "hana-strike-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "hana-strike-hold-stone",
+            "anchor": "hana-strike-tool-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_stone"
+          },
+          {
+            "node": "hana-strike-hold-flint_nodule",
+            "anchor": "hana-strike-work-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_flint_nodule"
+          },
+          {
+            "node": "hana-strike-hold-stone_axe",
+            "anchor": "hana-strike-tool-hand",
+            "rule": "cut_wood_with_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 13160,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "hana-combine",
+        "figure": "hana",
+        "verb": "combine",
+        "rules": [
+          "twist_cord",
+          "make_stone_axe",
+          "bind_snaps",
+          "shape_pot"
+        ],
+        "anchors": [
+          "hana-combine-head",
+          "hana-combine-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "hana-combine-hold-cord_grass",
+            "anchor": "hana-combine-work-hand",
+            "rule": "twist_cord",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          },
+          {
+            "node": "hana-combine-hold-stone_axe",
+            "anchor": "hana-combine-work-hand",
+            "rule": "make_stone_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 12848,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "hana-build",
+        "figure": "hana",
+        "verb": "build",
+        "rules": [
+          "mark_shelter_site"
+        ],
+        "anchors": [
+          "hana-build-head",
+          "hana-build-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "hana-build-hold-branch",
+            "anchor": "hana-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          },
+          {
+            "node": "hana-build-hold-cord_grass",
+            "anchor": "hana-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          }
+        ],
+        "triangles": 13240,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "hana-light",
+        "figure": "hana",
+        "verb": "light",
+        "rules": [
+          "light_fire",
+          "feed_fire"
+        ],
+        "anchors": [
+          "hana-light-head",
+          "hana-light-tool-hand"
+        ],
+        "holds": [
+          {
+            "node": "hana-light-hold-branch",
+            "anchor": "hana-light-tool-hand",
+            "rule": "light_fire",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          }
+        ],
+        "triangles": 13504,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "neutral-gather",
+        "figure": "neutral",
+        "verb": "gather",
+        "rules": [
+          "gather_deposit"
+        ],
+        "anchors": [
+          "neutral-gather-head",
+          "neutral-gather-canteen-hand"
+        ],
+        "holds": [],
+        "triangles": 8212,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "neutral-strike",
+        "figure": "neutral",
+        "verb": "strike",
+        "rules": [
+          "knap_flake",
+          "cut_wood_with_axe"
+        ],
+        "anchors": [
+          "neutral-strike-head",
+          "neutral-strike-tool-hand",
+          "neutral-strike-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "neutral-strike-hold-stone",
+            "anchor": "neutral-strike-tool-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_stone"
+          },
+          {
+            "node": "neutral-strike-hold-flint_nodule",
+            "anchor": "neutral-strike-work-hand",
+            "rule": "knap_flake",
+            "file": "library.glb",
+            "mesh": "item_flint_nodule"
+          },
+          {
+            "node": "neutral-strike-hold-stone_axe",
+            "anchor": "neutral-strike-tool-hand",
+            "rule": "cut_wood_with_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 7612,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "neutral-combine",
+        "figure": "neutral",
+        "verb": "combine",
+        "rules": [
+          "twist_cord",
+          "make_stone_axe",
+          "bind_snaps",
+          "shape_pot"
+        ],
+        "anchors": [
+          "neutral-combine-head",
+          "neutral-combine-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "neutral-combine-hold-cord_grass",
+            "anchor": "neutral-combine-work-hand",
+            "rule": "twist_cord",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          },
+          {
+            "node": "neutral-combine-hold-stone_axe",
+            "anchor": "neutral-combine-work-hand",
+            "rule": "make_stone_axe",
+            "file": "library.glb",
+            "mesh": "item_stone_axe"
+          }
+        ],
+        "triangles": 7336,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "neutral-build",
+        "figure": "neutral",
+        "verb": "build",
+        "rules": [
+          "mark_shelter_site"
+        ],
+        "anchors": [
+          "neutral-build-head",
+          "neutral-build-work-hand"
+        ],
+        "holds": [
+          {
+            "node": "neutral-build-hold-branch",
+            "anchor": "neutral-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          },
+          {
+            "node": "neutral-build-hold-cord_grass",
+            "anchor": "neutral-build-work-hand",
+            "rule": "mark_shelter_site",
+            "file": "library.glb",
+            "mesh": "item_cord_grass"
+          }
+        ],
+        "triangles": 7504,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "neutral-light",
+        "figure": "neutral",
+        "verb": "light",
+        "rules": [
+          "light_fire",
+          "feed_fire"
+        ],
+        "anchors": [
+          "neutral-light-head",
+          "neutral-light-tool-hand"
+        ],
+        "holds": [
+          {
+            "node": "neutral-light-hold-branch",
+            "anchor": "neutral-light-tool-hand",
+            "rule": "light_fire",
+            "file": "library.glb",
+            "mesh": "item_branch"
+          }
+        ],
+        "triangles": 7804,
+        "file": "poses.glb",
+        "script": "tools/blender/poses/build.py",
+        "licence": "project original"
+      }
+    ]
+  }
+]

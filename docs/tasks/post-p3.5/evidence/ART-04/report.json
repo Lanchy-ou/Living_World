@@ -1,0 +1,423 @@
+{
+  "structure_campfire": {
+    "carried": []
+  },
+  "structure_shelter_site": {
+    "carried": []
+  },
+  "structure_shelter": {
+    "carried": []
+  },
+  "structures_campfire": {
+    "carried": []
+  },
+  "structures_shelter": {
+    "carried": []
+  },
+  "poses_ella": {
+    "carried": [
+      {
+        "label": "strike (knap_flake): item_stone",
+        "points": 126,
+        "inside": 28,
+        "head": 0,
+        "reach": 0.051
+      },
+      {
+        "label": "strike (knap_flake): item_flint_nodule",
+        "points": 266,
+        "inside": 33,
+        "head": 0,
+        "reach": 0.042
+      },
+      {
+        "label": "strike (cut_wood_with_axe): item_stone_axe",
+        "points": 434,
+        "inside": 10,
+        "head": 0,
+        "reach": 0.039
+      },
+      {
+        "label": "combine (twist_cord): item_cord_grass",
+        "points": 560,
+        "inside": 4,
+        "head": 0,
+        "reach": 0.059
+      },
+      {
+        "label": "combine (make_stone_axe): item_stone_axe",
+        "points": 434,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_branch",
+        "points": 204,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "light (light_fire): item_branch",
+        "points": 204,
+        "inside": 22,
+        "head": 0,
+        "reach": 0.052
+      }
+    ]
+  },
+  "poses_mia": {
+    "carried": [
+      {
+        "label": "strike (knap_flake): item_stone",
+        "points": 126,
+        "inside": 29,
+        "head": 0,
+        "reach": 0.051
+      },
+      {
+        "label": "strike (knap_flake): item_flint_nodule",
+        "points": 266,
+        "inside": 36,
+        "head": 0,
+        "reach": 0.043
+      },
+      {
+        "label": "strike (cut_wood_with_axe): item_stone_axe",
+        "points": 434,
+        "inside": 10,
+        "head": 0,
+        "reach": 0.039
+      },
+      {
+        "label": "combine (twist_cord): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "combine (make_stone_axe): item_stone_axe",
+        "points": 434,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_branch",
+        "points": 204,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "light (light_fire): item_branch",
+        "points": 204,
+        "inside": 24,
+        "head": 0,
+        "reach": 0.052
+      }
+    ]
+  },
+  "poses_ryan": {
+    "carried": [
+      {
+        "label": "strike (knap_flake): item_stone",
+        "points": 126,
+        "inside": 30,
+        "head": 0,
+        "reach": 0.051
+      },
+      {
+        "label": "strike (knap_flake): item_flint_nodule",
+        "points": 266,
+        "inside": 58,
+        "head": 0,
+        "reach": 0.05
+      },
+      {
+        "label": "strike (cut_wood_with_axe): item_stone_axe",
+        "points": 434,
+        "inside": 15,
+        "head": 0,
+        "reach": 0.039
+      },
+      {
+        "label": "combine (twist_cord): item_cord_grass",
+        "points": 560,
+        "inside": 20,
+        "head": 0,
+        "reach": 0.059
+      },
+      {
+        "label": "combine (make_stone_axe): item_stone_axe",
+        "points": 434,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_branch",
+        "points": 204,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "light (light_fire): item_branch",
+        "points": 204,
+        "inside": 32,
+        "head": 0,
+        "reach": 0.052
+      }
+    ]
+  },
+  "poses_leo": {
+    "carried": [
+      {
+        "label": "strike (knap_flake): item_stone",
+        "points": 126,
+        "inside": 28,
+        "head": 0,
+        "reach": 0.051
+      },
+      {
+        "label": "strike (knap_flake): item_flint_nodule",
+        "points": 266,
+        "inside": 33,
+        "head": 0,
+        "reach": 0.042
+      },
+      {
+        "label": "strike (cut_wood_with_axe): item_stone_axe",
+        "points": 434,
+        "inside": 10,
+        "head": 0,
+        "reach": 0.039
+      },
+      {
+        "label": "combine (twist_cord): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "combine (make_stone_axe): item_stone_axe",
+        "points": 434,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_branch",
+        "points": 204,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "light (light_fire): item_branch",
+        "points": 204,
+        "inside": 22,
+        "head": 0,
+        "reach": 0.052
+      }
+    ]
+  },
+  "poses_hana": {
+    "carried": [
+      {
+        "label": "strike (knap_flake): item_stone",
+        "points": 126,
+        "inside": 28,
+        "head": 0,
+        "reach": 0.051
+      },
+      {
+        "label": "strike (knap_flake): item_flint_nodule",
+        "points": 266,
+        "inside": 33,
+        "head": 0,
+        "reach": 0.042
+      },
+      {
+        "label": "strike (cut_wood_with_axe): item_stone_axe",
+        "points": 434,
+        "inside": 10,
+        "head": 0,
+        "reach": 0.039
+      },
+      {
+        "label": "combine (twist_cord): item_cord_grass",
+        "points": 560,
+        "inside": 2,
+        "head": 0,
+        "reach": 0.059
+      },
+      {
+        "label": "combine (make_stone_axe): item_stone_axe",
+        "points": 434,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_branch",
+        "points": 204,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "light (light_fire): item_branch",
+        "points": 204,
+        "inside": 22,
+        "head": 0,
+        "reach": 0.052
+      }
+    ]
+  },
+  "poses_neutral": {
+    "carried": [
+      {
+        "label": "strike (knap_flake): item_stone",
+        "points": 126,
+        "inside": 28,
+        "head": 0,
+        "reach": 0.051
+      },
+      {
+        "label": "strike (knap_flake): item_flint_nodule",
+        "points": 266,
+        "inside": 33,
+        "head": 0,
+        "reach": 0.042
+      },
+      {
+        "label": "strike (cut_wood_with_axe): item_stone_axe",
+        "points": 434,
+        "inside": 10,
+        "head": 0,
+        "reach": 0.039
+      },
+      {
+        "label": "combine (twist_cord): item_cord_grass",
+        "points": 560,
+        "inside": 3,
+        "head": 0,
+        "reach": 0.059
+      },
+      {
+        "label": "combine (make_stone_axe): item_stone_axe",
+        "points": 434,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_branch",
+        "points": 204,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "light (light_fire): item_branch",
+        "points": 204,
+        "inside": 22,
+        "head": 0,
+        "reach": 0.052
+      }
+    ]
+  },
+  "stances_ella": {
+    "carried": [
+      {
+        "label": "light (light_fire): item_branch",
+        "points": 204,
+        "inside": 22,
+        "head": 0,
+        "reach": 0.052
+      },
+      {
+        "label": "strike (knap_flake): item_stone",
+        "points": 126,
+        "inside": 28,
+        "head": 0,
+        "reach": 0.051
+      },
+      {
+        "label": "strike (knap_flake): item_flint_nodule",
+        "points": 266,
+        "inside": 33,
+        "head": 0,
+        "reach": 0.042
+      },
+      {
+        "label": "build (mark_shelter_site): item_branch",
+        "points": 204,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "build (mark_shelter_site): item_cord_grass",
+        "points": 560,
+        "inside": 0,
+        "head": 0,
+        "reach": 0
+      },
+      {
+        "label": "combine (twist_cord): item_cord_grass",
+        "points": 560,
+        "inside": 4,
+        "head": 0,
+        "reach": 0.059
+      }
+    ]
+  }
+}
