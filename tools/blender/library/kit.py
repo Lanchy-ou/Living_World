@@ -42,10 +42,11 @@ def placed(x, y, z=0.0, turn=0.0, scale=1.0, tilt=(0.0, 0.0)):
     return Matrix.Translation((x, y, z)) @ rot @ Matrix.Scale(scale, 4)
 
 
-def sheet(b, outline, height, paint, *, rings=9, segments=36, glaze=0.0, skirt=0.012):
-    """A low pressed sheet over the ground: `outline(a)` is its radius at angle a and
-    `height(x, y, t)` its top at fraction t of the way to the rim. The rim folds down
-    under the ground so the sheet sits in the island, not on it."""
+def sheet(b, outline, height, paint, *, centre=(0.0, 0.0), rings=9, segments=36, glaze=0.0, skirt=0.012):
+    """A low pressed sheet over the ground around `centre`: `outline(a)` is its radius at
+    angle a and `height(x, y, t)` its top at fraction t of the way to the rim. The rim folds
+    down under the ground so the sheet sits in the island, not on it."""
+    cx, cy = centre
     rows = []
     for j in range(rings + 1):
         t = 0.03 + 0.97 * (j / rings) ** 0.85
@@ -53,10 +54,10 @@ def sheet(b, outline, height, paint, *, rings=9, segments=36, glaze=0.0, skirt=0
         for k in range(segments):
             a = TAU * k / segments
             r = outline(a) * t
-            x, y = r * math.cos(a), r * math.sin(a)
+            x, y = cx + r * math.cos(a), cy + r * math.sin(a)
             row.append(Vector((x, y, height(x, y, t))))
         rows.append(row)
-    rim = [Vector((p.x * 1.03, p.y * 1.03, -skirt)) for p in rows[-1]]
+    rim = [Vector((cx + (p.x - cx) * 1.03, cy + (p.y - cy) * 1.03, -skirt)) for p in rows[-1]]
     rows.append(rim)
     # Skinned from the rim inwards, so the faces look up.
     rows.reverse()
@@ -64,6 +65,32 @@ def sheet(b, outline, height, paint, *, rings=9, segments=36, glaze=0.0, skirt=0
     b.rings(rows, paint, glaze=0.0 if callable(glaze) else glaze)
     if callable(glaze):
         glaze_since(b, start, glaze)
+
+
+#: The pigment of the island's grass cover (`render3d/field.ts`). Every deposit of the pack
+#: stands on grass or in the woods (starter-content-v0.1 §5.8).
+GRASS = "8FA575"
+
+
+def soft(b, outline, height, paint, *, centre=(0.0, 0.0), seed=0, rings=8, segments=28, broken=0.2, glaze=None):
+    """A patch of bare ground with no edge. Towards its rim the sheet turns into the grass
+    around it and then slips under the ground at a shallow angle, along a broken line, so
+    there is no plate and no step. `glaze(p)` is the wetness of the bare part."""
+    cx, cy = centre
+
+    def bare(x, y):
+        t = math.hypot(x - cx, y - cy) / outline(math.atan2(y - cy, x - cx))
+        return smooth(0.94, 0.45, t + broken * knead(Vector((x, y, 0)), 12, seed))
+
+    def top(x, y, t):
+        share = bare(x, y)
+        return -0.006 + 0.01 * smooth(0.0, 0.5, share) + height(x, y, t) * smooth(0.25, 0.9, share)
+
+    start = len(b.points)
+    sheet(b, outline, top, lambda p, n: mix(GRASS, paint(p, n), smooth(0.4, 0.95, bare(p.x, p.y))), centre=centre,
+          rings=rings, segments=segments)
+    if glaze:
+        glaze_since(b, start, lambda p: glaze(p) * smooth(0.4, 0.95, bare(p.x, p.y)))
 
 
 def turned(b, profile, paint, *, segments=24, glaze=0.0):

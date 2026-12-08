@@ -9,7 +9,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 import items
-from kit import TAU, Sculpture, arc, blade, knead, merge, mix, placed, shade, sheet, smooth
+from kit import GRASS, TAU, Sculpture, arc, blade, knead, merge, mix, placed, shade, smooth, soft
 
 STATES = ("full", "partial", "empty")
 
@@ -23,62 +23,64 @@ def oval(radius, depth, wobble=0.06, phase=0.0):
 
 
 def clay_bank(state):
-    """A mound of wet red-brown clay. A cut face shows where it was dug, and dug lumps
-    lie in front of it. Emptied, it is a dry, cracked pan with a low rim of spoil."""
+    """A low bank of turf with one face cut into it. The cut shows the red-brown clay under
+    the grass, and dug lumps lie at its foot. Gathering eats the bank away; emptied, it is a
+    dry, cracked hollow inside what is left of the turf."""
     b = Sculpture()
-    left = {"full": 1.0, "partial": 0.5, "empty": 0.0}[state]
-    high = 0.25 * left
-    # The bite taken by digging: its centre, its reach and how deep it goes into the mound.
-    bite = {"full": ((0.06, -0.3), 0.2, 0.75), "partial": ((0.02, -0.16), 0.36, 0.96), "empty": ((0, 0), 0, 0)}[state]
+    # How high the bank stands, and the cut: its centre, its reach and how deep it goes.
+    high, (cx, cy), reach, depth = {"full": (0.2, (0.03, -0.3), 0.25, 0.88), "partial": (0.17, (0.02, -0.2), 0.31, 0.93),
+                                    "empty": (0.07, (0.0, -0.05), 0.31, 0.97)}[state]
+    wet = state != "empty"
 
     def dug(x, y):
-        (cx, cy), reach, depth = bite
-        return depth * smooth(reach, reach * 0.35, math.hypot(x - cx, (y - cy) * 1.15)) if reach else 0.0
+        return smooth(reach, reach * 0.62, math.hypot(x - cx, (y - cy) * 1.15) + 0.02 * knead(Vector((x, y, 0)), 9, 106))
 
     def height(x, y, t):
-        if not left:
-            # The pan: a flat floor inside a low rolled rim.
-            rim = math.exp(-((t - 0.8) / 0.13) ** 2)
-            return 0.006 + 0.04 * rim * (0.8 + 0.3 * knead(Vector((x, y, 0)), 5, 3))
-        dome = high * (1 - t ** 2.4) ** 0.75 * (1 + 0.12 * knead(Vector((x, y, 0)), 4, 101))
-        return 0.012 + dome * (1 - dug(x, y))
+        dome = high * (1 - t ** 2.2) ** 0.8 * (1 + 0.12 * knead(Vector((x, y, 0)), 4, 101))
+        return dome * (1 - depth * dug(x, y))
 
     def paint(p, n):
+        cut = dug(p.x, p.y)
+        turf = mix(GRASS, "7F9868", 0.5 + 0.5 * knead(p, 6, 107))
+        # A band of dark soil under the turf, then the clay.
+        ground = mix(turf, "6F5B43", 0.9 * smooth(0.02, 0.2, cut))
         clay = shade(mix(items.RAW_CLAY[0], items.RAW_CLAY[1], 0.5 + 0.6 * knead(p, 5, 102)), 1 + 0.05 * knead(p, 16, 103))
-        if not left:
-            t = math.hypot(p.x / 0.44, p.y / 0.37)
+        if wet:
+            # The face is scored by the fingers that pulled the clay out.
+            score = smooth(0.55, 0.9, math.sin(62 * p.x + 5 * p.z)) * smooth(0.3, 0.8, cut) * smooth(0.95, 0.6, cut)
+            clay = shade(clay, 1 - 0.2 * score)
+        else:
             dry = mix("C9A688", "B58E70", 0.5 + 0.5 * knead(p, 7, 104))
-            crack = smooth(0.07, 0.02, abs(knead(p, 9, 105))) * smooth(0.75, 0.55, t)
-            return mix(mix(dry, "8B6A54", 0.8 * crack), shade(clay, 0.92), smooth(0.55, 0.75, t))
-        fresh = dug(p.x, p.y)
-        # The cut face is wetter and darker, scored by the fingers that pulled the clay out.
-        score = smooth(0.55, 0.9, math.sin(62 * p.x + 5 * p.z)) * smooth(0.25, 0.6, fresh)
-        return mix(clay, shade(items.RAW_CLAY[1], 0.9 - 0.2 * score), 0.75 * smooth(0.15, 0.6, fresh))
+            crack = smooth(0.07, 0.02, abs(knead(p, 9, 105)))
+            clay = mix(clay, mix(dry, "8B6A54", 0.8 * crack), smooth(0.7, 0.95, cut))
+        return mix(ground, clay, smooth(0.2, 0.5, cut))
 
-    sheet(b, oval(0.44, 0.37, 0.05, 1.0), height, paint, rings=11, segments=40,
-          glaze=lambda p: 0.0 if not left else 0.12 + 0.3 * smooth(0.2, 0.6, dug(p.x, p.y)))
-    # Dug lumps set down in a small heap beside the bite.
-    lumps = {"full": [(0.3, -0.36, 0, 1.0, 30), (0.42, -0.25, 0, 0.9, 110), (0.36, -0.3, 0.075, 0.85, 200)],
-             "partial": [(0.38, -0.3, 0, 0.95, 110)], "empty": []}[state]
+    soft(b, oval(0.47, 0.41, 0.06, 1.0), height, paint, seed=108, rings=18, segments=56, broken=0.12,
+         glaze=(lambda p: 0.1 + 0.25 * smooth(0.3, 0.8, dug(p.x, p.y))) if wet else None)
+    # Dug lumps set down at the foot of the cut.
+    lumps = {"full": [(-0.13, -0.38, 0.006, 1.0, 30), (0.19, -0.37, 0.006, 0.9, 110), (0.11, -0.4, 0.006, 0.85, 200)],
+             "partial": [(0.17, -0.38, 0.006, 0.95, 110)], "empty": []}[state]
     for i, (x, y, z, scale, turn) in enumerate(lumps):
         items.clay_lump_into(b, (x, y, z), scale, 110 + i, turn)
     return b
 
 
 def grass_patch(state):
-    """Tall dry grass in three sheaves on a patch of pale earth. Gathering cuts a sheaf to
-    stubble; when all are cut, green shoots show that it grows back (§5.6 `regrow_grass`)."""
+    """Tall dry grass in three sheaves, each rooted in a little bare earth. Gathering cuts a
+    sheaf to stubble; when all are cut, green shoots show that it grows back (§5.6
+    `regrow_grass`)."""
     rng = random.Random(121)
     b = Sculpture()
 
     def earth(p, n):
-        color = mix("9C8A60", "83724E", 0.5 + 0.5 * knead(p, 6, 122))
-        return mix(color, "D8C487", 0.5 * smooth(0.1, 0.4, knead(p, 17, 123)))
+        color = mix("8E8058", "7A6C4A", 0.5 + 0.5 * knead(p, 6, 122))
+        return mix(color, "B9A873", 0.4 * smooth(0.1, 0.4, knead(p, 17, 123)))
 
-    sheet(b, oval(0.43, 0.38, 0.07, 2.0), lambda x, y, t: 0.014 * (1 - t ** 3), earth, rings=5, segments=28)
     sheaves = [(-0.17, 0.09, 24), (0.15, 0.1, 22), (0.0, -0.14, 22)]
     standing = {"full": (1.0, 1.0, 1.0), "partial": (1.0, 0.45, 0.0), "empty": (0.0, 0.0, 0.0)}[state]
-    for (cx, cy, count), share in zip(sheaves, standing):
+    for k, ((cx, cy, count), share) in enumerate(zip(sheaves, standing)):
+        soft(b, oval(0.2, 0.17, 0.12, 2.0 + k), lambda x, y, t: 0.012 * (1 - t ** 2), earth, centre=(cx, cy),
+             seed=124 + k, rings=6, segments=20, broken=0.3)
         for i in range(count):
             a = TAU * i / count * 2.618 + rng.uniform(-0.3, 0.3)
             r = 0.115 * math.sqrt((i + 0.5) / count)
@@ -122,32 +124,36 @@ def stone_outcrop(state):
 
 
 def flint_scatter(state):
-    """Dark flint nodules weathering out of a patch of white chalk. Each nodule taken
-    leaves a grey socket; an emptied patch is chalk, sockets and crumbs."""
+    """Dark flint nodules half buried in three small patches of chalky ground that show
+    through the grass. Each nodule taken leaves a grey socket; emptied, the patches hold
+    only sockets and chalk crumbs."""
     b = Sculpture()
-    spots = [(-0.22, -0.12, 1.0, 20), (0.02, -0.22, 1.1, 80), (0.24, -0.1, 0.9, 150), (-0.1, 0.06, 1.05, 200),
-             (0.13, 0.08, 1.0, 260), (-0.27, 0.14, 0.85, 320), (0.0, 0.23, 0.9, 30), (0.28, 0.17, 0.8, 100)]
-    kept = {"full": range(8), "partial": (1, 3, 4), "empty": ()}[state]
+    # The chalk patches (centre, reach) and the nodules that lie in them.
+    patches = [((-0.21, -0.1), 0.23), ((0.2, -0.16), 0.18), ((0.1, 0.17), 0.21), ((-0.27, 0.2), 0.13)]
+    spots = [(-0.3, -0.13, 0.95, 20), (-0.15, -0.19, 1.05, 80), (-0.2, -0.02, 0.85, 150), (0.14, -0.22, 1.0, 200),
+             (0.27, -0.12, 0.85, 260), (0.04, 0.14, 0.9, 320), (0.17, 0.21, 0.95, 30), (-0.27, 0.2, 0.8, 100)]
+    kept = {"full": range(8), "partial": (1, 3, 6), "empty": ()}[state]
     gone = [spots[i] for i in range(8) if i not in kept]
 
     def socket(x, y):
-        return max([smooth(0.085 * s, 0.03 * s, math.hypot(x - sx, y - sy)) for sx, sy, s, _ in gone], default=0.0)
-
-    def height(x, y, t):
-        return (0.03 * (1 - t ** 2.6) * (1 + 0.25 * knead(Vector((x, y, 0)), 6, 151))) * (1 - 0.6 * socket(x, y)) + 0.004
+        return max([smooth(0.075 * s, 0.03 * s, math.hypot(x - sx, y - sy)) for sx, sy, s, _ in gone], default=0.0)
 
     def chalk(p, n):
-        color = mix("F1ECDD", "D6D0BF", 0.5 + 0.5 * knead(p, 8, 152))
-        color = mix(color, "8E8F94", 0.55 * smooth(0.3, 0.42, knead(p, 30, 153)))
-        return mix(color, "A29D92", 0.8 * socket(p.x, p.y))
+        color = mix("E2DDCC", "C8C2B0", 0.5 + 0.5 * knead(p, 8, 152))
+        color = mix(color, "8E8F94", 0.5 * smooth(0.3, 0.42, knead(p, 30, 153)))
+        return mix(color, "8F8A80", 0.85 * socket(p.x, p.y))
 
-    sheet(b, oval(0.44, 0.38, 0.08, 0.4), height, chalk, rings=10, segments=36)
+    for k, (centre, reach) in enumerate(patches):
+        soft(b, oval(reach, reach * 0.8, 0.2, 0.4 + 2 * k),
+             lambda x, y, t: 0.02 * (1 - t ** 2) * (1 + 0.3 * knead(Vector((x, y, 0)), 7, 151)) * (1 - 0.7 * socket(x, y)),
+             chalk, centre=centre, seed=154 + k, rings=7, segments=24, broken=0.32)
     for i in kept:
         x, y, scale, turn = spots[i]
-        items.nodule(b, (x, y, 0.018), scale, 160 + i, turn)
+        items.nodule(b, (x, y, -0.02 * scale), scale, 160 + i, turn, floor=0.0)
     if state != "full":
-        for i, (x, y) in enumerate(((-0.3, -0.02), (0.16, -0.2), (-0.05, -0.08), (0.2, 0.26), (-0.16, 0.24))):
-            b.pellet((x, y, 0.03), (0.026, 0.02, 0.014), "F4F0E4", rot=(0, 0, 70 * i), segments=6, bands=4, core=0)
+        for i, (x, y) in enumerate(((-0.32, -0.03), (0.2, -0.2), (-0.1, -0.1), (0.08, 0.24), (-0.24, 0.24))):
+            b.pellet((x, y, 0.012), (0.024, 0.019, 0.013), "EDE8DA", rot=(0, 0, 70 * i), segments=6, bands=4, floor=0.0,
+                     core=0)
     return b
 
 

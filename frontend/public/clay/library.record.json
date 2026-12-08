@@ -2,8 +2,8 @@
   {
     "file": "library.glb",
     "script": "tools/blender/library/build.py",
-    "sha256": "9069d22bca1ee1070b54ecaaad8e10899d8c455e97a241b39f3162889a5c6378",
-    "triangles": 76574,
+    "sha256": "21266ee56328578c3383783ab44e538912440aa01232475fc277c408c3415ffe",
+    "triangles": 88704,
     "licence": "project original",
     "specimens": [
       {
@@ -20,9 +20,9 @@
         "state": "full",
         "when": "store.count == capacity",
         "triangles": {
-          "close": 1780,
-          "mid": 800,
-          "map": 248
+          "close": 2978,
+          "mid": 1340,
+          "map": 416
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -43,9 +43,9 @@
         "state": "partial",
         "when": "0 < store.count < capacity",
         "triangles": {
-          "close": 1284,
-          "mid": 576,
-          "map": 178
+          "close": 2484,
+          "mid": 1116,
+          "map": 346
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -66,9 +66,9 @@
         "state": "empty",
         "when": "store.count == 0",
         "triangles": {
-          "close": 1036,
-          "mid": 466,
-          "map": 144
+          "close": 2236,
+          "mid": 1006,
+          "map": 312
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -90,9 +90,9 @@
         "state": "full",
         "when": "store.count == capacity",
         "triangles": {
-          "close": 3516,
-          "mid": 1582,
-          "map": 492
+          "close": 4076,
+          "mid": 1834,
+          "map": 570
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -114,9 +114,9 @@
         "state": "partial",
         "when": "0 < store.count < capacity",
         "triangles": {
-          "close": 2964,
-          "mid": 1332,
-          "map": 414
+          "close": 3524,
+          "mid": 1584,
+          "map": 492
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -138,9 +138,9 @@
         "state": "empty",
         "when": "store.count == 0",
         "triangles": {
-          "close": 2918,
-          "mid": 1312,
-          "map": 408
+          "close": 3478,
+          "mid": 1564,
+          "map": 486
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -231,9 +231,9 @@
         "state": "full",
         "when": "store.count == capacity",
         "triangles": {
-          "close": 4982,
-          "mid": 2240,
-          "map": 696
+          "close": 5730,
+          "mid": 2578,
+          "map": 801
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -255,9 +255,9 @@
         "state": "partial",
         "when": "0 < store.count < capacity",
         "triangles": {
-          "close": 2684,
-          "mid": 1206,
-          "map": 375
+          "close": 3526,
+          "mid": 1586,
+          "map": 492
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -279,9 +279,9 @@
         "state": "empty",
         "when": "store.count == 0",
         "triangles": {
-          "close": 1140,
-          "mid": 512,
-          "map": 158
+          "close": 1992,
+          "mid": 896,
+          "map": 278
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -1026,9 +1026,9 @@
         "material": "rotten_fruit",
         "state": "ground",
         "triangles": {
-          "close": 792,
-          "mid": 792,
-          "map": 236
+          "close": 678,
+          "mid": 678,
+          "map": 202
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -1043,9 +1043,9 @@
         "mesh": "item_rotten_fruit",
         "slots": 3,
         "triangles": {
-          "close": 2376,
-          "mid": 2376,
-          "map": 708
+          "close": 2034,
+          "mid": 2034,
+          "map": 606
         },
         "pack": "starter-v1",
         "file": "library.glb",
@@ -1060,9 +1060,9 @@
         "mesh": "item_rotten_fruit",
         "anchor": "<asset>-apples-hand",
         "triangles": {
-          "close": 792,
-          "mid": 792,
-          "map": 236
+          "close": 678,
+          "mid": 678,
+          "map": 202
         },
         "pack": "starter-v1",
         "file": "library.glb",

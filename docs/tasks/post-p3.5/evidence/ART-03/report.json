@@ -213,13 +213,13 @@
     "carried": [
       {
         "label": "carried",
-        "points": 448,
+        "points": 373,
         "inside": 0,
         "reach": 0
       },
       {
         "label": "carried, side",
-        "points": 448,
+        "points": 373,
         "inside": 0,
         "reach": 0
       }

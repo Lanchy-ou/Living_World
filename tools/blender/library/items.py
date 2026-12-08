@@ -13,7 +13,7 @@ from kit import TAU, Sculpture, arc, cord, glaze_since, knead, mix, shade, smoot
 # ground and in the place it was taken from.
 STONE = [("D6CDBD", "A89E8F"), ("C9C1B4", "9B9388"), ("DDD3C1", "B3A896")]
 RAW_CLAY = ("AD6C49", "8C5337")
-FIRED_CLAY = ("E6AB7A", "D29262")
+FIRED_CLAY = ("EE9658", "E08446")
 STRAW = ("93894E", "E6CF86", "D9BA6A")
 BARK = ("8F6E50", "AB8763")
 VINE = ("8E9A45", "B0B95C")
@@ -60,21 +60,23 @@ def flint_paint(seed):
     return paint, lambda p: 0.6 * (1 - rind(p))
 
 
-def nodule(b, centre, scale, seed, turn=0.0):
-    """A knobbly flint nodule: one lobed lump with two knobs pressed on."""
+def nodule(b, centre, scale, seed, turn=0.0, floor=None):
+    """A knobbly flint nodule: one lobed lump with two knobs pressed on. It rests on
+    `floor`, by default the height of `centre`; a lower centre buries it."""
     rng = random.Random(seed)
     paint, wet = flint_paint(seed)
     start = len(b.points)
     c = Vector(centre)
     s = scale
+    floor = c.z if floor is None else floor
     b.pellet(c + Vector((0, 0, 0.046 * s)), (0.078 * s, 0.06 * s, 0.05 * s), paint, rot=(rng.uniform(-10, 10), 0, turn),
-             segments=14, bands=8, lobes=3, pinch=0.16, lump=0.007 * s, lump_scale=9 / s, floor=c.z, core=0.6)
+             segments=14, bands=8, lobes=3, pinch=0.16, lump=0.007 * s, lump_scale=9 / s, floor=floor, core=0.6)
     for k in range(2):
         a = math.radians(turn) + 2.4 * k + rng.uniform(-0.4, 0.4)
         out = Vector((math.cos(a), math.sin(a), 0))
         size = (0.036 - 0.008 * k) * s
         b.pellet(c + out * 0.06 * s + Vector((0, 0, (0.04 + 0.02 * k) * s)), (size, size * 0.85, size * 0.8), paint,
-                 rot=(0, 0, math.degrees(a)), segments=10, bands=6, lobes=3, pinch=0.1, floor=c.z, core=0.6)
+                 rot=(0, 0, math.degrees(a)), segments=10, bands=6, lobes=3, pinch=0.1, floor=floor, core=0.6)
     glaze_since(b, start, wet)
 
 
@@ -263,34 +265,39 @@ POT = [(0.044, 0.0), (0.06, 0.008), (0.08, 0.04), (0.088, 0.075), (0.08, 0.108),
 
 
 def pot(fired):
-    """The same pot before and after the fire. Unfired it is dark, damp clay that still
-    shows the coils it was built from; fired it is pale, even terracotta with a smoke
-    cloud on one side."""
+    """The same pot before and after the fire. Unfired it is the clay of the lump it was
+    made from: matte, with a wall that wanders. Fired it is warm terracotta orange, even
+    and smooth, with a darker rim and two scorch marks from the fire."""
     b = Sculpture()
     segments, inside = 20, 9  # profile rows from `inside` on face the hollow
 
     def raw(p, n):
-        coil = 0.5 + 0.5 * math.cos(TAU * p.z / 0.021)
-        color = mix(RAW_CLAY[1], RAW_CLAY[0], 0.25 + 0.3 * knead(p, 8, 381))
-        return shade(color, 0.86 - 0.16 * smooth(0.55, 1.0, coil))
+        return shade(mix(RAW_CLAY[0], RAW_CLAY[1], 0.5 + 0.6 * knead(p, 7, 381)), 1 + 0.06 * knead(p, 20, 382))
 
     def baked(p, n):
         color = mix(FIRED_CLAY[0], FIRED_CLAY[1], 0.5 + 0.5 * knead(p, 5, 382))
-        cloud = smooth(0.2, 0.75, n.dot(Vector((0.75, -0.55, 0.1)))) * smooth(-0.3, 0.3, knead(p, 6, 383))
-        color = mix(color, "6B5A52", 0.55 * cloud)
-        return mix(color, "C4875C", 0.5 * smooth(0.155, 0.168, p.z))
+        # Where the flames licked it: low on the belly in front, and a smaller mark on a shoulder.
+        def mark(azimuth, z, wide, tall):
+            turn = abs((math.degrees(math.atan2(p.y, p.x)) - azimuth + 180) % 360 - 180)
+            return smooth(wide, 0.3 * wide, turn) * smooth(tall, 0.3 * tall, abs(p.z - z))
+
+        scorch = max(mark(-118, 0.085, 48, 0.05), 0.8 * mark(-35, 0.105, 30, 0.035))
+        color = mix(color, "3B302C", scorch * (0.8 + 0.15 * knead(p, 9, 383)))
+        return mix(color, "9A4B28", 0.8 * smooth(0.144, 0.16, p.z))
 
     start = len(b.points)
-    turned(b, POT, baked if fired else raw, segments=segments)
+    turned(b, POT, baked if fired else raw, segments=segments, glaze=0.14 if fired else 0.0)
     for i in range(start, len(b.points)):
         p, ring = b.points[i], (i - start) // segments
         if ring >= inside:
             # The hollow is in its own shadow, darker towards the floor.
-            b.colors[i] = mix(b.colors[i], "5E4034" if fired else "3F281C", 0.55 + 0.35 * smooth(0.15, 0.03, p.z))
-        elif not fired:
-            # Hand-built: the wall wanders a little and the coils stand out as ridges.
+            b.colors[i] = mix(b.colors[i], "6B3A26" if fired else "4A2C1E", 0.5 + 0.35 * smooth(0.15, 0.03, p.z))
+        if not fired:
+            # Hand-built: the wall wanders, the coils still show and the lip is not level.
             out = Vector((p.x, p.y, 0)).normalized()
-            b.points[i] = p + out * (0.0022 * math.cos(TAU * p.z / 0.021) + 0.003 * knead(p, 9, 384))
+            wander = 0.0016 * math.cos(TAU * p.z / 0.021) + 0.0045 * knead(p, 8, 384)
+            lip = 0.005 * knead(Vector((p.x, p.y, 0)), 6, 385) * smooth(0.11, 0.16, p.z)
+            b.points[i] = p + out * wander * (1 if ring < inside else 0.5) + Vector((0, 0, lip))
     return b
 
 
@@ -318,28 +325,32 @@ def stone_axe():
 
 
 def rotten_fruit():
-    """Fruit after the rot (§5.6 `fruit_rots`): the island's apple, shrunk and sagging,
-    brown and dull, with soft patches of pale mould. The fresh apple of props.glb is
-    untouched."""
+    """Fruit after the rot (§5.6 `fruit_rots`): the island's apple, with its round body, the
+    dimple at its top and its stem, gone dark and dull, a little slumped, with a few spots
+    of pale mould. The fresh apple of props.glb is untouched."""
     b = Sculpture()
-    centre, radii = Vector((0, 0, 0.056)), (0.088, 0.085, 0.062)
+    centre, radii = Vector((0, 0, 0.064)), (0.088, 0.085, 0.07)
 
     def skin(p, n):
-        color = mix("6A4429", "86592F", 0.5 + 0.5 * knead(p, 7, 401))
-        return mix(color, "35241D", 0.8 * smooth(-0.1, 0.3, knead(p, 4.5, 402)))
+        # What is left of the red on one cheek, under brown; bruises go almost black.
+        color = mix("5A3526", "774A2E", 0.5 + 0.5 * knead(p, 7, 401))
+        color = mix(color, "7E3328", 0.5 * smooth(0.2, 0.9, n.dot(Vector((0.62, -0.5, 0.6)))))
+        return mix(color, "33221C", 0.75 * smooth(0.0, 0.35, knead(p, 4.5, 402)))
 
-    # The apple's own ball, let down on its foot and leaning.
-    b.pellet(centre, radii, skin, rot=(8, 6, 0), lobes=5, pinch=0.05, taper=-0.1, segments=18, bands=10, floor=0.0)
-    b.pellet((0.007, -0.005, 0.112), (0.026, 0.026, 0.01), "35241D", segments=8, bands=4)
-    b.coil([((0.007, -0.005, 0.108), 0.007), ((0.013, -0.005, 0.124), 0.006), ((0.03, 0.0, 0.13), 0.005)], "3A2A20",
+    # The apple's own ball (props `apple`), let down on its foot and leaning.
+    b.pellet(centre, radii, skin, rot=(7, 5, 0), lobes=5, pinch=0.05, taper=-0.07, segments=14, bands=8,
+             press=[((0.5, -0.6, 0.45), 0.9)], floor=0.0)
+    b.pellet((0.006, -0.008, 0.128), (0.028, 0.028, 0.012), "2E201A", segments=8, bands=4)
+    b.coil([((0.006, -0.008, 0.124), 0.008), ((0.012, -0.008, 0.148), 0.007), ((0.03, -0.004, 0.162), 0.007)], "3A2A20",
            segments=6)
-    for azimuth, elevation, size in ((-70, 36, 0.021), (-100, 58, 0.014), (-38, 20, 0.013), (160, 48, 0.019),
-                                     (15, 22, 0.017), (-150, 14, 0.015)):
+    # The leaf, withered and curled against the stem.
+    b.pellet((0.044, -0.004, 0.142), (0.034, 0.015, 0.008), "6B5A33", rot=(0, -8, 8), taper=0.3, segments=8, bands=4)
+    for azimuth, elevation, size in ((-72, 30, 0.021), (-112, 54, 0.012), (-28, 14, 0.013), (165, 44, 0.018)):
         a, e = math.radians(azimuth), math.radians(elevation)
         out = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
-        at = centre + Vector((out.x * radii[0], out.y * radii[1], out.z * radii[2])) * 0.9
-        b.pellet(at, (size, size * 0.85, size * 0.4), lambda p, n, at=at, size=size: mix(
-            "D3DAC2", "8C9A76", smooth(0.3 * size, 1.1 * size, (p - at).length)), aim=out, segments=8, bands=4, core=0)
+        at = centre + Vector((out.x * radii[0], out.y * radii[1], out.z * radii[2])) * 0.96
+        b.pellet(at, (size, size * 0.8, size * 0.35), lambda p, n, at=at, size=size: mix(
+            "CDD5BB", "7F8C6A", smooth(0.2 * size, 1.0 * size, (p - at).length)), aim=out, segments=8, bands=4, core=0)
     return b
 
 
