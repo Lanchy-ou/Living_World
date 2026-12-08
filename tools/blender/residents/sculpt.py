@@ -501,18 +501,6 @@ def dome(s, edge, color, top, radius, wide, deep, n=48, m=12):
     s.rows(rings, color)
 
 
-def spike(s, degrees, h, lift, length, width, color, aim=(0, 0, 0)):
-    """Pinched clay tuft that leaves the scalp along its radius, bent by aim."""
-    p = s.p
-    a = math.radians(degrees)
-    base = scalp(p, a, h, lift)
-    out = ((base - Vector((0, 5, p["chin"] - p["skull"][2] + 25))).normalized() + Vector(aim)).normalized()
-    side = Vector((math.cos(a), -math.sin(a), 0))
-    knots = [(*(base + out * length * f), width * w, width * w * .55)
-             for f, w in [(-.4, .8), (.2, 1), (.66, .6), (1, .08)]]
-    strand(s, knots, side.cross(out), color, n=10)
-
-
 def leo_hair(s):
     p = s.p
     # Short sides: a thin lighter cut around the ears and down to the nape.
@@ -521,24 +509,41 @@ def leo_hair(s):
                      (50, 150), (58, 166), (64, 160), (70, 150), (98, 156), (108, 196),
                      (125, 210), (180, 214)]), lambda h, a: 3, p["lock"], m=9)
 
-    # Longer top: a full mass that overhangs the side cut and thins over the brow.
+    # Longer top: one soft mass that overhangs the side cut, rises toward the
+    # front of the crown and thins over the brow.
     def thick(h, a):
-        return 19 + 5 * max(0, min(1, (-h - .25) / .75)) - 10 * max(0, math.cos(a)) ** 2 * min(1, h + 1.2)
+        crown = max(0, min(1, (-h - .25) / .75))
+        front = max(0, math.cos(a - .2)) ** 2
+        return (15 + 4 * crown + 13 * front * crown ** .8 - 9 * front * (1 - crown)
+                + 2 * math.sin(2 * a + .8) * crown)
     cap(s, hairline([(-180, 150), (-130, 144), (-90, 127), (-55, 112), (-38, 100),
                      (-22, 103), (-8, 88), (10, 86), (30, 95), (55, 110), (90, 127),
-                     (130, 144), (180, 150)]), thick, p["hair"])
-    # A few broad tufts break the outline at the sides, the crown and the back.
-    for degrees, h, length, aim in [
-            (-90, -.42, 33, (0, .1, .3)), (90, -.42, 33, (0, .1, .3)),
-            (-74, -.7, 38, (-.1, .1, -.3)), (70, -.72, 38, (.1, .1, -.3)),
-            (-150, -.38, 31, (0, 0, .2)), (150, -.38, 31, (0, 0, .2)),
-            (180, -.6, 38, (0, -.2, -.1)), (172, -.86, 38, (0, -.5, -.4)),
-            (-28, -.86, 42, (-.4, .2, -.5))]:
-        spike(s, degrees, h, 9, length, 27, p["hair"], aim=aim)
-    # The upright tuft stands just off-centre above the forehead.
-    spike(s, 12, -.9, 12, 54, 25, p["hair"], aim=(.14, .12, -.9))
-    for degrees, h, length in [(-20, -.66, 15), (22, -.72, 13), (-46, -.58, 13)]:
-        spike(s, degrees, h, 5, length, 15, p["hair"], aim=(0, .1, 1.6))
+                     (130, 144), (180, 150)]), thick, p["hair"], m=12)
+    # Broad locks sweep forward over the mass. Their ends lift off as a few uneven
+    # tips; the first one stands upright just off-centre above the forehead.
+    locks = [
+        ((0, .6, -1), [(180, -.96, 16, (0, 0, 0), 8, 5), (15, -.95, 24, (0, 0, 0), 20, 10),
+                       (13, -.84, 30, (0, 0, 0), 23, 11), (13, -.8, 34, (3, 6, -19), 18, 11),
+                       (13, -.8, 34, (6, 10, -36), 2, 2)]),
+        ((-.4, .4, -1), [(-150, -.95, 14, (0, 0, 0), 8, 5), (-60, -.9, 22, (0, 0, 0), 20, 9),
+                         (-42, -.76, 24, (0, 0, 0), 21, 10), (-46, -.66, 26, (-8, 4, -8), 12, 8),
+                         (-48, -.62, 26, (-18, 8, -16), 2, 2)]),
+        ((-1, 0, -.3), [(-120, -.86, 14, (0, 0, 0), 8, 5), (-95, -.7, 17, (0, 0, 0), 20, 9),
+                        (-88, -.5, 16, (0, 0, 0), 19, 9), (-86, -.4, 16, (-8, 2, 2), 10, 7),
+                        (-86, -.36, 16, (-17, 4, 0), 2, 2)]),
+        ((.6, .3, -1), [(140, -.93, 14, (0, 0, 0), 8, 5), (70, -.86, 20, (0, 0, 0), 20, 9),
+                        (62, -.68, 20, (0, 0, 0), 20, 10), (64, -.58, 20, (8, 3, -6), 11, 8),
+                        (66, -.54, 20, (17, 6, -10), 2, 2)]),
+        ((1, -.3, -.2), [(150, -.8, 14, (0, 0, 0), 8, 5), (118, -.62, 16, (0, 0, 0), 20, 9),
+                         (104, -.44, 15, (0, 0, 0), 18, 9), (100, -.36, 15, (8, -2, 3), 10, 7),
+                         (98, -.32, 15, (16, -4, 4), 2, 2)]),
+        ((0, -1, -.2), [(180, -.88, 15, (0, 0, 0), 8, 5), (-170, -.66, 16, (0, 0, 0), 22, 9),
+                        (-166, -.44, 15, (0, 0, 0), 20, 9), (-166, -.36, 15, (0, -7, 4), 11, 7),
+                        (-166, -.32, 15, (-2, -15, 6), 2, 2)]),
+    ]
+    for outward, knots in locks:
+        strand(s, [(*(scalp(p, math.radians(degrees), h, lift) + Vector(shift)), width, relief)
+                   for degrees, h, lift, shift, width, relief in knots], outward, p["hair"], n=10)
 
 
 def hana_hair(s):
