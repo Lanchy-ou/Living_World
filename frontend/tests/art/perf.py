@@ -1,7 +1,8 @@
 """Measure triangles, draw calls and frame rate of the capture page, for main and this checkout.
 
 Runs Chrome with a window (a headless page is not paced by the display) at 1600 x 1000 and
-device pixel ratio 1. Start the dev server first. The triangle count is the renderer's own
+device pixel ratio 1, and brings the page to the front before each reading, because a
+hidden window draws once a second. Start the dev server first. The triangle count is the renderer's own
 and includes the shadow pass. Frame rate is capped by the display's refresh rate. The
 first line printed is the graphics adapter Chrome chose; on a machine with two adapters,
 `--chrome-arg=--force_low_power_gpu` asks for the integrated one.
@@ -42,6 +43,7 @@ def main():
             for base in (1, 0):
                 page.goto(args.url + "/tests/art/index.html?" + urlencode({**shot, "base": base, "badges": 0}))
                 page.wait_for_selector("body[data-ready='1']", timeout=60000)
+                page.bring_to_front()
                 result = page.evaluate("""async seconds => {
                   const stats = window.art.stage.stats, frames = stats.frames, start = performance.now();
                   await new Promise(done => setTimeout(done, seconds * 1000));
