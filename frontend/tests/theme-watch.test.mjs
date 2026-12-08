@@ -27,6 +27,8 @@ test("Watch custom properties pin the INT-01 root tokens at 724ce2c and the sign
     ella: { letter: "E", shirt: "#a4543b" },
     mia: { letter: "M", shirt: "#2e6464" },
     ryan: { letter: "R", shirt: "#5f7689" },
+    leo: { letter: "L", shirt: "#ae8229" },
+    hana: { letter: "H", shirt: "#6b4a6e" },
   });
 });
 

@@ -1573,3 +1573,20 @@ sheets.
    the flint nodule and the sharp flake, and the grass tuft and the grass cord,
    are told apart by colour and outline only. The scene task should check them
    at the size Watch uses.
+
+## OQ-CH-03-1: Leo and Hana follow-ups
+
+**Entered at CH-03 Gate 2 (2026-12-08).** None changes recorded data or world
+rules.
+
+1. **Leo's interface accent.** Under the Watch tile rule (white text on the
+   accent mixed 80% with `#16292d`), the sheet's mustard `#C4932F` gives 3.79:1.
+   Leo's interface accent is `#ae8229` (4.63:1); his clay shirt stays
+   `#C4932F`, as Ryan's interface accent already differs from his shirt.
+   Decided by the coordinator; reported to the owner.
+2. **Leo's face at Close by night** reads only just: the eyes show, the mouth is
+   faint. The night light is outside CH-03.
+3. **Happy expression unused.** Both strips paint it, but the Watch expression
+   rule yields only calm, hungry, tired and worried.
+4. **Stale comment.** `frontend/src/render3d/figures.ts` names the roots as
+   `ella`, `mia`, `ryan` and `neutral` in a comment; the code needs no change.

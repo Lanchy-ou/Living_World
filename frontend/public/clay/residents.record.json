@@ -2,8 +2,8 @@
   {
     "file": "residents.glb",
     "script": "tools/blender/residents/build.py",
-    "sha256": "b49d7e26f7b69475af828589cb4cd28bdfc44006d946420bce02a3e914c42280",
-    "triangles": 45256,
+    "sha256": "ed02be5ad04975d2f5cc1a7792142a27f8b97a54d94e468cd1212bea786a0bce",
+    "triangles": 70196,
     "licence": "project original"
   }
 ]
