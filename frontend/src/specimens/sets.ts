@@ -1,4 +1,4 @@
-/** One catalogue row of `clay/library.record.json` (tools/blender/library/catalogue.py). */
+/** One catalogue row of `specimens/clay/library.record.json` (tools/blender/library/catalogue.py). */
 export interface CatalogueRow {
   node: string;
   group: "deposit" | "item" | "structure";
@@ -17,7 +17,7 @@ export interface CatalogueRow {
   triangles: { close: number; mid: number; map: number };
 }
 
-/** One posed figure of `clay/poses.record.json` (tools/blender/poses/catalogue.py). */
+/** One posed figure of `specimens/clay/poses.record.json` (tools/blender/poses/catalogue.py). */
 export interface PoseRow {
   node: string;
   figure: string;

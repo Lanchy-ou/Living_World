@@ -3,10 +3,12 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
-const dir = new URL("../public/clay/", import.meta.url);
-const read = name => readFileSync(new URL(name, dir));
+const clay = new URL("../public/clay/", import.meta.url);
+// The library and the poses: read by the dev-only specimen gallery, not copied by `vite build`.
+const specimens = new URL("../specimens/clay/", import.meta.url);
+const reader = dir => name => readFileSync(new URL(name, dir));
 const fields = ["file", "licence", "script", "sha256", "triangles"];
-function verify(entry, load = read) {
+function verify(entry, load) {
   // The library's record also carries its catalogue and the pose file's its figures;
   // library.test.mjs and poses.test.mjs check those rows.
   const rows = { "library.glb": "specimens", "poses.glb": "figures" }[entry.file];
@@ -18,16 +20,20 @@ function verify(entry, load = read) {
 }
 
 test("CV-T20 every clay GLB has a matching original asset record", () => {
-  const files = readdirSync(dir);
-  const records = files.filter(name => name.endsWith(".record.json")).flatMap(name => JSON.parse(read(name)));
-  assert.deepEqual(records.map(entry => entry.file).sort(), files.filter(name => name.endsWith(".glb")).sort());
-  for (const entry of records) verify(entry);
+  for (const dir of [clay, specimens]) {
+    const read = reader(dir);
+    const files = readdirSync(dir);
+    const records = files.filter(name => name.endsWith(".record.json")).flatMap(name => JSON.parse(read(name)));
+    assert.deepEqual(records.map(entry => entry.file).sort(), files.filter(name => name.endsWith(".glb")).sort());
+    for (const entry of records) verify(entry, read);
+  }
 });
 
 test("CV-T20 rejects a changed byte or a missing GLB", () => {
+  const read = reader(clay);
   const [entry] = JSON.parse(read("props.record.json"));
   const changed = read(entry.file);
   changed[changed.length - 1] ^= 1;
   assert.throws(() => verify(entry, () => changed), assert.AssertionError);
-  assert.throws(() => verify({ ...entry, file: "missing.glb" }), { code: "ENOENT" });
+  assert.throws(() => verify({ ...entry, file: "missing.glb" }, read), { code: "ENOENT" });
 });

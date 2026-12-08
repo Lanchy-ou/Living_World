@@ -5,10 +5,10 @@ import { layPlot } from "../src/specimens/plot.ts";
 import { specimenSets } from "../src/specimens/sets.ts";
 
 const frontend = new URL("../", import.meta.url);
-const [record] = JSON.parse(readFileSync(new URL("public/clay/library.record.json", frontend)));
-const [posed] = JSON.parse(readFileSync(new URL("public/clay/poses.record.json", frontend)));
+const [record] = JSON.parse(readFileSync(new URL("specimens/clay/library.record.json", frontend)));
+const [posed] = JSON.parse(readFileSync(new URL("specimens/clay/poses.record.json", frontend)));
 const rows = record.specimens;
-const data = readFileSync(new URL("public/clay/library.glb", frontend));
+const data = readFileSync(new URL("specimens/clay/library.glb", frontend));
 const gltf = JSON.parse(data.subarray(20, 20 + data.readUInt32LE(12)));
 const nodes = new Map(gltf.nodes.map(node => [node.name, node]));
 const primitives = name => gltf.meshes[nodes.get(name).mesh].primitives;
@@ -139,6 +139,13 @@ test("ART-03 library is not scene: only the specimen gallery reads the library a
   // The production build has one entry, index.html: the build configuration names no other.
   assert.ok(!/specimens|rollupOptions|input/.test(readFileSync(new URL("vite.config.ts", frontend), "utf8")));
   assert.match(readFileSync(new URL("specimens.html", frontend), "utf8"), /src="\/src\/specimens\/main\.ts"/);
+});
+
+test("LIB-01 the production build copies no library or pose file: none is under public/", () => {
+  // `vite build` copies public/ whole into dist/; the gallery's files sit in specimens/clay/.
+  const shipped = sources(new URL("public/", frontend)).map(url => url.pathname.split("/").pop());
+  assert.ok(shipped.includes("props.glb") && shipped.includes("residents.glb"));
+  assert.deepEqual(shipped.filter(name => /^(library|poses)/.test(name)), []);
 });
 
 test("ART-03 the gallery shows every catalogue row, in a line that fits the Close stop", () => {

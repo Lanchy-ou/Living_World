@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-const clay = new URL("../public/clay/", import.meta.url);
+const clay = new URL("../specimens/clay/", import.meta.url);
 const [record] = JSON.parse(readFileSync(new URL("poses.record.json", clay)));
 const data = readFileSync(new URL("poses.glb", clay));
 const gltf = JSON.parse(data.subarray(20, 20 + data.readUInt32LE(12)));
