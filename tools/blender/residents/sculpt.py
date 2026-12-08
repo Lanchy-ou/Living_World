@@ -1,4 +1,4 @@
-"""Sculpt the CH-01 residents, the neutral figure and their attachment nodes."""
+"""Sculpt the CH-01 and CH-02 residents, the neutral figure and their attachment nodes."""
 
 import math
 import sys
@@ -31,7 +31,23 @@ PEOPLE = {
                  shoulder=262, hem=423, waist=378, crotch=449, ankle=625,
                  arm=(70, 102, 124, 137, 145), hand=493,
                  leg=(35, 62, 37), shoe=(48, 67, 16), skull=(75, 87, 79)),
+    # CH-02 sheets. Leo's shorts end at the knee line; Hana's bun is the top of her figure.
+    "leo": dict(top=12, sole=648, chin=235, height=1.0, body_depth=-2, tilt=6, skin="B06D46",
+                ear="925535", hair="33251F", lock="5B4034", shirt="C4932F", pants="C69E6F",
+                boot="6A4028", shoulder=247, hem=385, waist=337, crotch=420, ankle=588, knee=505,
+                arm=(58, 84, 114, 134, 140), hand=446,
+                leg=(45, 51, 36), shoe=(44, 64, 16), skull=(74, 82, 87)),
+    "hana": dict(top=8, sole=648, chin=230, height=1.0, body_depth=4, tilt=7, skin="EFB486",
+                 hair="55372C", lock="64422F", shirt="6B4A6E", pants="594B43", boot="8C5B3C",
+                 shoulder=245, hem=380, waist=335, crotch=430, ankle=590,
+                 arm=(52, 72, 110, 131, 137), hand=445,
+                 leg=(38, 47, 31), shoe=(40, 61, 16), skull=(70, 82, 72)),
 }
+RIM = {"ella": "804731", "mia": "285457", "leo": "A67B25", "hana": "583C5B"}
+# Height from crown (-1) to chin (1), then width, depth and forward shift of each skull ring.
+SKULL = [(-1, .09, .12, 0), (-.92, .49, .55, -2), (-.68, .85, .84, 0), (-.36, .99, .97, 2),
+         (0, 1, 1, 5), (.34, .98, .98, 7), (.57, .91, .88, 10), (.77, .73, .73, 13),
+         (.92, .47, .49, 15), (1, .12, .18, 17)]
 
 
 def power(value, exponent):
@@ -133,8 +149,8 @@ def clothes(s, name, shirt):
     shoulder, waist, hem = p["shoulder"], p["waist"], p["hem"]
     ryan = name == "ryan"
     # Rounded neckline, shoulder slope, ribcage, waist, and hem roll.
-    chest, middle = (86, 65) if ryan else (58, 48)
-    hem_width = {"ella": 64, "mia": 87, "ryan": 73}[name]
+    chest, middle = {"ryan": (86, 65), "leo": (61, 57)}.get(name, (58, 48))
+    hem_width = {"ella": 64, "mia": 87, "ryan": 73, "leo": 64, "hana": 55}[name]
     depth = 66 if ryan else 50
     torso = [(shoulder - 6, 0, 0, 31, 30), (shoulder + 2, 0, 0, chest * .76, depth * .68),
              (shoulder + 17, 0, 0, chest * .92, depth * .88), (shoulder + 40, 0, 1, chest, depth),
@@ -164,7 +180,7 @@ def clothes(s, name, shirt):
         rim = [[(x*f,d*f,y+offset) for x,d,y in rings[0]]
                for f,offset in [(1,-.6), (1.065,.5), (1.07,1.8), (1.03,3)]]
         # Join the lips of the hollow rolled edge without capping the neck opening.
-        s.rows(rim, "804731" if name == "ella" else "285457", caps=False)
+        s.rows(rim, RIM[name], caps=False)
     leg, ankle_x, leg_rad = p["leg"]
     shoulder_x, cuff, elbow, wrist, palm = p["arm"]
     sleeve_y = shoulder + (82 if ryan else 64)
@@ -174,7 +190,7 @@ def clothes(s, name, shirt):
 
         # Split one rounded hip section into two trouser legs. Above the
         # crotch the inner walls meet; below it the legs have separate sections.
-        hip = {"ella": 61, "mia": 63, "ryan": 68}[name]
+        hip = {"ella": 61, "mia": 63, "ryan": 68, "leo": 66, "hana": 58}[name]
         leg_rings = []
         split = p["crotch"]
         for y, blend, scale in [(split - 57, 0, .88), (split - 36, .1, 1),
@@ -193,15 +209,26 @@ def clothes(s, name, shirt):
                     depth_at *= .86
                 row.append((sign * w, depth_at, y))
             leg_rings.append(row if sign == 1 else row[::-1])
-        for y, x, d, rw, rd in [
-              ((p["crotch"] + p["ankle"]) / 2, (leg + ankle_x) / 2, -2, leg_rad - 2, depth * .86),
-              (p["ankle"] - 12, ankle_x, -2, leg_rad + 1, depth * .9),
-              (p["ankle"] - 3, ankle_x, -2, leg_rad, depth * .9),
-              (p["ankle"], ankle_x, -2, leg_rad - 4, depth * .85)]:
+        lower = [((p["crotch"] + p["ankle"]) / 2, (leg + ankle_x) / 2, -2, leg_rad - 2, depth * .86),
+                 (p["ankle"] - 12, ankle_x, -2, leg_rad + 1, depth * .9),
+                 (p["ankle"] - 3, ankle_x, -2, leg_rad, depth * .9),
+                 (p["ankle"], ankle_x, -2, leg_rad - 4, depth * .85)]
+        knee = p.get("knee")
+        if knee:
+            # Shorts end in a turned hem above the bare lower leg.
+            lower = [((p["crotch"] + knee) / 2 + 8, leg + 2, -2, leg_rad, depth * .84),
+                     (knee - 9, leg + 3, -2, leg_rad + 1, depth * .84),
+                     (knee - 1, leg + 3, -2, leg_rad + 1, depth * .84),
+                     (knee, leg + 3, -2, leg_rad - 1, depth * .81),
+                     (knee - 4, leg + 3, -2, leg_rad - 8, depth * .66)]
+        for y, x, d, rw, rd in lower:
             row = [(sign * (x + rw * power(math.sin(a), .8)), d + rd * power(math.cos(a), .8), y)
                    for a in ANGLES]
             leg_rings.append(row if sign == 1 else row[::-1])
         s.rows(leg_rings, p["pants"])
+        if knee:
+            limb([(knee - 14, leg + 3, -2, 26, 30), ((knee + p["ankle"]) / 2, (leg + ankle_x) / 2 + 2, -2, 25, 29),
+                  (p["ankle"] + 4, ankle_x, -2, 24, 28)], p["skin"])
         w, r, toe = p["shoe"]
         foot_x = ankle_x + 6
         sole = p["sole"]
@@ -249,17 +276,13 @@ def head(s, name):
     rx, rd, half = p["skull"]
     # Broad cheek plane, soft jaw and chin. The front edge projects beyond the neck.
     sections = []
-    for h, width, depth, center in [(-1, .09, .12, 0), (-.92, .49, .55, -2),
-                                    (-.68, .85, .84, 0), (-.36, .99, .97, 2),
-                                    (0, 1, 1, 5), (.34, .98, .98, 7),
-                                    (.57, .91, .88, 10), (.77, .73, .73, 13),
-                                    (.92, .47, .49, 15), (1, .12, .18, 17)]:
+    for h, width, depth, center in SKULL:
         sections.append((chin - half + h * half, 0, center, rx * width, rd * depth))
     s.loft(sections, p["skin"], n=48, exponent=.85)
     ear_y = chin - (62 if name == "ryan" else 52)
     for side in [-1, 1]:
         s.oval(side * rx, 22, ear_y, 23, 18, 25 if name == "ryan" else 22, p["skin"])
-        s.oval(side * (rx + 12), 34, ear_y + 1, 6, 5, 10, "D89C7D", n=12)
+        s.oval(side * (rx + 12), 34, ear_y + 1, 6, 5, 10, p.get("ear", "D89C7D"), n=12)
     return sections
 
 
@@ -421,6 +444,243 @@ def outfit(s, name, torso):
             rings.append([(cx*f, cd*f, y) for f,y in [(1,top),(.92,top+1),
                           (.95,bottom-1),(1.10,bottom),(1.12,bottom-3),(1.04,top+2)]])
         s.rows(rings, "566C7D")
+    if name == "leo":
+        neckerchief(s, torso)
+    if name == "hana":
+        apron(s, torso)
+
+
+def scalp(p, a, h, lift=0):
+    """Skull point at ring angle a and height h (-1 crown, 1 chin), raised by lift."""
+    rx, rd, half = p["skull"]
+    width, depth, center = (interpolate([(q[0], q[i]) for q in SKULL], h) for i in (1, 2, 3))
+    mid = p["chin"] - half
+    point = Vector((rx * width * power(math.sin(a), .85),
+                    center + rd * depth * power(math.cos(a), .85), mid + h * half))
+    return point + (point - Vector((0, 5, mid))).normalized() * lift
+
+
+def hairline(keys):
+    return lambda a: interpolate(keys, (math.degrees(a) + 180) % 360 - 180)
+
+
+def cap(s, edge, lift, color, n=48, m=10):
+    """Close-cut hair that follows the skull from the crown down to a hairline."""
+    p = s.p
+    half = p["skull"][2]
+    mid = p["chin"] - half
+    rings = []
+    for j in range(m + 2):
+        row = []
+        for k in range(n):
+            a = math.tau * k / n
+            end = math.acos(max(-1, min(1, (mid - edge(a)) / half)))
+            h = -math.cos(.03 + (end - .03) * min(1, j / m))
+            # The last ring turns under the edge and into the skull.
+            row.append(tuple(scalp(p, a, h, lift(h, a) if j <= m else -3)))
+        rings.append(row)
+    s.rows(rings, color)
+
+
+def dome(s, edge, color, top, radius, wide, deep, n=48, m=12):
+    """Full hair volume: a rounded shell from the crown to a hairline, lip turned in."""
+    rings = []
+    for j in range(m + 1):
+        row = []
+        for k in range(n):
+            a = math.tau * k / n
+            end = math.acos(max(-.98, min(.98, 1 - (edge(a) - top) / radius)))
+            lat = .018 + (end - .018) * j / m
+            back = (1 - math.cos(a)) / 2
+            row.append((wide * math.sin(lat) * math.sin(a),
+                        -5 + deep * math.sin(lat) * math.cos(a) - 3 * back,
+                        top + (1 - math.cos(lat)) * radius))
+        rings.append(row)
+    rings.append([(x * .96, d * .96, y + 2) for x, d, y in rings[-1]])
+    rings.append([(x * .76, d * .72, y - 2) for x, d, y in rings[-1]])
+    s.rows(rings, color)
+
+
+def spike(s, degrees, h, lift, length, width, color, aim=(0, 0, 0)):
+    """Pinched clay tuft that leaves the scalp along its radius, bent by aim."""
+    p = s.p
+    a = math.radians(degrees)
+    base = scalp(p, a, h, lift)
+    out = ((base - Vector((0, 5, p["chin"] - p["skull"][2] + 25))).normalized() + Vector(aim)).normalized()
+    side = Vector((math.cos(a), -math.sin(a), 0))
+    knots = [(*(base + out * length * f), width * w, width * w * .55)
+             for f, w in [(-.4, .8), (.2, 1), (.66, .6), (1, .08)]]
+    strand(s, knots, side.cross(out), color, n=10)
+
+
+def leo_hair(s):
+    p = s.p
+    # Short sides: a thin lighter cut around the ears and down to the nape.
+    cap(s, hairline([(-180, 214), (-125, 210), (-108, 196), (-98, 156), (-70, 150),
+                     (-64, 160), (-58, 166), (-50, 150), (-40, 106), (0, 97), (40, 106),
+                     (50, 150), (58, 166), (64, 160), (70, 150), (98, 156), (108, 196),
+                     (125, 210), (180, 214)]), lambda h, a: 3, p["lock"], m=9)
+
+    # Longer top: a full mass that overhangs the side cut and thins over the brow.
+    def thick(h, a):
+        return 19 + 5 * max(0, min(1, (-h - .25) / .75)) - 10 * max(0, math.cos(a)) ** 2 * min(1, h + 1.2)
+    cap(s, hairline([(-180, 150), (-130, 144), (-90, 127), (-55, 112), (-38, 100),
+                     (-22, 103), (-8, 88), (10, 86), (30, 95), (55, 110), (90, 127),
+                     (130, 144), (180, 150)]), thick, p["hair"])
+    # A few broad tufts break the outline at the sides, the crown and the back.
+    for degrees, h, length, aim in [
+            (-90, -.42, 33, (0, .1, .3)), (90, -.42, 33, (0, .1, .3)),
+            (-74, -.7, 38, (-.1, .1, -.3)), (70, -.72, 38, (.1, .1, -.3)),
+            (-150, -.38, 31, (0, 0, .2)), (150, -.38, 31, (0, 0, .2)),
+            (180, -.6, 38, (0, -.2, -.1)), (172, -.86, 38, (0, -.5, -.4)),
+            (-28, -.86, 42, (-.4, .2, -.5))]:
+        spike(s, degrees, h, 9, length, 27, p["hair"], aim=aim)
+    # The upright tuft stands just off-centre above the forehead.
+    spike(s, 12, -.9, 12, 54, 25, p["hair"], aim=(.14, .12, -.9))
+    for degrees, h, length in [(-20, -.66, 15), (22, -.72, 13), (-46, -.58, 13)]:
+        spike(s, degrees, h, 5, length, 15, p["hair"], aim=(0, .1, 1.6))
+
+
+def hana_hair(s):
+    p = s.p
+    # Hair drawn up and back to the bun, with a parting on her left.
+    dome(s, hairline([(-180, 222), (-120, 219), (-102, 202), (-88, 153), (-62, 144),
+                      (-36, 128), (-10, 113), (10, 101), (22, 85), (30, 98), (46, 128),
+                      (66, 148), (88, 153), (102, 202), (120, 219), (180, 222)]),
+         p["hair"], top=42, radius=96, wide=95, deep=98)
+    s.oval(0, -52, 52, 44, 45, 44, p["hair"], n=24)
+    s.loft([(80, 0, -50, 31, 33), (84, 0, -50, 35, 37), (90, 0, -50, 37, 39),
+            (95, 0, -50, 35, 37)], p["lock"], n=24)
+    def fringe(points, color):
+        strand(s, points, (0, 1, 0), color)
+    fringe([(36, 40, 64, 3, 2), (6, 68, 70, 18, 8), (-32, 84, 92, 21, 9),
+            (-68, 70, 116, 18, 9), (-93, 48, 138, 12, 8), (-113, 30, 147, 1, 1)], p["lock"])
+    fringe([(37, 40, 64, 2, 2), (60, 54, 84, 12, 5), (84, 50, 116, 12, 7),
+            (93, 32, 142, 9, 7), (94, 16, 158, 5, 4), (93, 6, 166, 1, 1)], p["hair"])
+    for sign in (-1, 1):
+        # A loose lock hangs in front of each ear to the jaw.
+        knots = [(*scalp(p, sign * math.radians(62), h, lift), w, w * .85)
+                 for h, lift, w in [(-.2, 9, 3), (.2, 5, 6.5), (.6, 5, 5.5)]]
+        tip = knots[-1]
+        knots.append((tip[0] - sign * 2, tip[1] + 3, p["chin"] + 3, 1, 1))
+        strand(s, knots, (sign * .65, .75, 0), p["hair"], n=8)
+
+
+def surface(torso, a, y, lift=0):
+    """Point on the shirt at ring angle a and height y, raised by lift."""
+    d, rx, rd = (interpolate([(q[0], q[i]) for q in torso], y) for i in (2, 3, 4))
+    return (rx + lift) * math.sin(a), d + (rd + lift) * math.cos(a), y
+
+
+def sheet(s, point, heights, start, end, color, lift=3, n=18):
+    """Thick open cloth panel between two ring angles, hung from top to bottom."""
+    rings = []
+    for y in heights:
+        lo, hi = start(y), end(y)
+        arc = [lo + (hi - lo) * i / (n - 1) for i in range(n)]
+        rings.append([point(a, y, lift) for a in arc] + [point(a, y, 0) for a in reversed(arc)])
+    s.rows(rings, color)
+
+
+def slab(s, center, yaw, sections, color, exponent=.6, n=16):
+    """Rounded box facing yaw. Sections give height, offset, half-width and half-thickness."""
+    nx, nd = math.sin(yaw), math.cos(yaw)
+    rings = []
+    for y, out, w, t in sections:
+        ring = []
+        for k in range(n):
+            b = math.tau * k / n
+            u, v = w * power(math.sin(b), exponent), out + t * power(math.cos(b), exponent)
+            ring.append((center[0] + nd * u + nx * v, center[1] - nx * u + nd * v, y))
+        rings.append(ring)
+    s.rows(rings, color)
+
+
+def neckerchief(s, torso):
+    p = s.p
+    shoulder, cloth = p["shoulder"], "5B5230"
+    rings = []
+    for i in range(37):
+        a = math.tau * i / 36
+        top = shoulder - 9
+        # The folded triangle points down the back; the front dips to the knot.
+        bottom = (shoulder + 12 + 34 * max(0, -math.cos(a)) ** 2.5
+                  + 10 * max(0, math.cos(a)) ** 4)
+        loop = [(0, 3.5), (0, .5), (1, .5), (1, 3.6), (.62, 6.2), (.25, 6.6)]
+        rings.append([surface(torso, a, top + f * (bottom - top), lift) for f, lift in loop])
+    s.rows(rings, cloth)
+    front = surface(torso, 0, shoulder + 25)[1]
+    s.oval(0, front + 5, shoulder + 25, 9, 7, 8, cloth, n=12)
+    for sign in (-1, 1):
+        strand(s, [(sign * 3, front + 5, shoulder + 27, 5, 3), (sign * 13, front + 6, shoulder + 44, 11, 3.6),
+                   (sign * 21, front + 4, shoulder + 62, 10, 3.6), (sign * 25, front + 2, shoulder + 77, 1, 1)],
+               (0, 1, 0), cloth, n=10)
+    # Rolled sleeve cuffs in a lighter band.
+    cuff = p["arm"][1]
+    sleeve = shoulder + 64
+    for sign in (-1, 1):
+        s.rows([[(sign * cuff + rx * math.sin(a), rd * math.cos(a), y + sign * tilt * math.sin(a))
+                 for a in ANGLES]
+                for y, rx, rd, tilt in [(sleeve - 18, 24.5, 39, -9), (sleeve - 16, 28, 42.5, -10),
+                                        (sleeve + 1, 27.5, 42, -12), (sleeve + 3, 23, 38, -12)]],
+               "DCA556")
+
+
+def apron(s, torso):
+    p = s.p
+    cloth, trim, leather = "D8B68C", "C9A77B", "8D5B3B"
+
+    def skirt(a, y, lift):
+        f = (y - 362) / 140
+        return ((56 + 27 * f ** .8 + lift) * power(math.sin(a), .75),
+                2 + (51.5 + 9 * f + lift) * power(math.cos(a), .75), y)
+
+    def bib(a, y, lift):
+        return surface(torso, a, y, lift)
+
+    def reach(width, lift=3.5):
+        # Ring angle at which the shirt surface reaches a half-width.
+        return lambda y: math.asin(min(1, width(y) / (interpolate([(q[0], q[3]) for q in torso], y) + lift)))
+
+    span = math.radians(128)
+    sheet(s, skirt, (363, 380, 410, 445, 480, 497, 502), lambda y: -span, lambda y: span, cloth, n=22)
+    edge = reach(lambda y: 31 + 17 * (y - 272) / 78)
+    sheet(s, bib, (271, 275, 298, 324, 350), lambda y: -edge(y), edge, cloth, lift=3.5, n=10)
+    # Waistband over the shirt, the skirt and the bib.
+    band = [(y, 0, *interpolate_rings(torso, y, lift)) for y, lift in [(345, 3), (348, 6.5), (364, 6.5), (367, 3)]]
+    s.loft(band, trim, n=28)
+    # One cord runs up from the bib corners and behind the neck.
+    cord = [(-33, 274), (-52, 259), (-78, 248), (-125, 242), (180, 241), (125, 242), (78, 248), (52, 259), (33, 274)]
+    strand(s, [(*surface(torso, math.radians(degrees), y, 3.5), 3.3, 3.3) for degrees, y in cord],
+           (.37, 1, .2), cloth, n=8)
+    # Two patch pockets.
+    for sign in (-1, 1):
+        lo, hi = sorted((sign * math.radians(8), sign * math.radians(54)))
+        sheet(s, lambda a, y, lift: skirt(a, y, 3 + lift), (400, 403, 449, 452),
+              lambda y: lo, lambda y: hi, trim, lift=2.2, n=8)
+    # The bow at the back: knot, two loops and two tails.
+    back = band[1][2] - band[1][4]
+    s.oval(0, back - 3, 356, 8, 6, 9, trim, n=12)
+    for sign in (-1, 1):
+        s.oval(sign * 20, back - 3, 354, 15, 5, 8, cloth, lean=-sign * 4, n=12)
+        strand(s, [(sign * 5, back - 4, 360, 5, 2.6), (sign * 11, back - 3, 385, 7, 3),
+                   (sign * 17, back + 3, 408, 7, 3), (sign * 19, back + 4, 417, 1, 1)],
+               (0, -1, 0), cloth, n=8)
+    # Belt pouch on her right hip, forward of the arm.
+    yaw = math.radians(-48)
+    hip = skirt(yaw, 393, 3)
+    slab(s, hip, yaw, [(360, 3, 5, 3), (363, 4, 6, 3.5), (374, 4, 6, 3.5), (377, 3, 5, 3)], leather, n=8)
+    slab(s, hip, yaw, [(372, 9, 17, 9), (376, 11, 22.5, 12), (404, 12, 23.5, 13),
+                       (418, 11.5, 22.5, 12), (423, 9.5, 17, 9)], leather)
+    slab(s, hip, yaw, [(370, 10.5, 19, 11), (373, 12, 24, 13.6), (393, 13, 24.5, 14.3),
+                       (397, 12, 21, 12)], "7B4E33")
+    slab(s, hip, yaw, [(386, 26.3, 1.5, 1), (388, 27, 4, 2.6), (393, 27, 4, 2.6),
+                       (395, 26.3, 1.5, 1)], "E3C06C", exponent=1, n=8)
+
+
+def interpolate_rings(torso, y, lift):
+    d, rx, rd = (interpolate([(q[0], q[i]) for q in torso], y) for i in (2, 3, 4))
+    return d, rx + lift, rd + lift
 
 
 def flask(s):
@@ -576,6 +836,10 @@ def build(output):
             for side in (-1, 1):
                 s.oval(side * 29, 88, 151, 5, 3, 6, "433630", n=12)
             s.oval(0, 86, 181, 9, 3, 2, "815647", n=12)
+        elif name == "leo":
+            leo_hair(s)
+        elif name == "hana":
+            hana_hair(s)
         else:
             crop_hair(s, name)
             hairstyle(s, name)
