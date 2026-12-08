@@ -1,7 +1,8 @@
 import type { ReplayBundle } from "../../replay/types.ts";
+import { residentAccents } from "../../theme/watch.ts";
 
-const shirts = { ella: "#a4543b", mia: "#2e6464", ryan: "#5f7689" } as const;
-type NamedFigure = keyof typeof shirts;
+// The theme module is the one source of the accent colours and letters (§6.3).
+type NamedFigure = keyof typeof residentAccents;
 
 export interface ResidentDesign {
   readonly asset: NamedFigure | "neutral";
@@ -19,18 +20,17 @@ function alphabeticalTag(index: number): string {
 }
 
 export function rosterDesigns(roster: ReplayBundle["residents"]): ResidentDesign[] {
-  const used = new Set(roster.filter(r => Object.hasOwn(shirts, r.id)).map(r => r.id[0].toUpperCase()));
+  const named = (id: string): id is NamedFigure => Object.hasOwn(residentAccents, id);
+  const used = new Set<string>(roster.filter(r => named(r.id)).map(r => residentAccents[r.id as NamedFigure].letter));
   let nextTag = 0;
   let nextHue = 0;
   return roster.map(({ id, display_name }) => {
-    if (Object.hasOwn(shirts, id)) {
-      const asset = id as NamedFigure;
-      return { asset, accent: shirts[asset], letter: id[0].toUpperCase() };
-    }
+    if (named(id)) return { asset: id, accent: residentAccents[id].shirt, letter: residentAccents[id].letter };
     let letter = display_name.match(/\p{L}/u)?.[0].toUpperCase() ?? "";
     while (!letter || used.has(letter)) letter = alphabeticalTag(nextTag++);
     used.add(letter);
     const hue = (278 + nextHue++ * 137.508) % 360;
-    return { asset: "neutral", accent: `hsl(${hue}, 36%, 44%)`, letter };
+    // Dark enough for the white letter on every hue (the Watch letter tile, contrast 4.5).
+    return { asset: "neutral", accent: `hsl(${hue}, 36%, 40%)`, letter };
   });
 }

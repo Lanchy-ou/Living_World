@@ -6,6 +6,10 @@ import { MapCamera } from "../src/render3d/camera.ts";
 import { clayMaterial, figureMaterial, groundMaterial } from "../src/render3d/material.ts";
 import { makeProps } from "../src/render3d/props.ts";
 import { buildWater } from "../src/render3d/surface.ts";
+import { messages } from "../src/i18n/watch.ts";
+
+const { groundFruit, groundCanteen, treeStock } = messages.en;
+const labels = { fruit: groundFruit, canteen: groundCanteen, stock: treeStock };
 
 test("ART-02 props follow the camera: one level per stop, and only the scatter in view below Island", () => {
   const field = terrainField(Array(40).fill("W".repeat(60)));
@@ -18,7 +22,7 @@ test("ART-02 props follow the camera: one level per stop, and only the scatter i
     library.add(source);
   }
   const shape = name => library.getObjectByName(name).geometry;
-  const props = makeProps(library, field, { fruit_trees: [] }, material, {});
+  const props = makeProps(library, field, { fruit_trees: [] }, material, {}, labels);
   const batches = kinds.map(kind => props.root.children.find(mesh => mesh.geometry === shape(kind + "_map")));
   const total = batches.map(batch => batch.count);
   assert.equal(total.reduce((sum, n) => sum + n), field.scatter.length);

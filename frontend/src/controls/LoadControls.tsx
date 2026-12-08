@@ -1,16 +1,19 @@
 import { useRef } from "react";
+import { messages, type Language } from "../i18n/watch.ts";
 import { Icon } from "./icons.tsx";
 
 interface Props {
   onFile: (file: File) => void;
   onExample: () => void;
   fileName: string | null;
+  language: Language;
 }
 
-export function LoadControls({ onFile, onExample, fileName }: Props) {
+export function LoadControls({ onFile, onExample, fileName, language }: Props) {
   const input = useRef<HTMLInputElement>(null);
+  const copy = messages[language];
   return (
-    <section className="load" aria-label="Load replay">
+    <section className="load" aria-label={copy.loadReplay}>
       {fileName !== null && (
         <span className="file-name" title={fileName}>
           {fileName}
@@ -21,7 +24,7 @@ export function LoadControls({ onFile, onExample, fileName }: Props) {
         hidden
         type="file"
         accept=".json,application/json"
-        aria-label="Replay file"
+        aria-label={copy.replayFile}
         tabIndex={-1}
         onChange={(e) => {
           const file = e.target.files?.[0];
@@ -30,10 +33,10 @@ export function LoadControls({ onFile, onExample, fileName }: Props) {
         }}
       />
       <button type="button" className="text-button" onClick={() => input.current?.click()}>
-        <Icon name="folder" /> Open replay…
+        <Icon name="folder" /> {copy.openReplay}
       </button>
-      <button type="button" className="text-button" onClick={onExample} title="Load the bundled recorded v2 example">
-        Example
+      <button type="button" className="text-button" onClick={onExample} title={copy.exampleTitle}>
+        {copy.example}
       </button>
     </section>
   );

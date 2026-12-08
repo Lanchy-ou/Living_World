@@ -5,7 +5,14 @@ import { YAW, type TerrainField } from "./field.ts";
 import type { MapCamera } from "./camera.ts";
 
 type Frame = ReturnType<typeof describeFrame>;
-type Label = { node: HTMLSpanElement; anchor: THREE.Vector3 };
+type Label = { node: HTMLSpanElement; anchor: THREE.Vector3; size?: { width: number; height: number } };
+/** Wording of the quantity badges. The numbers are the recorded quantities. */
+export interface QuantityLabels {
+  fruit(quantity: number): string;
+  canteen(servings: number): string;
+  stock(treeId: string, stock: number): string;
+}
+export interface ScreenBox { left: number; top: number; right: number; bottom: number }
 /** Asset level: the sculpt, its `_mid` copy for Mid, or its `_map` copy for Island. */
 type Level = "" | "_mid" | "_map";
 const levels = { Island: "_map", Mid: "_mid", Close: "" } as const;
@@ -24,7 +31,7 @@ export function disposeLibrary(library: THREE.Object3D) {
 }
 
 export function makeProps(library: THREE.Group, field: TerrainField, first: DisplayFrame,
-  clay: THREE.Material, overlay: HTMLElement) {
+  clay: THREE.Material, overlay: HTMLElement, wording: QuantityLabels) {
   const root = new THREE.Group();
   const specimen = (name: string) => library.getObjectByName(name) as THREE.Mesh;
   let level: Level = "_map";
@@ -118,12 +125,19 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
   let items: THREE.Object3D[] = [];
   let badges: Label[] = [];
   let previousItems = "";
+  let shown: Frame | undefined;
+  function write(badge: Label, text: string) {
+    if (badge.node.textContent === text) return;
+    badge.node.textContent = text;
+    badge.size = undefined;
+  }
   function update(frame: Frame) {
+    shown = frame;
     frame.trees.forEach((tree, i) => {
       const {apples, badge} = trees[i];
       apples.forEach((apple, j) => { apple.visible = tree.apples.some(slot => slot === j); });
-      badge.node.textContent = String(tree.stock);
-      badge.node.setAttribute("aria-label", tree.id + " fruit stock " + tree.stock);
+      write(badge, String(tree.stock));
+      badge.node.setAttribute("aria-label", wording.stock(tree.id, tree.stock));
     });
     const key = JSON.stringify([frame.piles, frame.canteen]);
     if (key === previousItems) return;
@@ -134,7 +148,7 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
     badges = [];
     function groundBadge(x: number, z: number, caption: string) {
       const badge = label(x, field.sample(x, z).y + 0.32, z);
-      badge.node.textContent = caption;
+      write(badge, caption);
       badges.push(badge);
     }
     for (const {position, quantity, apples} of frame.piles) {
@@ -143,25 +157,61 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
         const slot = specimen("pile_slot_" + i).position;
         items.push(place("apple", x + slot.x, z + slot.z));
       }
-      groundBadge(x, z, "Fruit × " + quantity);
+      groundBadge(x, z, wording.fruit(quantity));
     }
     if (frame.canteen) {
       const {position, servings} = frame.canteen;
       const x = position.x + 0.76, z = position.y + 0.45;
       items.push(place("canteen", x, z));
-      groundBadge(x, z, "Canteen · " + servings);
+      groundBadge(x, z, wording.canteen(servings));
     }
+  }
+  let clear: readonly ScreenBox[] = [], panels: readonly ScreenBox[] = [];
+  const touching = (a: ScreenBox, b: ScreenBox) =>
+    a.left < b.right + 2 && a.right > b.left - 2 && a.top < b.bottom + 2 && a.bottom > b.top - 2;
+  /**
+   * Where each badge goes for this camera. A badge sits on its anchor; when that would
+   * cover a head or another badge (a pile and a canteen on one tile) it is lifted clear.
+   * A badge that would lie under an interface panel is not shown: its item is there too.
+   */
+  function arrange(rig: MapCamera) {
+    const taken = [...clear];
+    return [...trees.map(t => t.badge), ...badges].map(badge => {
+      const {x, y, inside} = rig.project(badge.anchor.x, badge.anchor.y, badge.anchor.z);
+      // A badge that was out of view until now has no layout box yet.
+      const size = badge.size ?? { width: badge.node.offsetWidth, height: badge.node.offsetHeight };
+      if (!inside || !size.width) return { badge, x, y, inside };
+      badge.size = size;
+      const at = (bottom: number) =>
+        ({ left: x - size.width / 2, right: x + size.width / 2, top: bottom - size.height, bottom });
+      let box = at(y);
+      for (let lift = 6; lift <= 96 && taken.some(other => touching(box, other)); lift += 6) box = at(y - lift);
+      if (panels.some(panel => touching(box, panel))) return { badge, x, y, inside: false };
+      taken.push(box);
+      return { badge, x, y: box.bottom, inside, box };
+    });
   }
   return {
     root, update,
+    /** A prop's geometry at full detail, for pieces another layer draws (a carried apple). */
+    specimen: (name: string) => specimen(name).geometry,
+    /** The interface language changed: write the shown frame's badges again. */
+    reword(next: QuantityLabels) {
+      wording = next;
+      previousItems = "";
+      if (shown) update(shown);
+    },
+    /** Screen boxes the badges must not cover: this frame's heads, and the interface panels. */
+    keepClear(heads: readonly ScreenBox[], over: readonly ScreenBox[]) { clear = heads; panels = over; },
     project(rig: MapCamera) {
-      for (const {node, anchor} of [...trees.map(t => t.badge), ...badges]) {
-        const p = rig.project(anchor.x, anchor.y, anchor.z);
-        node.hidden = !p.inside;
-        node.style.left = p.x + "px";
-        node.style.top = p.y + "px";
+      for (const {badge: {node}, x, y, inside} of arrange(rig)) {
+        node.hidden = !inside;
+        node.style.left = x + "px";
+        node.style.top = y + "px";
       }
     },
+    /** Stage-relative boxes of the badges in view, so map cues can keep clear of them. */
+    badgeBoxes: (rig: MapCamera) => arrange(rig).flatMap(({box}) => box ? [box] : []),
     /** The whole island at one level: the `_map` copies, or every sculpt in full. */
     setDistance(island: boolean) {
       viewKey = "";
@@ -198,6 +248,8 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
       }
       return changed;
     },
+    /** How many scatter pieces are hidden under residents now. */
+    faded: () => batches.reduce((sum, b) => sum + b.hidden.size, 0),
     dispose() {
       batches.forEach(b => b.mesh.dispose());
       badges.forEach(b => b.node.remove());

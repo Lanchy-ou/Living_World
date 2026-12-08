@@ -1,0 +1,92 @@
+{
+ "served": "production build",
+ "lowPower": true,
+ "determinism": {
+  "same state after seeking away and back, and after two reloads": true,
+  "scene pixels that differ between the three loads": {
+   "pixels": 0,
+   "largest channel difference": 0,
+   "first places": []
+  },
+  "page pixels that differ between the three loads": {
+   "pixels": 1,
+   "largest channel difference": 9,
+   "first places": [
+    [
+     230,
+     900
+    ]
+   ]
+  },
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "performance": {
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "runs": {
+   "replay.json Island": {
+    "ticks": 6,
+    "passes": 8,
+    "fps": 158.5,
+    "maxTriangles": 90096,
+    "maxDrawCalls": 35
+   },
+   "replay.json Mid": {
+    "ticks": 6,
+    "passes": 8,
+    "fps": 145.4,
+    "maxTriangles": 116115,
+    "maxDrawCalls": 36
+   },
+   "replay.json Close": {
+    "ticks": 6,
+    "passes": 8,
+    "fps": 122,
+    "maxTriangles": 127663,
+    "maxDrawCalls": 36
+   },
+   "dialogue.json Island": {
+    "ticks": 5,
+    "passes": 8,
+    "fps": 125.5,
+    "maxTriangles": 359148,
+    "maxDrawCalls": 73
+   },
+   "dialogue.json Mid": {
+    "ticks": 5,
+    "passes": 8,
+    "fps": 143.3,
+    "maxTriangles": 365443,
+    "maxDrawCalls": 50
+   },
+   "dialogue.json Close": {
+    "ticks": 5,
+    "passes": 8,
+    "fps": 161.9,
+    "maxTriangles": 252227,
+    "maxDrawCalls": 35
+   },
+   "busy Island": {
+    "ticks": 13,
+    "passes": 8,
+    "fps": 158.8,
+    "maxTriangles": 130886,
+    "maxDrawCalls": 63
+   },
+   "busy Mid": {
+    "ticks": 13,
+    "passes": 8,
+    "fps": 124.1,
+    "maxTriangles": 172357,
+    "maxDrawCalls": 64
+   },
+   "busy Close": {
+    "ticks": 13,
+    "passes": 8,
+    "fps": 125.5,
+    "maxTriangles": 202101,
+    "maxDrawCalls": 60
+   }
+  }
+ },
+ "failures": []
+}

@@ -1,0 +1,92 @@
+/* ---------- Dialogue records (frontend-design-v0.2 §5.4) ----------
+   One card per public record. Each of the entry treatments differs in shape as well as
+   colour, so the set stays apart in greyscale: a quote in the hand face, a labelled
+   template and an act-only card in the mono face, a lined terms slip, an inset reply, a
+   double-ruled agreement stamp and a perforated delivery receipt. */
+
+.entry {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid #bfb59c;
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+  text-align: left;
+}
+.entry header { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--line); background: #efe5cf; }
+.entry header strong { font-size: 15px; font-weight: 700; }
+.entry time { margin-left: auto; font-size: 14px; white-space: nowrap; }
+.type-icon { display: inline-grid; flex: none; place-items: center; width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; }
+.type-icon .glyph { width: 14px; height: 14px; }
+.entry-body { padding: 8px 13px 9px; }
+.speaker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; }
+.speaker > span:last-child { color: var(--muted); }
+.words { margin-top: 5px; font-size: 16px; line-height: 1.37; overflow-wrap: anywhere; }
+.watch .words { margin-top: 5px; }
+.words[data-treatment="verbatim"] { font: 18px/1.35 var(--hand); }
+.words[data-treatment="template"] { font: 15px/1.4 var(--mono); }
+.entry footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 13px 8px; color: var(--muted); font-size: 15px; }
+
+/* A typed line (template, or a model line with no words) is a system record: ruled at the
+   left, with a square icon; its words are in the mono face. */
+.entry.talk:not([data-treatment="verbatim"]) { border-left: 4px solid #366361; }
+.entry.talk:not([data-treatment="verbatim"]) header { background: #e1eadd; }
+.entry.talk:not([data-treatment="verbatim"]) .type-icon { border-radius: 3px; }
+.entry.talk[data-treatment="actOnly"] header { border-bottom-style: dashed; }
+
+/* Terms: a lined slip. */
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+  margin-top: 7px;
+  padding: 5px 8px;
+  border: 1px solid #aea98e;
+  background: repeating-linear-gradient(#0000 0 21px, #c8bda380 21px 22px), #fffdf4;
+  color: var(--ink);
+  font: 15px/22px var(--mono);
+}
+.terms-label { color: var(--muted); }
+.terms-parties { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+.terms-due { color: var(--muted); }
+
+/* A reply shows the line it answers as an inset. */
+.quote-link { margin: 7px 0 2px; padding: 2px 0 3px 8px; border-left: 3px solid #a49475; color: var(--muted); font-size: 15px; }
+.quote-who { display: flex; align-items: center; gap: 5px; }
+.quote-link .words { margin-top: 2px; color: var(--ink); }
+.quote-link .words[data-treatment="verbatim"] { font-size: 17px; }
+.quote-link .terms { margin-top: 4px; }
+
+/* An agreement: a stamp with double rules. */
+.entry.agreement { border: 3px double #715939; background: #f4e6c7; }
+.entry.agreement header { border-bottom: 0; background: #57472e; color: #fff3d8; }
+.entry.agreement .type-icon { border: 0; outline: 1px dashed currentColor; outline-offset: -2px; background: #705332; color: #fff9e8; }
+.stamp { font: 15px/1.4 var(--mono); }
+.entry.agreement .terms { border: 0; border-block: 3px double #a08858; background: none; }
+
+/* A delivery: a receipt with a perforated lower edge. */
+.entry.delivery {
+  padding-bottom: 5px;
+  border: 1px dashed #405b55;
+  border-bottom: 0;
+  border-radius: 0;
+  background: #e4eee7;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 5px) no-repeat,
+    linear-gradient(135deg, #000 50%, transparent 0) bottom left / 10px 5px repeat-x,
+    linear-gradient(225deg, #000 50%, transparent 0) bottom left / 10px 5px repeat-x;
+}
+.entry.delivery header { border-bottom: 1px dashed #60766c; background: #d1dfd6; }
+.entry.delivery .type-icon { border: 0; }
+.receipt { display: grid; gap: 2px; font: 15px/1.5 var(--mono); }
+.receipt > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.receipt dt { color: var(--muted); }
+.receipt dd { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 5px; text-align: right; }
+.item-id { color: var(--muted); }
+
+.entry.compact header { padding: 4px 9px; }
+.entry.compact .entry-body { padding: 6px 10px 7px; }
+.entry.compact .type-icon { width: 22px; height: 22px; }
+.entry.compact .words[data-treatment="verbatim"] { font-size: 17px; }
+.entry.compact footer { padding: 0 10px 6px; }
