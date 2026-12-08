@@ -195,7 +195,8 @@ export function busyScene() {
       hold(b, t, "ella", { canteen_servings: 1 });
       say(b, t, "tao", null, "statement", LINES[4], { hearers: others("tao") });
     } else if (t === 8) {
-      say(b, t, speaker, null, "statement", "", { hearers: others(speaker) });
+      // A model resident's line without words: the record shows its act alone.
+      say(b, t, "tao", null, "statement", "", { hearers: others("tao") });
     } else {
       say(b, t, speaker, next, "statement", model ? LINES[t % LINES.length] : "", { hearers: others(speaker) });
     }
