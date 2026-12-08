@@ -8,8 +8,11 @@ import { MapCamera } from "../src/render3d/camera.ts";
 import { YAW, terrainField } from "../src/render3d/field.ts";
 import { makeFigures } from "../src/render3d/figures.ts";
 import { residentPlacement } from "../src/render3d/placement.ts";
+import { makeProps } from "../src/render3d/props.ts";
 import { rosterDesigns } from "../src/render3d/residents/identity.ts";
 import { createResidentModel } from "../src/render3d/residents/index.ts";
+import { describeFrame } from "../src/render3d/description.ts";
+import { messages } from "../src/i18n/watch.ts";
 import { themeProperties } from "../src/theme/watch.ts";
 import { validator } from "./lib/env.mjs";
 import { busyScene, needsScene, nightScene, placementScene } from "./lib/watch-scenes.mjs";
@@ -239,6 +242,63 @@ test("the portrait pass shows one roster row with its expression cell, greyed wh
   // The neutral figure has no face: the same pass draws it as it is.
   assert.deepEqual(shown(figures.portrait(2, 4, false, 1, true).scene), ["neutral"]);
   figures.dispose();
+});
+
+test("quantity badges lift clear of heads and of each other, and are not shown under a panel", () => {
+  const bundle = admitted(placementScene()), field = terrainField(bundle.map.rows);
+  const parts = new THREE.Group();
+  const scatter = new Set(field.scatter.map(piece => piece.kind));
+  for (const name of ["tree_fruit", "cave", "spring", "canteen", "apple", "pile_slot_0", "pile_slot_1", "pile_slot_2", ...scatter]) {
+    const node = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.2));
+    node.name = name;
+    parts.add(node);
+  }
+  for (let i = 0; i < 8; i++) {
+    const apple = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.05));
+    apple.name = "apple_" + i;
+    parts.getObjectByName("tree_fruit").add(apple);
+  }
+  const nodes = [];
+  const old = globalThis.document;
+  globalThis.document = { createElement: () => ({ style: {}, setAttribute() {}, remove() {}, offsetWidth: 64, offsetHeight: 22 }) };
+  try {
+    const { groundFruit, groundCanteen, treeStock } = messages.zh;
+    const props = makeProps(parts, field, bundle.frames[0], new THREE.MeshBasicMaterial(), { append: node => nodes.push(node) },
+      { fruit: groundFruit, canteen: groundCanteen, stock: treeStock });
+    // Tick 6: the tree's stock, and a dropped pile and a dropped canteen on one tile.
+    props.update(describeFrame(bundle.frames[6], bundle.clock));
+    const rig = new MapCamera(field);
+    rig.resize(1600, 872);
+    const shown = () => nodes.filter(node => !node.hidden).map(node => {
+      const left = parseFloat(node.style.left) - 32, bottom = parseFloat(node.style.top);
+      return { text: node.textContent, left, right: left + 64, top: bottom - 22, bottom };
+    });
+    const apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+    props.keepClear([], []);
+    props.project(rig);
+    const free = shown();
+    assert.deepEqual(free.map(badge => badge.text), ["3", "水果 × 3", "水壶 · 0 份"]);
+    const [stock, pile, canteen] = free;
+    assert.ok(apart(pile, canteen), "two badges on one tile do not cover each other");
+    assert.ok(pile.left < canteen.right && canteen.left < pile.right, "they share a column, so one of them was lifted");
+    assert.deepEqual(props.badgeBoxes(rig).length, 3);
+    // A head where the stock badge sits: the badge is lifted until it is clear of it.
+    const head = { left: stock.left + 10, right: stock.right - 10, top: stock.top - 4, bottom: stock.bottom + 4 };
+    props.keepClear([head], []);
+    props.project(rig);
+    const lifted = shown()[0];
+    assert.ok(apart(lifted, head) && lifted.bottom < stock.bottom && lifted.left === stock.left);
+    // An interface panel over the pile's place: neither badge of that tile is shown or reported.
+    props.keepClear([], [{ left: pile.left - 5, right: pile.right + 5, top: Math.min(pile.top, canteen.top) - 5,
+      bottom: Math.max(pile.bottom, canteen.bottom) + 5 }]);
+    props.project(rig);
+    assert.deepEqual(shown().map(badge => badge.text), ["3"]);
+    assert.equal(props.badgeBoxes(rig).length, 1);
+    props.keepClear([], []);
+    props.project(rig);
+    assert.deepEqual(shown(), free, "with nothing in the way the badges return to their places");
+    props.dispose();
+  } finally { globalThis.document = old; }
 });
 
 test("the synthetic scenes pass the import boundary", () => {

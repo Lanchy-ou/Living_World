@@ -80,7 +80,8 @@ function layout(layer: HTMLElement, frame: SceneFrame, scene: WatchScene) {
     node.dataset.placed = String(pin !== undefined);
     line.style.visibility = pin ? "visible" : "hidden";
     if (!pin) continue;
-    node.style.transform = `translate(${pin.box.left}px, ${pin.box.top}px)`;
+    // Whole pixels: a tag at a fraction of a pixel is drawn soft, and not the same way twice.
+    node.style.transform = `translate(${Math.round(pin.box.left)}px, ${Math.round(pin.box.top)}px)`;
     const { from, to } = pin.leader;
     line.setAttribute("x1", String(from.x)); line.setAttribute("y1", String(from.y));
     line.setAttribute("x2", String(to.x)); line.setAttribute("y2", String(to.y));

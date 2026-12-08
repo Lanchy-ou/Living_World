@@ -383,8 +383,10 @@ def determinism(viewers, out, report, failures):
       const boxes = q => [...document.querySelectorAll(q)].map(n => { const r = n.getBoundingClientRect();
         return [n.textContent, Math.round(r.left * 10) / 10, Math.round(r.top * 10) / 10]; });
       return JSON.stringify([el.watchScene, boxes('.cue[data-placed="true"]'), boxes('.clay-quantity:not([hidden])'), el.dataset.level, el.dataset.lens]); }"""
-    runs, pictures = [], []
-    for _ in range(2):
+    # The scene alone: the interface over the map is left out of this picture.
+    bare = ".watch-map > :not(.clay-stage), .watch-map > :not(.clay-stage) *, .clay-overlay, .mast { visibility: hidden !important; }"
+    runs, scenes, pages = [], [], []
+    for _ in range(3):
         v.open("placement")
         v.seek(4)
         v.stop(1)
@@ -392,13 +394,37 @@ def determinism(viewers, out, report, failures):
         v.seek(7)
         v.seek(4)
         runs.append([first, v.page.evaluate(state)])
-        pictures.append(v.shot())
-    same = runs[0][0] == runs[0][1] == runs[1][0] == runs[1][1]
-    report["determinism"] = {"same state after seeking away and back, and after a reload": same,
-                             "pixel difference box between the two loads": ImageChops.difference(*pictures).getbbox(),
+        pages.append(v.shot())
+        style = v.page.add_style_tag(content=bare)
+        scenes.append(v.shot())
+        style.evaluate("node => node.remove()")
+
+    def differing(pictures):
+        """The largest difference between the first load's picture and another load's."""
+        worst = {"pixels": 0, "largest channel difference": 0, "first places": []}
+        for other in pictures[1:]:
+            change = ImageChops.difference(pictures[0], other).convert("L")
+            levels = change.histogram()
+            if sum(levels[1:]) > worst["pixels"]:
+                data = change.load()
+                x0, y0, x1, y1 = change.getbbox()
+                places = [[x, y] for y in range(y0, y1) for x in range(x0, x1) if data[x, y]]
+                worst = {"pixels": sum(levels[1:]), "largest channel difference": max(k for k, n in enumerate(levels) if n),
+                         "first places": places[:6]}
+        return worst
+
+    same = all(run == runs[0] and run[0] == run[1] for run in runs)
+    scene, page = differing(scenes), differing(pages)
+    report["determinism"] = {"same state after seeking away and back, and after two reloads": same,
+                             "scene pixels that differ between the three loads": scene,
+                             "page pixels that differ between the three loads": page,
                              "adapter": v.gpu()}
-    if not same:
-        failures.append({"where": "determinism", "runs": runs})
+    # The state decides CV-T13. In the scene a pixel may round one level apart between loads
+    # on some adapters (FE-01 found the same); more than that is a failure. The page picture
+    # is reported only: the browser may smooth the corners of an element over a redrawn
+    # portrait canvas differently from load to load.
+    if not same or scene["largest channel difference"] > 2:
+        failures.append({"where": "determinism", **report["determinism"]})
 
 
 def performance(viewers, out, report, failures):
@@ -473,7 +499,71 @@ def debug_before_after(browser, urls, out, report, failures):
     report["debug"] = result
 
 
-SECTIONS = {"layout": layout, "busy": busy, "placement": placement, "recognition": recognition,
+def privacy(viewers, out, report, failures):
+    """CV-T06 in the browser: an inspection archive loaded in Debug leaves the Watch page as it was."""
+    v = viewers[0]
+    page, archive = v.page, v.scenes / "debug-ia"
+    page.goto(v.url)
+    page.get_by_label("Replay file", exact=True).set_input_files(str(archive / "replay.json"))
+    page.locator(".roster-item").first.wait_for()
+    last = int(page.get_by_role("spinbutton", name="Seek to tick").get_attribute("max"))
+
+    # An element whose inline style was set and cleared keeps an empty attribute: not a difference.
+    markup = "document.querySelector('.app').innerHTML.replaceAll(' style=\"\"', '')"
+
+    def watch_pages():
+        page.get_by_role("button", name="Watch", exact=True).click()
+        page.wait_for_selector(".clay-stage canvas[data-tick]", timeout=60000)
+        page.wait_for_function("document.querySelector('.clay-stage canvas').watchScene !== undefined", timeout=60000)
+        v.settle()
+        pages = {}
+        for lang in ("zh", "en"):
+            v.language(lang)
+            for tick in range(last + 1):
+                v.seek(tick)
+                pages[f"{lang} tick {tick}"] = page.evaluate(markup)
+            v.card(0)
+            pages[lang + " card"] = page.evaluate(markup)
+            v.back()
+            page.locator(".read-pair").click()
+            v.settle()
+            pages[lang + " record"] = page.evaluate(markup)
+            v.back()
+            page.keyboard.press("Escape")  # clear the selection the card made
+        v.language("zh")
+        text = page.evaluate("document.body.innerText")
+        v.seek(0)
+        page.get_by_role("button", name="调试", exact=True).click()
+        page.locator(".roster-item").first.wait_for()
+        return pages, text
+
+    before, _ = watch_pages()
+    page.get_by_label("Inspection files").set_input_files(sorted(str(f) for f in (archive / "ia").iterdir()))
+    page.get_by_text("Inspection loaded", exact=True).wait_for()
+    page.locator(".detail-toggles").get_by_role("button", name="Decision debug").click()
+    page.get_by_role("button", name="Failed speech", exact=True).click()
+    page.get_by_text("Speech the system recorded as failed").first.wait_for()
+    sentinel = "failed-speech-sentinel"
+    shown_in_debug = sentinel in page.evaluate("document.body.innerText")
+    # The ninth entry treatment (failed speech) lives in Debug's inspection view (FE-05).
+    save(v.shot().convert("L").convert("RGB"), out / "cv-t11-failed-speech-greyscale.webp", 0.6)
+    page.get_by_role("button", name="Close details").click()
+    after, text = watch_pages()
+    def first_difference(name):
+        a, b = before[name], after[name]
+        at = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+        return f"{name}: …{a[max(0, at - 80):at + 80]}… became …{b[max(0, at - 80):at + 80]}…"
+
+    changed = [first_difference(name) for name in before if before[name] != after[name]]
+    leaked = [name for name, markup in after.items() if sentinel in markup] + (["page text"] if sentinel in text else [])
+    report["privacy"] = {"Watch pages compared before and after loading the archive": len(before),
+                         "pages that changed": changed, "pages with the private sentinel": leaked,
+                         "the sentinel is shown in Debug's failed speech view": shown_in_debug}
+    if changed or leaked or not shown_in_debug:
+        failures.append({"where": "privacy", **report["privacy"]})
+
+
+SECTIONS = {"privacy": privacy, "layout": layout, "busy": busy, "placement": placement, "recognition": recognition,
             "interaction": interaction, "determinism": determinism, "performance": performance}
 
 
@@ -510,6 +600,8 @@ def main():
     report, failures = {"served": "production build" if args.production else "dev server", "lowPower": args.low_power}, []
     with tempfile.TemporaryDirectory() as scenes, sync_playwright() as playwright:
         subprocess.run(["node", str(HERE / "lib/watch-scenes.mjs"), scenes], check=True, cwd=HERE.parent, stdout=subprocess.DEVNULL)
+        subprocess.run(["node", str(HERE / "lib/debug-ia.mjs"), str(Path(scenes) / "debug-ia")], check=True, cwd=HERE.parent,
+                       stdout=subprocess.DEVNULL)
         browser = playwright.chromium.launch(executable_path=args.chrome,
                                              args=["--force_low_power_gpu"] if args.low_power else [])
         viewers = [Viewer(browser, args.url, size, Path(scenes)) for size in SIZES]
