@@ -389,3 +389,183 @@ byte-identical outputs:
 Mia and Ryan followed their rules and slept at night. **Nobody spoke on day 1**: the
 replay has no `utterance_spoken` event, so Watch's dialogue stack and full record are
 empty throughout.
+
+## CV-T09 and CV-T15 on the showcase replay
+
+Production build (`9be3db2` sources), `capture-showcase.py`, replay
+`runs/acc01-showcase-a-source/replay.json`, SHA-256 `eb322c7b…8f62`. Reports:
+[`cv-t09-iris-xe.json`](evidence/ACC-01/cv-t09-iris-xe.json),
+[`cv-t09-nvidia.json`](evidence/ACC-01/cv-t09-nvidia.json),
+[`cv-t15.json`](evidence/ACC-01/cv-t15.json).
+
+**CV-T09: PASS on the Intel Iris Xe.** Chrome with `--force_low_power_gpu`, headed window,
+1600 x 1000, DPR 1, Island, 16 ticks/s, three 6 s samples from tick 0. Each sample showed
+ticks 0–96 in order.
+
+| Adapter | Max triangles | Max draw calls | Frame rate per sample | Display refresh |
+| --- | ---: | ---: | --- | --- |
+| Intel Iris Xe (ANGLE D3D11) | 359,976 | 77 | 122.5, 129.0, 135.7 fps | 163.9 Hz (one sample 158.7) |
+| NVIDIA RTX 3070 Laptop, reference (`--force_high_performance_gpu`) | 359,976 | 77 | 164.7, 165.0, 165.0 fps | 163.9 Hz |
+
+The budget is at most 400,000 triangles and at least 60 fps. A first reference attempt
+without a GPU flag ran on the Intel adapter too (129.5, 123.9, 136.9 fps): this evening
+Chrome's default choice was Intel, though it was NVIDIA in the afternoon. The script now
+has `--high-performance` to pin the discrete adapter.
+
+**CV-T15: PASS.** Intel Iris Xe, headless, production build. No page or console error in
+any section.
+
+| Item | Result |
+| --- | --- |
+| Watch default | Opens in Watch, zh. Tick 96 kept through Watch → Debug → Watch, 3 residents in Debug |
+| Playback | Ticks 0 to 144 at 16 ticks/s: all 145 shown in order, 8.9 s |
+| Seeking | 166 seeks, backwards by 7 from 144, then every tick forwards; each tick drawn |
+| Captures | 1600 x 1000 and 1280 x 800, zh and en, day (tick 36, 12:00) and night (tick 84, 20:00, all three asleep). Each sheet has Island with the dialogue stack, Mid following Ella, Ella's, Mia's and Ryan's cards, and the full record ([1600 en night](evidence/ACC-01/cv-t15-1600-en-night.webp), [1280 zh day](evidence/ACC-01/cv-t15-1280-zh-day.webp) and six more) |
+| Overlap, clipping, contrast and scroll checks | 656 pages: every tick at Island and at Mid with follow in zh at both sizes, every 8th tick in en. No finding |
+| Privacy (CV-T06) | Loading all 721 inspection files in Debug left all 36 sampled Watch pages unchanged (ticks, cards, record; zh and en). No turn, call, decision or period id and no prompt text in Watch |
+| Debug | Inspection archive loaded; decision `ella:t000044` of 89 opened ([capture](evidence/ACC-01/acc01-debug-decision.webp)) |
+| Determinism | The same scene and overlay state at tick 36 after a reload, and after seeking to 144 and back |
+| Edge | The capture has no uncommitted attempts, so there is no tail. The last tick (144) passes the checks and shows recorded values only. The night capture shows sleeping residents |
+
+The showcase has no speech, so the dialogue stack and the full record show their
+empty states ("no records yet"). The stack and record with content stay covered by
+FE-04's fixtures (`dialogue.json`, `busy`).
+
+## Owner Gate 3 sheet
+
+**Evidence.**
+
+| Item | Result | Evidence |
+| --- | --- | --- |
+| CV-T09 | PASS on the Intel Iris Xe: 359,976 triangles (budget 400,000), 77 draw calls, 122.5 fps lowest (budget 60) in a headed window at 164 Hz. NVIDIA reference 164.7 fps | [CV-T09](#cv-t09-and-cv-t15-on-the-showcase-replay) |
+| CV-T15 | PASS: the showcase replay plays 0–144 in order and seeks cleanly. Captures at both sizes, zh and en, day and night. Checks, privacy, Debug and determinism are clean | [CV-T15](#cv-t09-and-cv-t15-on-the-showcase-replay) |
+| Cost | Settled CNY 0.18827764: 89 calls, 93 attempts, nothing held. Guard bound CNY 4.110208; task cap CNY 5.00 | [Showcase run](#showcase-run-2026-12-08) |
+| Determinism | Two offline exports give the same replay `eb322c7b…8f62` and index `dde4b5f3…800b`. Offline replay used zero provider calls | [Showcase run](#showcase-run-2026-12-08) |
+| Watch default and removals | Watch is the default; the unreachable P3 inspection views were removed, with proof | [Items 4 and 5](#watch-default-and-superseded-code-items-4-and-5) |
+
+**Decisions for the owner.**
+
+1. **D6: keep or retire the flat Canvas Debug view.** Now: Debug draws its map with the
+   Canvas renderer. FE-05 built the resident panel, event drawer and inspection view
+   around it. Watch needs WebGL 2; Debug does not.
+   **Recommendation: keep it** as Debug's map. Retiring it means moving Debug onto the
+   clay stage, which is new work with nothing to gain for inspection. Debug would also
+   lose its view on machines without WebGL 2.
+2. **Debug interface language (OQ-FE-04-1 item 1, FE-05).** Now: Debug is English only.
+   The 中文/EN switch is in Watch, and the shared playback bar is English in Debug.
+   **Recommendation: keep English only.** Debug shows recorded identifiers, prompts and
+   records that are English anyway. Translating its labels would be a separate task
+   across FE-05's inspection views. If the owner wants Debug in Chinese, that task can
+   follow the Watch switch.
+3. **The tick box in Watch's playback bar (OQ-FE-04-1 item 7).** Now: kept. It is the
+   exact way to enter a tick. The capture scripts and these checks seek with it.
+   **Recommendation: keep it.** It costs one small field, it is hidden below 1180 px, and
+   without it the only exact seek is stepping.
+4. **Commit the showcase replay as the bundled example?** Now: the "Example" button loads
+   `tests/fixtures/display-v2/replay.json` (`p1_07_mechanics`, 7 frames, 21 KB), compiled
+   into the bundle. The showcase replay is 565,259 bytes, 30,954 bytes gzipped, 145
+   frames: one real day with the LLM resident and two rule residents, day and night,
+   84 of Ella's self-reports, and no speech.
+   **Recommendation: yes,** as `frontend/public/examples/showcase-day1.json`, fetched
+   when the button is pressed rather than compiled in, so the bundle does not grow. Keep
+   the small fixture for the tests. The lack of speech is the trade-off: the example
+   would not show dialogue.
+
+**Signature.** _Owner: accept or reject Gate 3 for the clay viewer plan, and answer
+decisions 1–4._
+
+## Handoff
+
+### What changed
+
+- **Items 1–3.** A one-day showcase run of the M14 case on HEAD was recorded with the
+  live harness:
+  - rehearsed offline first;
+  - released by the owner against the release sheet above;
+  - started by the coordinator on the owner's authorization;
+  - replayed and exported twice offline.
+
+  CV-T09 and CV-T15 were measured on it with the new `frontend/tests/capture-showcase.py`.
+  The capture and exports are under `runs/` and are not committed. Their hashes are in
+  this card.
+- **Item 4.** `App.tsx` opens in Watch. Three browser scripts switch to Debug where they
+  need it.
+- **Item 5.** The P3 v1 inspection views, loader, joins, test-only helpers, their styles
+  and their tests are removed. See the table of removals for each proof.
+- **Item 6.** The Gate 3 sheet above.
+- Evidence is in `docs/tasks/post-p3.5/evidence/ACC-01/`: two CV-T09 reports, the CV-T15
+  report, 18 captures, 2.1 MB in all.
+
+### Commands and results
+
+- Harness, all from `backend/` with `uv run --offline --locked --no-env-file --no-sync --no-dev`:
+  - `live_resident preflight --implementation be0076e` → `8c8c3971…`;
+  - offline `run --through 144` rehearsal → paused at 144;
+  - `replay` → 0 provider calls;
+  - two `export`s → identical.
+  - After the paid run: `replay --out ../runs/m14-ev06-ella` → tick 144, 0 provider
+    calls, 0 uncommitted attempts. Two `export`s → identical hashes (see the run section).
+- Settled cost: the capture's ledger bundle was projected with `v2_spend.project`
+  (scratch script, offline) → CNY 0.18827764.
+- `pnpm --dir frontend lint` → exit 0, 0 errors, 5 warnings, all in generated files the
+  task did not touch. `typecheck` → exit 0. `build` → exit 0. `test:schema` → 17 + 3
+  checks passed. `test` → 169 of 169 (178 on `be0076e`, minus the 9 tests of removed
+  code).
+- Contract: `gen_types.py`, `gen_p3_inspection_types.py`, `gen_v2_inspection_types.py`
+  → no change in the generated files.
+- Backend CI was not run, because no backend file changed
+  (`git diff be0076e -- backend content` is empty).
+- Browser checks:
+  - `capture-watch.py --production --low-power` with sections privacy, layout, busy,
+    placement, recognition, interaction and determinism → exit 0, no failure.
+  - `capture-debug.py --label after` → exit 0.
+  - `capture-showcase.py`, all sections, on the rehearsal and then the showcase
+    replay → no failure.
+
+### Deviations
+
+- The release names `max_cny` CNY 12.707836, not CNY 5.00. The harness refuses a smaller
+  release without a code change. Its runtime guard bounded day 1 at CNY 4.110208, which
+  the owner approved with the sheet. Settled: CNY 0.18827764.
+- The coordinator, not the owner, started the paid command, on the owner's explicit
+  authorization. The executor ran no live command.
+- The phase ledger re-keys the sealed M14 576-tick run as `m14-ev06-ella-576`, so the
+  harness's pinned run id `m14-ev06-ella` was free for the showcase.
+- The default flip is tested in the browser, not by a node test: `App` cannot be
+  rendered on the server.
+- `capture-clay.py` was not run. It writes into FE-01's committed evidence, and its
+  references need the Intel adapter, which the script cannot select.
+- `capture-debug.py` now clicks Watch's Debug button by its zh name. Before this change
+  the script could not pass after FE-04, because Watch opens in zh.
+
+### Open questions (for Gate 2 to enter; no spec file was edited)
+
+1. The live harness requires `max_cny` of at least the four-day rehearsal reserve and
+   charges every run to the P3.5 phase ledger (CNY 20 cap constant). A post-P3.5 run of
+   any length has to be released this way. Should a later task give the harness a
+   per-run horizon and a post-P3.5 ledger?
+2. `frontend/src/p3/generated/`, `scripts/gen_p3_inspection_types.py` and the `gen:p3-types`
+   package script now serve nothing in the app. Retiring them touches `scripts/` and
+   contract CI, so it is outside this task.
+3. Without a GPU flag, Chrome on this machine picks either adapter. Evidence scripts
+   should always name one (`--low-power` or `--high-performance`).
+4. The one-day showcase has no speech. A real run never exercised dialogue end to end in
+   Watch.
+
+### Required fields
+
+1. `base_commit` / `result_commit`: `be0076e` (card `2fc0390`) / `e808dac` (evidence).
+   This handoff is the commit after it on `task/ACC-01-showcase-acceptance`.
+2. `status`: `READY_FOR_REVIEW`
+3. `scope_changed`: no. The coordinator starting the paid command was authorized by the
+   owner on 2026-12-08.
+4. `human_interventions`: 2. The owner approved the release sheet ("批准今晚跑"). The
+   owner authorized the coordinator to run the paid command ("你来做吧，授权给你").
+5. `rework_rounds`: 0
+6. `verification`: frontend lint (0 errors), typecheck, build, test:schema (20 checks)
+   and test (169/169) all exit 0. Contract regeneration: no diff. Harness offline
+   replay and two exports: identical, 0 provider calls. Browser: capture-watch (7
+   sections), capture-debug `after` and capture-showcase (all sections) on the showcase
+   replay: no failure. CV-T09 PASS (Iris Xe, headed). CV-T15 PASS. `NOT_RUN`: backend CI
+   (no backend change), `capture-clay.py` (see Deviations).
+7. `open_questions`: the four above.
