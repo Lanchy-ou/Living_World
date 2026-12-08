@@ -385,72 +385,96 @@ def cypress(name, mat):
     return b.finish(name, mat)
 
 
-def blade(b, x, y, height, turn, bend, low, high, width=0.02, base=0.0):
+def blade(b, x, y, height, turn, bend, low, high, width=0.02):
     """A grass blade pinched to a point and bent outward."""
     path, colors = [], []
     for i in range(5):
         t = i / 4
-        path.append(((x + math.cos(turn) * bend * t * t, y + math.sin(turn) * bend * t * t, base + height * t - 0.012),
+        path.append(((x + math.cos(turn) * bend * t * t, y + math.sin(turn) * bend * t * t, height * t - 0.012),
                      width * (1 - 0.85 * t)))
         colors.append(mix(low, high, t))
     b.coil(path, colors, segments=5, squash=0.55)
 
 
-# The cave mound is paler than the rock field, so the dark mouth reads from far away.
-PALE = [("DDD2C3", "B9AD9E"), ("D3C9BD", "ADA59B"), ("E2D5C2", "C2B29E")]
-
-
 def cave(mat):
-    """A mound of pressed boulders over a dark throat, with an arch of pale stones."""
+    """A soft mound of pale clay around a deep round mouth, with a few boulders heaped
+    against its shoulders. Nothing on it is laid or fitted."""
     rng = random.Random(61)
     b = Sculpture()
-    # The earth under the stones sweeps from the closed back over the lip and into the
+    # One skin sweeps from the closed back over the top, round the lip and down the
     # throat, so negative space continues behind the lip at the map pitch.
-    profiles = [
+    profile = [
         (0.05, 1.03, 0.05), (0.76, 0.77, 0.66), (1.17, 0.23, 1.05), (1.18, -0.20, 1.08),
         (0.97, -0.53, 0.93), (0.76, -0.67, 0.77), (0.61, -0.65, 0.64), (0.55, -0.37, 0.52),
         (0.48, -0.08, 0.37), (0.33, 0.14, 0.27), (0.035, 0.28, 0.20),
     ]
-    n = 28
-    rows = []
-    for w, y, h in profiles:
-        row = []
-        for i in range(n):
-            a = TAU * i / n
+    steps, n = 3, 40
+    throat = [(4.4, None), (5.5, "92806E"), (6.5, "5C4A41"), (8.0, "3A3230"), (9.0, "282322"), (10.0, "1C1919")]
+
+    def clay(p, up):
+        # Kneaded pale clay with a damp foot; moss in ragged patches where rain sits.
+        color = shade(mix("DDD1C0", "BFB2A1", 0.5 + 0.7 * knead(p, 1.7, 61)), 1 + 0.05 * knead(p, 5, 7))
+        color = mix(color, "8F8474", 0.6 * smooth(0.3, 0.0, p.z))
+        top = smooth(0.5, 0.92, up) * smooth(-0.15, 0.25, knead(p, 2.2, 17))
+        return mix(color, mix("6A8650", "93AA5C", 0.5 + 0.9 * knead(p, 5, 3)),
+                   0.85 * smooth(0.3, 0.62, top + 0.4 * knead(p, 6.5, 31)))
+
+    rows, colors = [], []
+    for j in range(steps * (len(profile) - 1) + 1):
+        i, t = min(j // steps, len(profile) - 2), j / steps
+        f = t - i
+        ends = [profile[max(i - 1, 0)], profile[i], profile[i + 1], profile[min(i + 2, len(profile) - 1)]]
+        # Catmull-Rom through the hand-placed sections.
+        w, y, h = (0.5 * (2 * q1 + (q2 - q0) * f + (2 * q0 - 5 * q1 + 4 * q2 - q3) * f * f
+                          + (3 * q1 - q0 - 3 * q2 + q3) * f ** 3) for q0, q1, q2, q3 in zip(*ends))
+        # The lip leans back, so the mouth opens towards the map camera.
+        lean = -0.08 + 0.3 * smooth(3.4, 5.4, t)
+        row, paint = [], []
+        for k in range(n):
+            a = TAU * k / n
             z = math.sin(a)
-            row.append((w * math.cos(a) + 0.045 * z, y - 0.08 * z, h * z if z > 0 else 0.12 * z - 0.012))
+            point = Vector((w * math.cos(a) + 0.045 * z, y + lean * z, h * z if z > 0 else 0.12 * z - 0.012))
+            # The outside is lumpy, as pushed up by hand; the mouth stays round.
+            lumps = smooth(5.0, 3.6, t) * max(z, 0) * (0.07 * knead(point, 1.4, 61) + 0.025 * knead(point, 3.6, 9))
+            point += Vector((math.cos(a), 0, z)) * lumps
+            row.append(point)
+            stop = next((index for index, (at, _) in enumerate(throat) if t < at), len(throat))
+            if stop == 0:
+                paint.append(clay(point, z))
+            elif stop == len(throat):
+                paint.append(throat[-1][1])
+            else:
+                (at0, c0), (at1, c1) = throat[stop - 1], throat[stop]
+                paint.append(mix(c0 or clay(point, z), c1, (t - at0) / (at1 - at0)))
         rows.append(row)
-    b.rings(rows, ["5F564F"] * 5 + ["6E5F54", "7C6455", "5C4A41", "3A3230", "282322", "1C1919"])
+        colors.append(paint)
+    b.rings(rows, colors)
     b.pellet((0, -0.42, 0.036), (0.58, 0.35, 0.068), "463B35", segments=24, core=0)
     shell = BVHTree.FromPolygons(b.points, b.faces)
+    # The skin is drawn from one side. A dark ball inside the mound closes the view where
+    # the camera would look through the throat's ceiling.
+    b.pellet((0, -0.05, 0.08), (0.6, 0.45, 0.6), "171414", segments=20, bands=10, core=0)
     centre = Vector((0, 0.05, 0.25))
-    for i, direction in enumerate(fibonacci(26, 0.06, 0.99)):
-        if direction.y < -0.5 and direction.z < 0.8:
-            continue
+    # Boulders rolled against the shoulders and the back, half sunk into the mound; the
+    # front and the crown stay bare clay.
+    for i, (azimuth, elevation, size) in enumerate((
+            (-172, 8, 0.4), (-160, 30, 0.24), (178, 22, 0.19), (-8, 8, 0.33), (-26, 20, 0.2),
+            (115, 30, 0.36), (62, 22, 0.24))):
+        a, e = math.radians(azimuth), math.radians(elevation)
+        direction = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
         hit, normal, _, _ = shell.ray_cast(centre + direction * 3, -direction)
-        size = rng.uniform(0.3, 0.42)
-        press = [((rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5), 1), rng.uniform(0.62, 0.8))]
-        for k in range(3):
-            a = TAU * (k + rng.random()) / 3
-            press.append(((math.cos(a), math.sin(a), rng.uniform(-0.2, 0.3)), rng.uniform(0.66, 0.85)))
-        b.pellet(hit + normal * size * 0.06, (size, size * rng.uniform(0.75, 0.95), size * 0.52),
-                 stone_paint(60 + i, *PALE[i % 3]), aim=normal, segments=16, bands=8, press=press,
-                 lump=0.012, lump_scale=4, floor=0.0, core=0.5, moss=0.75)
-    # The arch: nine pale voussoirs with a larger keystone.
-    for i in range(9):
-        a = math.radians(5 + 21.25 * i)
-        size = 0.21 if i == 4 else rng.uniform(0.155, 0.185)
-        pair = ("DCD0BE", "B8AB98") if i % 2 == 0 else ("CCBEAA", "A69988")
-        b.pellet((0.72 * math.cos(a), -0.7, 0.04 + 0.74 * math.sin(a)), (size, size * 0.8, size * 0.84),
-                 stone_paint(80 + i, *pair, moss="A9AEA0"), rot=(0, 90 - math.degrees(a), 0),
-                 press=[((0, -1, 0), 0.72), ((0, 0, 1), 0.8), ((0, 0, -1), 0.8)], segments=12, bands=7,
-                 lump=0.008, lump_scale=6, floor=0.0, core=0.5)
+        press = [((rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5), 1), rng.uniform(0.7, 0.86))]
+        for k in range(2):
+            turn = TAU * (k + rng.random()) / 2
+            press.append(((math.cos(turn), math.sin(turn), rng.uniform(-0.2, 0.3)), rng.uniform(0.72, 0.88)))
+        b.pellet(hit + normal * size * 0.22, (size, size * rng.uniform(0.78, 0.95), size * rng.uniform(0.62, 0.78)),
+                 stone_paint(60 + i, *GREYS[i % 4]), aim=normal, segments=16, bands=9, press=press,
+                 lump=0.014, lump_scale=4, floor=0.0, core=0.5, moss=0.8)
     stone(b, (-1.06, -0.46, 0.13), (0.27, 0.23, 0.21), 91, *GREYS[1], turn=20, segments=16, bands=9, flats=4, grow=0.8)
     stone(b, (1.04, -0.5, 0.1), (0.21, 0.19, 0.16), 92, *GREYS[3], turn=-40, segments=14, bands=8, flats=3, grow=0.8)
     stone(b, (-0.8, -0.8, 0.055), (0.12, 0.1, 0.09), 93, *GREYS[0], segments=10, bands=6, flats=2)
-    for x, y, z, turn in ((-0.5, 0.0, 0.93, 2.6), (-0.42, 0.06, 0.97, 1.2), (-0.56, 0.08, 0.92, 4.1), (0.62, -0.2, 0.86, 0.3),
-                          (0.56, -0.14, 0.9, 5.4)):
-        blade(b, x, y, 0.3, turn, 0.13, "6F9455", "A6C06D", width=0.035, base=z)
+    for x, y, turn in ((-1.22, -0.22, 2.6), (-1.15, -0.3, 1.2), (1.2, -0.3, 0.3), (1.14, -0.22, 5.4)):
+        blade(b, x, y, 0.3, turn, 0.13, "6F9455", "A6C06D", width=0.035)
     return b.finish("cave", mat)
 
 

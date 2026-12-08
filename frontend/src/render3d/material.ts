@@ -54,7 +54,8 @@ function makeStamp(): THREE.DataTexture {
 }
 
 // Marks pressed into the ground sheet, one channel per tool. R: short combed strokes for
-// grass. G: grains and flecks. B: score lines between plates of rock. A: one value per plate.
+// grass. G: grains and flecks. B: cracks in dried rock clay: wandering arcs that open and
+// close, never a closed network. A: one value per patch of a slightly uneven mix.
 function makeGroundStamp(): THREE.DataTexture {
   const data = new Uint8Array(SIZE * SIZE * 4), strokes = new Float32Array(SIZE * SIZE), grains = new Float32Array(SIZE * SIZE);
   const dab = (target: Float32Array, cx: number, cy: number, ax: number, ay: number, half: number, width: number, sign: number) => {
@@ -75,22 +76,27 @@ function makeGroundStamp(): THREE.DataTexture {
     dab(grains, noise(i, 1, 67) * SIZE, noise(i, 2, 67) * SIZE, 1, 0, 0, 1 + 2.4 * noise(i, 3, 67) ** 2,
       noise(i, 4, 67) < 0.5 ? 1 : -1);
   }
+  // A crack runs along the zero line of a slow field and exists only where a second field
+  // lets it; a finer pair adds short hairline breaks.
+  const long = waves(83, 7, 5), open = waves(89, 6, 4), short = waves(97, 9, 11), few = waves(101, 6, 6);
   const CELLS = 13, cell = SIZE / CELLS;
   const point = (i: number, j: number) => {
     const a = ((i % CELLS) + CELLS) % CELLS, b = ((j % CELLS) + CELLS) % CELLS;
     return [(i + 0.15 + 0.7 * noise(a, b, 71)) * cell, (j + 0.15 + 0.7 * noise(a, b, 73)) * cell, noise(a, b, 79)];
   };
   for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
-    let first = Infinity, second = Infinity, value = 0;
+    let first = Infinity, value = 0;
     const ci = Math.floor(x / cell), cj = Math.floor(y / cell);
     for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
       const [px, py, tone] = point(i, j), d = Math.hypot(x - px, y - py);
-      if (d < first) { second = first; first = d; value = tone; } else if (d < second) second = d;
+      if (d < first) { first = d; value = tone; }
     }
-    const index = x + y * SIZE;
+    const index = x + y * SIZE, u = x / SIZE, v = y / SIZE;
+    const cracks = Math.max((1 - step(0.02, 0.09, Math.abs(long(u, v)))) * step(0.1, 0.9, open(u, v)),
+      0.7 * (1 - step(0.03, 0.13, Math.abs(short(u, v)))) * step(0.5, 1.2, few(u, v)));
     data.set([127.5 + 127.5 * Math.max(-1, Math.min(1, strokes[index])),
       127.5 + 127.5 * Math.max(-1, Math.min(1, grains[index])),
-      255 * (1 - step(0, 3.2, second - first)), 255 * value].map(Math.round), index * 4);
+      255 * cracks, 255 * value].map(Math.round), index * 4);
   }
   const tex = new THREE.DataTexture(data, SIZE, SIZE);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -207,17 +213,19 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           // A shallow groove where two clays were pressed together.
           float seam = (1. - smoothstep(0., .075, lead - next)) * (1. - smoothstep(.35, .5, clayCoverA.x));
           vec4 mark = texture2D(clayMarks, clayPosition.xz / 3.1);
-          float stroke = 2. * mark.r - 1., grain = 2. * mark.g - 1., score = mark.b, plate = mark.a - .5;
+          float stroke = 2. * mark.r - 1., grain = 2. * mark.g - 1., crack = mark.b, plate = mark.a - .5;
+          // Rock ground: the same grains read again at a coarser scale as pressed-in gravel.
+          float gravel = 2. * texture2D(clayMarks, mat2(.8, .6, -.6, .8) * clayPosition.xz / 8.3).g - 1.;
           // Kneaded grass drifts between a yellow and a blue green.
           vec3 drift = mix(vec3(1.), mix(vec3(1.05, 1.01, .89), vec3(.95, 1., 1.05), broad.a), mix(.35, .8, clayDents));
           vec3 terrain = cover[0] * clayPigments[0]
             + cover[1] * clayPigments[1] * (1. + .07 * grain + .04 * plate)
             + cover[2] * clayPigments[2] * drift * (1. + .13 * stroke + .03 * grain)
             + cover[3] * clayPigments[3] * mix(vec3(1.), vec3(1.5, 1.22, .8), .5 * max(grain, 0.)) * (1. + .1 * plate - .1 * max(-grain, 0.))
-            + cover[4] * clayPigments[4] * (.88 - .16 * score + .18 * plate + .05 * grain)
+            + cover[4] * clayPigments[4] * (.87 - .2 * crack + .22 * wobble.x + .09 * gravel + .05 * grain)
             + cover[5] * clayPigments[5] * (1. + .12 * plate)
             + cover[6] * clayPigments[6] * (1. + .24 * plate + .1 * grain);
-          marks = (cover[2] * .0016 * stroke - cover[4] * .006 * score) / total - .004 * seam;
+          marks = (cover[2] * .0016 * stroke + cover[4] * (.003 * gravel - .005 * crack)) / total - .004 * seam;
           // Sand darkens and shines where the water has just been.
           wet = smoothstep(-.12, -.34, clayPosition.y);
           diffuseColor.rgb = terrain / total * mix(1., .74, wet) * (1. - .1 * seam);

@@ -124,24 +124,23 @@ export function buildWater(field: TerrainField, look: Look) {
         float t=clamp((f.r-.32)/.36,0.,1.);
         float depth=max(0.,${LEVEL}+1.09*t*t*(3.-2.*t));
         float shelf=smoothstep(.12,.9,f.g);
-        // Slow kneaded noise, drifting two ways, tilts the surface without drawing bands.
-        vec2 a=texture2D(stamp,p/9.7+time*vec2(.0021,.0013)).ba-.5;
-        vec2 b=texture2D(stamp,vec2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)/6.1-time*vec2(.0017,.0024)).ba-.5;
-        // The finer drift fades with distance, where it would only shimmer.
-        vec2 wide=texture2D(stamp,vec2(.6*p.x+.8*p.y,.8*p.x-.6*p.y)/37.+time*vec2(.0006,-.0004)).ba-.5;
-        float close=smoothstep(.1,.03,fwidth(p.x)+fwidth(p.y));
-        vec2 tilt=(a+b)*close+wide*(1.-.4*close);
+        // Slow kneaded noise, drifting two ways, tilts the surface in swells several tiles
+        // wide. It stays faint: the depth carries the colour, not the swell.
+        vec2 a=texture2D(stamp,p/27.+time*vec2(.0008,.0005)).ba-.5;
+        vec2 b=texture2D(stamp,vec2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)/19.-time*vec2(.0006,.0009)).ba-.5;
+        vec2 wide=texture2D(stamp,vec2(.6*p.x+.8*p.y,.8*p.x-.6*p.y)/61.+time*vec2(.0004,-.0003)).ba-.5;
+        vec2 tilt=.6*(a+b)+wide;
         vec3 n=normalize(vec3(tilt.x*.22,1.,tilt.y*.22));
         vec3 eye=isOrthographic ? vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2])
                                 : normalize(cameraPosition-world);
-        float sheen=smoothstep(-.05,.55,tilt.x*.8-tilt.y*.6)*(.5+.5*pow(max(dot(n,normalize(eye+vec3(-.2,.9,-.38))),0.),40.));
+        float sheen=smoothstep(-.5,.9,tilt.x*.8-tilt.y*.6)*(.5+.5*pow(max(dot(n,normalize(eye+vec3(-.2,.9,-.38))),0.),40.));
         // Absorption: turquoise over the sand, teal over the bank, a deeper blue offshore.
         vec3 shallow=mix(vec3(.04,.15,.2),vec3(.15,.5,.45),light);
         vec3 body=mix(vec3(.012,.047,.085),vec3(.021,.158,.19),light);
         vec3 deep=mix(vec3(.008,.028,.06),vec3(.012,.086,.131),light);
         vec3 col=mix(mix(shallow,body,smoothstep(.0,.5,depth)),deep,shelf*smoothstep(.4,.66,depth));
-        col*=1.+.13*(tilt.x-tilt.y);
-        col+=sky*(.012+.036*sheen)*mix(.35,1.,light);
+        col*=1.+.04*(tilt.x-tilt.y);
+        col+=sky*(.015+.014*sheen)*mix(.35,1.,light);
         // The meniscus where the resin climbs the bank, then two faint rings that drift out.
         float lip=exp(-pow(depth/max(.07,2.*fwidth(depth)),2.));
         float rings=0.;
