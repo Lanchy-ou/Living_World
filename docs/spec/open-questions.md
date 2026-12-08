@@ -1540,3 +1540,36 @@ viewer. None changes recorded data.
    (`--force_low_power_gpu` for the Iris Xe reference).
 4. **No speech in the showcase.** The one-day showcase has no utterance, so real-run
    dialogue has not been shown end to end in Watch. Fixtures cover dialogue (FE-04).
+
+## OQ-ART-03-1: Asset library assumptions
+
+**Entered at ART-03 Gate 2 (2026-12-08).** ART-03 made these smallest
+reversible assumptions where frontend-design-v0.2 and starter-content-v0.1 are
+silent. None changes recorded data or world rules; the owner accepted the
+sheets.
+
+1. **`library.glb` in the production build.** The file sits in
+   `frontend/public/clay/`, so `vite build` copies it and its record (2.5 MB)
+   to `dist/clay/`. No production module fetches it and the build has no
+   specimen page. The owner chose to leave it there for now.
+2. **Looks that touch a rule.** The plainer form was chosen each time: two cord
+   specimens whose look does not show which is stronger; a small plain pot for
+   one serving with no state holding water; no wear state of the stone axe;
+   grass without seed heads; empty grass as stubble with shoots and empty
+   deadwood as the bare log; an empty clay bank with no water in it.
+3. **Bare ground assumes grass.** The clay bank, grass patch and flint scatter
+   blend into the grass pigment, as every starter-v1 instance stands on grass
+   (starter-content §5.8). A pack that puts one on another cover needs another
+   edge pigment. The pigment is copied from `render3d/field.ts` into
+   `tools/blender/library/kit.py`; the two must change together.
+4. **Carried size.** Carried items are 0.6 to 0.62 of their ground size, as
+   FE-04 shows carried apples. Whether Watch shows carried items at all is for
+   the task that brings the library into the scene.
+5. **Catalogue fields by hand.** `instances`, `terrain`, `regrows` and `when`
+   repeat starter-content §5.8 and §5.6 in `catalogue.py`; nothing reads the
+   pack file.
+6. **Items at Mid.** Items are drawn in full at Mid with a `_map` copy for
+   Island, as the props apple. At Mid an item is about 10 px wide: the stone,
+   the flint nodule and the sharp flake, and the grass tuft and the grass cord,
+   are told apart by colour and outline only. The scene task should check them
+   at the size Watch uses.
