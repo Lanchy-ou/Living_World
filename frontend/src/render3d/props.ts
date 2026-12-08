@@ -1,11 +1,15 @@
 import * as THREE from "three";
 import type { DisplayFrame } from "../replay/types.ts";
 import { describeFrame } from "./description.ts";
-import type { TerrainField } from "./field.ts";
+import { YAW, type TerrainField } from "./field.ts";
 import type { MapCamera } from "./camera.ts";
 
 type Frame = ReturnType<typeof describeFrame>;
 type Label = { node: HTMLSpanElement; anchor: THREE.Vector3 };
+/** Asset level: the sculpt, its `_mid` copy for Mid, or its `_map` copy for Island. */
+type Level = "" | "_mid" | "_map";
+const levels = { Island: "_map", Mid: "_mid", Close: "" } as const;
+const cos = Math.cos(YAW), sin = Math.sin(YAW);
 
 export function disposeLibrary(library: THREE.Object3D) {
   const geometries = new Set<THREE.BufferGeometry>(), materials = new Set<THREE.Material>();
@@ -23,6 +27,14 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
   clay: THREE.Material, overlay: HTMLElement) {
   const root = new THREE.Group();
   const specimen = (name: string) => library.getObjectByName(name) as THREE.Mesh;
+  let level: Level = "_map";
+  // A piece without a copy at a level (the canteen, a landmark at Mid) is drawn in full.
+  const shape = (name: string, at: Level) => (specimen(name + at) ?? specimen(name)).geometry;
+  // The apples on a tree are numbered nodes that share the apple's levels.
+  const dress = (model: THREE.Object3D) => model.traverse(node => {
+    if (node instanceof THREE.Mesh) node.geometry = shape(node.name.replace(/_\d$/, ""), level);
+  });
+  const placed = new Set<THREE.Object3D>();
   function place(name: string, x: number, z: number, scale = 1) {
     const model = specimen(name).clone(true);
     model.traverse(node => {
@@ -31,6 +43,8 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
         node.castShadow = node.receiveShadow = true;
       }
     });
+    dress(model);
+    placed.add(model);
     model.position.set(x, field.sample(x, z).y, z);
     model.scale.setScalar(scale);
     root.add(model);
@@ -57,7 +71,7 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
   }
 
   const batches = [...new Set(field.scatter.map(p => p.kind))].map(kind => {
-    const detail = specimen(kind).geometry, map = specimen(kind + "_map").geometry;
+    const detail = specimen(kind).geometry;
     detail.computeBoundingBox();
     const instances = field.scatter.filter(p => p.kind === kind).map(p => {
       const obj = new THREE.Object3D();
@@ -65,15 +79,41 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
       obj.scale.setScalar(p.scale);
       obj.rotation.y = p.angle;
       obj.updateMatrix();
-      return { matrix: obj.matrix, bounds: detail.boundingBox!.clone().applyMatrix4(obj.matrix) };
+      return { x: p.x, z: p.z, matrix: obj.matrix, bounds: detail.boundingBox!.clone().applyMatrix4(obj.matrix) };
     });
-    const mesh = new THREE.InstancedMesh(map, clay, instances.length);
+    const mesh = new THREE.InstancedMesh(shape(kind, level), clay, instances.length);
     mesh.castShadow = mesh.receiveShadow = true;
     instances.forEach(({matrix}, i) => mesh.setMatrixAt(i, matrix));
     mesh.computeBoundingSphere();
+    // The sphere covers every instance, so a shorter list never needs a new one.
     root.add(mesh);
-    return { mesh, instances, detail, map, hidden: new Set<number>() };
+    return { kind, mesh, instances, hidden: new Set<number>() };
   });
+  type View = { x: number; z: number; side: number; far: number; near: number };
+  let view: View | undefined, viewKey = "";
+  /** Draw the instances that no displayed body covers and, with a view, that it can show. */
+  function fill(b: typeof batches[number]) {
+    let count = 0;
+    b.instances.forEach(({x, z, matrix}, i) => {
+      if (b.hidden.has(i)) return;
+      if (view) {
+        const dx = x - view.x, dz = z - view.z, across = cos * dx - sin * dz, toward = sin * dx + cos * dz;
+        if (Math.abs(across) > view.side || toward < -view.far || toward > view.near) return;
+      }
+      b.mesh.setMatrixAt(count++, matrix);
+    });
+    b.mesh.count = count;
+    b.mesh.instanceMatrix.needsUpdate = true;
+  }
+  function show(next: Level, nextView: View | undefined) {
+    level = next;
+    view = nextView;
+    placed.forEach(dress);
+    for (const b of batches) {
+      b.mesh.geometry = shape(b.kind, level);
+      fill(b);
+    }
+  }
 
   let items: THREE.Object3D[] = [];
   let badges: Label[] = [];
@@ -88,7 +128,7 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
     const key = JSON.stringify([frame.piles, frame.canteen]);
     if (key === previousItems) return;
     previousItems = key;
-    items.forEach(item => item.removeFromParent());
+    items.forEach(item => { item.removeFromParent(); placed.delete(item); });
     badges.forEach(b => b.node.remove());
     items = [];
     badges = [];
@@ -122,8 +162,26 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
         node.style.top = p.y + "px";
       }
     },
+    /** The whole island at one level: the `_map` copies, or every sculpt in full. */
     setDistance(island: boolean) {
-      for (const b of batches) b.mesh.geometry = island ? b.map : b.detail;
+      viewKey = "";
+      show(island ? "_map" : "", undefined);
+    },
+    /**
+     * Follow the camera: the level of its stop and, below Island, only the scatter its
+     * frame can show (with room for a tall tree under the frame and for cast shadows).
+     * Returns true when what is drawn changed.
+     */
+    setView(rig: MapCamera) {
+      const step = (n: number) => Math.round(n * 2) / 2;
+      const x = step(rig.target.x), z = step(rig.target.z);
+      const key = [rig.level, x, z, rig.height, rig.camera.right].join();
+      if (key === viewKey) return false;
+      viewKey = key;
+      const depth = rig.height * Math.SQRT2 / 2;
+      show(levels[rig.level], rig.level === "Island" ? undefined
+        : { x, z, side: rig.camera.right + 2.5, far: depth + 2.5, near: depth + 3.5 });
+      return true;
     },
     /** FE-04 passes world-space bounds of the displayed bodies, including lying poses. */
     fadeScatter(poses: readonly THREE.Box3[]) {
@@ -135,12 +193,7 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
         });
         if (hidden.size === b.hidden.size && [...hidden].every(i => b.hidden.has(i))) continue;
         b.hidden = hidden;
-        let count = 0;
-        b.instances.forEach(({matrix}, i) => {
-          if (!hidden.has(i)) b.mesh.setMatrixAt(count++, matrix);
-        });
-        b.mesh.count = count;
-        b.mesh.instanceMatrix.needsUpdate = true;
+        fill(b);
         changed = true;
       }
       return changed;

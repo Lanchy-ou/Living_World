@@ -1456,3 +1456,25 @@ None changes recorded data.
 
 Debug interface language stays English until ACC-01 asks the owner (FE-05
 card, open risks).
+
+## OQ-ART-02-1: Look assumptions from the component quality pass
+
+**Entered at ART-02 Gate 2 (2026-12-08).** ART-02 made these smallest
+reversible assumptions where frontend-design-v0.2 is silent. None changes
+recorded data or world rules.
+
+1. **Thumb prints "at Close only".** Print ridges on props fade in between 75
+   and 120 px per tile (Mid is 53 to 67 px, Close 123 to 154 px at the two
+   supported sizes). The ground takes no prints.
+2. **Budgets at Mid and Close.** §3.3 sets a triangle budget for Island only.
+   Mid and Close are kept in the same range (measured at or below 275,000).
+3. **Water between ticks.** The sea and the spring move only with the
+   recorded tick, so the same tick and camera give the same frame (CV-T13).
+4. **Asset size.** `props.glb` grew from 1.20 MB to about 1.4 MB (distance
+   copies and the glaze attribute). The spec has no transfer budget for assets.
+5. **Decoration inside landmarks.** Reeds and lily pads in the spring and a few
+   grass blades on the cave are decoration of the landmark, not resources.
+
+Follow-ups for the placement rules (not changed by ART-02): on the
+`dialogue.json` fixture the placement hash yields no `tuft_flower_w`, and a
+coast prop can sit half over the bank.
