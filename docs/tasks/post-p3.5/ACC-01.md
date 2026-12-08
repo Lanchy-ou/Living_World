@@ -617,15 +617,24 @@ Decisions 1–3 keep the current code. Decision 4 is done on this branch:
 - `frontend/src/replay/loader.ts` no longer imports `tests/fixtures/display-v2/replay.json`.
   The example is fetched from `EXAMPLE_URL` (`<base>examples/showcase-day1.json`) only when
   the button is pressed, under the name "showcase-day1.json (recorded v2 example)". A
-  failed fetch shows the HTTP status in the existing load error. `p3/loadState.ts` accepts
-  any file-like object with `name` and `arrayBuffer`. The fixture stays for the tests.
-- `frontend/tests/bundled-example.test.mjs` (3 tests) does three things. It pins the
+  non-OK response (the file missing or blocked) rejects with the HTTP status in the
+  message rather than parsing the error body. The viewer shows the existing read error
+  ("The browser could not read the selected replay file."), because `readReplayFile`
+  replaces the thrown message. `p3/loadState.ts` accepts any file-like object with `name`
+  and `arrayBuffer`. The fixture stays for the tests.
+- `frontend/tests/bundled-example.test.mjs` (5 tests) checks the file and the bundle, and the
+  fetch through the loader (below). Its first three tests do three things. It pins the
   file's SHA-256, checks that the file validates as display/0.2 with 145 frames and the
   residents ella, mia and ryan, and checks that only the loader names it, through
   `fetch(EXAMPLE_URL)`, with no import. It then checks that the build copies the file
   unchanged to `dist/examples/` and that no `dist/assets` JS or CSS file contains a
   marker string from the replay (Ella's first self-report reason). The dist test is
   skipped when there is no build. It runs in `pnpm run test` after `build`.
+  Two more tests load `loader.ts` and `p3/loadState.ts` through Vite with a stubbed
+  `fetch`. On a 404, `exampleFile.arrayBuffer()` rejects with `HTTP 404`, and opening the
+  example requests `EXAMPLE_URL` once, loads nothing and reports one `file_read` error under
+  the example's name. On a served file, the showcase replay loads with 145 frames. With
+  the `response.ok` check removed, the 404 test fails (tried, then restored).
 - `frontend/tests/capture-showcase.py` gains an `example` section, run on the production
   build with the Iris Xe. Before the click there were no requests for the file; the
   click made exactly one, and the last tick was 144. The showcase inspection archive
@@ -644,5 +653,5 @@ Checks on the decision 4 tree:
 - `pnpm --dir frontend lint`: 0 errors, the five existing warnings in generated files.
 - `typecheck` and `build` pass.
 - `test:schema` passes: 17 checks and 3 checks.
-- `test` passes 172 of 172 (169 before, plus the 3 new tests).
+- `test` passes 174 of 174 (169 before, plus the 5 new tests).
 - The three type generators followed by `git status` leave no generated diff.
