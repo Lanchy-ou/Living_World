@@ -33,6 +33,14 @@ LABELS = {
 PAGE_CHECKS = (HERE / "lib/watch-page-checks.js").read_text("utf8")
 
 
+def open_debug(page):
+    """The app opens in Watch, in zh (ACC-01). Switch to Debug; a build that opens in Debug stays there."""
+    page.wait_for_selector("main.app[data-mode]")
+    if page.locator('main.app[data-mode="Watch"]').count():
+        page.get_by_role("button", name="调试", exact=True).click()
+    page.wait_for_selector('main.app[data-mode="Debug"]')
+
+
 class Viewer:
     def __init__(self, browser, url, size, scenes):
         self.page = browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=1)
@@ -45,7 +53,7 @@ class Viewer:
         """Load the page fresh in Watch with one replay (a fixture name, or a generated scene)."""
         page = self.page
         page.goto(self.url)
-        page.get_by_role("button", name="Watch", exact=True).click()
+        page.wait_for_selector('main.app[data-mode="Watch"]')  # the app opens in Watch (ACC-01)
         self.lang = "zh"
         path = FIXTURES / replay if (FIXTURES / replay).exists() else self.scenes / (replay + ".json")
         page.get_by_label(LABELS["zh"]["file"], exact=True).set_input_files(str(path))
@@ -466,6 +474,7 @@ def debug_before_after(browser, urls, out, report, failures):
         for url in urls:
             page = browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=1)
             page.goto(url)
+            open_debug(page)
             page.get_by_label("Replay file", exact=True).set_input_files(str(FIXTURES / "dialogue.json"))
             page.locator(".roster-item").first.wait_for()
             page.get_by_role("spinbutton", name="Seek to tick").fill("3")
@@ -504,6 +513,7 @@ def privacy(viewers, out, report, failures):
     v = viewers[0]
     page, archive = v.page, v.scenes / "debug-ia"
     page.goto(v.url)
+    open_debug(page)
     page.get_by_label("Replay file", exact=True).set_input_files(str(archive / "replay.json"))
     page.locator(".roster-item").first.wait_for()
     last = int(page.get_by_role("spinbutton", name="Seek to tick").get_attribute("max"))

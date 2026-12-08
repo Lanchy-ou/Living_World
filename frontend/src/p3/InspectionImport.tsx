@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import type { InspectionState } from "./loadState.ts";
 
 export function InspectionImport({ onFiles }: { onFiles: (files: File[]) => void }) {
   const input = useRef<HTMLInputElement>(null);
@@ -25,14 +24,12 @@ export function InspectionImport({ onFiles }: { onFiles: (files: File[]) => void
   );
 }
 
-export function InspectionNotice({ state, onDismiss }: { state: InspectionState; onDismiss: () => void }) {
-  if (state.status === "idle") return null;
-  if (state.status === "error") return (
+/** The refusal of the latest inspection import, shown in Debug until dismissed. */
+export function InspectionNotice({ message, onDismiss }: { message: string; onDismiss: () => void }) {
+  return (
     <div className="p3-notice p3-notice-error" role="alert">
-      <div><strong>No inspection loaded</strong><p>The inspection import was refused: {state.message}</p></div>
+      <div><strong>No inspection loaded</strong><p>The inspection import was refused: {message}</p></div>
       <button type="button" className="text-button" onClick={onDismiss}>Dismiss</button>
     </div>
   );
-  if (state.status === "loading") return <p className="p3-notice" role="status">Verifying inspection files…</p>;
-  return <span className="p3-visually-hidden" role="status">Inspection verified. Character and decision views are available.</span>;
 }
