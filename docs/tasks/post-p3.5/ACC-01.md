@@ -569,3 +569,32 @@ decisions 1–4._
    replay: no failure. CV-T09 PASS (Iris Xe, headed). CV-T15 PASS. `NOT_RUN`: backend CI
    (no backend change), `capture-clay.py` (see Deviations).
 7. `open_questions`: the four above.
+
+## Gate 2 review (Claude Code, 2026-12-08)
+
+Result: PASS. Reviewed `8772c39` against the card, frontend-design-v0.2 §3.3, §12 (CV-T09,
+CV-T15) and §14 (D6), and the release sheet.
+
+- Spend: the guard bound in the harness was read (`admit`: settled plus held plus this
+  attempt plus every rehearsed slot left from this game day on must stay within
+  `min(RESERVED, max_cny)`), so day 1 could not exceed CNY 4.110208. Settled CNY
+  0.18827764, nothing held. The coordinator started the paid command on the owner's
+  authorization ("你来做吧，授权给你"), verbatim from the card.
+- CV-T09: the Iris Xe report (`cv-t09-iris-xe.json`) names the adapter, a headed window,
+  the replay SHA-256 `eb322c7b…8f62`, 1600 x 1000 at DPR 1, Island, 16 ticks per second;
+  three 6 s runs each show ticks 0–96 in order, at most 359,976 triangles and 77 draw
+  calls, lowest 122.5 fps. PASS.
+- CV-T15: captures at both sizes, zh and en, day and night look right (three sleepers at
+  night, Ella's activity and carried items at Mid). PASS. The run has no speech (entered
+  as OQ-ACC-01-1 item 4).
+- Removals: the remaining `p3/` modules (`encoding.ts`, `inspection.ts` types,
+  `InspectionImport.tsx`, `loadState.ts`) are still imported by `App.tsx` and
+  `features/v2-inspection/`; what was removed has no importer. No backend, content or
+  script change (`git diff be0076e 8772c39 -- backend content scripts` is empty).
+- Independent checks on `8772c39`: frontend lint (0 errors, the five existing warnings in
+  generated files), typecheck, build, schema smoke, tests 169 of 169, type regeneration
+  clean.
+- Open questions entered as OQ-ACC-01-1 in `docs/spec/open-questions.md`.
+
+Status ACCEPTED for a pull request to `main`. Merge waits for the owner's Gate 3
+signature and answers to decisions 1–4.
