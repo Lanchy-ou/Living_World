@@ -152,5 +152,49 @@
       0.2
     ],
     "glow": 1
+  },
+  "builders-close-day": {
+    "triangles": 255717,
+    "calls": 41,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "builders-close-night": {
+    "triangles": 255717,
+    "calls": 41,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  },
+  "sleepers-close-day": {
+    "triangles": 295113,
+    "calls": 35,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "sleepers-close-night": {
+    "triangles": 295113,
+    "calls": 35,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
   }
 }

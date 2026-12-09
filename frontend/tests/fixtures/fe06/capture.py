@@ -31,6 +31,8 @@ VIEWS = [
     ("items-fires-close", "Close", (43, 34), 0),
     ("sites-shelter-close", "Close", (44, 37), 2),
     ("work-close", "Close", (40, 34), 1),
+    ("builders-close", "Close", (45, 37), 4),
+    ("sleepers-close", "Close", (47, 37), 8),
 ]
 #: The plates of the fixture: what each resident does in a tick (tests/fixtures/fe06/build.mjs).
 PLATES = range(9)
