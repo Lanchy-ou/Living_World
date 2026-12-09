@@ -171,8 +171,12 @@ Answers in one line each:
   the inventory.
 - A Python check that every relative link and anchor in the four edited files
   resolves: no missing targets.
-- `git diff --check main...HEAD`: clean (see Verification below).
-- `git diff --stat main...HEAD`: only the four allocated paths.
+- `git diff --check origin/main...HEAD`: exit 0. The local `main` ref in this worktree is
+  stale, so the checks use `origin/main` after a fetch.
+- `git diff --stat origin/main...HEAD`: the four allocated paths plus
+  `docs/plans/starter-display-plan-v0.1.md` and this card, which the baseline commits
+  (`71115e0`, `930120b`, `606edf9`) add and which are not yet on `main`.
+  `git diff --stat 606edf9 HEAD`: only the four allocated paths.
 
 ### Deviations
 
@@ -196,7 +200,7 @@ or the canteen inside a container, which DE-04b must handle.
 3. `scope_changed`: no.
 4. `human_interventions`: 0.
 5. `rework_rounds`: 0.
-6. `verification`: `git diff --check main...HEAD` exit 0; `git diff --stat main...HEAD`
-   lists only the allocated paths; link check clean; craft probes exit 0. No CI command
+6. `verification`: `git diff --check origin/main...HEAD` exit 0; `git diff --stat
+   606edf9 HEAD` lists only the allocated paths; link check clean; craft probes exit 0. No CI command
    is required for docs only: backend and frontend CI `NOT_RUN`.
 7. `open_questions`: OQ-DE-04-1 (7 items).
