@@ -34,15 +34,34 @@ function fromSculpt(centre: GroundPoint, u: number, v: number, yaw: number): Gro
   return { x: centre.x + u * Math.cos(yaw) + v * Math.sin(yaw), z: centre.z - u * Math.sin(yaw) + v * Math.cos(yaw) };
 }
 
+/** How far round a frame the next figure from the same place stands, seen from the frame's centre. */
+const ROUND = 55 * Math.PI / 180;
+
 /**
  * Where a figure coming from `from` stands at a frame: outside it, on the line from the
- * frame's centre to `from`, with room for its body.
+ * frame's centre to `from`, with room for its body. The `nth` figure from the same place
+ * stands further round the frame, toward its camera-side edge, where the roof hides nothing.
  */
-export function outsideFrame(centre: GroundPoint, from: GroundPoint, yaw: number): GroundPoint {
+export function outsideFrame(centre: GroundPoint, from: GroundPoint, yaw: number, nth = 0): GroundPoint {
   const dx = from.x - centre.x, dz = from.z - centre.z;
   const u = dx * Math.cos(yaw) - dz * Math.sin(yaw), v = dx * Math.sin(yaw) + dz * Math.cos(yaw);
-  const t = Math.min((FRAME.halfWidth + CLEAR) / Math.abs(u), (FRAME.halfDepth + CLEAR) / Math.abs(v));
-  return { x: centre.x + t * dx, z: centre.z + t * dz };
+  // The camera-side edge is at a quarter turn in the sculpt's axes: go round the shorter way.
+  const angle = Math.atan2(v, u) + (u < 0 ? -1 : 1) * nth * ROUND, cos = Math.cos(angle), sin = Math.sin(angle);
+  const t = Math.min((FRAME.halfWidth + CLEAR) / Math.abs(cos), (FRAME.halfDepth + CLEAR) / Math.abs(sin));
+  return fromSculpt(centre, t * cos, t * sin, yaw);
+}
+
+/**
+ * The shortest move that takes a point out of a frame's outline and leaves room for a
+ * body, or null for a point that is clear of it already.
+ */
+function outOfFrame(centre: GroundPoint, point: GroundPoint, yaw: number): GroundPoint | null {
+  const dx = point.x - centre.x, dz = point.z - centre.z;
+  const u = dx * Math.cos(yaw) - dz * Math.sin(yaw), v = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+  const du = FRAME.halfWidth + CLEAR - Math.abs(u), dv = FRAME.halfDepth + CLEAR - Math.abs(v);
+  // On the outline is clear: the figures of the frame's own tile stand there.
+  if (du < 1e-9 || dv < 1e-9) return null;
+  return du <= dv ? fromSculpt({ x: 0, z: 0 }, Math.sign(u) * du, 0, yaw) : fromSculpt({ x: 0, z: 0 }, 0, Math.sign(v) * dv, yaw);
 }
 
 /**
@@ -78,9 +97,11 @@ function besideEntity(tile: Tile, placement: ResidentPlacement, frame: boolean) 
 export function frameSlots(frame: DisplayFrame, placement: ResidentPlacement) {
   const corpses = new Map(frame.corpses.map(c => [c.resident_id, c]));
   // The tiles a deposit, a structure or a process stands on, and whether it is a frame.
-  const taken = new Map<string, boolean>();
+  const taken = new Map<string, boolean>(), frames: GroundPoint[] = [];
   for (const row of frameEntities(frame)) {
-    if (row.where.kind === "tile" && row.kind !== "item") taken.set(row.where.id, isFrame(row) || taken.get(row.where.id) === true);
+    if (row.where.kind !== "tile" || row.kind === "item") continue;
+    taken.set(row.where.id, isFrame(row) || taken.get(row.where.id) === true);
+    if (isFrame(row)) frames.push(placement.tileCenter(row.position));
   }
   const groups = new Map<string, string[]>();
   const occupants = frame.residents.flatMap(resident => {
@@ -93,7 +114,7 @@ export function frameSlots(frame: DisplayFrame, placement: ResidentPlacement) {
     const index = group.push(resident.id) - 1;
     return [{ resident, corpseId: corpse?.id ?? null, tile, group, index }];
   });
-  return occupants.map(({ resident, corpseId, tile, group, index }) => {
+  const slots = occupants.map(({ resident, corpseId, tile, group, index }) => {
     const sculpt = taken.get(`${tile.x},${tile.y}`);
     const landmark = placement.landmark(tile) ?? (sculpt === undefined ? null : besideEntity(tile, placement, sculpt));
     const centre = landmark?.stand ?? placement.tileCenter(tile);
@@ -101,6 +122,19 @@ export function frameSlots(frame: DisplayFrame, placement: ResidentPlacement) {
     const span = Math.min(.28, landmark?.halfSpan ?? .28);
     const offset = group.length === 1 ? 0 : span * (2 * index / (group.length - 1) - 1);
     const position = { x: centre.x + offset * Math.sin(axis), z: centre.z + offset * Math.cos(axis) };
-    return { resident, tile, corpseId, position, sleeperYaw: landmark?.sleeperYaw };
+    return { resident, tile, corpseId, position, sleeperYaw: landmark?.sleeperYaw, group };
+  });
+  // A frame is wider than its tile and reaches into the next ones. The figures of a tile
+  // it reaches into step aside together, by the move of the one that stands deepest in it.
+  const aside = new Map<string[], GroundPoint>();
+  for (const centre of frames) {
+    for (const { position, group } of slots) {
+      const move = outOfFrame(centre, position, placement.cameraYaw), most = aside.get(group);
+      if (move && (!most || Math.hypot(move.x, move.z) > Math.hypot(most.x, most.z))) aside.set(group, move);
+    }
+  }
+  return slots.map(({ group, position, ...slot }) => {
+    const move = aside.get(group);
+    return { ...slot, position: move ? { x: position.x + move.x, z: position.z + move.z } : position };
   });
 }

@@ -264,9 +264,9 @@ test("residents who sleep in a shelter lie in its sleeper slots, in roster order
   inBed(lying(8, "ella", two), beds[1][0]);
   inBed(lying(8, "mia", two), beds[1][1]);
   assert.deepEqual(lying(8, "ryan", two).position, lying(8, "ryan", createResidentModel(hand, placement)).position);
-  // No shelter within reach of the sleeper: nothing is guessed, it lies on its own tile.
+  // No shelter within reach of the sleeper (and no site next to it): nothing is guessed, it lies on its own tile.
   const gone = structuredClone(hand);
-  for (const frame of gone.frames) frame.entities = frame.entities.filter(entity => entity.archetype_id !== "shelter");
+  for (const frame of gone.frames) frame.entities = frame.entities.filter(entity => !entity.archetype_id.startsWith("shelter"));
   const alone = lying(8, "ella", createResidentModel(gone, placement, beds));
   assert.deepEqual(alone.position, centre(alone.tile));
 });

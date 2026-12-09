@@ -113,12 +113,15 @@ export function shelterSleepers(frame: DisplayFrame, index: WorkIndex, beds: She
 
 /** How far from the camera line a figure turns when it works on its own tile, in order of use. */
 const TURNS = [70, -70, 125, -125].map(degrees => degrees * Math.PI / 180);
+/** How far to the side of the first the next workers of one tile stand, in tiles, in order of use. */
+const SIDES = [0, 0.34, -0.34, 0.68, -0.68];
 
 /**
  * Where a working figure stands and which way it faces. It goes to the edge of its own
  * tile nearest its target and faces it. A target on the figure's own tile is approached
  * from its side, a little behind it, turned between profile and three quarters so the
- * stance reads (OQ-ART-04-1 item 7); `nth` spreads several workers of one tile.
+ * stance reads (OQ-ART-04-1 item 7). `nth` spreads several workers of one tile: round a
+ * target of their own tile, side by side toward a target elsewhere, and round a frame.
  *
  * A shelter frame is wider than its tile, so a builder on its tile or next to it stands
  * outside the frame, at the edge nearest to where it came from, and faces in (owner,
@@ -133,7 +136,7 @@ export function workPlace(tile: Tile, target: Target, nth: number, placement: Re
     return { position: { x: own.x - 0.5 * Math.sin(yaw), z: own.z - 0.5 * Math.cos(yaw) }, yaw };
   }
   const span = Math.max(Math.abs(dx), Math.abs(dz));
-  if (target.frame && span === 1) return facing(outsideFrame(target, own, placement.cameraYaw));
-  const reach = 0.45 / span;
-  return facing({ x: own.x + Math.min(1, reach) * dx, z: own.z + Math.min(1, reach) * dz });
+  if (target.frame && span === 1) return facing(outsideFrame(target, own, placement.cameraYaw, nth));
+  const reach = Math.min(1, 0.45 / span), side = SIDES[nth % SIDES.length] / Math.hypot(dx, dz);
+  return facing({ x: own.x + reach * dx - side * dz, z: own.z + reach * dz + side * dx });
 }
