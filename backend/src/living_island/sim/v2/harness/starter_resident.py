@@ -52,7 +52,7 @@ from living_island.sim.v2.harness.provider_check import PIN, Sample, check_wire,
 from living_island.sim.v2.harness.replay import History
 from living_island.sim.v2.harness.session import ResidentSession
 from living_island.sim.v2.scenarios.craft import SEED
-from living_island.sim.v2.scenarios.craft.route import DRINK, ROUTES, SLEEP, START
+from living_island.sim.v2.scenarios.craft.route import DRINK, ROUTES, START, Step
 from living_island.sim.v2.scenarios.craft.script import CraftScript, turn
 from living_island.sim.v2.turns import TurnRequest
 from living_island.world.content import EffectiveConfig
@@ -72,6 +72,8 @@ HORIZON = 3 * DAY
 # Owner decision, 2026-12-10: the paid pilot spends at most CNY 5 in all.
 CAP_PICO = 5 * spend.PICO_PER_CNY
 LOW = ("critical", "low")
+REST = Step("rest while waiting", "act", "rest")
+type Point = tuple[int, int]
 # The approved peak rates in pico-CNY per token (M14, CNY 2 and 8 per million).
 PEAK_INPUT, PEAK_OUTPUT = m14.PEAK_RATES[1:]
 
@@ -81,9 +83,9 @@ class ScriptedCompanion(PolicyHost):
 
     The itinerary position is this host's decision ordinal, so the M14 checkpoint,
     restore and replay code carry it unchanged. The companion sees only its own packet.
-    While its itinerary is blocked or finished it waits, except that it drinks when
-    thirsty and sleeps when exhausted (LR-02 design note). Both itineraries end beside
-    the spring, so the drink succeeds there.
+    While its itinerary is blocked or finished it rests (six ticks, so the model
+    resident does not see a new wait every tick), and drinks when thirsty (LR-02 design
+    note). Both itineraries end beside the spring, so the drink succeeds there.
     """
 
     _next: int
@@ -102,10 +104,8 @@ class ScriptedCompanion(PolicyHost):
         if self._next == self._state.ordinal:
             view = request.delivery.perception
             bands = {need.need_id: need.band for need in view.needs}
-            reflex = (
-                DRINK if bands["hydration"] in LOW else SLEEP if bands["stamina"] in LOW else None
-            )
-            choice = (turn(reflex, view) if reflex else None) or choice
+            reflex = DRINK if bands["hydration"] in LOW else REST
+            choice = turn(reflex, view) or choice
         return _Proposal(request.bind(choice), None, None, ())
 
     def commit(self, proposal: _Proposal) -> None:
@@ -317,9 +317,7 @@ class PilotBudget(m14.Budget):
 
 
 @cache
-def route(
-    rows: tuple[str, ...], start: tuple[int, int], goal: tuple[int, int]
-) -> list[tuple[int, int]]:
+def route(rows: tuple[str, ...], start: Point, goal: Point) -> list[Point]:
     """Walkable waypoints on the registered map, for the offline fake only."""
     queue = deque([start])
     parent: dict[tuple[int, int], tuple[int, int] | None] = {start: None}
@@ -404,9 +402,24 @@ class PilotFake:
         self.counts: Counter[str] = Counter()
         self.turns = 0
 
-    def waypoint(self, current: tuple[int, int], goal: tuple[int, int]) -> dict[str, object]:
+    def waypoint(self, current: Point, goal: Point, state: str) -> dict[str, object]:
+        """Walk the route as far as the explored map shows it, else one step into the unknown."""
+        origin = re.search(r"Explored map from \((\d+),(\d+)\):\n(.*?)\n@ you", state, re.S)
+        if origin is None:
+            raise ValueError("fake decision text has no explored map")
+        left, top = int(origin[1]), int(origin[2])
+        explored = origin[3].splitlines()
         path = route(self.rows, current, goal)
-        destination = path[min(len(path), 8) - 1]
+        destination = current
+        for x, y in path:
+            row, column = y - top, x - left
+            if not (0 <= row < len(explored) and 0 <= column < len(explored[row])):
+                break
+            if explored[row][column] == "?":
+                break
+            destination = (x, y)
+        if destination == current:
+            destination = path[0]
         position = dict(zip("xy", destination, strict=True))
         return intent("move_to", target={"kind": "tile", "position": position})
 
@@ -453,7 +466,7 @@ class PilotFake:
             )
         goal = self.orchard if self.forage and not thirsty else self.water
         if position != goal:
-            return self.waypoint(position, goal)
+            return self.waypoint(position, goal, state)
         return intent(verb="sleep", params={"duration_ticks": 24})
 
     def exchange(self, body: bytes, timeout_ms: int) -> p3.TransportResponse:
