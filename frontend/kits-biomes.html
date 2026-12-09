@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Living Island: landform kit</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #335a63; font: 14px system-ui, sans-serif; }
+      canvas, #labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #labels { pointer-events: none; overflow: hidden; }
+      #labels span { position: absolute; transform: translate(-50%, 0); padding: 1px 5px; border-radius: 5px;
+        background: #fff9ebd9; color: #41382f; font-size: 11px; white-space: nowrap; }
+      nav { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+        padding: 6px 10px; border-radius: 8px; background: #fff9eb; color: #41382f; border: 1px solid #9c8d74; }
+      nav select, nav button { font: inherit; }
+      nav button[aria-pressed="true"] { font-weight: 700; }
+      #note { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 8px;
+        background: #fff9eb; color: #41382f; border: 1px solid #9c8d74; white-space: pre; }
+      body[data-bare="1"] nav, body[data-bare="1"] #note, body[data-bare="1"] #labels { display: none; }
+    </style>
+  </head>
+  <!-- The kit's files are dev-only: the dev server serves this folder, the build never copies it. -->
+  <body data-files="specimens/clay/">
+    <canvas id="stage"></canvas>
+    <div id="labels"></div>
+    <nav aria-label="Kit">
+      <select id="view" aria-label="View"></select>
+      <span id="landforms"></span>
+      <span id="stops"></span>
+      <span id="hours"></span>
+    </nav>
+    <div id="note"></div>
+    <script type="module" src="/src/kits/biomes/main.ts"></script>
+  </body>
+</html>

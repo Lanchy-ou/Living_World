@@ -1,0 +1,5835 @@
+{
+  "file": "biomes.glb",
+  "budgets": {
+    "scatter": {
+      "close": 3000,
+      "mid": 800,
+      "map": 45
+    },
+    "tree": {
+      "close": 3000,
+      "mid": 800,
+      "map": 70
+    },
+    "bare tree": {
+      "close": 3000,
+      "mid": 800,
+      "map": 110
+    },
+    "ground": {
+      "close": 400,
+      "mid": 120,
+      "map": 24
+    }
+  },
+  "covers": [
+    {
+      "cover": "grass",
+      "landform": "temperate",
+      "pigment": "#8FA575",
+      "level": 0.0,
+      "glaze": 0.0
+    },
+    {
+      "cover": "meadow",
+      "landform": "temperate",
+      "pigment": "#B9BE6B",
+      "level": 0.0,
+      "glaze": 0.0
+    },
+    {
+      "cover": "forest",
+      "landform": "temperate",
+      "pigment": "#64633F",
+      "level": 0.006,
+      "glaze": 0.0
+    },
+    {
+      "cover": "earth",
+      "landform": "temperate",
+      "pigment": "#9C7D5E",
+      "level": -0.004,
+      "glaze": 0.0
+    },
+    {
+      "cover": "water",
+      "landform": "temperate",
+      "pigment": "#358794",
+      "level": -0.075,
+      "glaze": 1.0
+    },
+    {
+      "cover": "bank",
+      "landform": "temperate",
+      "pigment": "#7C6C55",
+      "level": -0.03,
+      "glaze": 0.3
+    },
+    {
+      "cover": "shallows",
+      "landform": "temperate",
+      "pigment": "#68C0BA",
+      "level": -0.05,
+      "glaze": 1.0
+    },
+    {
+      "cover": "sand",
+      "landform": "temperate",
+      "pigment": "#E2C99F",
+      "level": -0.006,
+      "glaze": 0.0
+    },
+    {
+      "cover": "snow",
+      "landform": "snow",
+      "pigment": "#E7EDF2",
+      "level": 0.03,
+      "glaze": 0.0
+    },
+    {
+      "cover": "packed",
+      "landform": "snow",
+      "pigment": "#A4A8A9",
+      "level": 0.008,
+      "glaze": 0.1
+    },
+    {
+      "cover": "ice",
+      "landform": "snow",
+      "pigment": "#AFD1DE",
+      "level": 0.004,
+      "glaze": 0.8
+    },
+    {
+      "cover": "frozen",
+      "landform": "snow",
+      "pigment": "#877E6C",
+      "level": 0.003,
+      "glaze": 0.0
+    }
+  ],
+  "shapes": {
+    "c1": {
+      "mask": 2,
+      "slant": 0
+    },
+    "c1p": {
+      "mask": 2,
+      "slant": 1
+    },
+    "c1q": {
+      "mask": 2,
+      "slant": 2
+    },
+    "c1s": {
+      "mask": 2,
+      "slant": 3
+    },
+    "c2": {
+      "mask": 6,
+      "slant": 0
+    },
+    "c2d": {
+      "mask": 10,
+      "slant": 0
+    },
+    "c3": {
+      "mask": 14,
+      "slant": 0
+    },
+    "c3p": {
+      "mask": 14,
+      "slant": 8
+    },
+    "c3q": {
+      "mask": 14,
+      "slant": 1
+    },
+    "c3s": {
+      "mask": 14,
+      "slant": 9
+    }
+  },
+  "pieces": [
+    {
+      "node": "cover_grass_a",
+      "group": "cover",
+      "kind": "grass",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_grass_b",
+      "group": "cover",
+      "kind": "grass",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_grass_c",
+      "group": "cover",
+      "kind": "grass",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_meadow_a",
+      "group": "cover",
+      "kind": "meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_meadow_b",
+      "group": "cover",
+      "kind": "meadow",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_meadow_c",
+      "group": "cover",
+      "kind": "meadow",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_forest_a",
+      "group": "cover",
+      "kind": "forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_forest_b",
+      "group": "cover",
+      "kind": "forest",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_forest_c",
+      "group": "cover",
+      "kind": "forest",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_earth_a",
+      "group": "cover",
+      "kind": "earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_earth_b",
+      "group": "cover",
+      "kind": "earth",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_earth_c",
+      "group": "cover",
+      "kind": "earth",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_water_a",
+      "group": "cover",
+      "kind": "water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_water_b",
+      "group": "cover",
+      "kind": "water",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_water_c",
+      "group": "cover",
+      "kind": "water",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_bank_a",
+      "group": "cover",
+      "kind": "bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_bank_b",
+      "group": "cover",
+      "kind": "bank",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_bank_c",
+      "group": "cover",
+      "kind": "bank",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_shallows_a",
+      "group": "cover",
+      "kind": "shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_shallows_b",
+      "group": "cover",
+      "kind": "shallows",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_shallows_c",
+      "group": "cover",
+      "kind": "shallows",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_sand_a",
+      "group": "cover",
+      "kind": "sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_sand_b",
+      "group": "cover",
+      "kind": "sand",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_sand_c",
+      "group": "cover",
+      "kind": "sand",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_snow_a",
+      "group": "cover",
+      "kind": "snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_snow_b",
+      "group": "cover",
+      "kind": "snow",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_snow_c",
+      "group": "cover",
+      "kind": "snow",
+      "landform": "snow",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_packed_a",
+      "group": "cover",
+      "kind": "packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_packed_b",
+      "group": "cover",
+      "kind": "packed",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_packed_c",
+      "group": "cover",
+      "kind": "packed",
+      "landform": "snow",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_ice_a",
+      "group": "cover",
+      "kind": "ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_ice_b",
+      "group": "cover",
+      "kind": "ice",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_ice_c",
+      "group": "cover",
+      "kind": "ice",
+      "landform": "snow",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_frozen_a",
+      "group": "cover",
+      "kind": "frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_frozen_b",
+      "group": "cover",
+      "kind": "frozen",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "cover_frozen_c",
+      "group": "cover",
+      "kind": "frozen",
+      "landform": "snow",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c1_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c1p_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c1q_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c1s_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c1s_b",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c2_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c2_b",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c2d_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c3_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c3p_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c3q_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c3s_a",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_meadow_c3s_b",
+      "group": "edge",
+      "kind": "grass-meadow",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "meadow"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c1_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c1p_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c1q_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c1s_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c1s_b",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c2_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c2_b",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c2d_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c3_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c3p_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c3q_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c3s_a",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_forest_c3s_b",
+      "group": "edge",
+      "kind": "grass-forest",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "forest"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c1_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c1p_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c1q_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c1s_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c1s_b",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c2_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c2_b",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c2d_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c3_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c3p_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c3q_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c3s_a",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_earth_c3s_b",
+      "group": "edge",
+      "kind": "grass-earth",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "earth"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c1_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c1p_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c1q_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c1s_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c1s_b",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c2_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c2_b",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c2d_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c3_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c3p_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c3q_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c3s_a",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_bank_c3s_b",
+      "group": "edge",
+      "kind": "grass-bank",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "bank"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c1_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c1p_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c1q_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c1s_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c1s_b",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c2_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c2_b",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c2d_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c3_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c3p_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c3q_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c3s_a",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_bank_water_c3s_b",
+      "group": "edge",
+      "kind": "bank-water",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "bank",
+        "water"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c1_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c1p_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c1q_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c1s_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c1s_b",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c2_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c2_b",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c2d_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c3_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c3p_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c3q_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c3s_a",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_sand_c3s_b",
+      "group": "edge",
+      "kind": "grass-sand",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "sand"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c1_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c1p_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c1q_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c1s_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c1s_b",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c2_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c2_b",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c2d_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c3_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c3p_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c3q_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c3s_a",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_sand_shallows_c3s_b",
+      "group": "edge",
+      "kind": "sand-shallows",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "sand",
+        "shallows"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c1_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c1p_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c1q_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c1s_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c1s_b",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c2_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c2_b",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c2d_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c3_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c3p_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c3q_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c3s_a",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_packed_c3s_b",
+      "group": "edge",
+      "kind": "snow-packed",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "packed"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c1_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c1p_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c1q_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c1s_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c1s_b",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c2_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c2_b",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c2d_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c3_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c3p_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c3q_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c3s_a",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_ice_c3s_b",
+      "group": "edge",
+      "kind": "snow-ice",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "ice"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c1_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c1p_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c1q_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c1s_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c1s_b",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c2_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c2_b",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c2d_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c3_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c3p_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c3q_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c3s_a",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_frozen_c3s_b",
+      "group": "edge",
+      "kind": "snow-frozen",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "frozen"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c1_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c1p_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c1q_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c1s_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c1s_b",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c2_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c2_b",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c2d_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c3_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c3p_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c3q_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c3s_a",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_grass_snow_c3s_b",
+      "group": "edge",
+      "kind": "grass-snow",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "grass",
+        "snow"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c1_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c1",
+      "mask": 2,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c1p_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c1p",
+      "mask": 2,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c1q_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c1q",
+      "mask": 2,
+      "slant": 2,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c1s_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c1s_b",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c1s",
+      "mask": 2,
+      "slant": 3,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c2_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c2_b",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c2",
+      "mask": 6,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c2d_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c2d",
+      "mask": 10,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c3_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c3",
+      "mask": 14,
+      "slant": 0,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c3p_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c3p",
+      "mask": 14,
+      "slant": 8,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c3q_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c3q",
+      "mask": 14,
+      "slant": 1,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c3s_a",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "edge_snow_water_c3s_b",
+      "group": "edge",
+      "kind": "snow-water",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "covers": [
+        "snow",
+        "water"
+      ],
+      "shape": "c3s",
+      "mask": 14,
+      "slant": 9,
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 98,
+        "map": 18
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "broadleaf_a",
+      "group": "scatter",
+      "kind": "broadleaf",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1394,
+        "mid": 719,
+        "map": 61
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "broadleaf_b",
+      "group": "scatter",
+      "kind": "broadleaf",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1486,
+        "mid": 719,
+        "map": 61
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "broadleaf_c",
+      "group": "scatter",
+      "kind": "broadleaf",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1494,
+        "mid": 719,
+        "map": 60
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "broadleaf_small_a",
+      "group": "scatter",
+      "kind": "broadleaf",
+      "landform": "temperate",
+      "variant": "small_a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1274,
+        "mid": 686,
+        "map": 61
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "broadleaf_small_b",
+      "group": "scatter",
+      "kind": "broadleaf",
+      "landform": "temperate",
+      "variant": "small_b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1428,
+        "mid": 719,
+        "map": 60
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "conifer_a",
+      "group": "scatter",
+      "kind": "conifer",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1752,
+        "mid": 720,
+        "map": 60
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "conifer_b",
+      "group": "scatter",
+      "kind": "conifer",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1556,
+        "mid": 720,
+        "map": 60
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "conifer_c",
+      "group": "scatter",
+      "kind": "conifer",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1556,
+        "mid": 720,
+        "map": 60
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "conifer_small_a",
+      "group": "scatter",
+      "kind": "conifer",
+      "landform": "temperate",
+      "variant": "small_a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1320,
+        "mid": 712,
+        "map": 60
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "conifer_small_b",
+      "group": "scatter",
+      "kind": "conifer",
+      "landform": "temperate",
+      "variant": "small_b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, forest",
+      "budget": "tree",
+      "triangles": {
+        "close": 1320,
+        "mid": 712,
+        "map": 60
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "bush_a",
+      "group": "scatter",
+      "kind": "bush",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow, forest",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1042,
+        "mid": 561,
+        "map": 42
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "bush_b",
+      "group": "scatter",
+      "kind": "bush",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow, forest",
+      "budget": "scatter",
+      "triangles": {
+        "close": 938,
+        "mid": 504,
+        "map": 43
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "bush_c",
+      "group": "scatter",
+      "kind": "bush",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow, forest",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1294,
+        "mid": 697,
+        "map": 41
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "tallgrass_a",
+      "group": "scatter",
+      "kind": "tallgrass",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow",
+      "budget": "scatter",
+      "triangles": {
+        "close": 644,
+        "mid": 346,
+        "map": 14
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "tallgrass_b",
+      "group": "scatter",
+      "kind": "tallgrass",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow",
+      "budget": "scatter",
+      "triangles": {
+        "close": 972,
+        "mid": 524,
+        "map": 22
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "tallgrass_c",
+      "group": "scatter",
+      "kind": "tallgrass",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, meadow",
+      "budget": "scatter",
+      "triangles": {
+        "close": 598,
+        "mid": 322,
+        "map": 16
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "flowers_a",
+      "group": "scatter",
+      "kind": "flowers",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "meadow, grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1558,
+        "mid": 720,
+        "map": 29
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "flowers_b",
+      "group": "scatter",
+      "kind": "flowers",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "meadow, grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1226,
+        "mid": 660,
+        "map": 23
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "flowers_c",
+      "group": "scatter",
+      "kind": "flowers",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "meadow, grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1392,
+        "mid": 720,
+        "map": 26
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "log_a",
+      "group": "scatter",
+      "kind": "log",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "forest, grass, earth",
+      "budget": "scatter",
+      "triangles": {
+        "close": 256,
+        "mid": 136,
+        "map": 36
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "log_b",
+      "group": "scatter",
+      "kind": "log",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "forest, grass, earth",
+      "budget": "scatter",
+      "triangles": {
+        "close": 532,
+        "mid": 286,
+        "map": 31
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "log_c",
+      "group": "scatter",
+      "kind": "log",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "forest, grass, earth",
+      "budget": "scatter",
+      "triangles": {
+        "close": 492,
+        "mid": 264,
+        "map": 35
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "boulder_a",
+      "group": "scatter",
+      "kind": "boulder",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, earth, forest",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1228,
+        "mid": 662,
+        "map": 42
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "boulder_b",
+      "group": "scatter",
+      "kind": "boulder",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, earth, forest",
+      "budget": "scatter",
+      "triangles": {
+        "close": 922,
+        "mid": 496,
+        "map": 41
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "boulder_c",
+      "group": "scatter",
+      "kind": "boulder",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, earth, forest",
+      "budget": "scatter",
+      "triangles": {
+        "close": 912,
+        "mid": 492,
+        "map": 41
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "rocks_a",
+      "group": "scatter",
+      "kind": "rocks",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "earth, grass, bank, sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 680,
+        "mid": 366,
+        "map": 28
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "rocks_b",
+      "group": "scatter",
+      "kind": "rocks",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "earth, grass, bank, sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 816,
+        "mid": 440,
+        "map": 27
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "rocks_c",
+      "group": "scatter",
+      "kind": "rocks",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "earth, grass, bank, sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 816,
+        "mid": 440,
+        "map": 28
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "reeds_a",
+      "group": "scatter",
+      "kind": "reeds",
+      "landform": "temperate",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "bank",
+      "budget": "scatter",
+      "triangles": {
+        "close": 846,
+        "mid": 456,
+        "map": 19
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "reeds_b",
+      "group": "scatter",
+      "kind": "reeds",
+      "landform": "temperate",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "bank",
+      "budget": "scatter",
+      "triangles": {
+        "close": 752,
+        "mid": 404,
+        "map": 17
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "reeds_c",
+      "group": "scatter",
+      "kind": "reeds",
+      "landform": "temperate",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "bank",
+      "budget": "scatter",
+      "triangles": {
+        "close": 752,
+        "mid": 404,
+        "map": 17
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "snowconifer_a",
+      "group": "scatter",
+      "kind": "snowconifer",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow",
+      "budget": "tree",
+      "triangles": {
+        "close": 2008,
+        "mid": 720,
+        "map": 58
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "snowconifer_b",
+      "group": "scatter",
+      "kind": "snowconifer",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow",
+      "budget": "tree",
+      "triangles": {
+        "close": 2008,
+        "mid": 720,
+        "map": 58
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "snowconifer_c",
+      "group": "scatter",
+      "kind": "snowconifer",
+      "landform": "snow",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow",
+      "budget": "tree",
+      "triangles": {
+        "close": 1812,
+        "mid": 720,
+        "map": 58
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "snowconifer_small_a",
+      "group": "scatter",
+      "kind": "snowconifer",
+      "landform": "snow",
+      "variant": "small_a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow",
+      "budget": "tree",
+      "triangles": {
+        "close": 1576,
+        "mid": 720,
+        "map": 58
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "wintertree_a",
+      "group": "scatter",
+      "kind": "wintertree",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow, frozen",
+      "budget": "bare tree",
+      "triangles": {
+        "close": 1108,
+        "mid": 596,
+        "map": 110
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "wintertree_b",
+      "group": "scatter",
+      "kind": "wintertree",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow, frozen",
+      "budget": "bare tree",
+      "triangles": {
+        "close": 1352,
+        "mid": 720,
+        "map": 104
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "wintertree_c",
+      "group": "scatter",
+      "kind": "wintertree",
+      "landform": "snow",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow, frozen",
+      "budget": "bare tree",
+      "triangles": {
+        "close": 1332,
+        "mid": 718,
+        "map": 104
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "snowboulder_a",
+      "group": "scatter",
+      "kind": "snowboulder",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow, frozen",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1232,
+        "mid": 665,
+        "map": 42
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "snowboulder_b",
+      "group": "scatter",
+      "kind": "snowboulder",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow, frozen",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1230,
+        "mid": 663,
+        "map": 41
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "snowboulder_c",
+      "group": "scatter",
+      "kind": "snowboulder",
+      "landform": "snow",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "snow, frozen",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1188,
+        "mid": 640,
+        "map": 42
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "icerocks_a",
+      "group": "scatter",
+      "kind": "icerocks",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "ice, snow",
+      "budget": "scatter",
+      "triangles": {
+        "close": 540,
+        "mid": 290,
+        "map": 28
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "icerocks_b",
+      "group": "scatter",
+      "kind": "icerocks",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "ice, snow",
+      "budget": "scatter",
+      "triangles": {
+        "close": 324,
+        "mid": 174,
+        "map": 28
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "icerocks_c",
+      "group": "scatter",
+      "kind": "icerocks",
+      "landform": "snow",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "ice, snow",
+      "budget": "scatter",
+      "triangles": {
+        "close": 540,
+        "mid": 290,
+        "map": 28
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "drygrass_a",
+      "group": "scatter",
+      "kind": "drygrass",
+      "landform": "snow",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "frozen, snow, grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 658,
+        "mid": 354,
+        "map": 20
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "drygrass_b",
+      "group": "scatter",
+      "kind": "drygrass",
+      "landform": "snow",
+      "variant": "b",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "frozen, snow, grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 908,
+        "mid": 488,
+        "map": 17
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "drygrass_c",
+      "group": "scatter",
+      "kind": "drygrass",
+      "landform": "snow",
+      "variant": "c",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "frozen, snow, grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 658,
+        "mid": 354,
+        "map": 20
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    }
+  ]
+}

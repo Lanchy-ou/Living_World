@@ -42,7 +42,7 @@ existing game. Everything stays in the project's own clay style (ART-02).
 
 | Piece | Close | Mid | Map |
 | --- | --- | --- | --- |
-| Scatter (tree, bush, rock, plant) | ≤ 3,000 | ≤ 800 | ≤ 150 |
+| Scatter (tree, bush, rock, plant) | ≤ 3,000 | ≤ 800 | ≤ 45; a tree ≤ 70; the bare winter tree ≤ 110 |
 | Ground swatch or edge piece, per tile | ≤ 400 | ≤ 120 | ≤ 24 |
 | Building module (wall, roof, door) | ≤ 1,500 | ≤ 400 | ≤ 60 |
 | Assembled house (2×2 to 4×3 tiles) | ≤ 12,000 | ≤ 3,000 | ≤ 400 |
@@ -51,6 +51,13 @@ existing game. Everything stays in the project's own clay style (ART-02).
 ART-05 builds a stress page that fills a 256 × 256 tile field with the kit at the plan's
 densities and reports triangles drawn and frame time per camera stop. If a stop cannot
 hold, the task proposes new numbers; the owner decides.
+
+**Scatter at Map (owner's decision, 2026-12-09).** The starting budget was ≤ 150. The ART-05
+stress page showed that scatter, not ground, fills the Map stop: with trees at 150 a forest
+view drew 759,042 triangles against the island budget of 400,000. The owner accepted the
+task's proposal: at Map a tree keeps about 70 triangles, other scatter 45, and the bare
+winter tree, whose thin boughs break apart with fewer, 110. The kit's build and its test
+check these limits.
 
 ## 4. Tasks
 
