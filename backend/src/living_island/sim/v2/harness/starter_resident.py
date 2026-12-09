@@ -52,8 +52,8 @@ from living_island.sim.v2.harness.provider_check import PIN, Sample, check_wire,
 from living_island.sim.v2.harness.replay import History
 from living_island.sim.v2.harness.session import ResidentSession
 from living_island.sim.v2.scenarios.craft import SEED
-from living_island.sim.v2.scenarios.craft.route import ROUTES, START
-from living_island.sim.v2.scenarios.craft.script import CraftScript
+from living_island.sim.v2.scenarios.craft.route import DRINK, ROUTES, SLEEP, START
+from living_island.sim.v2.scenarios.craft.script import CraftScript, turn
 from living_island.sim.v2.turns import TurnRequest
 from living_island.world.content import EffectiveConfig
 from living_island.world.v2 import protocol as wap
@@ -71,6 +71,7 @@ DAY = m14.DAY
 HORIZON = 3 * DAY
 # Owner decision, 2026-12-10: the paid pilot spends at most CNY 5 in all.
 CAP_PICO = 5 * spend.PICO_PER_CNY
+LOW = ("critical", "low")
 # The approved peak rates in pico-CNY per token (M14, CNY 2 and 8 per million).
 PEAK_INPUT, PEAK_OUTPUT = m14.PEAK_RATES[1:]
 
@@ -80,6 +81,9 @@ class ScriptedCompanion(PolicyHost):
 
     The itinerary position is this host's decision ordinal, so the M14 checkpoint,
     restore and replay code carry it unchanged. The companion sees only its own packet.
+    While its itinerary is blocked or finished it waits, except that it drinks when
+    thirsty and sleeps when exhausted (LR-02 design note). Both itineraries end beside
+    the spring, so the drink succeeds there.
     """
 
     _next: int
@@ -95,6 +99,13 @@ class ScriptedCompanion(PolicyHost):
         script = CraftScript({"positions": {actor: self._state.ordinal}})
         choice = script.choose(request)
         self._next = script.positions[actor]
+        if self._next == self._state.ordinal:
+            view = request.delivery.perception
+            bands = {need.need_id: need.band for need in view.needs}
+            reflex = (
+                DRINK if bands["hydration"] in LOW else SLEEP if bands["stamina"] in LOW else None
+            )
+            choice = (turn(reflex, view) if reflex else None) or choice
         return _Proposal(request.bind(choice), None, None, ())
 
     def commit(self, proposal: _Proposal) -> None:
