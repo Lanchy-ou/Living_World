@@ -155,8 +155,8 @@
     "Map": {
       "triangles": 378344,
       "calls": 110,
-      "frameMs": 6.100000000000364,
-      "fps": 163.93442622949843,
+      "frameMs": 6.199999999999818,
+      "fps": 161.2903225806499,
       "drawMs": 0.5,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -175,7 +175,7 @@
       "calls": 89,
       "frameMs": 6.199999999999818,
       "fps": 161.2903225806499,
-      "drawMs": 0.5,
+      "drawMs": 0.5999999977648258,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "field": {
@@ -191,9 +191,9 @@
     "Close": {
       "triangles": 254841,
       "calls": 57,
-      "frameMs": 6.100000000000364,
-      "fps": 163.93442622949843,
-      "drawMs": 0.5,
+      "frameMs": 6.099999999999909,
+      "fps": 163.93442622951065,
+      "drawMs": 0.5999999977648258,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "field": {
@@ -347,7 +347,7 @@
       "calls": 97,
       "frameMs": 18.199999999999818,
       "fps": 54.945054945055496,
-      "drawMs": 0.5,
+      "drawMs": 0.5999999977648258,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "field": {
@@ -363,9 +363,9 @@
     "Map": {
       "triangles": 234731,
       "calls": 96,
-      "frameMs": 6.100000000000364,
-      "fps": 163.93442622949843,
-      "drawMs": 0.5,
+      "frameMs": 6.099999999999909,
+      "fps": 163.93442622951065,
+      "drawMs": 0.7000000029802322,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "field": {
@@ -381,8 +381,8 @@
     "Mid": {
       "triangles": 182982,
       "calls": 75,
-      "frameMs": 6.199999999999818,
-      "fps": 161.2903225806499,
+      "frameMs": 6.100000000000364,
+      "fps": 163.93442622949843,
       "drawMs": 0.5,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -399,9 +399,9 @@
     "Close": {
       "triangles": 130803,
       "calls": 51,
-      "frameMs": 6.099999999999454,
-      "fps": 163.93442622952287,
-      "drawMs": 0.5999999977648258,
+      "frameMs": 6.099999999999909,
+      "fps": 163.93442622951065,
+      "drawMs": 0.5,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "field": {
