@@ -1,38 +1,96 @@
 """Collect Watch frames and public rows from committed v2 settlements."""
 
+from collections import Counter
 from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import Any, Literal
 
-from living_island.contract.display_v2 import (
-    PUBLIC_PAYLOADS,
-    DisplayReplay,
-    NeedThresholds,
-    SelfReport,
-)
-from living_island.contract.replay import DisplayFrame
-from living_island.sim.equivalence.v2_extract import snapshot
+from living_island.contract.display_v2 import PUBLIC_PAYLOADS, NeedThresholds, SelfReport
+from living_island.contract.display_v3 import FOLDED, Control, DisplayFrame, DisplayReplay
 from living_island.sim.v2.harness.loop import DecisionRecord
 from living_island.world.content import EffectiveConfig
 from living_island.world.protocol import TERRAIN_BY_SYMBOL
 from living_island.world.v2 import protocol as wap
 from living_island.world.v2.engine import World
-from living_island.world.v2.engine.validate import WorldSetup
+from living_island.world.v2.engine.items import inspect_view, tile_of, transfer_endpoint
+from living_island.world.v2.engine.observe import sight_place
+from living_island.world.v2.engine.state import Entity, Held, Inside, OnTile, WorldState
+from living_island.world.v2.engine.validate import EnginePack, WorldSetup
 
 PUBLIC_FIELDS = {
     kind: tuple(field.alias or name for name, field in model.model_fields.items())
     for kind, model in PUBLIC_PAYLOADS.items()
 }
 
+type Origin = Literal["model", "fallback", "rule", "script"]
+
+
+def _xy(point: wap.Coord) -> dict[str, int]:
+    return {"x": point.x, "y": point.y}
+
+
+def entity_row(state: WorldState, pack: EnginePack, entity: Entity) -> dict[str, Any] | None:
+    """One `entities` row (spec §1-§3), or None for an entity no resident could perceive."""
+    archetype = entity.archetype_id
+    if archetype is None or archetype == "fruit_tree" or sight_place(state, entity.place) is None:
+        return None
+    if archetype in FOLDED and isinstance(entity.place, Held | OnTile):
+        return None
+    kind = pack.archetypes[archetype].kind
+    view = inspect_view(state, pack, entity, inspect=False)
+    return {
+        "id": entity.entity_id,
+        "kind": kind,
+        "archetype_id": archetype,
+        "material_id": view.material_id,
+        "quantity": entity.quantity if kind == "item" else None,
+        "where": transfer_endpoint(entity.place),
+        "position": _xy(tile_of(state, entity.place)),
+        "descriptors": sorted(
+            (d.model_dump() for d in view.descriptors), key=lambda d: d["property_id"]
+        ),
+    }
+
 
 def display_frame(
     world: World, config: EffectiveConfig, first_index: int, count: int
 ) -> DisplayFrame:
-    view = snapshot(world, config.canteen.unique_item_id)
-    trees = {tree.id: tree.position for tree in config.world.fruit_trees}
+    """Read physical state before the decisions at this boundary settle."""
+    state = world.state
+    canteen_id = config.canteen.unique_item_id
+    canteen = state.entities[canteen_id].place
+    held: Counter[str] = Counter()
+    ground: Counter[tuple[int, int]] = Counter()
+    stocks: dict[str, int] = {}
+    corpses = []
+    rows = []
+    servings = 0
+    for entity in state.entities.values():
+        match entity.archetype_id, entity.place:
+            case "fruit_tree", _:
+                stocks[entity.entity_id] = entity.components["store"]["count"]
+            case "fruit", Held(holder_id):
+                held[holder_id] += entity.quantity
+            case "fruit", OnTile(position):
+                ground[position.y, position.x] += entity.quantity
+            case "water", Inside(container_id) if container_id == canteen_id:
+                servings += entity.quantity
+        if entity.corpse_resident_id is not None:
+            corpses.append(
+                {
+                    "id": entity.entity_id,
+                    "resident_id": entity.corpse_resident_id,
+                    "position": _xy(tile_of(state, entity.place)),
+                }
+            )
+        row = entity_row(state, world.pack, entity)
+        if row is not None:
+            rows.append(row)
+    holder = canteen.holder_id if isinstance(canteen, Held) else None
     residents = []
-    for resident in view.residents:
-        active = world.state.active_actions.get(resident.id)
+    for actor, resident in sorted(state.residents.items()):
+        needs = state.needs[actor]
+        active = state.active_actions.get(actor)
         action = None
         if active is not None:
             action = {
@@ -43,26 +101,40 @@ def display_frame(
                 if active.due_tick is not None
                 else None,
             }
-        residents.append({**resident.model_dump(exclude={"canteen_id"}), "active_action": action})
-    ground = view.canteen.ground_position
+        residents.append(
+            {
+                "id": actor,
+                "position": _xy(resident.position),
+                "alive": resident.alive,
+                **{name: needs[name] for name in ("satiety", "hydration", "stamina", "health")},
+                "fruit_count": held[actor],
+                "canteen_servings": servings if actor == holder else None,
+                "active_action": action,
+            }
+        )
+    trees = sorted(config.world.fruit_trees, key=lambda tree: tree.id)
     return DisplayFrame.model_validate(
         {
-            "tick": view.tick,
+            "tick": state.tick,
             "residents": residents,
             "fruit_trees": [
                 {
                     "id": tree.id,
-                    "stock": tree.stock,
-                    "position": dict(zip("xy", trees[tree.id], strict=True)),
+                    "stock": stocks[tree.id],
+                    "position": dict(zip("xy", tree.position, strict=True)),
                 }
-                for tree in view.trees
+                for tree in trees
             ],
-            "ground_fruit": [pile.model_dump() for pile in view.ground_fruit],
-            "ground_canteen": {"position": ground.model_dump(), "servings": view.canteen.servings}
-            if ground is not None
+            "ground_fruit": [
+                {"position": {"x": x, "y": y}, "quantity": quantity}
+                for (y, x), quantity in sorted(ground.items())
+            ],
+            "ground_canteen": {"position": _xy(canteen.position), "servings": servings}
+            if isinstance(canteen, OnTile)
             else None,
-            "corpses": [corpse.model_dump(exclude={"death_tick"}) for corpse in view.corpses],
+            "corpses": sorted(corpses, key=lambda corpse: corpse["id"]),
             "event_range": {"first_index": first_index, "count": count},
+            "entities": sorted(rows, key=lambda row: row["id"]),
         }
     )
 
@@ -71,6 +143,8 @@ def display_frame(
 class Display:
     config: EffectiveConfig
     model_residents: Collection[str]
+    # Residents driven by a deterministic program through the model-turn path (spec §4).
+    script_residents: Collection[str] = ()
     frames: list[DisplayFrame] = field(default_factory=list)
     events: list[dict[str, object]] = field(default_factory=list)
     reports: list[SelfReport] = field(default_factory=list)
@@ -89,7 +163,7 @@ class Display:
         submissions: Sequence[wap.TurnSubmission],
         decisions: Iterable[DecisionRecord],
     ) -> None:
-        origins: dict[str, Literal["model", "fallback", "rule"]] = {}
+        origins: dict[str, Origin] = {}
         by_actor = {s.actor_id: s for s in submissions}
         for decision in sorted(decisions, key=lambda d: (d.tick, d.resident_id, d.turn_id)):
             if decision.submission is None:
@@ -127,18 +201,23 @@ class Display:
                 if speaker is None or by_actor[speaker].utterance is None:
                     raise ValueError("spoken event has no submitted utterance")
                 row["speech_origin"] = (
-                    origins[speaker] if speaker in self.model_residents else "rule"
+                    origins[speaker] if speaker in self.model_residents else self.control(speaker)
                 )
             self.events.append(row)
 
+    def control(self, resident: str) -> Control:
+        if resident in self.model_residents:
+            return "model"
+        return "script" if resident in self.script_residents else "rule"
+
     def bundle(
-        self, setup: WorldSetup, map_rows: Sequence[str], residents: Iterable[str]
+        self, setup: WorldSetup | WorldState, map_rows: Sequence[str], residents: Iterable[str]
     ) -> DisplayReplay:
         config = self.config
-        controls = {r: "model" if r in self.model_residents else "rule" for r in residents}
+        controls = {r: self.control(r) for r in residents}
         return DisplayReplay.model_validate(
             {
-                "replay_schema_version": "display/0.2",
+                "replay_schema_version": "display/0.3",
                 "run_id": setup.run_id,
                 "world_id": setup.world_id,
                 "config_hash": setup.config_hash,

@@ -50,7 +50,7 @@ test("file, version and schema errors are distinct", () => {
   }
   assert.equal(
     validator.validateValue({ replay_schema_version: "9.1" }).error.message,
-    "Unsupported replay version ‘9.1’. This viewer supports display/0.2.",
+    "Unsupported replay version ‘9.1’. This viewer supports display/0.2 and display/0.3.",
   );
   assert.ok(validator.validateText(exampleText).ok);
   assert.ok(validator.validateValue(staticScene(0)).ok);
