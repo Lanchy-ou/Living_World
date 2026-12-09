@@ -180,3 +180,270 @@ a cover border as a straight diagonal and convex or concave bends as rounded, no
 steps, within the plan's per-tile budgets and with the seamless-border test kept. The method
 is the executor's choice and is described in the Handoff. The `specimens` word workaround in
 `kits-biomes.html` stands; FE-06 owns that test and will revisit it.
+
+## Handoff
+
+### Checkpoint verdict and what was done for it
+
+The owner's verdict of 2026-12-09 is recorded above: PASS, continue, with one change, that
+a diagonal run of a cover border reads as a straight diagonal and bends as rounded, not as
+tile steps.
+
+Method (the kit's `README.md` has the rule a viewer needs): more dual-grid edge shapes,
+keyed on the neighbouring corners.
+
+- Before, every seam crossed every piece border squarely at its middle, so a piece that
+  cuts one corner off (`c1`, `c3`) had to cut a quarter circle, and a staircase of tiles
+  came out as a row of quarter circles: rounded steps.
+- Now each of `c1` and `c3` has three more forms whose seam crosses one or both of its
+  borders at 45 degrees: `c1s` and `c3s` cut the corner straight, `c1p`, `c1q`, `c3p` and
+  `c3q` bend from a square crossing into a diagonal. A pair has 13 meshes (was 5).
+- A border is crossed on the slant only where the two pieces that share it cut off the
+  corners at its two ends, which is exactly a step of a diagonal run. Both pieces can tell
+  from the six tiles around the border, so they always agree. A staircase is then one
+  straight line through the middles of the tile edges; a single step in a straight run is
+  a soft S; the corner of a patch, a bay and a lone tile keep their quarter circles.
+- Inside a piece the share of the second cover is a quarter circle's distance for a square
+  crossing and a plane for a slanted one, turned from one into the other about the odd
+  corner. Both give the same straight fade along the border, so the border test still
+  compares pigment, level and glaze point for point; a slanted border is keyed apart only
+  because its normals differ. A seam is drawn wider across a slanted border by the square
+  root of two, so it is as wide on a diagonal as on a straight run.
+- Sheets cut a cell along the diagonal the seam runs along (it was always alternate), so a
+  diagonal seam is not folded into teeth on the coarse Mid and Map sheets.
+- Budgets are unchanged: every ground piece is 392 / 98 / 18 triangles.
+- The beach of the sample layout now follows a slow drift, not a per-tile dice roll, so
+  the coast is a line and not a row of lobes.
+- Limit: only runs at 45 degrees are straight. A run of two tiles along and one across is
+  drawn as straight pieces joined by soft S bends.
+
+### What changed
+
+All inside the card's allowed files.
+
+- `tools/blender/biomes/` (new family): `catalogue.py`, `ground.py`, `scatter.py`,
+  `sculpt.py`, `build.py`, `README.md`.
+- `frontend/specimens/clay/biomes.glb`, `biomes.record.json`, `biomes.catalogue.json`
+  (built by the scripts only).
+- `frontend/kits-biomes.html`, `frontend/src/kits/biomes/{layout,stage,main}.ts`.
+- `frontend/tests/kit-biomes.test.mjs` (12 tests), `frontend/tests/kit-biomes-capture.py`.
+- `docs/tasks/post-p3.5/ART-05.md`, `docs/tasks/post-p3.5/evidence/ART-05/` (16 sheets and
+  `report.json`).
+
+The kit (`biomes.glb`: 5,837,152 bytes, 177,173 triangles in 717 meshes, SHA-256
+`d77f806f8bbc341a4973850ac68984ca62a5a480e582b3ef9587533f37474b1e`):
+
+| Group | Pieces | Close | Mid | Map |
+| --- | --- | --- | --- | --- |
+| Cover swatches: 12 covers x 3 variants | 36 | 392 | 98 | 18 |
+| Edge pieces: 12 pairs x 13 | 156 | 392 | 98 | 18 |
+| Broadleaf (3 large, 2 small) | 5 | 1,274 to 1,494 | 686 to 719 | 60 to 61 |
+| Conifer (3 large, 2 small) | 5 | 1,320 to 1,752 | 712 to 720 | 60 |
+| Bush | 3 | 938 to 1,294 | 504 to 697 | 41 to 43 |
+| Tall grass | 3 | 598 to 972 | 322 to 524 | 14 to 22 |
+| Flowers | 3 | 1,226 to 1,558 | 660 to 720 | 23 to 29 |
+| Fallen log | 3 | 256 to 532 | 136 to 286 | 31 to 36 |
+| Boulder | 3 | 912 to 1,228 | 492 to 662 | 41 to 42 |
+| Small rocks | 3 | 680 to 816 | 366 to 440 | 27 to 28 |
+| Reeds | 3 | 752 to 846 | 404 to 456 | 17 to 19 |
+| Snow-laden conifer (3 large, 1 small) | 4 | 1,576 to 2,008 | 720 | 58 |
+| Bare winter tree | 3 | 1,108 to 1,352 | 596 to 720 | 104 to 110 |
+| Snow-capped boulder | 3 | 1,188 to 1,232 | 640 to 665 | 41 to 42 |
+| Ice rocks | 3 | 324 to 540 | 174 to 290 | 28 |
+| Dry grass through snow | 3 | 658 to 908 | 354 to 488 | 17 to 20 |
+
+Budgets (plan §3): ground 400 / 120 / 24, scatter 3,000 / 800 / 150. The build refuses a
+piece over budget and a test checks every row.
+
+- Covers: temperate grass, meadow, forest floor, bare earth, river water, river bank, sea
+  shallows, beach sand; snow, packed snow, ice, frozen ground.
+- Pairs with edge pieces: grass-meadow, grass-forest, grass-earth, grass-bank, bank-water,
+  grass-sand, sand-shallows; snow-packed, snow-ice, snow-frozen, grass-snow, snow-water.
+  The same pieces draw a pair in both directions.
+- The catalogue has one row per piece (node, group, kind, landform, variant, footprint,
+  triangles per stop, instancable, anchor; for an edge its covers, shape, corner mask and
+  slant; for scatter what it stands on), the shapes, the budgets, and the plain clay of
+  every cover.
+- Kit page (`/kits-biomes.html`, dev server only): every piece alone (`cover`, `edge`,
+  `scatter`), every pair's edge cases assembled (`edges`), the two 16 x 16 samples (`map`,
+  temperate seed 5 and snow seed 12, with Ella for scale) and the stress field (`stress`),
+  at the stops Close, Mid and Map, by day and at night.
+
+### Stress page
+
+`/kits-biomes.html?view=stress`: a 256 x 256 tile field per landform from the seeded layout
+(seed 7): 66,049 ground pieces and the scatter the stated densities give. Every node is one
+instanced mesh with the one clay material; each frame draws only the pieces in view, so a
+frame costs one draw call per node in view.
+
+Machine: Intel Iris Xe Graphics (`ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6)
+Direct3D11)`), Chrome headless with `--force_low_power_gpu`, canvas 1600 x 1000. Median
+time from one frame to the next over 240 frames. The Map stop is 56 tiles tall, as on the
+kit sheets; Field is the camera's own far stop drawn back until the whole field is in
+view, which the present island never reaches.
+
+| Landform | Stop | Triangles | Draw calls | Median frame | Frames per second |
+| --- | --- | --- | --- | --- | --- |
+| temperate | Field | 3,076,383 | 136 | 18.2 ms | 55 |
+| temperate | Map | 378,344 | 110 | 6.1 ms | 164 |
+| temperate | Mid | 378,160 | 89 | 6.2 ms | 161 |
+| temperate | Close | 254,841 | 57 | 6.1 ms | 164 |
+| snow | Field | 2,039,341 | 97 | 18.2 ms | 55 |
+| snow | Map | 234,731 | 96 | 6.1 ms | 164 |
+| snow | Mid | 182,982 | 75 | 6.2 ms | 161 |
+| snow | Close | 130,803 | 51 | 6.1 ms | 164 |
+
+- Close, Mid and Map hold the island budget of 400,000 triangles in both landforms, and
+  every stop runs above 30 frames per second on this adapter.
+- The times look like ticks, not loads. 6.1 ms (164 a second) is the fastest this headless
+  Chrome hands out frames; Field's 18.2 ms is three such ticks, in both landforms though
+  one draws half as much again as the other. So Close, Mid and Map most likely cost less
+  than 6.1 ms a frame, and Field between 12.2 and 18.2 ms. The page's own count of the time it
+  spends culling and issuing a frame is 0.5 to 0.7 ms at every stop.
+- Field is over the budget: 3.1 and 2.0 million triangles. It is the camera's farthest
+  stop on a whole 256 x 256 field, a view the present island never has.
+- The temperate field is a hard case on purpose: 43 percent of its tiles are forest floor
+  at 0.92 scatter a tile. The field has 0.366 trees and 0.598 scatter a tile (39,215
+  pieces); the snow field 0.128 and 0.272 (17,833 pieces).
+- The 16 x 16 samples draw 179,551 / 74,884 / 21,258 triangles at Close / Mid / Map
+  (temperate, 82 to 97 draw calls) and 193,121 / 75,786 / 22,172 (snow, 60 to 68).
+- **What fills a stop is scatter, not ground.** With tree Map copies at their budget of
+  150 the temperate Map stop drew 759,042 triangles; at 84 it drew 422,371, still over.
+  The Map copies now aim lower (`MAP_AIM` in `catalogue.py`) and come out at about 60 for
+  a tree with a crown, 40 for a bush or boulder and 15 to 35 for small scatter: 378,344.
+  Trees still read as trees at four times enlargement (`*_scatter.webp`). The bare winter
+  tree is the exception: its thin boughs broke apart at 35 triangles, so it keeps about
+  105.
+- **Proposals, for the owner to decide:**
+  1. Plan §3, scatter at Map: lower "≤ 150" to about 70 for a tree and 45 for other
+     scatter (the bare winter tree about 110). At 150 the Map stop cannot hold 400,000
+     with forest in view.
+  2. State what the island budget covers. It holds for a view up to the present island's
+     size (56 tiles tall). A whole 256 x 256 map in view is 1.19 million triangles of
+     ground alone at 18 a piece. For that distance, draw covers as pigments of the field
+     renderer (two triangles a tile, 131,000 for the field) and only trees as scatter; see
+     the next section.
+  3. Densities: no change proposed. Forest floor at 0.46 broadleaf and 0.34 conifer a
+     tile is what the samples use, and the temperate Map stop holds the budget with it,
+     with 5 percent to spare. A denser forest would need lower Map copies again.
+
+### Covers as meshes or as field pigments (proposal, not a decision)
+
+Use both, by distance.
+
+- **Close and Mid: the kit's meshes.** They carry what one pigment a tile cannot: levels
+  (water and bank sunk, snow raised, with a slope at the seam), glaze on water and ice, the
+  hand-cut wobble of a seam, pressed-in blotches, and seams that are sharp for grass on
+  earth and soft for grass into meadow.
+- **Map and beyond: pigments in the field renderer.** At 18 pixels a tile and less, none of
+  that is seen, and the field renderer already blends neighbouring pigments and draws
+  straight diagonals. It needs two triangles a tile where the kit needs 18.
+- The pigment, level and glaze of every cover are in `biomes.catalogue.json` under `covers`
+  (a test checks that every swatch border shows exactly these):
+
+| Cover | Pigment | Level (tiles) | Glaze |
+| --- | --- | --- | --- |
+| grass | `#8FA575` (the field's grass) | 0 | 0 |
+| meadow | `#9FB278` | 0 | 0 |
+| forest floor | `#64633F` | 0.006 | 0 |
+| bare earth | `#9C7D5E` | -0.004 | 0 |
+| river water | `#358794` | -0.075 | 1 |
+| river bank | `#7C6C55` | -0.03 | 0.3 |
+| sea shallows | `#68C0BA` | -0.05 | 1 |
+| beach sand | `#E2C99F` | -0.006 | 0 |
+| snow | `#E7EDF2` | 0.03 | 0 |
+| packed snow | `#D0D1CC` | 0.014 | 0.1 |
+| ice | `#AFD1DE` | 0.004 | 0.8 |
+| frozen ground | `#877E6C` | 0.003 | 0 |
+
+The field renderer was not changed.
+
+### Acceptance, point by point
+
+| Acceptance | Result |
+| --- | --- |
+| Every piece has a catalogue row and a kit-page view | Tests "every piece has a catalogue row..." and "every piece has a view on the kit page". |
+| A reviewer names each cover and scatter kind from the unlabelled Mid sheet | For Gate 2: `*_covers_unlabelled.webp`, `*_scatter_unlabelled.webp`. Not judged by the executor. |
+| The sample maps read as temperate and snow land, no tile seams at Mid | `temperate_map.webp`, `snow_map.webp`; the border test compares every border of every piece at every stop. The look is for Gate 2 and the owner. |
+| Watch, Debug and the gallery unchanged; no kit in the production build; no module outside `src/kits/biomes/` names `biomes.glb` | Their tests pass untouched; test "the kit stays out of the scene and out of the production build". |
+| Every pair in both directions and at the four corners; a lone tile; water next to snow | `*_edge_cases.webp`; test "the edge cases need every shape of every pair at every turn"; the snow sample has a river through snow. |
+| Budgets | Test "every catalogue row is within the budgets...". |
+| Determinism | Two scratch builds give the committed SHA-256; tests on the sample maps and the stress field. |
+
+### Commands and results
+
+Windows 11, Blender 5.2.5, Node and pnpm as in the README, locked dependencies.
+
+| Command | Result |
+| --- | --- |
+| `python tools/blender/biomes/build.py --blender <blender> --out frontend/specimens/clay` | exit 0; SHA-256 `d77f806f8bbc341a4973850ac68984ca62a5a480e582b3ef9587533f37474b1e` |
+| The same build into a scratch folder (`--out <scratch>`), run after it | exit 0; the same SHA-256; `biomes.record.json` and `biomes.catalogue.json` identical byte for byte |
+| `pnpm --dir frontend lint` | exit 0; 0 errors, 5 warnings, all in generated files this task does not touch |
+| `pnpm --dir frontend typecheck` | exit 0 |
+| `pnpm --dir frontend build` | exit 0; `dist/` has no kit page and no biomes file |
+| `pnpm --dir frontend run test:schema` | exit 0; 17 and 3 checks passed |
+| `pnpm --dir frontend run test` (after the build) | exit 0; 202 tests, 202 pass, 0 fail, 0 skipped (12 are ART-05's) |
+| `uv sync --directory backend --locked`, then `gen_types.py`, `gen_p3_inspection_types.py`, `gen_v2_inspection_types.py`, `git diff --exit-code` on the generated files | exit 0; no difference |
+| `python frontend/tests/kit-biomes-capture.py --chrome <chrome> --out docs/tasks/post-p3.5/evidence/ART-05` (dev server on port 5211) | exit 0; 16 sheets and `report.json` |
+| Backend lint, mypy, import-linter, pytest | `NOT_RUN`: the task changes no backend file and the card asks for the frontend and contract commands |
+
+### Deviations
+
+- **The folder name in the page, not in the modules.** `frontend/tests/library.test.mjs`
+  (ART-03, read-only here) fails if a module under `frontend/src/` outside the gallery
+  contains the word `specimens`, while plan §5 puts the kit files in
+  `frontend/specimens/clay/`. The page names the folder in `kits-biomes.html`
+  (`data-files`) and the modules read it from there. Accepted at the checkpoint; FE-06
+  owns that test.
+- **Map copies of scatter are far under their budget** (see "Stress page"), and Mid copies
+  keep at most 60 percent of the sculpt, so that the three stops of a small piece differ.
+- **The Map stop of the kit page is 56 tiles tall**, about the present island's far stop,
+  so far meshes are judged at the size a map shows them. The sheets also enlarge it four
+  times. The stress page adds the stop Field (the whole field).
+- **The sample layout avoids what the kit cannot draw.** There is no piece for three
+  covers at one corner or for a pair the kit does not list. The layout keeps a ring of
+  bank round river water and of sand round the sea, and a tile of grass (or snow) between
+  the other covers. Open question 3.
+- **Ground detail is soft.** A sheet of vertex pigments at 400 triangles a tile cannot
+  hold a mark smaller than about a seventh of a tile; single flowers, pebbles and leaves
+  are scatter.
+- **Determinism check**: run with the family's own `build.py --out <scratch>`, not the
+  shared `tools/blender/build.py`, so other families are not rebuilt.
+- **Stress numbers come from headless Chrome**, not a visible window; the frame time is
+  the time between animation frames there.
+
+### Open questions
+
+1. Plan §3, scatter at Map: lower the budget from 150 to about 70 for a tree and 45 for
+   other scatter? At 150 a forest view at the Map stop is over 400,000 triangles. The
+   bare winter tree needs about 110 to keep its boughs; it is sparse (0.05 a tile).
+2. What does the island budget of 400,000 cover: a view of the present island's size (56
+   tiles tall), or a whole 256 x 256 map in view? The second needs covers as field
+   pigments and is not reachable with one mesh a tile.
+3. Three covers at one corner, and pairs the kit does not list (forest next to water,
+   sand next to earth, ice next to frozen ground...). A map generator must either keep to
+   the kit's twelve pairs with two covers a corner, as the sample layout does, or a later
+   round adds pairs or a general piece. Which, is for the map generator's task.
+4. Only runs at 45 degrees are straight. Shallower diagonals are straight pieces joined
+   by soft S bends. Enough, or does a later round need 1:2 runs?
+5. Covers as meshes or pigments: the proposal above is for the future viewer task.
+6. The stress numbers are from one machine and its frame cap of about 164 a second; no
+   slower adapter was measured.
+7. `library.test.mjs` and the word `specimens`: ART-06 meets the same test; FE-06 will
+   revisit it.
+
+### Required fields
+
+1. `base_commit` / `result_commit`: `fa5582d` / `78a3bf1` (kit, page, tests and evidence);
+   this Handoff is the commit after it on `task/ART-05-landform-kit`.
+2. `status`: `READY_FOR_REVIEW`
+3. `scope_changed`: yes, by the owner at the checkpoint (2026-12-09): diagonal runs of a
+   cover border must read as straight diagonals. No file outside the allowed list changed.
+4. `human_interventions`: 4. A change of model and "continue to the checkpoint"; the
+   owner's checkpoint verdict with one change; a pause ordered through the coordinator;
+   the order to resume.
+5. `rework_rounds`: 1. The first edge set crossed every border squarely, so diagonal runs
+   were rounded steps; the owner asked for straight diagonals at the checkpoint.
+6. `verification`: see "Commands and results". Every command listed there exits 0; 202 frontend tests pass. `NOT_RUN`: backend lint, mypy,
+   import-linter and pytest.
+7. `open_questions`: the seven above; none blocks review.
