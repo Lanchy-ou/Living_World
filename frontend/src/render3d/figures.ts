@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { portraitCamera, type MapCamera } from "./camera.ts";
-import type { EntityRow, PoseRow } from "./entityRows.ts";
+import type { EntityRow } from "../replay/types.ts";
+import type { PoseRow } from "./entityRows.ts";
 import type { TerrainField } from "./field.ts";
 import { figureMaterial } from "./material.ts";
 import type { ResidentDesign } from "./residents/identity.ts";

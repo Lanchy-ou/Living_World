@@ -1,6 +1,7 @@
 import * as THREE from "three";
+import type { EntityRow } from "../replay/types.ts";
 import type { Distance } from "./description.ts";
-import { word, type EntityRow, type LibraryCatalogue, type Sculpt } from "./entityRows.ts";
+import { word, type LibraryCatalogue, type Sculpt } from "./entityRows.ts";
 import { YAW, type TerrainField } from "./field.ts";
 import { fireMaterial } from "./material.ts";
 import type { ShelterBeds } from "./residents/work.ts";

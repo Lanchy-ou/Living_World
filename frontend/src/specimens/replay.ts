@@ -1,11 +1,10 @@
 // A replay file in the production Watch scene, without the Watch interface around it: a
-// development view for a display file the app's loader does not admit yet (FE-06 works
-// from a hand-written display/0.3 fixture until DE-04b's loader lands). Nothing is checked
-// here: the file is test input, served by the dev server from the frontend folder.
+// development view for captures of the scene alone (FE-06). The file is served by the dev
+// server from the frontend folder and passes the app's import boundary before it is drawn.
 import type { Distance } from "../render3d/description.ts";
 import { openWatch } from "../render3d/watch.ts";
+import { getValidator } from "../replay/loader.ts";
 import type { ReplayStore } from "../replay/store.ts";
-import type { ReplayBundle } from "../replay/types.ts";
 
 /**
  * `replay` is the file's path from the base. `tick` picks the frame, `level` the camera
@@ -13,7 +12,9 @@ import type { ReplayBundle } from "../replay/types.ts";
  */
 export async function openReplay(query: URLSearchParams) {
   document.body.dataset.bare = "1";
-  const bundle = await (await fetch(import.meta.env.BASE_URL + query.get("replay")!)).json() as ReplayBundle;
+  const read = getValidator().validateText(await (await fetch(import.meta.env.BASE_URL + query.get("replay")!)).text());
+  if (!read.ok) throw new Error(read.error.message);
+  const { bundle } = read;
   const state = { bundle, currentTick: Number(query.get("tick") ?? 0), playing: false, speed: 1, selectedResidentId: null };
   const store = { getState: () => state, subscribe: () => () => {} } as unknown as ReplayStore;
   const wording = { fruit: String, canteen: String, stock: (_: string, stock: number) => String(stock) };

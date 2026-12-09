@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as THREE from "three";
-import { entitiesOf, libraryCatalogue } from "../src/render3d/entityRows.ts";
+import { libraryCatalogue } from "../src/render3d/entityRows.ts";
 import { YAW, terrainField } from "../src/render3d/field.ts";
 import { makeFigures } from "../src/render3d/figures.ts";
 import { clayMaterial } from "../src/render3d/material.ts";
@@ -138,13 +138,13 @@ test("an idle resident on a tile with a deposit, a structure or a site stands of
   // Ella knaps on the burning fire's tile (no target): a low sculpt, so she stands on the
   // tile's camera-side edge, off the camera's line.
   const ella = views.get("ella"), fire = centre(ella.tile);
-  assert.ok(entitiesOf(hand.frames[7]).some(entity => entity.archetype_id === "campfire"
+  assert.ok(hand.frames[7].entities.some(entity => entity.archetype_id === "campfire"
     && entity.position.x === ella.tile.x && entity.position.y === ella.tile.y));
   near(ella.position.z, fire.z + 0.5);
   near(ella.position.x, fire.x - Math.tan(YAW) / 2);
   // A shelter frame is wider than its tile: Ryan stands outside its camera-side edge.
   const ryan = views.get("ryan"), site = centre(ryan.tile);
-  assert.ok(entitiesOf(hand.frames[7]).some(entity => entity.archetype_id === "shelter_site"
+  assert.ok(hand.frames[7].entities.some(entity => entity.archetype_id === "shelter_site"
     && entity.position.x === ryan.tile.x && entity.position.y === ryan.tile.y));
   const { u, v } = inSculpt(ryan.position, site);
   near(u, -0.2);

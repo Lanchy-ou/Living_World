@@ -1,5 +1,5 @@
-import type { DisplayFrame, ResidentFrame } from "../../replay/types.ts";
-import { entitiesOf, isFrame } from "../entityRows.ts";
+import { frameEntities, type DisplayFrame, type ResidentFrame } from "../../replay/types.ts";
+import { isFrame } from "../entityRows.ts";
 
 export type Tile = ResidentFrame["position"];
 export interface GroundPoint { readonly x: number; readonly z: number }
@@ -79,7 +79,7 @@ export function frameSlots(frame: DisplayFrame, placement: ResidentPlacement) {
   const corpses = new Map(frame.corpses.map(c => [c.resident_id, c]));
   // The tiles a deposit, a structure or a process stands on, and whether it is a frame.
   const taken = new Map<string, boolean>();
-  for (const row of entitiesOf(frame)) {
+  for (const row of frameEntities(frame)) {
     if (row.where.kind === "tile" && row.kind !== "item") taken.set(row.where.id, isFrame(row) || taken.get(row.where.id) === true);
   }
   const groups = new Map<string, string[]>();

@@ -6,11 +6,13 @@ import { test } from "node:test";
 import * as THREE from "three";
 import { daylight } from "../src/render3d/description.ts";
 import { makeEntityLayer } from "../src/render3d/entities.ts";
-import { entitiesOf, hasEntities, libraryCatalogue, libraryState } from "../src/render3d/entityRows.ts";
+import { hasEntities, libraryCatalogue, libraryState } from "../src/render3d/entityRows.ts";
+import { frameEntities } from "../src/replay/types.ts";
 import { terrainField } from "../src/render3d/field.ts";
 import { clayMaterial } from "../src/render3d/material.ts";
 import { text } from "./fixtures/fe06/build.mjs";
 import { standIn } from "./fixtures/fe06/standin.mjs";
+import { validator } from "./lib/env.mjs";
 import { busyScene } from "./lib/watch-scenes.mjs";
 
 const clay = new URL("../public/clay/", import.meta.url);
@@ -28,6 +30,9 @@ const row = (archetype, kind, material, pairs = {}, extra = {}) => ({
 test("the hand fixture is what its builder writes: a display/0.3 file with day and night frames", () => {
   assert.equal(readFileSync(new URL("./fixtures/fe06/hand.json", import.meta.url), "utf8"), text);
   assert.equal(hand.replay_schema_version, "display/0.3");
+  // It passes the import boundary: the schema and the cross-field rules of spec §2.
+  const admitted = validator.validateValue(hand);
+  assert.ok(admitted.ok, admitted.ok ? "" : admitted.error.message);
   assert.equal(daylight(1, hand.clock), 1);
   for (let tick = 9; tick <= 17; tick++) assert.equal(daylight(tick, hand.clock), 0);
   // Every row has the members of spec §2, and only those.
@@ -43,7 +48,7 @@ test("the hand fixture is what its builder writes: a display/0.3 file with day a
 
 test("a display/0.2 frame has no rows, and a file needs the library only when some frame has one", () => {
   const old = busyScene();
-  assert.ok(old.frames.every(frame => !("entities" in frame) && entitiesOf(frame).length === 0));
+  assert.ok(old.frames.every(frame => !("entities" in frame) && frameEntities(frame).length === 0));
   assert.equal(hasEntities(old), false);
   assert.equal(hasEntities({ frames: old.frames.map(frame => ({ ...frame, entities: [] })) }), false);
   assert.equal(hasEntities(hand), true);

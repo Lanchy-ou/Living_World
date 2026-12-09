@@ -1,10 +1,10 @@
 import type * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import type { ReplayBundle } from "../replay/types.ts";
+import { frameEntities, type ReplayBundle } from "../replay/types.ts";
 import type { ReplayStore } from "../replay/store.ts";
 import { daylight, type Distance } from "./description.ts";
 import { makeEntityLayer, shelterBeds } from "./entities.ts";
-import { entitiesOf, libraryCatalogue, starterAssets, type CatalogueRow, type PoseRow } from "./entityRows.ts";
+import { libraryCatalogue, starterAssets, type CatalogueRow, type PoseRow } from "./entityRows.ts";
 import { makeFigures, type WorkKit } from "./figures.ts";
 import { residentPlacement } from "./placement.ts";
 import { disposeLibrary, type QuantityLabels, type ScreenBox } from "./props.ts";
@@ -110,7 +110,7 @@ export async function openWatch(canvas: HTMLCanvasElement, overlay: HTMLElement,
       let changed = entities.setLevel(rig.level);
       if (clock.tick !== entityTick) {
         entityTick = clock.tick;
-        changed = entities.update(entitiesOf(bundle.frames[clock.tick]), daylight(clock.tick, bundle.clock)) || changed;
+        changed = entities.update(frameEntities(bundle.frames[clock.tick]), daylight(clock.tick, bundle.clock)) || changed;
       }
       if (changed) stage.invalidateShadows();
     }

@@ -1,6 +1,6 @@
-import type { ReplayBundle, WorldEvent } from "../../replay/types.ts";
+import { frameEntities, type EntityRow, type ReplayBundle, type WorldEvent } from "../../replay/types.ts";
 import { rosterDesigns, type ResidentDesign } from "./identity.ts";
-import { entitiesOf, hasEntities, type EntityRow } from "../entityRows.ts";
+import { hasEntities } from "../entityRows.ts";
 import { frameSlots, standAt, type GroundPoint, type ResidentPlacement, type Tile } from "./placement.ts";
 import { shelterSleepers, workIndex, workOf, workPlace, type ShelterBeds, type Stance, type WorkIndex } from "./work.ts";
 
@@ -106,7 +106,7 @@ function tickEvents(bundle: ReplayBundle, tick: number) {
 function buildBeat(bundle: ReplayBundle, tick: number, previous: ReadonlyMap<string, Beat> | undefined,
                    placement: ResidentPlacement, index: WorkIndex | null, beds: ShelterBeds) {
   const events = tickEvents(bundle, tick);
-  const frame = bundle.frames[tick], rows = entitiesOf(frame);
+  const frame = bundle.frames[tick], rows = frameEntities(frame);
   const slots = frameSlots(frame, placement);
   const positions = new Map(slots.map(slot => [slot.resident.id, slot.position]));
   const result = new Map<string, Beat>();

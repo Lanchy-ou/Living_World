@@ -1,5 +1,5 @@
-import type { DisplayFrame, ReplayBundle } from "../../replay/types.ts";
-import { entitiesOf, isFrame, type EntityRow } from "../entityRows.ts";
+import { frameEntities, type DisplayFrame, type EntityRow, type ReplayBundle } from "../../replay/types.ts";
+import { isFrame } from "../entityRows.ts";
 import { frameSpot, outsideFrame, type GroundPoint, type ResidentPlacement, type Tile } from "./placement.ts";
 
 /** The stances of `clay/poses.glb` (tools/blender/poses/catalogue.py). */
@@ -72,7 +72,7 @@ export function workOf(frame: DisplayFrame, action: DisplayFrame["residents"][nu
   const targetId = index.target(action.intent_id);
   return {
     stance, rule: index.rule(action.intent_id) ?? BORROWED.get(action.action_type) ?? null,
-    target: targetId === null ? null : locate(frame, entitiesOf(frame), targetId),
+    target: targetId === null ? null : locate(frame, frameEntities(frame), targetId),
   };
 }
 
@@ -92,7 +92,7 @@ export type ShelterBeds = readonly (readonly { readonly u: number; readonly v: n
  * has slots for sleeps where it stands.
  */
 export function shelterSleepers(frame: DisplayFrame, index: WorkIndex, beds: ShelterBeds, placement: ResidentPlacement) {
-  const shelters = entitiesOf(frame).filter(row => row.archetype_id === "shelter" && row.where.kind === "tile");
+  const shelters = frameEntities(frame).filter(row => row.archetype_id === "shelter" && row.where.kind === "tile");
   const sleepers = new Map<EntityRow, string[]>();
   for (const { id, alive, position, active_action: action } of frame.residents) {
     if (!alive || action?.action_type !== "sleep" || index.rule(action.intent_id) !== "sleep_in_shelter") continue;

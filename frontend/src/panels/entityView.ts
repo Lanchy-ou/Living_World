@@ -3,8 +3,7 @@
 // (display-envelope-v0.3 §3). Nothing else about a row is shown: no quantity, no value
 // behind a word.
 import type { EntityCopy } from "../i18n/entities.ts";
-import { entitiesOf, type EntityRow } from "../render3d/entityRows.ts";
-import type { DisplayFrame, ReplayBundle } from "../replay/types.ts";
+import { frameEntities, type DisplayFrame, type EntityRow, type ReplayBundle } from "../replay/types.ts";
 
 type Roster = ReplayBundle["residents"];
 
@@ -32,7 +31,7 @@ export interface EntityDetail { id: string; rows: { label: string; value: string
 
 /** The frame's rows in the file's order, grouped by the kind of place; empty groups are left out. */
 export function entityGroups(frame: DisplayFrame, roster: Roster, copy: EntityCopy): EntityGroup[] {
-  const rows = entitiesOf(frame);
+  const rows = frameEntities(frame);
   return (["tile", "held", "in"] as const).map(kind => ({
     kind, title: copy.groups[kind],
     entries: rows.filter(row => row.where.kind === kind)
@@ -42,7 +41,7 @@ export function entityGroups(frame: DisplayFrame, roster: Roster, copy: EntityCo
 
 /** The inspector rows of one row of the frame, or null when the frame has no such row. */
 export function entityDetail(frame: DisplayFrame, id: string, roster: Roster, copy: EntityCopy): EntityDetail | null {
-  const rows = entitiesOf(frame), row = rows.find(candidate => candidate.id === id);
+  const rows = frameEntities(frame), row = rows.find(candidate => candidate.id === id);
   if (!row) return null;
   return {
     id, words: row.descriptors.length,

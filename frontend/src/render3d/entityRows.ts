@@ -1,30 +1,11 @@
-import type { DisplayFrame, ReplayBundle } from "../replay/types.ts";
-
-/**
- * One row of `frames[].entities` (display-envelope-v0.3 §2): a thing of the pack that a
- * resident could perceive, with the descriptor words that resident would get and nothing
- * else. FE-06 keeps this interface until DE-04b's generated types land.
- */
-export interface EntityRow {
-  readonly id: string;
-  readonly kind: "item" | "structure" | "process" | "feature";
-  readonly archetype_id: string;
-  readonly material_id: string | null;
-  /** Units in the stack; not null exactly for an item. */
-  readonly quantity: number | null;
-  /** `tile` with "x,y", `held` with a resident ID, or `in` with a process row's ID. */
-  readonly where: { readonly kind: "tile" | "held" | "in"; readonly id: string };
-  readonly position: { readonly x: number; readonly y: number };
-  readonly descriptors: readonly { readonly property_id: string; readonly value: string }[];
-}
-
-/** The rows of a frame. A display/0.2 frame has no `entities` member, so it has none. */
-export const entitiesOf = (frame: DisplayFrame): readonly EntityRow[] =>
-  (frame as DisplayFrame & { readonly entities?: readonly EntityRow[] }).entities ?? [];
+// Pack entity rows of a display/0.3 frame (display-envelope-v0.3 §2) and what the clay
+// library draws for them. A row is a thing of the pack that a resident could perceive, with
+// the descriptor words that resident would get and nothing else.
+import { frameEntities, type EntityRow, type ReplayBundle } from "../replay/types.ts";
 
 /** Whether any frame of the file carries a row: only then does Watch need the library. */
 export const hasEntities = (bundle: Pick<ReplayBundle, "frames">) =>
-  bundle.frames.some(frame => entitiesOf(frame).length > 0);
+  bundle.frames.some(frame => frameEntities(frame).length > 0);
 
 /**
  * The files Watch fetches beyond the 0.2 scene, by their path under the base: the library,
