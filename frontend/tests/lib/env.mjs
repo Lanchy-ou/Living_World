@@ -6,11 +6,13 @@ import { createReplayValidator } from "../../src/replay/validate.ts";
 const here = (rel) => fileURLToPath(new URL(rel, import.meta.url));
 
 export const SCHEMA_PATH = here("../../src/api/generated/display-v2.schema.json");
+export const SCHEMA_V3_PATH = here("../../src/api/generated/display-v3.schema.json");
 export const HANDMADE_DIR = here("../fixtures/handmade/");
 export const SHARED_DIR = here("../../../backend/tests/fixtures/replay/");
 
 export const schema = JSON.parse(readFileSync(SCHEMA_PATH, "utf-8"));
-export const validator = createReplayValidator(schema);
+export const schemaV3 = JSON.parse(readFileSync(SCHEMA_V3_PATH, "utf-8"));
+export const validator = createReplayValidator({ "display/0.2": schema, "display/0.3": schemaV3 });
 
 export const readText = (path) => readFileSync(path, "utf-8");
 

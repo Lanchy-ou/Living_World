@@ -5,8 +5,9 @@ import subprocess
 import sys
 
 #: Families only the dev-only specimen gallery reads. Their files go outside
-#: `frontend/public/`, so the production build does not copy them.
-SPECIMEN_FAMILIES = {"library", "poses", "biomes", "town"}
+#: `frontend/public/`, so the production build does not copy them. The library and the
+#: poses are not among them: Watch draws them for a file that has entities (FE-06).
+SPECIMEN_FAMILIES = {"biomes", "town"}
 
 
 def main():

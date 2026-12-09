@@ -1,4 +1,4 @@
-import type { SpeechAct } from "../api/generated/display-v2.ts";
+import type { SpeechAct } from "../api/generated/display-v3.ts";
 
 export type Language = "zh" | "en";
 export const defaultLanguage: Language = "zh";
@@ -72,6 +72,7 @@ const en = {
   reply: "Reply to",
   terms: "Terms",
   template: "Template",
+  scriptTemplate: "Scripted template",
   promisor: "Promisor",
   promisee: "Promisee",
   proposal: "Proposal",
@@ -125,6 +126,8 @@ const en = {
   replayFile: "Replay file",
   example: "Example",
   exampleTitle: "Load the bundled recorded v2 example",
+  craftExample: "Scripted craft",
+  craftExampleTitle: "Load the bundled craft run. A script drives all three residents; no model is called.",
   welcome: "Welcome",
   welcomeTitle: "Watch a recorded island",
   welcomeText: "Open a replay.json exported by the simulation, or drop it anywhere on this page.",
@@ -134,7 +137,7 @@ const en = {
   groundFruit: (quantity: number) => `Fruit × ${quantity}`,
   groundCanteen: (servings: number) => `Canteen · ${servings}`,
   treeStock: (treeId: string, stock: number) => `${treeId} fruit stock ${stock}`,
-  control: { model: "Model resident", rule: "Rule resident" },
+  control: { model: "Model resident", rule: "Rule resident", script: "Scripted resident" },
   need: { health: "Health", hydration: "Hydration", satiety: "Satiety", stamina: "Stamina" },
   expression: { worried: "Worried", hungry: "Hungry", tired: "Tired", calm: "Calm" },
   act: { statement: "Statement", propose: "Propose", accept: "Accept", refuse: "Refuse" } satisfies Record<
@@ -245,6 +248,7 @@ const zh: typeof en = {
   reply: "回复",
   terms: "条款",
   template: "模板",
+  scriptTemplate: "脚本模板",
   promisor: "承诺方",
   promisee: "受诺方",
   proposal: "提议",
@@ -298,6 +302,8 @@ const zh: typeof en = {
   replayFile: "回放文件",
   example: "示例",
   exampleTitle: "载入内置的 v2 回放示例",
+  craftExample: "脚本制作示例",
+  craftExampleTitle: "载入内置的制作回放。三位居民都由脚本驱动，不调用模型。",
   welcome: "欢迎",
   welcomeTitle: "观看一段记录下来的岛屿生活",
   welcomeText: "打开模拟导出的 replay.json，或把它拖到页面任意位置。",
@@ -307,7 +313,7 @@ const zh: typeof en = {
   groundFruit: (quantity) => `水果 × ${quantity}`,
   groundCanteen: (servings) => `水壶 · ${servings} 份`,
   treeStock: (treeId, stock) => `${treeId} 果树存量 ${stock}`,
-  control: { model: "模型居民", rule: "规则居民" },
+  control: { model: "模型居民", rule: "规则居民", script: "脚本居民" },
   need: { health: "健康", hydration: "水分", satiety: "饱食", stamina: "体力" },
   expression: { worried: "担忧", hungry: "饥饿", tired: "疲倦", calm: "平静" },
   act: { statement: "陈述", propose: "提议", accept: "接受", refuse: "拒绝" },
