@@ -53,7 +53,6 @@ def within(source, suffix, budget):
 def build(path):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mat = clay_material()
-    budget = catalogue.BUDGET["scatter"]
     for node, row in catalogue.pieces():
         if row["group"] == "cover":
             ground.build_piece(node, lambda cells: ground.swatch(row["kind"], row["variant"], cells), mat)
@@ -62,10 +61,12 @@ def build(path):
             ground.build_piece(node, lambda cells: ground.edge(first, second, row["mask"], row["slant"], row["variant"], cells), mat)
         else:
             ob = scatter.SCULPTS[row["kind"]](node, row["variant"]).finish(node, mat, depth=0.9)
-            # A piece well under its budget still thins with distance.
+            # A piece well under its budget still thins with distance. The build checks the
+            # Map copy against its budget.
+            budget = catalogue.BUDGET[catalogue.budget(row)]
             close = triangles(within(ob, "", budget["close"]))
             within(ob, "_mid", min(budget["mid"], int(MID * close)))
-            within(ob, "_map", min(budget["map"], catalogue.MAP_AIM[row["kind"]], int(MAP * close)))
+            within(ob, "_map", min(catalogue.MAP_AIM[row["kind"]], int(MAP * close)))
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_attributes=True)
 
 

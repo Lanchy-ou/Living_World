@@ -100,9 +100,9 @@ def grass(x, y, m):
 
 def meadow(x, y, m):
     base, level, _ = CLAY["meadow"]
-    color = two_way(base, "8EA669", "B4BE80", m.a(x, y))
+    color = two_way(base, "A6AE5C", "CCCB7E", m.a(x, y))
     bloom, tag = m.spots(x, y)
-    return level + 0.004 * m.b(x, y) + 0.005 * bloom, mix(color, choose(tag, "F4EAD0", "E9C75A", "DDA3B0", "F4EAD0"), 0.55 * bloom), 0.0
+    return level + 0.004 * m.b(x, y) + 0.005 * bloom, mix(color, choose(tag, "F7EFDC", "EDC24A", "DD95AC", "F7EFDC"), 0.75 * bloom), 0.0
 
 
 def forest(x, y, m):
@@ -157,9 +157,9 @@ def snow(x, y, m):
 
 def packed(x, y, m):
     base, level, glaze = CLAY["packed"]
-    color = two_way(base, "BEBDB5", "DEDFDA", m.a(x, y))
+    color = two_way(base, "8F9495", "BBBFC0", m.a(x, y))
     trodden, _ = m.spots(x, y)
-    return level + 0.003 * m.b(x, y) - 0.003 * trodden, mix(color, "A89D8C", 0.6 * trodden), glaze
+    return level + 0.003 * m.b(x, y) - 0.003 * trodden, mix(color, "7D7B74", 0.6 * trodden), glaze
 
 
 def ice(x, y, m):

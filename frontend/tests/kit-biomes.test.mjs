@@ -61,10 +61,16 @@ test("ART-05 every piece has a catalogue row, three stops and one shared materia
 
 test("ART-05 every catalogue row is within the budgets of the expansion plan §3", () => {
   // asset-expansion-plan-v0.1 §3, written out here so a changed catalogue cannot move them.
-  const budgets = { scatter: { close: 3000, mid: 800, map: 150 }, ground: { close: 400, mid: 120, map: 24 } };
+  // Scatter at Map: 45, a tree with a crown 70, the bare winter tree 110 (owner, 2026-12-09).
+  const budgets = {
+    scatter: { close: 3000, mid: 800, map: 45 }, tree: { close: 3000, mid: 800, map: 70 },
+    "bare tree": { close: 3000, mid: 800, map: 110 }, ground: { close: 400, mid: 120, map: 24 },
+  };
+  const lines = { broadleaf: "tree", conifer: "tree", snowconifer: "tree", wintertree: "bare tree" };
   assert.deepEqual(catalogue.budgets, budgets);
   for (const row of rows) {
-    const budget = budgets[row.group === "scatter" ? "scatter" : "ground"];
+    assert.equal(row.budget, row.group === "scatter" ? lines[row.kind] ?? "scatter" : "ground", row.node);
+    const budget = budgets[row.budget];
     for (const stop of Object.keys(stops)) {
       assert.ok(row.triangles[stop] <= budget[stop], `${row.node} ${stop}: ${row.triangles[stop]}`);
     }

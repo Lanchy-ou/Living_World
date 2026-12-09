@@ -4,7 +4,17 @@
     "scatter": {
       "close": 3000,
       "mid": 800,
-      "map": 150
+      "map": 45
+    },
+    "tree": {
+      "close": 3000,
+      "mid": 800,
+      "map": 70
+    },
+    "bare tree": {
+      "close": 3000,
+      "mid": 800,
+      "map": 110
     },
     "ground": {
       "close": 400,
@@ -23,7 +33,7 @@
     {
       "cover": "meadow",
       "landform": "temperate",
-      "pigment": "#9FB278",
+      "pigment": "#B9BE6B",
       "level": 0.0,
       "glaze": 0.0
     },
@@ -79,8 +89,8 @@
     {
       "cover": "packed",
       "landform": "snow",
-      "pigment": "#D0D1CC",
-      "level": 0.014,
+      "pigment": "#A4A8A9",
+      "level": 0.008,
       "glaze": 0.1
     },
     {
@@ -151,6 +161,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -169,6 +180,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -187,6 +199,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -205,6 +218,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -223,6 +237,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -241,6 +256,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -259,6 +275,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -277,6 +294,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -295,6 +313,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -313,6 +332,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -331,6 +351,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -349,6 +370,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -367,6 +389,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -385,6 +408,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -403,6 +427,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -421,6 +446,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -439,6 +465,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -457,6 +484,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -475,6 +503,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -493,6 +522,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -511,6 +541,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -529,6 +560,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -547,6 +579,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -565,6 +598,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -583,6 +617,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -601,6 +636,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -619,6 +655,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -637,6 +674,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -655,6 +693,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -673,6 +712,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -691,6 +731,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -709,6 +750,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -727,6 +769,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -745,6 +788,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -763,6 +807,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -781,6 +826,7 @@
         1,
         1
       ],
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -806,6 +852,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -831,6 +878,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -856,6 +904,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -881,6 +930,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -906,6 +956,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -931,6 +982,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -956,6 +1008,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -981,6 +1034,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1006,6 +1060,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1031,6 +1086,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1056,6 +1112,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1081,6 +1138,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1106,6 +1164,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1131,6 +1190,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1156,6 +1216,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1181,6 +1242,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1206,6 +1268,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1231,6 +1294,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1256,6 +1320,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1281,6 +1346,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1306,6 +1372,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1331,6 +1398,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1356,6 +1424,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1381,6 +1450,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1406,6 +1476,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1431,6 +1502,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1456,6 +1528,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1481,6 +1554,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1506,6 +1580,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1531,6 +1606,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1556,6 +1632,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1581,6 +1658,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1606,6 +1684,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1631,6 +1710,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1656,6 +1736,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1681,6 +1762,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1706,6 +1788,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1731,6 +1814,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1756,6 +1840,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1781,6 +1866,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1806,6 +1892,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1831,6 +1918,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1856,6 +1944,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1881,6 +1970,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1906,6 +1996,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1931,6 +2022,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1956,6 +2048,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -1981,6 +2074,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2006,6 +2100,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2031,6 +2126,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2056,6 +2152,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2081,6 +2178,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2106,6 +2204,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2131,6 +2230,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2156,6 +2256,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2181,6 +2282,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2206,6 +2308,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2231,6 +2334,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2256,6 +2360,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2281,6 +2386,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2306,6 +2412,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2331,6 +2438,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2356,6 +2464,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2381,6 +2490,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2406,6 +2516,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2431,6 +2542,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2456,6 +2568,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2481,6 +2594,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2506,6 +2620,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2531,6 +2646,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2556,6 +2672,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2581,6 +2698,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2606,6 +2724,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2631,6 +2750,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2656,6 +2776,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2681,6 +2802,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2706,6 +2828,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2731,6 +2854,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2756,6 +2880,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2781,6 +2906,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2806,6 +2932,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2831,6 +2958,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2856,6 +2984,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2881,6 +3010,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2906,6 +3036,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2931,6 +3062,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2956,6 +3088,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -2981,6 +3114,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3006,6 +3140,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3031,6 +3166,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3056,6 +3192,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3081,6 +3218,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3106,6 +3244,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3131,6 +3270,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3156,6 +3296,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3181,6 +3322,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3206,6 +3348,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3231,6 +3374,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3256,6 +3400,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3281,6 +3426,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3306,6 +3452,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3331,6 +3478,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3356,6 +3504,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3381,6 +3530,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3406,6 +3556,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3431,6 +3582,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3456,6 +3608,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3481,6 +3634,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3506,6 +3660,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3531,6 +3686,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3556,6 +3712,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3581,6 +3738,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3606,6 +3764,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3631,6 +3790,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3656,6 +3816,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3681,6 +3842,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3706,6 +3868,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3731,6 +3894,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3756,6 +3920,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3781,6 +3946,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3806,6 +3972,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3831,6 +3998,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3856,6 +4024,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3881,6 +4050,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3906,6 +4076,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3931,6 +4102,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3956,6 +4128,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -3981,6 +4154,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4006,6 +4180,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4031,6 +4206,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4056,6 +4232,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4081,6 +4258,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4106,6 +4284,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4131,6 +4310,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4156,6 +4336,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4181,6 +4362,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4206,6 +4388,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4231,6 +4414,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4256,6 +4440,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4281,6 +4466,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4306,6 +4492,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4331,6 +4518,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4356,6 +4544,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4381,6 +4570,7 @@
       "shape": "c1",
       "mask": 2,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4406,6 +4596,7 @@
       "shape": "c1p",
       "mask": 2,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4431,6 +4622,7 @@
       "shape": "c1q",
       "mask": 2,
       "slant": 2,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4456,6 +4648,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4481,6 +4674,7 @@
       "shape": "c1s",
       "mask": 2,
       "slant": 3,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4506,6 +4700,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4531,6 +4726,7 @@
       "shape": "c2",
       "mask": 6,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4556,6 +4752,7 @@
       "shape": "c2d",
       "mask": 10,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4581,6 +4778,7 @@
       "shape": "c3",
       "mask": 14,
       "slant": 0,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4606,6 +4804,7 @@
       "shape": "c3p",
       "mask": 14,
       "slant": 8,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4631,6 +4830,7 @@
       "shape": "c3q",
       "mask": 14,
       "slant": 1,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4656,6 +4856,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4681,6 +4882,7 @@
       "shape": "c3s",
       "mask": 14,
       "slant": 9,
+      "budget": "ground",
       "triangles": {
         "close": 392,
         "mid": 98,
@@ -4700,6 +4902,7 @@
         1
       ],
       "stands_on": "grass, meadow, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1394,
         "mid": 719,
@@ -4719,6 +4922,7 @@
         1
       ],
       "stands_on": "grass, meadow, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1486,
         "mid": 719,
@@ -4738,6 +4942,7 @@
         1
       ],
       "stands_on": "grass, meadow, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1494,
         "mid": 719,
@@ -4757,6 +4962,7 @@
         1
       ],
       "stands_on": "grass, meadow, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1274,
         "mid": 686,
@@ -4776,6 +4982,7 @@
         1
       ],
       "stands_on": "grass, meadow, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1428,
         "mid": 719,
@@ -4795,6 +5002,7 @@
         1
       ],
       "stands_on": "grass, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1752,
         "mid": 720,
@@ -4814,6 +5022,7 @@
         1
       ],
       "stands_on": "grass, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1556,
         "mid": 720,
@@ -4833,6 +5042,7 @@
         1
       ],
       "stands_on": "grass, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1556,
         "mid": 720,
@@ -4852,6 +5062,7 @@
         1
       ],
       "stands_on": "grass, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1320,
         "mid": 712,
@@ -4871,6 +5082,7 @@
         1
       ],
       "stands_on": "grass, forest",
+      "budget": "tree",
       "triangles": {
         "close": 1320,
         "mid": 712,
@@ -4890,6 +5102,7 @@
         1
       ],
       "stands_on": "grass, meadow, forest",
+      "budget": "scatter",
       "triangles": {
         "close": 1042,
         "mid": 561,
@@ -4909,6 +5122,7 @@
         1
       ],
       "stands_on": "grass, meadow, forest",
+      "budget": "scatter",
       "triangles": {
         "close": 938,
         "mid": 504,
@@ -4928,6 +5142,7 @@
         1
       ],
       "stands_on": "grass, meadow, forest",
+      "budget": "scatter",
       "triangles": {
         "close": 1294,
         "mid": 697,
@@ -4947,6 +5162,7 @@
         1
       ],
       "stands_on": "grass, meadow",
+      "budget": "scatter",
       "triangles": {
         "close": 644,
         "mid": 346,
@@ -4966,6 +5182,7 @@
         1
       ],
       "stands_on": "grass, meadow",
+      "budget": "scatter",
       "triangles": {
         "close": 972,
         "mid": 524,
@@ -4985,6 +5202,7 @@
         1
       ],
       "stands_on": "grass, meadow",
+      "budget": "scatter",
       "triangles": {
         "close": 598,
         "mid": 322,
@@ -5004,6 +5222,7 @@
         1
       ],
       "stands_on": "meadow, grass",
+      "budget": "scatter",
       "triangles": {
         "close": 1558,
         "mid": 720,
@@ -5023,6 +5242,7 @@
         1
       ],
       "stands_on": "meadow, grass",
+      "budget": "scatter",
       "triangles": {
         "close": 1226,
         "mid": 660,
@@ -5042,6 +5262,7 @@
         1
       ],
       "stands_on": "meadow, grass",
+      "budget": "scatter",
       "triangles": {
         "close": 1392,
         "mid": 720,
@@ -5061,6 +5282,7 @@
         1
       ],
       "stands_on": "forest, grass, earth",
+      "budget": "scatter",
       "triangles": {
         "close": 256,
         "mid": 136,
@@ -5080,6 +5302,7 @@
         1
       ],
       "stands_on": "forest, grass, earth",
+      "budget": "scatter",
       "triangles": {
         "close": 532,
         "mid": 286,
@@ -5099,6 +5322,7 @@
         1
       ],
       "stands_on": "forest, grass, earth",
+      "budget": "scatter",
       "triangles": {
         "close": 492,
         "mid": 264,
@@ -5118,6 +5342,7 @@
         1
       ],
       "stands_on": "grass, earth, forest",
+      "budget": "scatter",
       "triangles": {
         "close": 1228,
         "mid": 662,
@@ -5137,6 +5362,7 @@
         1
       ],
       "stands_on": "grass, earth, forest",
+      "budget": "scatter",
       "triangles": {
         "close": 922,
         "mid": 496,
@@ -5156,6 +5382,7 @@
         1
       ],
       "stands_on": "grass, earth, forest",
+      "budget": "scatter",
       "triangles": {
         "close": 912,
         "mid": 492,
@@ -5175,6 +5402,7 @@
         1
       ],
       "stands_on": "earth, grass, bank, sand",
+      "budget": "scatter",
       "triangles": {
         "close": 680,
         "mid": 366,
@@ -5194,6 +5422,7 @@
         1
       ],
       "stands_on": "earth, grass, bank, sand",
+      "budget": "scatter",
       "triangles": {
         "close": 816,
         "mid": 440,
@@ -5213,6 +5442,7 @@
         1
       ],
       "stands_on": "earth, grass, bank, sand",
+      "budget": "scatter",
       "triangles": {
         "close": 816,
         "mid": 440,
@@ -5232,6 +5462,7 @@
         1
       ],
       "stands_on": "bank",
+      "budget": "scatter",
       "triangles": {
         "close": 846,
         "mid": 456,
@@ -5251,6 +5482,7 @@
         1
       ],
       "stands_on": "bank",
+      "budget": "scatter",
       "triangles": {
         "close": 752,
         "mid": 404,
@@ -5270,6 +5502,7 @@
         1
       ],
       "stands_on": "bank",
+      "budget": "scatter",
       "triangles": {
         "close": 752,
         "mid": 404,
@@ -5289,6 +5522,7 @@
         1
       ],
       "stands_on": "snow",
+      "budget": "tree",
       "triangles": {
         "close": 2008,
         "mid": 720,
@@ -5308,6 +5542,7 @@
         1
       ],
       "stands_on": "snow",
+      "budget": "tree",
       "triangles": {
         "close": 2008,
         "mid": 720,
@@ -5327,6 +5562,7 @@
         1
       ],
       "stands_on": "snow",
+      "budget": "tree",
       "triangles": {
         "close": 1812,
         "mid": 720,
@@ -5346,6 +5582,7 @@
         1
       ],
       "stands_on": "snow",
+      "budget": "tree",
       "triangles": {
         "close": 1576,
         "mid": 720,
@@ -5365,6 +5602,7 @@
         1
       ],
       "stands_on": "snow, frozen",
+      "budget": "bare tree",
       "triangles": {
         "close": 1108,
         "mid": 596,
@@ -5384,6 +5622,7 @@
         1
       ],
       "stands_on": "snow, frozen",
+      "budget": "bare tree",
       "triangles": {
         "close": 1352,
         "mid": 720,
@@ -5403,6 +5642,7 @@
         1
       ],
       "stands_on": "snow, frozen",
+      "budget": "bare tree",
       "triangles": {
         "close": 1332,
         "mid": 718,
@@ -5422,6 +5662,7 @@
         1
       ],
       "stands_on": "snow, frozen",
+      "budget": "scatter",
       "triangles": {
         "close": 1232,
         "mid": 665,
@@ -5441,6 +5682,7 @@
         1
       ],
       "stands_on": "snow, frozen",
+      "budget": "scatter",
       "triangles": {
         "close": 1230,
         "mid": 663,
@@ -5460,6 +5702,7 @@
         1
       ],
       "stands_on": "snow, frozen",
+      "budget": "scatter",
       "triangles": {
         "close": 1188,
         "mid": 640,
@@ -5479,6 +5722,7 @@
         1
       ],
       "stands_on": "ice, snow",
+      "budget": "scatter",
       "triangles": {
         "close": 540,
         "mid": 290,
@@ -5498,6 +5742,7 @@
         1
       ],
       "stands_on": "ice, snow",
+      "budget": "scatter",
       "triangles": {
         "close": 324,
         "mid": 174,
@@ -5517,6 +5762,7 @@
         1
       ],
       "stands_on": "ice, snow",
+      "budget": "scatter",
       "triangles": {
         "close": 540,
         "mid": 290,
@@ -5536,6 +5782,7 @@
         1
       ],
       "stands_on": "frozen, snow, grass",
+      "budget": "scatter",
       "triangles": {
         "close": 658,
         "mid": 354,
@@ -5555,6 +5802,7 @@
         1
       ],
       "stands_on": "frozen, snow, grass",
+      "budget": "scatter",
       "triangles": {
         "close": 908,
         "mid": 488,
@@ -5574,6 +5822,7 @@
         1
       ],
       "stands_on": "frozen, snow, grass",
+      "budget": "scatter",
       "triangles": {
         "close": 658,
         "mid": 354,

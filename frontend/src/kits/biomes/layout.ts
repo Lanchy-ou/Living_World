@@ -21,7 +21,7 @@ export interface CatalogueRow {
 }
 export interface Catalogue {
   file: string;
-  budgets: Record<"scatter" | "ground", { close: number; mid: number; map: number }>;
+  budgets: Record<string, { close: number; mid: number; map: number }>;
   shapes: Record<string, { mask: number; slant: number }>;
   pieces: CatalogueRow[];
 }

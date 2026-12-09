@@ -80,10 +80,11 @@ name. The catalogue's `stands_on` names the covers a kind suits; the densities t
 fills its maps at are `DENSITY` in `layout.ts`.
 
 Distance copies are decimated from the sculpt after its occlusion is baked. Mid keeps at
-most 60 percent of the sculpt or its budget of 800 triangles. Map aims at `MAP_AIM` in
-`catalogue.py` (68 for a tree, 32 for a small plant), below the budget of 150: the stress
-field showed that scatter, not ground, fills the Map stop. The bare winter tree is the one
-exception (140): it is all thin boughs, and with fewer triangles they break apart.
+most 60 percent of the sculpt or its budget of 800 triangles. The stress field showed that
+scatter, not ground, fills the Map stop, so the Map budget of scatter is low (plan §3):
+45 triangles, 70 for a tree with a crown, 110 for the bare winter tree, whose thin boughs
+break apart with fewer. A catalogue row names its budget line (`budget`). `MAP_AIM` in
+`catalogue.py` is what the decimation is asked for; a small plant gets less than its budget.
 
 ## Cover clays
 

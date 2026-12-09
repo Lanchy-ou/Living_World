@@ -14,9 +14,15 @@ LICENCE = "project original"
 
 #: Budgets of asset-expansion-plan-v0.1 §3 (triangles per piece and stop).
 BUDGET = {
-    "scatter": {"close": 3000, "mid": 800, "map": 150},
+    "scatter": {"close": 3000, "mid": 800, "map": 45},
+    "tree": {"close": 3000, "mid": 800, "map": 70},
+    "bare tree": {"close": 3000, "mid": 800, "map": 110},
     "ground": {"close": 400, "mid": 120, "map": 24},
 }
+#: The scatter kinds whose budget is not the plain scatter line. At Map a tree with a crown
+#: may keep 70 triangles and the bare winter tree, all thin boughs, 110 (plan §3, owner's
+#: decision of 2026-12-09 on the stress page's numbers).
+BUDGET_OF = {"broadleaf": "tree", "conifer": "tree", "snowconifer": "tree", "wintertree": "bare tree"}
 
 #: Ground covers: (cover, landform). Their look is in `ground.COVERS`.
 COVERS = [
@@ -28,10 +34,10 @@ COVERS = [
 #: this along its border, and `ground` kneads its looks around it. They are also the values
 #: a viewer would hand the field renderer to draw a cover as a pigment instead of a mesh.
 CLAY = {
-    "grass": ("8FA575", 0.0, 0.0), "meadow": ("9FB278", 0.0, 0.0), "forest": ("64633F", 0.006, 0.0),
+    "grass": ("8FA575", 0.0, 0.0), "meadow": ("B9BE6B", 0.0, 0.0), "forest": ("64633F", 0.006, 0.0),
     "earth": ("9C7D5E", -0.004, 0.0), "water": ("358794", -0.075, 1.0), "bank": ("7C6C55", -0.03, 0.3),
     "shallows": ("68C0BA", -0.05, 1.0), "sand": ("E2C99F", -0.006, 0.0),
-    "snow": ("E7EDF2", 0.03, 0.0), "packed": ("D0D1CC", 0.014, 0.1), "ice": ("AFD1DE", 0.004, 0.8),
+    "snow": ("E7EDF2", 0.03, 0.0), "packed": ("A4A8A9", 0.008, 0.1), "ice": ("AFD1DE", 0.004, 0.8),
     "frozen": ("877E6C", 0.003, 0.0),
 }
 #: Swatch variants of every cover.
@@ -85,10 +91,10 @@ SCATTER = [
     ("drygrass", "snow", ("a", "b", "c"), "frozen, snow, grass"),
 ]
 
-#: Triangles the Map copy of a scatter kind aims at, under its budget of 150. The stress
-#: field (kit page, `view=stress`) showed that scatter, not ground, fills the Map stop: a
-#: tree keeps its outline with these, and a plant a few pixels wide needs no more. The bare
-#: winter tree is all thin boughs, which break apart below about a hundred triangles.
+#: Triangles the decimation is asked for at Map. A copy comes out about a tenth to a
+#: quarter below what is asked, and the build checks it against its budget. A plant a few
+#: pixels wide needs less than its budget. The bare winter tree is all thin boughs, which
+#: break apart below about a hundred triangles: asking for 140 gives 104 to 110.
 MAP_AIM = {
     "broadleaf": 68, "conifer": 68, "snowconifer": 68, "wintertree": 140,
     "bush": 48, "boulder": 48, "snowboulder": 48, "log": 40,
@@ -134,11 +140,16 @@ def cover_rows():
              "glaze": CLAY[cover][2]} for cover, landform in COVERS]
 
 
+def budget(row):
+    """The name of a piece's line in `BUDGET`."""
+    return BUDGET_OF.get(row["kind"], "scatter") if row["group"] == "scatter" else "ground"
+
+
 def rows(triangles_of):
     """Catalogue rows; `triangles_of(node)` gives the exported triangles of a node or None."""
     out = []
     for node, row in pieces():
         stops = {stop: triangles_of(node + suffix) for stop, suffix in STOPS.items()}
-        out.append({"node": node, **row, "triangles": stops, "instancable": True,
+        out.append({"node": node, **row, "budget": budget(row), "triangles": stops, "instancable": True,
                     "anchor": "tile corner" if row["group"] != "scatter" else "ground contact"})
     return out

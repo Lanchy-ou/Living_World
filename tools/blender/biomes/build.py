@@ -35,7 +35,7 @@ def main():
     nodes = {node["name"]: meshes[node["mesh"]] for node in gltf["nodes"] if "mesh" in node}
     rows = catalogue.rows(nodes.get)
     for row in rows:
-        budget = catalogue.BUDGET["scatter" if row["group"] == "scatter" else "ground"]
+        budget = catalogue.BUDGET[row["budget"]]
         for stop, count in row["triangles"].items():
             assert count is not None, f"{row['node']}: no {stop} copy"
             assert count <= budget[stop], f"{row['node']} {stop}: {count} triangles, budget {budget[stop]}"
