@@ -55,6 +55,28 @@ def test_blocked_or_finished_itinerary_waits():
     assert script.choose(request).action.intent.action == "wait"
 
 
+@pytest.mark.parametrize(
+    ("hydration", "stamina", "verb"),
+    [("good", "good", None), ("low", "good", "drink"), ("good", "critical", "sleep")],
+)
+def test_waiting_companion_drinks_or_sleeps(case, hydration, stamina, verb):
+    profile = case.profiles["mia"]
+    companion = lr.ScriptedCompanion(lr.script_policy_config(case.config), profile, 48)
+    companion._state = companion._state.model_copy(update={"ordinal": len(MIA)})
+    needs = [
+        wap.NeedView.model_construct(need_id=name, band=band)
+        for name, band in (("hydration", hydration), ("stamina", stamina))
+    ]
+    view = wap.Perception.model_construct(actor_id="mia", tick=90, inventory=[], needs=needs)
+    delivery = SimpleNamespace(actor_id="mia", perception=view)
+    request = SimpleNamespace(delivery=delivery, bind=lambda turn: turn)
+    proposal = companion.propose(request, "run")
+    intent = proposal.submission.action.intent
+    assert (intent.action, intent.verb) == (("wait", None) if verb is None else ("act", verb))
+    companion.commit(proposal)
+    assert companion.checkpoint().ordinal == len(MIA)
+
+
 def test_fake_pilot_records_replays_and_exports_display(tmp_path, monkeypatch, capsys):
     run = tmp_path / "pilot"
 
