@@ -467,7 +467,7 @@ class PilotFake:
         goal = self.orchard if self.forage and not thirsty else self.water
         if position != goal:
             return self.waypoint(position, goal, state)
-        return intent(verb="sleep", params={"duration_ticks": 24})
+        return intent(verb="sleep", params={"duration_ticks": 48})
 
     def exchange(self, body: bytes, timeout_ms: int) -> p3.TransportResponse:
         request = json.loads(body)
