@@ -1,13 +1,24 @@
-"""Capture FE-06 evidence from the hand fixture in the Watch scene.
+"""Capture FE-06 evidence from a display/0.3 replay in the Watch scene.
 
 Requires Playwright, Pillow and Chrome. Start the dev server first:
 `pnpm --dir frontend exec vite --host 127.0.0.1 --port 5213 --strictPort`.
 
+    python tests/fixtures/fe06/capture.py --chrome <chrome.exe> --out <folder>
+        [--set hand|craft] [--only <names>] [--png]
+
 The page is the development view `specimens.html?replay=...` (src/specimens/replay.ts): the
-production Watch scene on `tests/fixtures/fe06/hand.json`, without the Watch interface.
-Frames are 1600 x 1000 CSS pixels at DPR 1. Each view is taken by day (tick t) and at
-night (tick t + 9, the same plate of the fixture). `poses-*` sheets crop every working
-resident of every plate from a Close frame centred on it.
+production Watch scene without the Watch interface. Frames are 1600 x 1000 CSS pixels at
+DPR 1.
+
+`--set hand` (default) is `tests/fixtures/fe06/hand.json`. Each view is taken by day (tick
+t) and at night (tick t + 9, the same plate of the fixture). `poses-*` sheets crop every
+working resident of every plate from a Close frame centred on it.
+
+`--set craft` is the bundled run `public/examples/craft-scripted.json`, written to
+`craft-*` files and `craft-report.json`. Its views are single frames of the recording; it
+builds the shelter after dark, so the site stages exist at night only. `budget` steps
+through every tick at each camera stop and reports the busiest frame; `inspector` opens the
+run in the app and captures the entity inspector of the Debug drawer in both languages.
 """
 import argparse
 from io import BytesIO
@@ -37,9 +48,45 @@ VIEWS = [
 #: The plates of the fixture: what each resident does in a tick (tests/fixtures/fe06/build.mjs).
 PLATES = range(9)
 
+CRAFT = "examples/craft-scripted.json"
+CAMP = (38, 31)
+#: name, camera stop, tile to centre on, tick of the craft run.
+CRAFT_VIEWS = [
+    ("island-gather", "Island", None, 11),
+    ("knap-close", "Close", (37, 29), 11),
+    ("gather-close", "Close", (30, 35), 11),
+    ("axe-close", "Close", CAMP, 54),
+    ("cut-close", "Close", (46, 31), 60),
+    ("light-close", "Close", CAMP, 78),
+    ("fire-mid", "Mid", CAMP, 80),
+    ("fire-close", "Close", CAMP, 80),
+    ("fire-mid", "Mid", CAMP, 91),
+    ("fire-close", "Close", CAMP, 91),
+    ("embers-site-marked-close", "Close", CAMP, 94),
+    ("island-busiest", "Island", None, 95),
+    ("site-stocked-close", "Close", CAMP, 110),
+    ("site-worked-mid", "Mid", CAMP, 116),
+    ("site-worked-close", "Close", CAMP, 116),
+    ("site-nearly-done-close", "Close", CAMP, 118),
+    ("shelter-mid", "Mid", CAMP, 123),
+    ("shelter-close", "Close", CAMP, 123),
+]
+#: tick and the row to pick in the entity inspector, by its English name.
+INSPECT = [(91, "Campfire"), (118, "Shelter site")]
+#: What a frame cost and what the layer shows: rows on tiles, fire lights, glow.
+STATE = ("(() => { const { stage, describe } = window.specimens.scene, { entities } = describe();"
+         " return { triangles: stage.stats.triangles, calls: stage.stats.calls, pieces: entities.pieces.length,"
+         " markers: entities.pieces.filter(p => p.node === null).length,"
+         " lights: entities.lights.map(l => +l.intensity.toFixed(3)), glow: +entities.glow.toFixed(3) }; })()")
 
-def show(page, url, level, at, tick):
-    params = {"replay": REPLAY, "level": level, "tick": tick}
+
+def is_day(clock, tick):
+    hour = (clock["start_hour"] + tick * clock["tick_minutes"] / 60) % 24
+    return clock["day_start_hour"] <= hour < clock["day_end_hour"]
+
+
+def show(page, url, level, at, tick, replay=REPLAY):
+    params = {"replay": replay, "level": level, "tick": tick}
     if at:
         params["at"] = f"{at[0]},{at[1]}"
     page.goto(url + "/specimens.html?" + urlencode(params))
@@ -79,7 +126,9 @@ def main():
     parser.add_argument("--chrome", required=True)
     parser.add_argument("--url", default="http://127.0.0.1:5213")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--only", nargs="*", help="View names to capture, or `poses` (default: everything)")
+    parser.add_argument("--set", choices=("hand", "craft"), default="hand")
+    parser.add_argument("--only", nargs="*", help="View names to capture, or `poses`, `budget`, `inspector`"
+                        " (default: everything of the set)")
     parser.add_argument("--png", action="store_true", help="Write lossless frames, for a close look while working")
     parser.add_argument("--gpu", choices=("default", "low-power"), default="low-power",
                         help="low-power selects the integrated adapter, the budget's reference")
@@ -96,19 +145,16 @@ def main():
         problems = []
         page.on("pageerror", lambda e: problems.append(str(e)))
         page.on("console", lambda m: problems.append(m.text) if m.type == "error" else None)
-        for name, level, at, plate in VIEWS:
+        if args.set == "craft":
+            craft(page, args, wanted, save, report)
+        for name, level, at, plate in VIEWS if args.set == "hand" else []:
             if not wanted(name):
                 continue
             for time, tick in (("day", plate), ("night", plate + NIGHT)):
                 picture = show(page, args.url, level, at, tick)
-                # What the frame cost and what the layer shows: rows on tiles, fire lights, glow.
-                report[f"{name}-{time}"] = page.evaluate(
-                    "(() => { const { stage, describe } = window.specimens.scene, { entities } = describe();"
-                    " return { triangles: stage.stats.triangles, calls: stage.stats.calls, pieces: entities.pieces.length,"
-                    " markers: entities.pieces.filter(p => p.node === null).length,"
-                    " lights: entities.lights.map(l => +l.intensity.toFixed(3)), glow: +entities.glow.toFixed(3) }; })()")
+                report[f"{name}-{time}"] = page.evaluate(STATE)
                 save(tag(picture, f"{name}: {level}, {time} (fixture tick {tick})"), f"{name}-{time}")
-        if wanted("poses"):
+        if args.set == "hand" and wanted("poses"):
             for time, shift in (("day", 0), ("night", NIGHT)):
                 strips = []
                 for plate in PLATES:
@@ -139,8 +185,55 @@ def main():
                 save(stack([head, sheet]), f"poses-{time}")
         browser.close()
     if report:
-        (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+        name = "report.json" if args.set == "hand" else "craft-report.json"
+        (args.out / name).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf8", newline="\n")
     assert not problems, problems
+
+
+def craft(page, args, wanted, save, report):
+    """The bundled craft run: single frames, the busiest frame of each stop, the inspector."""
+    replay = json.loads((Path(__file__).resolve().parents[3] / "public" / CRAFT).read_text(encoding="utf8"))
+    clock, ticks = replay["clock"], len(replay["frames"])
+    for name, level, at, tick in CRAFT_VIEWS:
+        time = "day" if is_day(clock, tick) else "night"
+        if not wanted(name):
+            continue
+        picture = show(page, args.url, level, at, tick, CRAFT)
+        report[f"{name}-{time}"] = {"tick": tick, **page.evaluate(STATE)}
+        save(tag(picture, f"craft run, {name}: {level}, {time} (tick {tick} of {ticks - 1})"), f"craft-{name}-{time}")
+    if wanted("budget"):
+        # Every tick at every stop, in one page: seek, let three frames draw, read the renderer.
+        for level, at in (("Island", None), ("Mid", CAMP), ("Close", CAMP)):
+            show(page, args.url, level, at, 0, CRAFT)
+            counts = page.evaluate(
+                "async (ticks) => { const { scene, seek } = window.specimens, out = [];"
+                " const frame = () => new Promise(done => requestAnimationFrame(done));"
+                " for (let tick = 0; tick < ticks; tick++) { seek(tick); await frame(); await frame(); await frame();"
+                " out.push(scene.stage.stats.triangles); } return out; }", ticks)
+            report[f"budget-{level}"] = {"ticks": ticks, "most_triangles": max(counts), "at_tick": counts.index(max(counts)),
+                                         "least_triangles": min(counts)}
+    if wanted("inspector"):
+        page.goto(args.url + "/")
+        page.get_by_role("button", name="EN", exact=True).click()
+        page.get_by_role("button", name="Scripted craft", exact=True).click()
+        page.wait_for_selector("input[type=number]", timeout=60000)
+        for tick, row in INSPECT:
+            page.get_by_role("button", name="Watch", exact=True).click()
+            box = page.locator("input[type=number]")
+            box.fill(str(tick))
+            box.press("Enter")
+            page.get_by_role("button", name="Debug", exact=True).click()
+            if page.get_by_role("tab", name="Entities").count() == 0:
+                page.get_by_role("button", name="Entities", exact=True).click()
+            page.get_by_role("tab", name="Entities").click()
+            panel = page.locator(".entity-panel")
+            panel.get_by_role("button", name=row, exact=True).click()
+            for language, label in (("en", "EN"), ("zh", "中文")):
+                panel.get_by_role("button", name=label, exact=True).click()
+                page.wait_for_timeout(200)
+                report[f"inspector-{tick}-{language}"] = panel.locator(".entity-detail").inner_text().split("\n")
+                save(Image.open(BytesIO(page.screenshot())).convert("RGB"), f"craft-inspector-tick{tick}-{language}")
+            panel.get_by_role("button", name="EN", exact=True).click()
 
 
 if __name__ == "__main__":

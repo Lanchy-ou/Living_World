@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as THREE from "three";
-import { libraryCatalogue } from "../src/render3d/entityRows.ts";
+import { libraryCatalogue, starterAssets } from "../src/render3d/entityRows.ts";
 import { YAW, terrainField } from "../src/render3d/field.ts";
 import { makeFigures } from "../src/render3d/figures.ts";
 import { clayMaterial } from "../src/render3d/material.ts";
@@ -371,8 +371,13 @@ test("the standing hand shows the carried row's sculpt at its carry transform, a
   assert.deepEqual([ryan.apples, ryan.item], [2, null]);
 });
 
-test("a display/0.2 replay asks for no stance and no item: its figures are the standing ones", () => {
-  for (const bundle of [busyScene(), placementScene()]) {
+test("a display/0.2 replay and a 0.3 compat file ask for no stance and no item: their figures are the standing ones", () => {
+  // DE-04b's compat export: display/0.3 with an empty `entities` list on every frame, and a resident gathering.
+  const compat = JSON.parse(readFileSync(new URL("./fixtures/display-v3/compat.json", import.meta.url), "utf8"));
+  assert.equal(compat.replay_schema_version, "display/0.3");
+  assert.ok(compat.frames.some(frame => frame.residents.some(resident => resident.active_action?.action_type === "gather")));
+  assert.equal(starterAssets(compat), null);
+  for (const bundle of [busyScene(), placementScene(), compat]) {
     const sample = createResidentModel(bundle, residentPlacement(terrainField(bundle.map.rows)));
     const designs = rosterDesigns(bundle.residents);
     // No work kit: the scene has none for a file without rows.
