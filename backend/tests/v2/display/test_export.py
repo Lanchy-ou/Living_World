@@ -20,6 +20,20 @@ EXAMPLE = Path(__file__).resolve().parents[4] / "frontend/tests/fixtures/display
 INSPECTION = EXAMPLE.with_name("short-inspection.json.gz")
 
 
+def as_display_v2(data: bytes) -> bytes:
+    """A compat-v1 0.3 export with its version set back and its empty rows removed.
+
+    Spec display-envelope-v0.3 §1: nothing else differs from the 0.2 export.
+    """
+    replay = json.loads(data)
+    assert replay["replay_schema_version"] == "display/0.3"
+    replay["replay_schema_version"] = "display/0.2"
+    for frame in replay["frames"]:
+        assert frame.pop("entities") == []
+    assert {r["control"] for r in replay["residents"]} <= {"model", "rule"}
+    return json.dumps(replay, separators=(",", ":"), ensure_ascii=False).encode()
+
+
 def example_inputs(work, ticks=6):
     source = work / "source"
     recording, kwargs, fake = start(source)
@@ -71,7 +85,8 @@ def browser_inspection(work, inputs):
 
 def test_example_reproduces(tmp_path):
     inputs = example_inputs(tmp_path)
-    assert inputs[2].read_bytes() == EXAMPLE.read_bytes()
+    # A compat-v1 run exported now is the 0.2 fixture plus the version and empty rows.
+    assert as_display_v2(inputs[2].read_bytes()) == EXAMPLE.read_bytes()
     short = example_inputs(tmp_path / "short", 1)
     _, manifest, replay = short
     out = browser_inspection(tmp_path, short)
