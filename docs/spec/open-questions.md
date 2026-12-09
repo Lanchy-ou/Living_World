@@ -1551,7 +1551,9 @@ sheets.
 1. **`library.glb` in the production build.** The file sits in
    `frontend/public/clay/`, so `vite build` copies it and its record (2.5 MB)
    to `dist/clay/`. No production module fetches it and the build has no
-   specimen page. The owner chose to leave it there for now.
+   specimen page. The owner chose to leave it there for now. **Resolved by
+   LIB-01 (2026-12-09):** the library files moved to `frontend/specimens/clay/`,
+   outside `public/`, so the build no longer copies them.
 2. **Looks that touch a rule.** The plainer form was chosen each time: two cord
    specimens whose look does not show which is stronger; a small plain pot for
    one serving with no state holding water; no wear state of the stone axe;
@@ -1619,7 +1621,8 @@ rules. The owner settled the checkpoint questions "all as recommended".
 8. **Library files in the production build.** `library.glb` and `poses.glb`
    (9.7 MB together) are copied to `dist/clay/` although nothing in the
    production build fetches them. Keeping them out needs a folder move or a
-   `vite.config.ts` change (see OQ-ART-03-1 item 1).
+   `vite.config.ts` change (see OQ-ART-03-1 item 1). **Resolved by LIB-01
+   (2026-12-09)**, as OQ-ART-03-1 item 1.
 9. **Verbs without a stance or held item of their own.** `combine` stands for
    every combine rule and `light` for lighting and feeding a fire;
    `bind_snaps`, `shape_pot` and `feed_fire` have no held item in the record.

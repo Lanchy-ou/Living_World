@@ -1,4 +1,8 @@
-"""Build the pose GLB and its record from the triangles actually exported."""
+"""Build the pose GLB and its record from the triangles actually exported.
+
+The committed files live in frontend/specimens/clay/, outside frontend/public/: only the
+dev-only specimen gallery reads them, so the production build must not copy them.
+"""
 import argparse
 import hashlib
 import importlib.util

@@ -1,5 +1,7 @@
 // The specimen gallery of the asset library: a development page, served by `vite` and not
-// linked from the app. The production build has one entry, index.html, and never includes it.
+// linked from the app. The production build has one entry, index.html, and never includes it;
+// the library and pose files it reads sit in specimens/clay/, outside public/, so the build
+// does not copy them either.
 import type { Distance } from "../render3d/description.ts";
 import { openGallery } from "./gallery.ts";
 import { specimenSets, type CatalogueRow, type PoseRow } from "./sets.ts";
@@ -9,8 +11,8 @@ const base = import.meta.env.BASE_URL;
 const json = async (path: string) => (await fetch(base + path)).json();
 // The island of the present scene gives the gallery its Island stop and its coast.
 const [[record], [posed], fixture] = await Promise.all([
-  json("clay/library.record.json") as Promise<[{ specimens: CatalogueRow[] }]>,
-  json("clay/poses.record.json") as Promise<[{ figures: PoseRow[] }]>,
+  json("specimens/clay/library.record.json") as Promise<[{ specimens: CatalogueRow[] }]>,
+  json("specimens/clay/poses.record.json") as Promise<[{ figures: PoseRow[] }]>,
   json("tests/fixtures/display-v2/dialogue.json") as Promise<{ map: { rows: string[] } }>]);
 const sets = specimenSets(record.specimens, posed.figures);
 const set = sets.find(candidate => candidate.id === query.get("set")) ?? sets[0];

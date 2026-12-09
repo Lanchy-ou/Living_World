@@ -4,15 +4,22 @@ from pathlib import Path
 import subprocess
 import sys
 
+#: Families only the dev-only specimen gallery reads. Their files go outside
+#: `frontend/public/`, so the production build does not copy them.
+SPECIMEN_FAMILIES = {"library", "poses"}
+
 
 def main():
     root = Path(__file__).resolve().parent
+    frontend = root.parents[1] / "frontend"
     parser = argparse.ArgumentParser()
     parser.add_argument("--blender", required=True, type=Path)
-    parser.add_argument("--out", type=Path, default=root.parents[1] / "frontend/public/clay")
+    parser.add_argument("--out", type=Path, default=frontend / "public/clay")
+    parser.add_argument("--specimens-out", type=Path, default=frontend / "specimens/clay")
     args = parser.parse_args()
     for script in sorted(root.glob("*/build.py")):
-        subprocess.run([sys.executable, script, "--blender", args.blender, "--out", args.out], check=True)
+        out = args.specimens_out if script.parent.name in SPECIMEN_FAMILIES else args.out
+        subprocess.run([sys.executable, script, "--blender", args.blender, "--out", out], check=True)
 
 
 if __name__ == "__main__":

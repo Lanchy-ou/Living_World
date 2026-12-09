@@ -15,7 +15,8 @@ export interface View { level: Distance | "Detail"; hour: number; piece?: number
 const DETAIL = { item: 1.44, deposit: 2.6, pose: 1.9 };
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 const base = import.meta.env.BASE_URL;
-const load = async (file: string) => (await new GLTFLoader().loadAsync(base + "clay/" + file)).scene;
+/** A GLB by its path from the base: `clay/` (public) or `specimens/clay/` (dev server only). */
+const load = async (path: string) => (await new GLTFLoader().loadAsync(base + path)).scene;
 
 /**
  * Open the production Watch stage (its clay material, light rig, camera stops and lens) on
@@ -36,7 +37,8 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   const posing = set.pieces.some(piece => piece.kind === "posed");
   const [stage, library, residents, poses] = await Promise.all([
     openStage(canvas, overlay, store, bundle, new AbortController().signal, wording),
-    load("library.glb"), load("residents.glb"), posing ? load("poses.glb") : undefined]);
+    load("specimens/clay/library.glb"), load("clay/residents.glb"),
+    posing ? load("specimens/clay/poses.glb") : undefined]);
   if (!stage) throw new Error("the stage did not open");
   const { rig, scene, clay } = stage;
   // The plot is plain: the island's own scatter is not drawn around the specimens.
