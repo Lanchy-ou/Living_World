@@ -88,6 +88,10 @@ def test_fake_pilot_records_replays_and_exports_display(tmp_path, monkeypatch, c
     spoken = [e for e in replay.events if e.type == "utterance_spoken"]
     assert spoken and {(e.actor_id, e.speech_origin) for e in spoken} == {("ella", "model")}
     assert any(row.archetype_id == "deposit" for row in replay.frames[0].entities)
+    # Twelve ticks hold no sleep, so no consolidation or morning call to sample.
+    with pytest.raises(SystemExit, match="1"):
+        execute("provider-check")
+    assert "lacks a sample of" in capsys.readouterr().err
 
 
 def test_release_is_capped_at_cny_5(case):

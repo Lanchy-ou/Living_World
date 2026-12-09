@@ -9,24 +9,29 @@ paid pilot is capped at CNY 5 by the owner's release; offline runs use `PilotFak
         run --out ../runs/lr02-fake
 """
 
+import argparse
 import json
 import re
+import sys
 from collections import Counter, deque
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from functools import cache
+from pathlib import Path
 
 from living_island.agents.llm import provider as p3
 from living_island.agents.types import OwnProfile
 from living_island.agents.v2.calls.contracts import (
     INSTRUCTIONS,
+    CallKind,
     Contract,
     digest,
     json_bytes,
 )
-from living_island.agents.v2.calls.guard import Settings
+from living_island.agents.v2.calls.guard import PreparedRecord, Settings
 from living_island.agents.v2.calls.journal import Journal
-from living_island.agents.v2.calls.provider import Dispatch
+from living_island.agents.v2.calls.provider import Dispatch, Terminal
+from living_island.agents.v2.calls.wire import RESERVE
 from living_island.agents.v2.context.prefix import ResidentIdentity
 from living_island.agents.v2.decision.caller import Caller
 from living_island.analysis import v2_spend as spend
@@ -43,7 +48,8 @@ from living_island.sim.v2.harness import live_resident as m14
 from living_island.sim.v2.harness.checkpoint import Runtime
 from living_island.sim.v2.harness.composition import compose
 from living_island.sim.v2.harness.display import Display
-from living_island.sim.v2.harness.provider_check import PIN
+from living_island.sim.v2.harness.provider_check import PIN, Sample, check_wire, fake_check
+from living_island.sim.v2.harness.replay import History
 from living_island.sim.v2.harness.session import ResidentSession
 from living_island.sim.v2.scenarios.craft import SEED
 from living_island.sim.v2.scenarios.craft.route import ROUTES, START
@@ -53,7 +59,7 @@ from living_island.world.content import EffectiveConfig
 from living_island.world.v2 import protocol as wap
 from living_island.world.v2.engine import ResidentSetup, World, initialize
 from living_island.world.v2.engine.snapshot import encode_snapshot
-from living_island.world.v2.engine.validate import WorldSetup
+from living_island.world.v2.engine.validate import EnginePack, WorldSetup
 from living_island.world.v2.rules import Pack, load_pack, load_vocabulary
 from living_island.world.v2.rules.schema import content_hash
 
@@ -65,6 +71,8 @@ DAY = m14.DAY
 HORIZON = 3 * DAY
 # Owner decision, 2026-12-10: the paid pilot spends at most CNY 5 in all.
 CAP_PICO = 5 * spend.PICO_PER_CNY
+# The approved peak rates in pico-CNY per token (M14, CNY 2 and 8 per million).
+PEAK_INPUT, PEAK_OUTPUT = m14.PEAK_RATES[1:]
 
 
 class ScriptedCompanion(PolicyHost):
@@ -466,7 +474,81 @@ class PilotFake:
         )
 
 
+def provider_check(directory: Path) -> dict[str, object]:
+    """M14's DL-06 offline check on starter-v1 wires, sampled from a fake pilot capture.
+
+    One prepared request of each call kind is rebuilt from the capture, checked for the
+    single-copy stateless wire form, and sent again on the fake transport with a reasoning
+    item. Nothing is dispatched to a provider.
+    """
+    case = StarterCase.load()
+    capture = m14.checked_capture(directory, case)
+    audit = capture.audit
+    history = History(audit, audit.cursor())
+    verbs = tuple(spec.shape for spec in EnginePack.from_pack(case.pack).verbs.values())
+    samples: dict[CallKind, Sample] = {}
+    for key in audit.keys(0, audit.cursor()):
+        if not key.endswith(".prepared.json"):
+            continue
+        kind = PreparedRecord.model_validate_json(audit.read(key)).candidates[0].manifest.call_kind
+        if kind in samples:
+            continue
+        prepared = history.request(key, verbs)
+        admitted = prepared.admitted
+        attempts = list(history.attempts(prepared))
+        if admitted is None or len(attempts) != 1:
+            continue
+        ((_, terminal),) = attempts
+        if not isinstance(terminal, Terminal) or terminal.raw_output_ref is None:
+            continue
+        check_wire(admitted.wire.body, prepared.contract)
+        running = any(
+            entry.source.id.endswith("/running")
+            and history.read(entry.sha256).startswith(b"Running ")
+            for entry in admitted.candidate.manifest.entries
+        )
+        samples[kind] = Sample(
+            prepared,
+            admitted.wire.body,
+            admitted.wire.counted,
+            running,
+            terminal,
+            history.read(terminal.raw_output_ref),
+        )
+    if samples.keys() != INSTRUCTIONS.keys():
+        raise ValueError(f"capture lacks a sample of {sorted(INSTRUCTIONS.keys() - samples)}")
+    ordered = tuple(samples[kind] for kind in INSTRUCTIONS)
+    fake_check(ordered, history)
+    return {
+        "capture_preflight_sha256": digest((directory / "preflight.json").read_bytes()),
+        "audit_sha256": digest(audit.path.read_bytes()),
+        "requests": {
+            sample.kind: {
+                "prepared": sample.prepared.cursor,
+                "wire_sha256": digest(sample.body),
+                "sent_bytes": len(sample.body),
+                "input_bound": sample.input_bound,
+                "attempts": sample.attempts,
+                "first_attempt_hold_pico_cny": PEAK_INPUT * sample.input_bound
+                + PEAK_OUTPUT * RESERVE,
+                "settings": sample.prepared.record.settings.model_dump(mode="json"),
+            }
+            for sample in ordered
+        },
+    }
+
+
 def main() -> int:
+    if sys.argv[1:2] == ["provider-check"]:
+        parser = argparse.ArgumentParser(description=provider_check.__doc__)
+        parser.add_argument("command")
+        parser.add_argument("--out", type=Path, required=True, help="fake pilot capture")
+        args = parser.parse_args()
+        try:
+            print(json_bytes(provider_check(args.out)).decode())
+        except (OSError, ValueError) as exc:
+            parser.exit(1, f"Provider check stopped: {exc}\n")
+        return 0
     return m14.main(StarterCase.load, __doc__)
 
 
