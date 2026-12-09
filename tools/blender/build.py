@@ -6,7 +6,7 @@ import sys
 
 #: Families only the dev-only specimen gallery reads. Their files go outside
 #: `frontend/public/`, so the production build does not copy them.
-SPECIMEN_FAMILIES = {"library", "poses"}
+SPECIMEN_FAMILIES = {"library", "poses", "biomes", "town"}
 
 
 def main():
