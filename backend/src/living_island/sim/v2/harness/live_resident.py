@@ -41,7 +41,7 @@ from living_island.analysis import v2_spend as spend
 from living_island.analysis.v2.export import FinishedRun, export, fingerprint
 from living_island.analysis.v2.shards import InspectionArchive
 from living_island.contract import inspection_v2 as ia
-from living_island.contract.display_v2 import DisplayReplay
+from living_island.contract.display_v3 import DisplayReplay
 from living_island.memory.v2.kinds import KindRegistry
 from living_island.memory.v2.profiles import SelectedProfile
 from living_island.memory.v2.store import MemoryStore
