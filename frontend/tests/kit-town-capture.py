@@ -7,6 +7,9 @@ Each sheet shows one set of the kit page at the Close, Mid and Map stops, by day
 night, in frames of 1600 x 1000 CSS pixels cropped to the pieces. Close and Mid are shown
 at their own size; Map is shown at its own size and enlarged four times without smoothing.
 `--near` adds a row nearer than any camera stop, only to judge the sculpt.
+
+The street scene is wider than the Close stop shows, so its Close frames look at two places:
+the resident on a doorstep, by day and at night, and the middle of the scene.
 """
 import argparse
 from io import BytesIO
@@ -21,10 +24,12 @@ HOURS = (("day", 14), ("night", 23))
 PAPER, INK = (255, 249, 235), (40, 34, 28)
 
 
-def frame(page, url, set_id, level, hour, height=None):
+def frame(page, url, set_id, level, hour, height=None, at=None):
     params = {"set": set_id, "level": level, "hour": hour, "bare": 1}
     if height:
         params["height"] = height
+    if at:
+        params["at"] = f"{at[0]:g},{at[1]:g}"
     page.goto(url + "/kits-town.html?" + urlencode(params))
     page.wait_for_selector("body[data-ready='1']", timeout=60000)
     box = page.evaluate("window.townKit.box()")
@@ -87,7 +92,9 @@ def main():
         page.goto(args.url + "/kits-town.html?bare=1")
         page.wait_for_selector("body[data-ready='1']", timeout=60000)
         sets = page.evaluate("window.townKit.sets.map(s => ({ id: s.id, title: s.title,"
-                             " labels: s.pieces.map(p => p.label) }))")
+                             " labels: s.pieces.map(p => p.label),"
+                             " doorstep: s.pieces[0].kind === 'assembly' && s.pieces[0].residents.length"
+                             " ? [s.pieces[0].residents[0].x, s.pieces[0].residents[0].y] : null }))")
         for entry in sets:
             name = entry["id"]
             if args.only and name not in args.only:
@@ -97,7 +104,12 @@ def main():
                 shots = {(level, time): frame(page, args.url, name, level, hour)
                          for level in ("Island", "Mid", "Close") for time, hour in HOURS}
                 far = [shots["Island", time] for time, _ in HOURS]
-                rows = [tag(shots["Close", time], f"Close, {time}") for time, _ in HOURS]
+                if entry["doorstep"]:
+                    rows = [tag(frame(page, args.url, name, "Close", hour, at=entry["doorstep"]),
+                                f"Close, {time}, a resident on a doorstep") for time, hour in HOURS]
+                    rows.append(tag(frame(page, args.url, name, "Close", 14, at=(0, 0)), "Close, day, the middle"))
+                else:
+                    rows = [tag(shots["Close", time], f"Close, {time}") for time, _ in HOURS]
                 rows.append(flow([tag(shots["Mid", time], f"Mid, {time}") for time, _ in HOURS], 1500))
                 rows.append(flow(far + [tag(p.resize((p.width * 4, p.height * 4), Image.NEAREST), f"Map x4, {time}")
                                         for p, (time, _) in zip(far, HOURS)], 1500))

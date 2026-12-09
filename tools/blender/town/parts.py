@@ -6,8 +6,8 @@ import math
 from mathutils import Vector
 
 from catalogue import CHIMNEY_SINK, STEPS
-from shapes import Sculpture, beam, block, boards, box, grid, mix, quad, shade, smooth, wrap
-from walls import DOOR, DRESSED, INSIDE, MORTAR, PLANK, STONE, oak
+from shapes import Sculpture, beam, block, boards, box, grid, mix, quad, shade, wrap
+from walls import DOOR, DRESSED, MORTAR, STONE, oak
 
 #: A chimney: its width along the ridge, its depth across it and its height from its foot
 #: inside the roof to its cap.

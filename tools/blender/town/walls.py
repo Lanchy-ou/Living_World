@@ -4,7 +4,6 @@ face on y = 0 and its body inside the footprint. Corner modules stand on a footp
 (the building lies towards +X and +Y). A gable fills the triangle under a roof and is as
 wide as the roof's span."""
 
-import bisect
 import math
 import random
 
