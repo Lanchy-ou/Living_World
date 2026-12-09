@@ -422,7 +422,9 @@ def timber_open():
     b = Sculpture()
     wood, y = oak(6.0), TIMBER_Y
     beam(b, [(-0.5, y, STOREY - 0.055), (0.5, y, STOREY - 0.055)], TIMBER_D, 0.11, wood)
-    beam(b, [(-0.5, y, 0.0), (-0.5, y, STOREY - 0.11)], 0.1, TIMBER_D, wood)
+    beam(b, [(-0.5, y, 0.11), (-0.5, y, STOREY - 0.11)], 0.1, TIMBER_D, wood)
+    # The sill runs the whole tile, as in every other frame, so the front meets its neighbours.
+    beam(b, [(-0.5, y, 0.055), (0.5, y, 0.055)], TIMBER_D, 0.11, wood)
     # The wall over the opening: the plate's back and underside.
     box(b, (-0.5, 0.02, STOREY - 0.11), (1, 0, 0), (0, WALL - 0.02, 0), (0, 0, 0.11),
         lambda p: mix(INSIDE[0], INSIDE[1], 0.4), skip="xX")
@@ -433,7 +435,7 @@ def timber_open():
     def plank(board, p, v):
         return shade(mix(PLANK[0], PLANK[1], 0.5 + 0.5 * math.sin(2.1 * board + 0.7)), 1 - 0.2 * smooth(0.5, 0.0, v))
 
-    boards(b, (-0.45, 0.03, 0.0), (1, 0, 0), (0, 0, 1), 0.9, COUNTER - 0.05, 5, plank, back=False)
+    boards(b, (-0.45, 0.03, 0.1), (1, 0, 0), (0, 0, 1), 0.9, COUNTER - 0.15, 5, plank, back=False)
     box(b, (-0.45, 0.03, 0.0), (0.9, 0, 0), (0, WALL - 0.03, 0), (0, 0, COUNTER - 0.05),
         lambda p: mix(INSIDE[0], INSIDE[1], 0.5), skip="yzZ")
     block(b, -0.45, 0.45, -0.15, WALL + 0.01, COUNTER - 0.05, COUNTER,

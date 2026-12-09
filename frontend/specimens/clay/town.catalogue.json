@@ -372,8 +372,8 @@
       0
     ],
     "triangles": {
-      "close": 386,
-      "mid": 230,
+      "close": 402,
+      "mid": 240,
       "map": 12
     },
     "instancable": true,
@@ -1781,8 +1781,8 @@
       2
     ],
     "triangles": {
-      "close": 4862,
-      "mid": 1447,
+      "close": 4894,
+      "mid": 1457,
       "map": 130
     },
     "instancable": true,

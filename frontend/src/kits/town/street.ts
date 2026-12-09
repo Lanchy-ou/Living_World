@@ -72,9 +72,10 @@ export function streetScene(rows: readonly KitRow[], seed: number): Street {
   // Roads, by tile: the street, the square, the lane and a path from the west house's door.
   const roads = new Map<string, { kind: "paved" | "dirt"; turn: number }>();
   const key = (i: number, j: number) => `${i},${j}`;
-  for (let i = -HALF; i < HALF; i++) for (const j of [0, 1]) roads.set(key(i, j), { kind: "paved", turn: 0 });
+  // The street stops a tile short of the east side, so its end shows the paving's corners.
+  for (let i = -HALF; i < HALF - 1; i++) for (const j of [0, 1]) roads.set(key(i, j), { kind: "paved", turn: 0 });
   for (let i = -2; i <= 2; i++) for (let j = -4; j <= -1; j++) roads.set(key(i, j), { kind: "paved", turn: 0 });
-  for (let j = 2; j < HALF; j++) roads.set(key(-3, j), { kind: "dirt", turn: 90 });
+  for (let j = 2; j < HALF - 1; j++) roads.set(key(-3, j), { kind: "dirt", turn: 90 });
   const westDoor = doors.at(-1)!;
   for (const i of [-4, -3]) roads.set(key(i, Math.floor(westDoor.y)), { kind: "dirt", turn: 0 });
 
