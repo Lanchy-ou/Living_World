@@ -42,10 +42,14 @@ def find(looks: Iterable[p.InspectView], key: str) -> str | None:
     )
 
 
+class Missing(ValueError):
+    """A step needs a held item the resident does not hold."""
+
+
 def choice(view: p.Perception, key: str) -> p.NamedItem:
     item = find(view.inventory, key)
     if item is None:
-        raise ValueError(f"{view.actor_id} tick {view.tick}: missing held {key}")
+        raise Missing(f"{view.actor_id} tick {view.tick}: missing held {key}")
     return p.NamedItem(kind="item", id=item)
 
 
@@ -144,7 +148,11 @@ class CraftScript:
             )
         ):
             return _WAIT
-        result = turn(step, view)
+        try:
+            result = turn(step, view)
+        except Missing:
+            # A blocked step waits for its item, as a missing target does (LR-02 companions).
+            return _WAIT
         if result is None:
             return _WAIT
         self.positions[actor] = index + 1
