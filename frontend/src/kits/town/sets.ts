@@ -1,4 +1,4 @@
-/** One row of `specimens/clay/town.catalogue.json` (tools/blender/town/catalogue.py). */
+/** One row of `town.catalogue.json` (tools/blender/town/catalogue.py). */
 export interface KitRow {
   node: string;
   group: "module" | "house" | "street";

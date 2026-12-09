@@ -1,12 +1,13 @@
 // The town kit page: a development page, served by `vite` and not linked from the app. The
-// production build has one entry, index.html, and never includes it; the kit's files sit in
-// specimens/clay/, outside public/, so the build does not copy them either.
+// production build has one entry, index.html, and never includes it. The page names the
+// folder of the kit's files (`data-files`): no module under src/ names the dev-only files.
 import type { Distance } from "../../render3d/description.ts";
 import { openKit } from "./scene.ts";
 import { kitSets, type KitRow } from "./sets.ts";
 
 const query = new URLSearchParams(location.search);
-const rows = await (await fetch(import.meta.env.BASE_URL + "specimens/clay/town.catalogue.json")).json() as KitRow[];
+const files = document.body.dataset.files!;
+const rows = await (await fetch(import.meta.env.BASE_URL + files + "town.catalogue.json")).json() as KitRow[];
 const sets = kitSets(rows);
 const set = sets.find(candidate => candidate.id === query.get("set")) ?? sets[0];
 // The far stop is the stage's `Island` stop; a large map calls it Map.
@@ -38,7 +39,7 @@ buttons("#hours", [["Day", "14"], ["Night", "23"]], String(hour), "hour");
 document.querySelector("#note")!.textContent = set.pieces.map(piece => piece.label).join("  |  ");
 
 const canvas = document.querySelector<HTMLCanvasElement>("#stage")!;
-const kit = await openKit(canvas, document.querySelector<HTMLElement>("#overlay")!, set, { level, hour, height, piece });
+const kit = await openKit(canvas, document.querySelector<HTMLElement>("#overlay")!, set, { files, level, hour, height, piece });
 let frames = 0;
 kit.stage.onFrame(() => { if (++frames === 8) document.body.dataset.ready = "1"; });
 Object.assign(window, { townKit: { ...kit, set, sets } });

@@ -10,7 +10,7 @@ import type { KitSet } from "./sets.ts";
 
 /** `height` (tiles) overrides the frame of the Close stop, to judge a sculpt from nearer;
  * `piece` centres the view on one piece of the sheet. */
-export interface View { level: Distance; hour: number; height?: number; piece?: number }
+export interface View { files: string; level: Distance; hour: number; height?: number; piece?: number }
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 const base = import.meta.env.BASE_URL;
 const load = async (path: string) => (await new GLTFLoader().loadAsync(base + path)).scene;
@@ -38,7 +38,7 @@ export async function openKit(canvas: HTMLCanvasElement, overlay: HTMLElement, s
   const wording = { fruit: String, canteen: String, stock: (_: string, stock: number) => String(stock) };
   const [stage, town, residents] = await Promise.all([
     openStage(canvas, overlay, store, bundle, new AbortController().signal, wording),
-    load("specimens/clay/town.glb"), load("clay/residents.glb")]);
+    load(view.files + "town.glb"), load("clay/residents.glb")]);
   if (!stage) throw new Error("the stage did not open");
   const { rig, scene, clay } = stage;
   // The field is plain: the island's own scatter is not drawn around the kit.

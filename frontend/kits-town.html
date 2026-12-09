@@ -19,7 +19,8 @@
       body[data-bare="1"] nav, body[data-bare="1"] #note { display: none; }
     </style>
   </head>
-  <body>
+  <!-- The kit's files sit outside public/, so the production build does not copy them. -->
+  <body data-files="specimens/clay/">
     <canvas id="stage"></canvas>
     <div id="overlay"></div>
     <nav aria-label="Kit">
