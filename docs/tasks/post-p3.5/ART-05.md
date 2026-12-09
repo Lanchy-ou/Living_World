@@ -104,3 +104,69 @@ Open risks / deferred decisions:
   --specimens-out <scratch>`), so the check does not overwrite committed files.
 - Commit on `task/ART-05-landform-kit`; push; do not open a PR or merge.
 - Append the Handoff with the seven required fields when done.
+
+## Checkpoint (2026-12-09, executor)
+
+State at the mandatory checkpoint. Not a handoff: the task is not done.
+
+Built so far (`biomes.glb`, SHA-256 `c5a9b99f...65e70e`, 84,220 triangles in 336 meshes, 2.46 MB;
+two builds give the same hash):
+
+- Ground: all twelve covers as swatches in three variants (temperate: grass, meadow, forest
+  floor, earth, river water, river bank, sea shallows, sand; the four snow covers have first
+  builds too, not yet reviewed) and edge pieces for twelve pairs (temperate: grass-meadow,
+  grass-forest, grass-earth, grass-bank, bank-water, grass-sand, sand-shallows). Every ground
+  piece is 392 / 98 / 18 triangles at Close / Mid / Map (budget 400 / 120 / 24).
+- How the ground is assembled: on the dual grid. A ground piece is one tile wide and centred
+  on a corner of the world's tiles; its four corners take the covers of the four tiles that
+  meet there. One cover at all corners is a swatch; two covers is one of four edge shapes
+  (one corner, two side by side, two opposite, three), drawn at whole quarter turns. So a
+  pair needs five meshes (the straight edge has two variants), a lone tile comes out round,
+  and both directions of a pair use the same pieces. Along its border a piece shows only the
+  plain cover or the straight fade between its two corners; its own detail is pressed in
+  under a window that is zero on the border. A test reads the GLB and checks that every
+  border with the same two corner covers is the same, point for point, at every stop.
+- Scatter (temperate): broadleaf tree (three large, two small), conifer (three large, two
+  small), boulder (three), flower patch (three). Close 912 to 1,752 triangles (budget 3,000),
+  Mid 720 (800), Map 119 to 135 (150).
+- Kit page `frontend/kits-biomes.html` (dev server only): views `map` (16 x 16 sample from a
+  seeded layout, with Ella for scale), `cover`, `edge`, `scatter` (each piece alone on a
+  table), `edges` (every pair's edge cases assembled: a ring round a lone tile, a lone tile,
+  two diagonals); stops Map, Mid, Close; day and night. All pieces are drawn as instances
+  of one mesh per node with the one clay material.
+- Tests: `frontend/tests/kit-biomes.test.mjs` (10 tests); the whole frontend suite passes
+  (200 of 200, after `pnpm --dir frontend build`), lint and typecheck are clean.
+
+Captures (`docs/tasks/post-p3.5/evidence/ART-05/`, by
+`frontend/tests/kit-biomes-capture.py`; each has Day and Night at Close, Mid and Map unless
+noted; `report.json` has the triangles each frame drew):
+
+- `temperate_map.webp`: the temperate 16 x 16 sample (seed 5). It drew 163,873 triangles at
+  Close, 63,998 at Mid and 23,175 at Map, in 61 to 66 draw calls.
+- `temperate_covers.webp`, `temperate_covers_unlabelled.webp` (Mid only, for naming).
+- `temperate_edge_cases.webp`, `temperate_edge_pieces.webp` (Mid only).
+- `temperate_scatter.webp`, `temperate_scatter_unlabelled.webp` (Mid only, for naming).
+
+Choices the owner may want to change:
+
+- Ground detail is soft. A sheet of vertex pigments at 400 triangles a tile cannot hold a
+  mark smaller than about a seventh of a tile, so single flowers, pebbles and leaves are
+  scatter, and the slow variation across tiles comes from the clay material's own kneaded
+  tone. The meadow reads mostly through its flower scatter.
+- The Map stop on the kit page is 56 tiles tall (about the present island's Island stop),
+  so far meshes are judged at the size a map shows them; the sheets also enlarge it four times.
+- The sample layout keeps a ring of bank round river water and of sand round the sea, and
+  leaves a tile of grass between forest, meadow and earth, because the kit has no piece for
+  three covers at one corner or for pairs it does not list.
+
+Left to do: snow look review and the snow sample map; the remaining scatter (bush, tall
+grass, fallen log, small rocks, reeds; the five snow kinds); the 256 x 256 stress page and
+its numbers; the cover-as-mesh or cover-as-pigment proposal with pigment values; the kit's
+README; the determinism test of the stress field; snow captures; the Handoff.
+
+Found on the way (for the Handoff's open questions):
+
+- `frontend/tests/library.test.mjs` (ART-03, read-only here) fails if any module under
+  `frontend/src/` outside the gallery contains the word `specimens`, but plan §5 puts the kit
+  files in `frontend/specimens/clay/`. The kit page therefore names that folder in
+  `kits-biomes.html` (`data-files`), not in its modules. ART-06 will meet the same test.

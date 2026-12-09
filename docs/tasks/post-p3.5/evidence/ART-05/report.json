@@ -1,0 +1,136 @@
+{
+  "temperate_map": {
+    "Close day": {
+      "triangles": 163873,
+      "calls": 61
+    },
+    "Close night": {
+      "triangles": 163873,
+      "calls": 61
+    },
+    "Mid day": {
+      "triangles": 63998,
+      "calls": 66
+    },
+    "Mid night": {
+      "triangles": 63998,
+      "calls": 66
+    },
+    "Map day": {
+      "triangles": 23175,
+      "calls": 65
+    },
+    "Map night": {
+      "triangles": 23175,
+      "calls": 65
+    }
+  },
+  "temperate_covers": {
+    "Close day": {
+      "triangles": 9411,
+      "calls": 26
+    },
+    "Close night": {
+      "triangles": 9411,
+      "calls": 26
+    },
+    "Mid day": {
+      "triangles": 2355,
+      "calls": 26
+    },
+    "Mid night": {
+      "triangles": 2355,
+      "calls": 26
+    },
+    "Map day": {
+      "triangles": 434,
+      "calls": 25
+    },
+    "Map night": {
+      "triangles": 434,
+      "calls": 25
+    }
+  },
+  "temperate_covers_unlabelled": {
+    "Mid day": {
+      "triangles": 2355,
+      "calls": 26
+    },
+    "Mid night": {
+      "triangles": 2355,
+      "calls": 26
+    }
+  },
+  "temperate_edge_pieces": {
+    "Mid day": {
+      "triangles": 3433,
+      "calls": 37
+    },
+    "Mid night": {
+      "triangles": 3433,
+      "calls": 37
+    }
+  },
+  "temperate_edge_cases": {
+    "Close day": {
+      "triangles": 176401,
+      "calls": 23
+    },
+    "Close night": {
+      "triangles": 176401,
+      "calls": 23
+    },
+    "Mid day": {
+      "triangles": 53705,
+      "calls": 42
+    },
+    "Mid night": {
+      "triangles": 53705,
+      "calls": 42
+    },
+    "Map day": {
+      "triangles": 10080,
+      "calls": 44
+    },
+    "Map night": {
+      "triangles": 10080,
+      "calls": 44
+    }
+  },
+  "temperate_scatter": {
+    "Close day": {
+      "triangles": 21821,
+      "calls": 18
+    },
+    "Close night": {
+      "triangles": 21821,
+      "calls": 18
+    },
+    "Mid day": {
+      "triangles": 11519,
+      "calls": 18
+    },
+    "Mid night": {
+      "triangles": 11519,
+      "calls": 18
+    },
+    "Map day": {
+      "triangles": 2120,
+      "calls": 17
+    },
+    "Map night": {
+      "triangles": 2120,
+      "calls": 17
+    }
+  },
+  "temperate_scatter_unlabelled": {
+    "Mid day": {
+      "triangles": 11519,
+      "calls": 18
+    },
+    "Mid night": {
+      "triangles": 11519,
+      "calls": 18
+    }
+  }
+}

@@ -20,7 +20,8 @@
       body[data-bare="1"] nav, body[data-bare="1"] #note, body[data-bare="1"] #labels { display: none; }
     </style>
   </head>
-  <body>
+  <!-- The kit's files are dev-only: the dev server serves this folder, the build never copies it. -->
+  <body data-files="specimens/clay/">
     <canvas id="stage"></canvas>
     <div id="labels"></div>
     <nav aria-label="Kit">

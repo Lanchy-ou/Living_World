@@ -1,0 +1,108 @@
+"""Capture evidence sheets of the landform kit from the dev-only kit page.
+
+Requires Playwright, Pillow and Chrome. Start the dev server first:
+`pnpm --dir frontend exec vite --host 127.0.0.1 --port 5211 --strictPort` (pass another port with `--url`).
+
+Each sheet shows one view of the kit page in frames of 1600 x 1000 CSS pixels: the Close and
+Mid stops at their own size, and the Map stop at its own size and enlarged four times without
+smoothing, by day and at night. `report.json` records the triangles each frame drew.
+"""
+import argparse
+from io import BytesIO
+import json
+from pathlib import Path
+from urllib.parse import urlencode
+
+from PIL import Image, ImageDraw
+from playwright.sync_api import sync_playwright
+
+SIZE = (1600, 1000)
+HOURS = (("day", 14), ("night", 23))
+PAPER, INK = (255, 249, 235), (40, 34, 28)
+#: Sheets: (name suffix, view, stops, whether labels are drawn).
+SHEETS = (("map", "map", ("Close", "Mid", "Map"), False), ("covers", "cover", ("Close", "Mid", "Map"), True),
+          ("covers_unlabelled", "cover", ("Mid",), False), ("edge_pieces", "edge", ("Mid",), True),
+          ("edge_cases", "edges", ("Close", "Mid", "Map"), False), ("scatter", "scatter", ("Close", "Mid", "Map"), True),
+          ("scatter_unlabelled", "scatter", ("Mid",), False))
+
+
+def tag(picture, text):
+    draw = ImageDraw.Draw(picture)
+    box = draw.textbbox((6, 4), text)
+    draw.rectangle((box[0] - 4, box[1] - 3, box[2] + 4, box[3] + 3), fill=PAPER)
+    draw.text((6, 4), text, fill=INK)
+    return picture
+
+
+def stack(pictures, gap=6):
+    out = Image.new("RGB", (max(p.width for p in pictures), sum(p.height for p in pictures) + gap * (len(pictures) - 1)), PAPER)
+    y = 0
+    for picture in pictures:
+        out.paste(picture, (0, y))
+        y += picture.height + gap
+    return out
+
+
+def beside(pictures, gap=6):
+    out = Image.new("RGB", (sum(p.width for p in pictures) + gap * (len(pictures) - 1), max(p.height for p in pictures)), PAPER)
+    x = 0
+    for picture in pictures:
+        out.paste(picture, (x, 0))
+        x += picture.width + gap
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--chrome", required=True)
+    parser.add_argument("--url", default="http://127.0.0.1:5211")
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--landforms", nargs="*", default=["temperate", "snow"])
+    parser.add_argument("--gpu", choices=("default", "low-power"), default="low-power",
+                        help="low-power selects the integrated adapter, the budget's reference")
+    parser.add_argument("--quality", type=int, default=80, help="WebP quality of the sheets")
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    kept = args.out / "report.json"
+    report = json.loads(kept.read_text(encoding="utf8")) if kept.exists() else {}
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=args.chrome,
+                                             args=["--force_low_power_gpu"] if args.gpu == "low-power" else [])
+        page = browser.new_page(viewport={"width": SIZE[0], "height": SIZE[1]}, device_scale_factor=1)
+        problems = []
+        page.on("pageerror", lambda e: problems.append(str(e)))
+        page.on("console", lambda m: problems.append(m.text) if m.type == "error" else None)
+        for landform in args.landforms:
+            for suffix, view, stops, labelled in SHEETS:
+                name = f"{landform}_{suffix}"
+                rows, report[name] = [], {}
+                for stop in stops:
+                    frames = []
+                    for time, hour in HOURS:
+                        query = {"view": view, "landform": landform, "stop": stop, "hour": hour, "bare": 0 if labelled and stop != "Map" else 1}
+                        page.goto(args.url + "/kits-biomes.html?" + urlencode(query))
+                        page.wait_for_selector("body[data-ready='1']", timeout=60000)
+                        page.wait_for_timeout(250)
+                        picture = Image.open(BytesIO(page.screenshot())).convert("RGB")
+                        report[name][f"{stop} {time}"] = page.evaluate(
+                            "({ triangles: kit.stage.stats.triangles, calls: kit.stage.stats.calls })")
+                        if stop == "Map":
+                            # The far stop is small on a kit sheet: crop to the ground and show it again enlarged.
+                            box = page.evaluate("kit.box()")
+                            picture = picture.crop((max(0, round(box["left"]) - 8), max(0, round(box["top"]) - 8),
+                                                    min(SIZE[0], round(box["right"]) + 8), min(SIZE[1], round(box["bottom"]) + 8)))
+                            large = picture.resize((picture.width * 4, picture.height * 4), Image.NEAREST)
+                            frames += [tag(picture, f"Map, {time}"), tag(large, f"Map x4, {time}")]
+                        else:
+                            frames.append(tag(picture, f"{stop}, {time}"))
+                    rows.append(beside(frames))
+                head = Image.new("RGB", (max(row.width for row in rows), 22), PAPER)
+                ImageDraw.Draw(head).text((6, 4), name if not labelled else f"{name} (labels are node names)", fill=INK)
+                stack([head] + rows).save(args.out / f"{name}.webp", quality=args.quality, method=6)
+        browser.close()
+    kept.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+    assert not problems, problems
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,232 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { DENSITY, EDGE_PATTERN, coverMap, edgePatches, groundOf, pairsOf, pieceSheet, sampleMap, turnAngle, turnMask }
+  from "../src/kits/biomes/layout.ts";
+
+const frontend = new URL("../", import.meta.url);
+const clay = new URL("specimens/clay/", frontend);
+const catalogue = JSON.parse(readFileSync(new URL("biomes.catalogue.json", clay)));
+const record = JSON.parse(readFileSync(new URL("biomes.record.json", clay)));
+const data = readFileSync(new URL("biomes.glb", clay));
+const jsonLength = data.readUInt32LE(12);
+const gltf = JSON.parse(data.subarray(20, 20 + jsonLength));
+const bin = data.subarray(20 + jsonLength + 8);
+const nodes = new Map(gltf.nodes.map(node => [node.name, node]));
+const primitive = name => gltf.meshes[nodes.get(name).mesh].primitives[0];
+const triangles = name => gltf.accessors[primitive(name).indices].count / 3;
+const rows = catalogue.pieces;
+const stops = { close: "", mid: "_mid", map: "_map" };
+const landforms = ["temperate", "snow"];
+
+/** The values of an accessor, one array per element. */
+function values(index) {
+  const accessor = gltf.accessors[index], view = gltf.bufferViews[accessor.bufferView];
+  const width = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[accessor.type];
+  const [size, read, scale] = { 5126: [4, "readFloatLE", 1], 5123: [2, "readUInt16LE", 1 / 65535],
+    5121: [1, "readUInt8", 1 / 255] }[accessor.componentType];
+  const start = (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0), stride = view.byteStride ?? width * size;
+  return Array.from({ length: accessor.count }, (_, i) =>
+    Array.from({ length: width }, (_, k) => bin[read](start + i * stride + k * size) * scale));
+}
+
+test("ART-05 the record keeps the five standard fields and names the built file", () => {
+  assert.equal(record.length, 1);
+  assert.deepEqual(Object.keys(record[0]).sort(), ["file", "licence", "script", "sha256", "triangles"]);
+  assert.equal(record[0].file, "biomes.glb");
+  assert.equal(record[0].sha256, createHash("sha256").update(data).digest("hex"));
+  assert.equal(catalogue.file, record[0].file);
+});
+
+test("ART-05 every piece has a catalogue row, three stops and one shared material", () => {
+  assert.equal(new Set(rows.map(row => row.node)).size, rows.length);
+  const expected = new Set(rows.flatMap(row => Object.values(stops).map(suffix => row.node + suffix)));
+  assert.deepEqual(new Set(nodes.keys()), expected);
+  // One material for the whole kit, so a viewer can draw any piece as instances of one mesh.
+  assert.equal(gltf.materials.length, 1);
+  for (const row of rows) {
+    assert.equal(row.instancable, true);
+    assert.deepEqual(row.footprint, [1, 1]);
+    assert.ok(landforms.includes(row.landform));
+    for (const [stop, suffix] of Object.entries(stops)) {
+      assert.equal(gltf.meshes[nodes.get(row.node + suffix).mesh].primitives.length, 1);
+      assert.equal(row.triangles[stop], triangles(row.node + suffix), row.node + suffix);
+      assert.ok("_GLAZE" in primitive(row.node + suffix).attributes && "COLOR_0" in primitive(row.node + suffix).attributes);
+    }
+  }
+});
+
+test("ART-05 every catalogue row is within the budgets of the expansion plan §3", () => {
+  // asset-expansion-plan-v0.1 §3, written out here so a changed catalogue cannot move them.
+  const budgets = { scatter: { close: 3000, mid: 800, map: 150 }, ground: { close: 400, mid: 120, map: 24 } };
+  assert.deepEqual(catalogue.budgets, budgets);
+  for (const row of rows) {
+    const budget = budgets[row.group === "scatter" ? "scatter" : "ground"];
+    for (const stop of Object.keys(stops)) {
+      assert.ok(row.triangles[stop] <= budget[stop], `${row.node} ${stop}: ${row.triangles[stop]}`);
+    }
+    assert.ok(row.triangles.map < row.triangles.mid && row.triangles.mid < row.triangles.close, row.node);
+  }
+});
+
+test("ART-05 covers, pairs and scatter kinds have their variants", () => {
+  const covers = rows.filter(row => row.group === "cover");
+  for (const kind of new Set(covers.map(row => row.kind))) {
+    assert.ok(covers.filter(row => row.kind === kind).length >= 3, kind);
+  }
+  const pairs = pairsOf(catalogue);
+  for (const pair of ["forest|grass", "earth|grass", "bank|grass", "bank|water", "sand|shallows", "grass|snow", "ice|snow"]) {
+    assert.ok(pairs.has(pair), pair);
+  }
+  // Every pair has every shape; a shape's mask names the corners of the pair's second cover.
+  const edges = rows.filter(row => row.group === "edge");
+  for (const kind of new Set(edges.map(row => row.kind))) {
+    assert.deepEqual([...new Set(edges.filter(row => row.kind === kind).map(row => row.shape))].sort(),
+      Object.keys(catalogue.shapes).sort(), kind);
+  }
+  for (const row of edges) assert.equal(row.mask, catalogue.shapes[row.shape]);
+  const scatter = rows.filter(row => row.group === "scatter");
+  for (const kind of new Set(scatter.map(row => row.kind))) {
+    assert.ok(scatter.filter(row => row.kind === kind).length >= 3, kind);
+  }
+  for (const tree of ["broadleaf", "conifer"]) {
+    const sizes = new Set(scatter.filter(row => row.kind === tree).map(row => row.variant.startsWith("small")));
+    assert.equal(sizes.size, 2, `${tree} comes in two sizes`);
+  }
+});
+
+/**
+ * The four borders of a ground piece as profiles from one corner to the next: for each
+ * border point its place along the border, height, pigment, glaze and the upward part of
+ * its normal. Corners run NW, NE, SE, SW; north is -z in the exported file.
+ */
+function borders(node) {
+  const { attributes } = primitive(node);
+  const position = values(attributes.POSITION), color = values(attributes.COLOR_0);
+  const glaze = values(attributes._GLAZE), normal = values(attributes.NORMAL);
+  const sides = [
+    { on: p => Math.abs(p[2] + 0.5) < 1e-6, along: p => p[0] + 0.5 },
+    { on: p => Math.abs(p[0] - 0.5) < 1e-6, along: p => p[2] + 0.5 },
+    { on: p => Math.abs(p[2] - 0.5) < 1e-6, along: p => 0.5 - p[0] },
+    { on: p => Math.abs(p[0] + 0.5) < 1e-6, along: p => 0.5 - p[2] },
+  ];
+  return sides.map(({ on, along }) => position.map((p, i) => on(p)
+    ? [along(p), p[1], ...color[i].slice(0, 3), glaze[i][0], normal[i][1]] : undefined)
+    .filter(Boolean).sort((a, b) => a[0] - b[0]));
+}
+
+test("ART-05 pieces whose corner covers agree share their border: no seam at any turn", () => {
+  const ground = rows.filter(row => row.group !== "scatter");
+  for (const suffix of Object.values(stops)) {
+    /** The first profile seen for each ordered pair of corner covers. */
+    const seen = new Map();
+    for (const row of ground) {
+      const corners = [0, 1, 2, 3].map(corner => row.group === "cover" ? row.kind : row.covers[row.mask >> corner & 1]);
+      borders(row.node + suffix).forEach((profile, side) => {
+        let from = corners[side], to = corners[(side + 1) % 4];
+        // Read every border from its first cover in name order, so both directions compare.
+        if (from > to) {
+          [from, to] = [to, from];
+          profile = profile.map(([t, ...rest]) => [1 - t, ...rest]).reverse();
+        }
+        const key = `${from}>${to}`, first = seen.get(key);
+        if (!first) { seen.set(key, { profile, node: row.node }); return; }
+        assert.equal(profile.length, first.profile.length);
+        profile.forEach((point, i) => point.forEach((value, k) => {
+          assert.ok(Math.abs(value - first.profile[i][k]) < (k === 6 ? 0.01 : 1e-4),
+            `${row.node}${suffix} side ${side} differs from ${first.node} on the ${key} border`);
+        }));
+      });
+    }
+    // A border between two corners of one cover is plain: one height and one pigment.
+    for (const [key, { profile, node }] of seen) {
+      const [from, to] = key.split(">");
+      if (from !== to) continue;
+      for (const point of profile) for (let k = 1; k < 6; k++) {
+        assert.ok(Math.abs(point[k] - profile[0][k]) < 1e-4, `${node}${suffix} ${key}`);
+      }
+    }
+  }
+});
+
+test("ART-05 a mask turned by quarters follows the drawn turn of the piece", () => {
+  // Corners NW, NE, SE, SW in (x, z); the stage turns a piece about the up axis by turnAngle.
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  for (let quarters = 0; quarters < 4; quarters++) {
+    const angle = turnAngle(quarters), cos = Math.cos(angle), sin = Math.sin(angle);
+    corners.forEach(([x, z], corner) => {
+      const turned = [Math.round(x * cos + z * sin), Math.round(-x * sin + z * cos)];
+      const lands = corners.findIndex(([cx, cz]) => cx === turned[0] && cz === turned[1]);
+      assert.equal(turnMask(1 << corner, quarters), 1 << lands);
+    });
+  }
+});
+
+test("ART-05 the sample maps and the edge cases draw from the kit alone, the same for the same seed", () => {
+  const pairs = pairsOf(catalogue), known = new Set(rows.map(row => row.node));
+  for (const landform of landforms) {
+    for (let seed = 1; seed <= 12; seed++) {
+      const map = sampleMap(landform, 16, seed, catalogue);
+      assert.deepEqual(sampleMap(landform, 16, seed, catalogue), map);
+      assert.equal(map.undrawn, 0, `${landform} seed ${seed}`);
+      assert.equal(map.ground.length, 17 * 17);
+      for (const piece of [...map.ground, ...map.scatter]) assert.ok(known.has(piece.node), piece.node);
+      // Scatter stands only where the stated densities put it.
+      for (const piece of map.scatter) {
+        const cover = map.covers[Math.floor(piece.z)][Math.floor(piece.x)];
+        assert.ok(DENSITY[cover].some(({ kind }) => piece.node.startsWith(kind + "_")), `${piece.node} on ${cover}`);
+      }
+    }
+    assert.notDeepEqual(coverMap(landform, 16, 1, pairs), coverMap(landform, 16, 2, pairs));
+    // A larger field stays drawable too.
+    assert.equal(groundOf(coverMap(landform, 96, 7, pairs), 7, catalogue).undrawn, 0);
+  }
+  // The temperate sample shows every temperate cover.
+  const shown = new Set(sampleMap("temperate", 16, 5, catalogue).covers.flat());
+  assert.deepEqual([...shown].sort(), rows.filter(row => row.group === "cover" && row.landform === "temperate")
+    .map(row => row.kind).filter((kind, i, all) => all.indexOf(kind) === i).sort());
+});
+
+test("ART-05 the edge cases need every shape of every pair at every turn", () => {
+  assert.ok(EDGE_PATTERN.every(line => line.length === EDGE_PATTERN[0].length));
+  for (const landform of landforms) {
+    const patches = edgePatches(catalogue, landform, 1);
+    assert.equal(patches.undrawn, 0);
+    for (const [first, second] of patches.pairs) {
+      const drawn = patches.pieces.filter(piece => piece.label === `${first}-${second}`);
+      const turns = shape => new Set(drawn.filter(piece => piece.node.startsWith(`edge_${first}_${second}_${shape}_`))
+        .map(piece => piece.turn));
+      for (const shape of ["c1", "c2", "c3"]) assert.equal(turns(shape).size, 4, `${first}-${second} ${shape}`);
+      assert.equal(turns("c2d").size, 2, `${first}-${second} c2d`);
+    }
+  }
+});
+
+test("ART-05 every piece has a view on the kit page", () => {
+  const shown = new Set();
+  for (const landform of landforms) for (const group of ["cover", "edge", "scatter"]) {
+    for (const piece of pieceSheet(catalogue, group, landform).pieces) shown.add(piece.node);
+  }
+  assert.deepEqual(shown, new Set(rows.map(row => row.node)));
+});
+
+test("ART-05 the kit stays out of the scene and out of the production build", () => {
+  // No module outside the kit page names the kit's files.
+  const source = fileURLToPath(new URL("src/", frontend));
+  const files = readdirSync(source, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile());
+  for (const entry of files) {
+    const path = `${entry.parentPath}/${entry.name}`.replaceAll("\\", "/");
+    if (path.includes("/src/kits/biomes/")) continue;
+    assert.ok(!/biomes|kits-biomes/.test(readFileSync(path, "utf8")), path);
+  }
+  assert.ok(!readFileSync(new URL("index.html", frontend), "utf8").includes("kits"));
+  assert.ok(!existsSync(new URL("public/clay/biomes.glb", frontend)));
+  // `vite build` has one entry and copies only public/; a built dist holds nothing of the kit.
+  const dist = new URL("dist/", frontend);
+  if (existsSync(dist)) {
+    const built = readdirSync(dist, { recursive: true }).map(String);
+    assert.deepEqual(built.filter(name => /biomes|kits/.test(name)), []);
+  }
+});

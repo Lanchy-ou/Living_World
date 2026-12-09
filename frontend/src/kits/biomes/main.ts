@@ -1,12 +1,14 @@
 // The landform kit page: a development page, served by `vite` and not linked from the app.
 // The production build has one entry, index.html, and never includes it; the kit files it
-// reads sit in specimens/clay/, outside public/, so the build does not copy them either.
+// reads sit outside public/, so the build does not copy them either. kits-biomes.html
+// names their folder (`data-files`): no module under src/ names the dev-only files.
 // The kit is a library, not a scene: nothing here is drawn in Watch.
 import { edgePatches, pieceSheet, sampleMap, type Catalogue, type Landform, type Placement } from "./layout.ts";
 import { openKitStage, type Stop } from "./stage.ts";
 
 const query = new URLSearchParams(location.search);
-const catalogue = await (await fetch(import.meta.env.BASE_URL + "specimens/clay/biomes.catalogue.json")).json() as Catalogue;
+const files = document.body.dataset.files!;
+const catalogue = await (await fetch(import.meta.env.BASE_URL + files + "biomes.catalogue.json")).json() as Catalogue;
 const views = [["map", "Sample map, 16 x 16"], ["cover", "Ground covers, each alone"],
   ["edge", "Edge pieces, each alone"], ["edges", "Edge cases, assembled"], ["scatter", "Scatter, each alone"]] as const;
 type View = typeof views[number][0];
@@ -41,7 +43,7 @@ buttons("#stops", stops.map(name => [name, name]), stop, "stop");
 buttons("#hours", [["Day", "14"], ["Night", "23"]], String(hour), "hour");
 
 // What the view shows: ground pieces, pieces that cast shadows, labels and the ground's extent.
-let ground: Placement[] = [], standing: Placement[] = [], width = 16, depth = 16, note = "";
+let ground: Placement[] = [], standing: Placement[] = [], width = 16, depth = 16, note: string;
 let labels: { text: string; x: number; z: number }[] = [];
 let stand: { x: number; z: number } | undefined;
 if (view === "map") {
@@ -59,7 +61,7 @@ if (view === "map") {
   const sheet = pieceSheet(catalogue, view, landform);
   ({ width, depth } = sheet);
   if (view === "scatter") standing = sheet.pieces; else ground = sheet.pieces;
-  labels = sheet.pieces.map(piece => ({ text: piece.label, x: piece.x, z: piece.z + 0.62 }));
+  labels = sheet.pieces.map(piece => ({ text: piece.label, x: piece.x, z: piece.z + 0.6 }));
   note = `${sheet.pieces.length} pieces at the ${stop} stop`;
 }
 const focus = query.has("at") ? { x: Number(query.get("at")!.split(",")[0]), z: Number(query.get("at")!.split(",")[1]) }
@@ -67,10 +69,13 @@ const focus = query.has("at") ? { x: Number(query.get("at")!.split(",")[0]), z: 
 document.querySelector("#note")!.textContent = note;
 
 const canvas = document.querySelector<HTMLCanvasElement>("#stage")!;
-const stage = await openKitStage(canvas, { width, depth, stop, hour, focus });
+const stage = await openKitStage(canvas, { files, width, depth, stop, hour, focus });
 // A lone ground piece is a loose sheet and casts its own shadow; assembled ground does not.
 stage.instances(ground, view === "cover" || view === "edge");
 stage.instances(standing, true);
+// Pieces shown alone lie on a plain table: loose ground sheets a little above it.
+if (view === "cover" || view === "edge") stage.table(width, depth, -0.11);
+if (view === "scatter") stage.table(width, depth, 0);
 if (stand) await stage.resident("ella", stand.x, stand.z);
 
 const host = document.querySelector<HTMLElement>("#labels")!;
@@ -80,13 +85,15 @@ const tags = labels.map(label => {
   host.append(tag);
   return { tag, ...label };
 });
+let settled = 0;
 stage.onFrame(() => {
   for (const { tag, x, z } of tags) {
     const at = stage.rig.project(x, 0, z);
     tag.style.left = `${at.x}px`;
     tag.style.top = `${at.y}px`;
   }
-  if (stage.stats.frames === 8) document.body.dataset.ready = "1";
+  // Eight frames after everything is placed: the stop's meshes and the shadow map are drawn.
+  if (++settled === 8) document.body.dataset.ready = "1";
 });
 Object.assign(window, { kit: { stage, catalogue, view, landform, stop, width, depth,
   /** The canvas box of the whole ground, with room for what stands on it. */

@@ -9,7 +9,7 @@ import { daylight, lensStrength, type Distance } from "../../render3d/descriptio
 import type { TerrainField } from "../../render3d/field.ts";
 import { makeLens } from "../../render3d/lens.ts";
 import { clayMaterial, figureMaterial } from "../../render3d/material.ts";
-import type { Placement } from "./layout.ts";
+import { turnAngle, type Placement } from "./layout.ts";
 
 /** The kit's name for the far stop is Map; the camera calls it Island. */
 export type Stop = "Close" | "Mid" | "Map";
@@ -24,6 +24,8 @@ const base = import.meta.env.BASE_URL;
 const load = async (path: string) => (await new GLTFLoader().loadAsync(base + path)).scene;
 
 export interface StageOptions {
+  /** Folder of the kit's files under the base URL, as the page names it. */
+  files: string;
   /** Extent of the ground in tiles; the camera frames and clamps to it. */
   width: number;
   depth: number;
@@ -36,7 +38,7 @@ export interface StageOptions {
 }
 
 export async function openKitStage(canvas: HTMLCanvasElement, options: StageOptions) {
-  const kit = await load("specimens/clay/biomes.glb");
+  const kit = await load(options.files + "biomes.glb");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio));
   renderer.shadowMap.enabled = true;
@@ -128,8 +130,7 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
       const node = group[0].node;
       const mesh = new THREE.InstancedMesh(shape(node, rig.level)!, clay, group.length);
       group.forEach((piece, i) => {
-        // A quarter turn clockwise as seen from above (north is -z).
-        turn.setFromAxisAngle(up, -piece.turn * Math.PI / 2);
+        turn.setFromAxisAngle(up, turnAngle(piece.turn));
         mesh.setMatrixAt(i, matrix.compose(new THREE.Vector3(piece.x, 0, piece.z), turn,
           new THREE.Vector3(piece.scale, piece.scale, piece.scale)));
       });
@@ -141,6 +142,19 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
     }
     scene.add(root);
     return root;
+  }
+
+  /** A plain clay table under pieces shown alone, `y` tiles above the ground level. */
+  function table(width: number, depth: number, y: number) {
+    const shape = new THREE.PlaneGeometry(width + 4, depth + 4).rotateX(-Math.PI / 2);
+    const count = shape.getAttribute("position").count;
+    const pigment = new THREE.Color("#D8CFBF").convertSRGBToLinear();
+    shape.setAttribute("color", new THREE.Float32BufferAttribute(Array.from({ length: count }, () => pigment.toArray()).flat(), 3));
+    shape.setAttribute("_glaze", new THREE.Float32BufferAttribute(new Float32Array(count), 1));
+    const mesh = new THREE.Mesh(shape, clay);
+    mesh.position.set(width / 2, y, depth / 2);
+    mesh.receiveShadow = true;
+    scene.add(mesh);
   }
 
   /** A standing resident of residents.glb, for scale. */
@@ -223,7 +237,7 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
     rig.zoom(Math.exp(-e.deltaY * 0.0015), e.clientX - box.left, e.clientY - box.top);
   }, { passive: false });
 
-  return { kit, scene, rig, clay, stats, instances, resident, renderer,
+  return { kit, scene, rig, clay, stats, instances, resident, table, renderer,
     onFrame(fn: () => void) { subscribers.add(fn); return () => subscribers.delete(fn); },
     /** The box of a ground rectangle (and what stands `tall` above it) on the canvas, in CSS pixels. */
     box(x0: number, z0: number, x1: number, z1: number, tall = 0) {

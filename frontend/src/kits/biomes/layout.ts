@@ -38,6 +38,8 @@ function drift(x: number, z: number, scale: number, seed: number) {
 
 /** Corner bits of a ground piece: NW = 1, NE = 2, SE = 4, SW = 8. */
 export const turnMask = (mask: number, quarters: number) => ((mask << quarters) | (mask >> (4 - quarters))) & 15;
+/** The turn about the up axis that draws a piece `quarters` quarter turns clockwise from above (north is -z). */
+export const turnAngle = (quarters: number) => -quarters * Math.PI / 2;
 const pairKey = (a: string, b: string) => a < b ? `${a}|${b}` : `${b}|${a}`;
 
 /** The cover pairs the kit has edge pieces for, in either order. */
@@ -224,7 +226,8 @@ const GAP = 1.5;
 export function pieceSheet(catalogue: Catalogue, group: CatalogueRow["group"], landform: Landform) {
   const rows = catalogue.pieces.filter(row => row.group === group && row.landform === landform);
   const kinds = [...new Set(rows.map(row => row.kind))];
-  const perLine = group === "cover" ? 2 : 1;
+  // Tall scatter needs room behind it; flat ground does not.
+  const perLine = group === "cover" ? 2 : 1, lineGap = group === "scatter" ? 2.4 : GAP;
   const pieces: Shown[] = [];
   let width = 0;
   kinds.forEach((kind, k) => {
@@ -232,11 +235,11 @@ export function pieceSheet(catalogue: Catalogue, group: CatalogueRow["group"], l
     const before = kinds.slice(line * perLine, k).reduce((sum, other) => sum + rows.filter(row => row.kind === other).length, 0);
     rows.filter(row => row.kind === kind).forEach((row, i) => {
       const x = (before + i + 0.75) * GAP;
-      pieces.push({ node: row.node, x, z: (line + 0.75) * GAP, turn: 0, scale: 1, label: row.node });
+      pieces.push({ node: row.node, x, z: (line + 0.75) * lineGap, turn: 0, scale: 1, label: row.node });
       width = Math.max(width, x + 0.75 * GAP);
     });
   });
-  return { pieces, width, depth: (Math.ceil(kinds.length / perLine) + 0.5) * GAP };
+  return { pieces, width, depth: (Math.ceil(kinds.length / perLine) + 0.5) * lineGap };
 }
 
 /**
