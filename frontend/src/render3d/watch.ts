@@ -3,7 +3,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { ReplayBundle } from "../replay/types.ts";
 import type { ReplayStore } from "../replay/store.ts";
 import { daylight, type Distance } from "./description.ts";
-import { makeEntityLayer } from "./entities.ts";
+import { makeEntityLayer, shelterBeds } from "./entities.ts";
 import { entitiesOf, libraryCatalogue, starterAssets, type CatalogueRow, type PoseRow } from "./entityRows.ts";
 import { makeFigures, type WorkKit } from "./figures.ts";
 import { residentPlacement } from "./placement.ts";
@@ -81,8 +81,9 @@ export async function openWatch(canvas: HTMLCanvasElement, overlay: HTMLElement,
   if (signal.aborted) { disposeLibrary(library); starter?.dispose(); return; }
 
   const designs = rosterDesigns(bundle.residents);
-  const sample = createResidentModel(bundle, residentPlacement(stage.field));
   const catalogue = starter && libraryCatalogue(starter.catalogue);
+  const sample = createResidentModel(bundle, residentPlacement(stage.field),
+    starter && catalogue ? shelterBeds(starter.library, catalogue) : undefined);
   const sculpt = (node: string) => (starter!.library.getObjectByName(node) as THREE.Mesh).geometry;
   const work: WorkKit | undefined = starter && catalogue && {
     poses: starter.poses, stances: starter.stances, sculpt,

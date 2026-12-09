@@ -2,7 +2,7 @@ import type { ReplayBundle, WorldEvent } from "../../replay/types.ts";
 import { rosterDesigns, type ResidentDesign } from "./identity.ts";
 import { entitiesOf, hasEntities, type EntityRow } from "../entityRows.ts";
 import { frameSlots, standAt, type GroundPoint, type ResidentPlacement, type Tile } from "./placement.ts";
-import { workIndex, workOf, workPlace, type Stance, type WorkIndex } from "./work.ts";
+import { shelterSleepers, workIndex, workOf, workPlace, type ShelterBeds, type Stance, type WorkIndex } from "./work.ts";
 
 export type { GroundPoint, ResidentPlacement, Tile } from "./placement.ts";
 
@@ -63,6 +63,8 @@ interface Beat extends Slot {
   /** The tick since which each row this resident holds has been in its hands. */
   held: ReadonlyMap<string, number>;
   carried: EntityRow | null;
+  /** The shelter slot a sleeper lies in. */
+  bed: { position: GroundPoint; yaw: number } | null;
 }
 
 function direction(from: GroundPoint, to: GroundPoint): number {
@@ -102,13 +104,14 @@ function tickEvents(bundle: ReplayBundle, tick: number) {
 }
 
 function buildBeat(bundle: ReplayBundle, tick: number, previous: ReadonlyMap<string, Beat> | undefined,
-                   placement: ResidentPlacement, index: WorkIndex | null) {
+                   placement: ResidentPlacement, index: WorkIndex | null, beds: ShelterBeds) {
   const events = tickEvents(bundle, tick);
   const frame = bundle.frames[tick], rows = entitiesOf(frame);
   const slots = frameSlots(frame, placement);
   const positions = new Map(slots.map(slot => [slot.resident.id, slot.position]));
   const result = new Map<string, Beat>();
   const workers = new Map<string, number>();
+  const sleepers = index ? shelterSleepers(frame, index, beds, placement) : null;
   for (const slot of slots) {
     const id = slot.resident.id;
     const prior = previous?.get(id);
@@ -153,7 +156,7 @@ function buildBeat(bundle: ReplayBundle, tick: number, previous: ReadonlyMap<str
     }
     const latest = events.lines.get(id) ?? prior?.line;
     const line = latest && tick - latest.tick <= 3 ? latest : null;
-    result.set(id, { ...slot, steps, lastYaw, socialYaw, line, work, held, carried });
+    result.set(id, { ...slot, steps, lastYaw, socialYaw, line, work, held, carried, bed: sleepers?.get(id) ?? null });
   }
   return result;
 }
@@ -183,6 +186,8 @@ function sample(beat: Beat, design: ResidentDesign, fraction: number, reducedMot
   const work = pose === "upright" ? beat.work : null;
   if (work) position = work.position;
   yaw = (lying ? beat.sleeperYaw : undefined) ?? work?.yaw ?? (work ? null : beat.socialYaw) ?? yaw;
+  // A sleeper of a shelter lies in its slot.
+  if (pose === "sleeping" && beat.bed) ({ position, yaw } = beat.bed);
   return {
     id: resident.id, design, tile: beat.tile, position, yaw, pose, bob,
     corpseId, greyed: pose === "dead", tag: design.letter + (pose === "dead" ? " ×" : ""),
@@ -195,8 +200,9 @@ function sample(beat: Beat, design: ResidentDesign, fraction: number, reducedMot
 
 /** One sampler per admitted replay and placement. Omit the fraction for a settled/seek frame.
  * A forward beat takes [0, 1). History is memoised only through the furthest requested tick.
+ * `beds` are the shelter sculpt's sleeper slots; a replay without entity rows has no use for them.
  */
-export function createResidentModel(bundle: ReplayBundle, placement: ResidentPlacement) {
+export function createResidentModel(bundle: ReplayBundle, placement: ResidentPlacement, beds: ShelterBeds = []) {
   const roster = rosterDesigns(bundle.residents);
   const designs = new Map(bundle.residents.map((r, i) => [r.id, roster[i]]));
   const beats: Map<string, Beat>[] = [];
@@ -204,7 +210,7 @@ export function createResidentModel(bundle: ReplayBundle, placement: ResidentPla
   const index = hasEntities(bundle) ? workIndex(bundle) : null;
   return (tick: number, fraction = 1, reducedMotion = false): ResidentView[] => {
     for (let t = beats.length; t <= tick; t++) {
-      beats.push(buildBeat(bundle, t, beats[t - 1], placement, index));
+      beats.push(buildBeat(bundle, t, beats[t - 1], placement, index, beds));
     }
     return Array.from(beats[tick].values(), beat =>
       sample(beat, designs.get(beat.resident.id)!, fraction, reducedMotion));

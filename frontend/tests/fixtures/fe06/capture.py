@@ -6,7 +6,7 @@ Requires Playwright, Pillow and Chrome. Start the dev server first:
 The page is the development view `specimens.html?replay=...` (src/specimens/replay.ts): the
 production Watch scene on `tests/fixtures/fe06/hand.json`, without the Watch interface.
 Frames are 1600 x 1000 CSS pixels at DPR 1. Each view is taken by day (tick t) and at
-night (tick t + 8, the same plate of the fixture). `poses-*` sheets crop every working
+night (tick t + 9, the same plate of the fixture). `poses-*` sheets crop every working
 resident of every plate from a Close frame centred on it.
 """
 import argparse
@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 SIZE = (1600, 1000)
 REPLAY = "tests/fixtures/fe06/hand.json"
-NIGHT = 8
+NIGHT = 9
 PAPER, INK = (255, 249, 235), (40, 34, 28)
 #: name, camera stop, tile to centre on, plate (tick by day).
 VIEWS = [
@@ -33,7 +33,7 @@ VIEWS = [
     ("work-close", "Close", (40, 34), 1),
 ]
 #: The plates of the fixture: what each resident does in a tick (tests/fixtures/fe06/build.mjs).
-PLATES = range(8)
+PLATES = range(9)
 
 
 def show(page, url, level, at, tick):
@@ -133,7 +133,7 @@ def main():
                 sheet = stack(strips)
                 head = Image.new("RGB", (sheet.width, 22), PAPER)
                 ImageDraw.Draw(head).text((6, 4), f"FE-06 hand fixture, work stances at Close, {time}: one row per plate"
-                                          f" (ticks {shift} to {shift + 7}); Ella, Mia, Ryan", fill=INK)
+                                          f" (ticks {shift} to {shift + 8}); Ella, Mia, Ryan", fill=INK)
                 save(stack([head, sheet]), f"poses-{time}")
         browser.close()
     if report:

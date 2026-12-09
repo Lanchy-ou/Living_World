@@ -29,7 +29,7 @@ test("the hand fixture is what its builder writes: a display/0.3 file with day a
   assert.equal(readFileSync(new URL("./fixtures/fe06/hand.json", import.meta.url), "utf8"), text);
   assert.equal(hand.replay_schema_version, "display/0.3");
   assert.equal(daylight(1, hand.clock), 1);
-  for (let tick = 8; tick <= 16; tick++) assert.equal(daylight(tick, hand.clock), 0);
+  for (let tick = 9; tick <= 17; tick++) assert.equal(daylight(tick, hand.clock), 0);
   // Every row has the members of spec §2, and only those.
   const members = ["archetype_id", "descriptors", "id", "kind", "material_id", "position", "quantity", "where"];
   for (const frame of hand.frames) {

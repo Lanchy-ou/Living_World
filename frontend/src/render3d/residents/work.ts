@@ -1,6 +1,6 @@
 import type { DisplayFrame, ReplayBundle } from "../../replay/types.ts";
-import { entitiesOf, type EntityRow } from "../entityRows.ts";
-import type { GroundPoint, ResidentPlacement, Tile } from "./placement.ts";
+import { entitiesOf, isFrame, type EntityRow } from "../entityRows.ts";
+import { frameSpot, outsideFrame, type GroundPoint, type ResidentPlacement, type Tile } from "./placement.ts";
 
 /** The stances of `clay/poses.glb` (tools/blender/poses/catalogue.py). */
 export type Stance = "gather" | "strike" | "combine" | "build" | "light";
@@ -24,8 +24,10 @@ export interface Work {
    */
   readonly rule: string | null;
   /** Where the work is done, when the recording names a target that this frame shows. */
-  readonly target: GroundPoint | null;
+  readonly target: Target | null;
 }
+/** The middle of the target's tile, and whether a shelter frame stands there. */
+export type Target = GroundPoint & { readonly frame: boolean };
 
 /**
  * What the recording says about each action as a whole: the rule that settled it and the
@@ -56,10 +58,10 @@ export type WorkIndex = ReturnType<typeof workIndex>;
 const centre = ({ x, y }: Tile): GroundPoint => ({ x: x + 0.5, z: y + 0.5 });
 
 /** Where a recorded target is in this frame: an entity row, a fruit tree or a resident. */
-function locate(frame: DisplayFrame, rows: readonly EntityRow[], id: string): GroundPoint | null {
-  const found = rows.find(row => row.id === id) ?? frame.fruit_trees.find(tree => tree.id === id)
-    ?? frame.residents.find(resident => resident.id === id);
-  return found ? centre(found.position) : null;
+function locate(frame: DisplayFrame, rows: readonly EntityRow[], id: string): Target | null {
+  const row = rows.find(candidate => candidate.id === id);
+  const found = row ?? frame.fruit_trees.find(tree => tree.id === id) ?? frame.residents.find(resident => resident.id === id);
+  return found ? { ...centre(found.position), frame: row !== undefined && isFrame(row) } : null;
 }
 
 /** The work a resident's active action shows in one frame, or null for any other action. */
@@ -74,22 +76,64 @@ export function workOf(frame: DisplayFrame, action: DisplayFrame["residents"][nu
   };
 }
 
+/**
+ * The sleeper slots of the shelter sculpt: `beds[n - 1][i]` is where the i-th of n
+ * sleepers lies, in the sculpt's own axes (`u` to the observer's right, `v` toward the
+ * camera) with the body's turn from the sculpt's facing.
+ */
+export type ShelterBeds = readonly (readonly { readonly u: number; readonly v: number; readonly turn: number }[])[];
+
+/**
+ * Who sleeps in a shelter in this frame, and where each lies (display-envelope-v0.3 §6):
+ * a resident whose `sleep` settles as `sleep_in_shelter`, which the rule allows on the
+ * shelter's tile or the one next to it. The recording does not name the shelter, so it is
+ * the nearest one within that reach, the first row among equals. The sleepers of one
+ * shelter take its slots in roster order (owner, 2026-12-09); one more than the sculpt
+ * has slots for sleeps where it stands.
+ */
+export function shelterSleepers(frame: DisplayFrame, index: WorkIndex, beds: ShelterBeds, placement: ResidentPlacement) {
+  const shelters = entitiesOf(frame).filter(row => row.archetype_id === "shelter" && row.where.kind === "tile");
+  const sleepers = new Map<EntityRow, string[]>();
+  for (const { id, alive, position, active_action: action } of frame.residents) {
+    if (!alive || action?.action_type !== "sleep" || index.rule(action.intent_id) !== "sleep_in_shelter") continue;
+    const reach = (row: EntityRow) => Math.max(Math.abs(row.position.x - position.x), Math.abs(row.position.y - position.y));
+    const shelter = shelters.find(row => reach(row) === 0) ?? shelters.find(row => reach(row) === 1);
+    if (shelter) sleepers.set(shelter, [...sleepers.get(shelter) ?? [], id]);
+  }
+  const lying = new Map<string, { position: GroundPoint; yaw: number }>();
+  const yaw = placement.cameraYaw, cos = Math.cos(yaw), sin = Math.sin(yaw);
+  for (const [shelter, ids] of sleepers) {
+    const middle = centre(shelter.position), slots = beds[Math.min(ids.length, beds.length) - 1] ?? [];
+    slots.forEach(({ u, v, turn }, i) => lying.set(ids[i], {
+      position: { x: middle.x + u * cos + v * sin, z: middle.z - u * sin + v * cos }, yaw: yaw + turn,
+    }));
+  }
+  return lying;
+}
+
 /** How far from the camera line a figure turns when it works on its own tile, in order of use. */
 const TURNS = [70, -70, 125, -125].map(degrees => degrees * Math.PI / 180);
 
 /**
- * Where a working figure stands and which way it faces. It never leaves its recorded tile:
- * it goes to the edge nearest its target and faces it. A target on the figure's own tile
- * is approached from its side, a little behind it, turned between profile and three quarters
- * so the stance reads (OQ-ART-04-1 item 7); `nth` spreads several workers of one tile.
+ * Where a working figure stands and which way it faces. It goes to the edge of its own
+ * tile nearest its target and faces it. A target on the figure's own tile is approached
+ * from its side, a little behind it, turned between profile and three quarters so the
+ * stance reads (OQ-ART-04-1 item 7); `nth` spreads several workers of one tile.
+ *
+ * A shelter frame is wider than its tile, so a builder on its tile or next to it stands
+ * outside the frame, at the edge nearest to where it came from, and faces in (owner,
+ * 2026-12-09). From the frame's own tile that is a step past the tile's edge.
  */
-export function workPlace(tile: Tile, target: GroundPoint, nth: number, placement: ResidentPlacement) {
+export function workPlace(tile: Tile, target: Target, nth: number, placement: ResidentPlacement) {
   const own = placement.tileCenter(tile), dx = target.x - own.x, dz = target.z - own.z;
+  const facing = (position: GroundPoint) => ({ position, yaw: Math.atan2(target.x - position.x, target.z - position.z) });
   if (dx === 0 && dz === 0) {
+    if (target.frame) return facing(frameSpot(own, nth, placement.cameraYaw));
     const yaw = placement.cameraYaw + TURNS[nth % TURNS.length];
     return { position: { x: own.x - 0.5 * Math.sin(yaw), z: own.z - 0.5 * Math.cos(yaw) }, yaw };
   }
-  const reach = 0.45 / Math.max(Math.abs(dx), Math.abs(dz));
-  const position = { x: own.x + Math.min(1, reach) * dx, z: own.z + Math.min(1, reach) * dz };
-  return { position, yaw: Math.atan2(target.x - position.x, target.z - position.z) };
+  const span = Math.max(Math.abs(dx), Math.abs(dz));
+  if (target.frame && span === 1) return facing(outsideFrame(target, own, placement.cameraYaw));
+  const reach = 0.45 / span;
+  return facing({ x: own.x + Math.min(1, reach) * dx, z: own.z + Math.min(1, reach) * dz });
 }

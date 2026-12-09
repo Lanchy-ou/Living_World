@@ -3,6 +3,7 @@ import type { Distance } from "./description.ts";
 import { word, type EntityRow, type LibraryCatalogue, type Sculpt } from "./entityRows.ts";
 import { YAW, type TerrainField } from "./field.ts";
 import { fireMaterial } from "./material.ts";
+import type { ShelterBeds } from "./residents/work.ts";
 
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 const polar = (radius: number, degrees: number) =>
@@ -40,6 +41,16 @@ export interface EntityLayerOptions {
   /** The stage's clay material. */
   clay: THREE.Material;
   field: Pick<TerrainField, "sample">;
+}
+
+/** The sleeper slots of the library's shelter, read from the nodes its catalogue row names. */
+export function shelterBeds(library: THREE.Object3D, catalogue: LibraryCatalogue): ShelterBeds {
+  const { node, slots } = catalogue.beds;
+  return Array.from({ length: slots }, (_, more) => Array.from({ length: more + 1 }, (_, i) => {
+    const { position, quaternion } = library.getObjectByName(`${node}_${more + 1}_slot_${i}`)!;
+    // A slot turns about the vertical only.
+    return { u: position.x, v: position.z, turn: 2 * Math.atan2(quaternion.y, quaternion.w) };
+  }));
 }
 
 /**

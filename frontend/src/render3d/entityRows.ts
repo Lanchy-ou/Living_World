@@ -67,6 +67,12 @@ export function libraryState(row: EntityRow, contents: number): string | undefin
   }
 }
 
+/**
+ * Whether a row's sculpt is a frame that fills its tile and more: the shelter site at
+ * every stage and the shelter. A figure stands outside such a frame, never in it.
+ */
+export const isFrame = (row: EntityRow) => row.archetype_id === "shelter_site" || row.archetype_id === "shelter";
+
 /** One catalogue row of `clay/library.record.json` (tools/blender/library/catalogue.py). */
 export interface CatalogueRow {
   node: string;
@@ -124,6 +130,9 @@ export function libraryCatalogue(rows: readonly CatalogueRow[]) {
       // A stack shows one, two or three pieces; the row's quantity stays in its badge.
       return { kind: "stack", node: found.node, pile: form(found, "pile")!.node, copies: Math.min(3, row.quantity ?? 1) };
     },
+    /** The shelter's sleeper slots: the node they hang under and how many sleepers it has slots for. */
+    beds: (({ node, slots }) => ({ node, slots: slots! }))(
+      rows.find(candidate => candidate.archetype === "shelter" && candidate.state === "occupied")!),
     /** A held item: its sculpt and the node that carries its transform under the hand anchor. */
     carried(row: EntityRow): { node: string; carry: string } | undefined {
       const ground = row.kind === "item" ? find(row, "ground") : undefined;

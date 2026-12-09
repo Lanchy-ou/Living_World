@@ -14,9 +14,10 @@ const here = rel => fileURLToPath(new URL(rel, import.meta.url));
 const base = JSON.parse(readFileSync(here("../../../public/examples/showcase-day1.json"), "utf8"));
 
 const RUN = "fe06-hand";
-/** Tick 0 is 13:00 and a tick is an hour: ticks 0 to 7 are day, 8 to 16 are night. */
-const clock = { ...base.clock, tick_minutes: 60, start_hour: 13 };
-const PLATES = 8, LAST = 2 * PLATES;
+/** Tick 0 is 12:00 and a tick is an hour: ticks 0 to 8 are day, 9 to 17 are night. */
+const clock = { ...base.clock, tick_minutes: 60, start_hour: 12 };
+export const PLATES = 9;
+const LAST = 2 * PLATES;
 const words = (...pairs) => pairs.map(([property_id, value]) => ({ property_id, value }))
   .sort((a, b) => (a.property_id < b.property_id ? -1 : 1));
 /** The camp was laid out four rows further south, where the woods hid it from the camera. */
@@ -90,7 +91,7 @@ const held = (id, resident_id, archetype, material, quantity, extra = []) =>
   item(id, archetype, material, quantity, { where: { kind: "held", id: resident_id } }, extra);
 
 /**
- * One plate per tick, the same eight by day and by night. Each act lasts one tick: it
+ * One plate per tick, the same nine by day and by night. Each act lasts one tick: it
  * starts in its plate's tick (`action_started`, with the target where the verb has one)
  * and settles in the next (`act_settled`, with the rule). `contribute` settles no rule.
  */
@@ -109,6 +110,9 @@ export const plates = [
   { ella: [32, 38, "gather", "gather_deposit", "stone_outcrop_h1"], mia: [34, 37, "gather", "gather_deposit", "flint_scatter_h1"],
     ryan: [49, 41, "sleep", "sleep_in_shelter", null] },
   { ella: [41, 39, "strike", null, null], mia: [44, 38], ryan: [42, 41] },
+  // All three sleep in the shelter: Ella from the tile west of it, Mia from the one north.
+  { ella: [47, 41, "sleep", "sleep_in_shelter", null], mia: [48, 40, "sleep", "sleep_in_shelter", null],
+    ryan: [48, 41, "sleep", "sleep_in_shelter", null] },
 ];
 
 const events = [], frames = [];
