@@ -268,7 +268,7 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
         reflectedLight.indirectDiffuse += diffuseColor.rgb * clayGraze * graze * graze * matte;
         reflectedLight.indirectSpecular += clayGlaze * clayGlaze * claySky * (.05 + .6 * graze * graze * graze);
         #ifdef CLAY_FIRE
-          totalEmissiveRadiance += 1.7 * clayGlow * clayEmber;
+          totalEmissiveRadiance += 1.0 * clayGlow * clayEmber;
         #endif`);
   };
   return mat;

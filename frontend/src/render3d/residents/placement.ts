@@ -22,13 +22,15 @@ export function standAt(tile: Tile, placement: ResidentPlacement): GroundPoint {
 
 /**
  * A tile that a deposit, a structure or a process stands on in this frame (display/0.3)
- * is used like a landmark tile: its middle is taken, so a resident there stands on the
- * tile edge facing the camera, and a sleeper lies along that edge.
+ * has its middle taken, as a landmark tile has: a resident there stands on the tile's
+ * camera-side edge, and a sleeper lies along that edge. A landmark is tall and the
+ * figure stands in front of it; these sculpts are low, so the figure stands on the half
+ * of the edge that is off the camera's line and leaves the sculpt in view.
  */
 function besideEntity(tile: Tile, placement: ResidentPlacement) {
-  const centre = placement.tileCenter(tile), stand = { x: centre.x + Math.tan(placement.cameraYaw) * 0.5, z: centre.z + 0.5 };
-  // The edge line runs from 0.04 to 0.96 of the tile, as a landmark's does.
-  return { stand, sleeperYaw: Math.PI / 2, halfSpan: centre.x + 0.46 - stand.x };
+  const centre = placement.tileCenter(tile), stand = { x: centre.x - Math.tan(placement.cameraYaw) * 0.5, z: centre.z + 0.5 };
+  // The edge line starts at 0.04 of the tile, as a landmark's does.
+  return { stand, sleeperYaw: Math.PI / 2, halfSpan: stand.x - (centre.x - 0.46) };
 }
 
 /** Slots depend on frame occupants (including remains), in the validated roster order. */

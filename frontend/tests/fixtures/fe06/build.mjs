@@ -6,6 +6,7 @@
 // Regenerate: `node tests/fixtures/fe06/build.mjs` (from frontend/). A test fails if the
 // committed file drifts.
 import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = rel => fileURLToPath(new URL(rel, import.meta.url));
@@ -19,7 +20,7 @@ const PLATES = 8, LAST = 2 * PLATES;
 const words = (...pairs) => pairs.map(([property_id, value]) => ({ property_id, value }))
   .sort((a, b) => (a.property_id < b.property_id ? -1 : 1));
 /** The camp was laid out four rows further south, where the woods hid it from the camera. */
-const NORTH = 4;
+export const NORTH = 4;
 const onTile = (x, south) => {
   const y = south - NORTH;
   return { where: { kind: "tile", id: `${x},${y}` }, position: { x, y } };
@@ -84,7 +85,7 @@ fixed.push(
 
 const resident = (id, x, y, action = null) => ({ id, position: { x, y }, alive: true, satiety: 7400, hydration: 7800,
   stamina: 6900, health: 10000, fruit_count: 0, canteen_servings: null, active_action: action });
-/** What a resident holds in every frame: one row each, and a second one for Ella from plate 4. */
+/** What a resident holds in every frame: one row each, and a second one for Mia from plate 4. */
 const held = (id, resident_id, archetype, material, quantity, extra = []) =>
   item(id, archetype, material, quantity, { where: { kind: "held", id: resident_id } }, extra);
 
@@ -93,7 +94,7 @@ const held = (id, resident_id, archetype, material, quantity, extra = []) =>
  * starts in its plate's tick (`action_started`, with the target where the verb has one)
  * and settles in the next (`act_settled`, with the rule). `contribute` settles no rule.
  */
-const plates = [
+export const plates = [
   { ella: [41, 38], mia: [43, 38], ryan: [45, 38] },
   { ella: [37, 37, "gather", "gather_deposit", "vine_tangle_h1"], mia: [41, 38, "light", "feed_fire", "e:00000000000000c1"],
     ryan: [47, 40, "build", "mark_shelter_site", null] },
@@ -137,8 +138,8 @@ for (let tick = 0; tick <= LAST; tick++) {
     { ...held("9001", "ella", "stone_axe", "flint", 1, [["sharp", "sharp"], ["wear_state", "sound"]]), ...at("ella") },
     { ...held("9002", "mia", "clay_pot", "fired_clay", 1, [["water_amount", "two servings"]]), ...at("mia") },
     { ...held("9003", "ryan", "branch", "wood", 3, [["long", "long"], ["dry", "dry"]]), ...at("ryan") },
-    // From the fourth plate Ella also holds a cord: the newer row is the one her hand shows.
-    ...(tick % PLATES >= 4 ? [{ ...held("9004", "ella", "cord", "grass", 1, [["long", "long"]]), ...at("ella") }] : []),
+    // From the fourth plate Mia also holds a cord: the newer row is the one her hand shows.
+    ...(tick % PLATES >= 4 ? [{ ...held("9004", "mia", "cord", "grass", 1, [["long", "long"]]), ...at("mia") }] : []),
   ].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   frames.push({ tick, residents, fruit_trees: structuredClone(base.frames[0].fruit_trees), ground_fruit: [],
     ground_canteen: null, corpses: [], entities: rows, event_range: { first_index: first, count: events.length - first } });
@@ -148,4 +149,6 @@ const replay = {
   ...base, replay_schema_version: "display/0.3", run_id: RUN, clock,
   residents: base.residents.map(r => ({ ...r, control: "script" })), frames, events, self_reports: [],
 };
-writeFileSync(here("hand.json"), JSON.stringify(replay) + "\n");
+/** The bytes of `hand.json`. */
+export const text = JSON.stringify(replay) + "\n";
+if (resolve(process.argv[1]) === here("build.mjs")) writeFileSync(here("hand.json"), text);

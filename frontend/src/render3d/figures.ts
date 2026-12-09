@@ -134,11 +134,14 @@ export function makeFigures({ library, apple, clay, field, roster, work }: Figur
       hand.add(mesh);
       return mesh;
     });
-    // One library item in the hand of the standing figure, when it holds no apple.
-    const item = new THREE.Mesh(apple, clay);
-    item.castShadow = item.receiveShadow = true;
-    item.visible = false;
-    hand.add(item);
+    // One library item in the hand of the standing figure, when it holds no apple: only
+    // a file with entity rows has one to show.
+    const item = work ? new THREE.Mesh(apple, clay) : null;
+    if (item) {
+      item.castShadow = item.receiveShadow = true;
+      item.visible = false;
+      hand.add(item);
+    }
     const contact = new THREE.Mesh(contactShape, contactMaterial);
     contact.position.y = 0.012;
     contact.renderOrder = 1;
@@ -250,8 +253,8 @@ export function makeFigures({ library, apple, clay, field, roster, work }: Figur
           if (stance.canteen) stance.canteen.visible = view.canteenServings !== null;
         }
         const carried = view.carried && view.handApples === 0 ? work!.carried(view.carried) : undefined;
-        f.item.visible = carried !== undefined;
-        if (carried) {
+        if (f.item) f.item.visible = carried !== undefined;
+        if (f.item && carried) {
           f.item.name = carried.node;
           f.item.geometry = carried.shape;
           f.item.position.copy(carried.at.position);
@@ -291,7 +294,7 @@ export function makeFigures({ library, apple, clay, field, roster, work }: Figur
         // The work stance on show, the library meshes in its hands, and the standing hand's item.
         stance: f.stance,
         holds: f.stance === null ? [] : f.pose(f.stance).holds.filter(hold => hold.mesh.visible).map(hold => hold.mesh.name),
-        item: f.item.visible ? f.item.name : null,
+        item: f.item?.visible ? f.item.name : null,
       }));
     },
     /**

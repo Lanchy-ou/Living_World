@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
+import { starterAssets } from "../src/render3d/entityRows.ts";
 import { layPlot } from "../src/specimens/plot.ts";
 import { specimenSets } from "../src/specimens/sets.ts";
 
 const frontend = new URL("../", import.meta.url);
-const [record] = JSON.parse(readFileSync(new URL("specimens/clay/library.record.json", frontend)));
-const [posed] = JSON.parse(readFileSync(new URL("specimens/clay/poses.record.json", frontend)));
+const [record] = JSON.parse(readFileSync(new URL("public/clay/library.record.json", frontend)));
+const [posed] = JSON.parse(readFileSync(new URL("public/clay/poses.record.json", frontend)));
 const rows = record.specimens;
-const data = readFileSync(new URL("specimens/clay/library.glb", frontend));
+const data = readFileSync(new URL("public/clay/library.glb", frontend));
 const gltf = JSON.parse(data.subarray(20, 20 + data.readUInt32LE(12)));
 const nodes = new Map(gltf.nodes.map(node => [node.name, node]));
 const primitives = name => gltf.meshes[nodes.get(name).mesh].primitives;
@@ -126,26 +127,30 @@ function sources(dir) {
   });
 }
 
-test("ART-03 library is not scene: only the specimen gallery reads the library and the poses", () => {
+test("FE-06 the library and the poses are loaded lazily, only for entities", () => {
+  // Both files ship: `vite build` copies public/ whole into dist/.
+  const shipped = sources(new URL("public/", frontend)).map(url => url.pathname.split("/").pop());
+  for (const name of ["library.glb", "library.record.json", "poses.glb", "poses.record.json"]) assert.ok(shipped.includes(name), name);
+  // One place in the app names them, and it names them only for a replay that has rows.
   const gallery = new URL("src/specimens/", frontend).href;
   const app = [new URL("index.html", frontend), ...sources(new URL("src/", frontend)).filter(url => !url.href.startsWith(gallery))];
   assert.ok(app.length > 50);
-  for (const url of app) {
-    const text = readFileSync(url, "utf8");
-    assert.ok(!/library\.(glb|record)/.test(text), `${url.pathname} names the library`);
-    assert.ok(!/poses\.(glb|record)/.test(text), `${url.pathname} names the pose file`);
-    assert.ok(!/specimens/.test(text), `${url.pathname} reaches into the specimen gallery`);
-  }
-  // The production build has one entry, index.html: the build configuration names no other.
+  const naming = app.filter(url => /"clay\/(library|poses)\./.test(readFileSync(url, "utf8")));
+  assert.deepEqual(naming.map(url => url.pathname.split("/src/").pop()), ["render3d/entityRows.ts"]);
+  const paths = { library: "clay/library.glb", catalogue: "clay/library.record.json", poses: "clay/poses.glb",
+    stances: "clay/poses.record.json" };
+  const frame = entities => ({ tick: 0, residents: [], ...(entities ? { entities } : {}) });
+  // A display/0.2 file has no `entities`; a compat run at 0.3 has an empty list in every frame.
+  assert.equal(starterAssets({ frames: [frame(), frame()] }), null);
+  assert.equal(starterAssets({ frames: [frame([]), frame([])] }), null);
+  assert.deepEqual(starterAssets({ frames: [frame([]), frame([{ id: "e:1" }])] }), paths);
+  // The scene asks that one place and fetches nothing when it answers null.
+  const watch = readFileSync(new URL("src/render3d/watch.ts", frontend), "utf8");
+  assert.match(watch, /const paths = starterAssets\(bundle\);\s+if \(!paths\) return undefined;/);
+  // The app still does not reach into the gallery, and the build has one entry, index.html.
+  for (const url of app) assert.ok(!/specimens\//.test(readFileSync(url, "utf8")), `${url.pathname} reaches into the specimen gallery`);
   assert.ok(!/specimens|rollupOptions|input/.test(readFileSync(new URL("vite.config.ts", frontend), "utf8")));
   assert.match(readFileSync(new URL("specimens.html", frontend), "utf8"), /src="\/src\/specimens\/main\.ts"/);
-});
-
-test("LIB-01 the production build copies no library or pose file: none is under public/", () => {
-  // `vite build` copies public/ whole into dist/; the gallery's files sit in specimens/clay/.
-  const shipped = sources(new URL("public/", frontend)).map(url => url.pathname.split("/").pop());
-  assert.ok(shipped.includes("props.glb") && shipped.includes("residents.glb"));
-  assert.deepEqual(shipped.filter(name => /^(library|poses)/.test(name)), []);
 });
 
 test("ART-03 the gallery shows every catalogue row, in a line that fits the Close stop", () => {

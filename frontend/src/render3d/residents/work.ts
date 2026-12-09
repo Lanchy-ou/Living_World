@@ -75,12 +75,12 @@ export function workOf(frame: DisplayFrame, action: DisplayFrame["residents"][nu
 }
 
 /** How far from the camera line a figure turns when it works on its own tile, in order of use. */
-const TURNS = [50, -50, 115, -115].map(degrees => degrees * Math.PI / 180);
+const TURNS = [70, -70, 125, -125].map(degrees => degrees * Math.PI / 180);
 
 /**
  * Where a working figure stands and which way it faces. It never leaves its recorded tile:
  * it goes to the edge nearest its target and faces it. A target on the figure's own tile
- * is approached from the side away from the camera, turned three quarters to the observer
+ * is approached from its side, a little behind it, turned between profile and three quarters
  * so the stance reads (OQ-ART-04-1 item 7); `nth` spreads several workers of one tile.
  */
 export function workPlace(tile: Tile, target: GroundPoint, nth: number, placement: ResidentPlacement) {

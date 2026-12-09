@@ -1,6 +1,6 @@
 import type { ReplayBundle, WorldEvent } from "../../replay/types.ts";
 import { rosterDesigns, type ResidentDesign } from "./identity.ts";
-import { entitiesOf, type EntityRow } from "../entityRows.ts";
+import { entitiesOf, hasEntities, type EntityRow } from "../entityRows.ts";
 import { frameSlots, standAt, type GroundPoint, type ResidentPlacement, type Tile } from "./placement.ts";
 import { workIndex, workOf, workPlace, type Stance, type WorkIndex } from "./work.ts";
 
@@ -102,7 +102,7 @@ function tickEvents(bundle: ReplayBundle, tick: number) {
 }
 
 function buildBeat(bundle: ReplayBundle, tick: number, previous: ReadonlyMap<string, Beat> | undefined,
-                   placement: ResidentPlacement, index: WorkIndex) {
+                   placement: ResidentPlacement, index: WorkIndex | null) {
   const events = tickEvents(bundle, tick);
   const frame = bundle.frames[tick], rows = entitiesOf(frame);
   const slots = frameSlots(frame, placement);
@@ -113,7 +113,7 @@ function buildBeat(bundle: ReplayBundle, tick: number, previous: ReadonlyMap<str
     const id = slot.resident.id;
     const prior = previous?.get(id);
     // A living resident at work stands by its target; the others keep their slot.
-    const doing = slot.corpseId === null ? workOf(frame, slot.resident.active_action, index) : null;
+    const doing = index && slot.corpseId === null ? workOf(frame, slot.resident.active_action, index) : null;
     let work: Beat["work"] = null;
     if (doing) {
       const key = `${slot.tile.x},${slot.tile.y}`, nth = workers.get(key) ?? 0;
@@ -200,7 +200,8 @@ export function createResidentModel(bundle: ReplayBundle, placement: ResidentPla
   const roster = rosterDesigns(bundle.residents);
   const designs = new Map(bundle.residents.map((r, i) => [r.id, roster[i]]));
   const beats: Map<string, Beat>[] = [];
-  const index = workIndex(bundle);
+  // Stances belong to a file with entity rows; any other replay keeps the display/0.2 picture.
+  const index = hasEntities(bundle) ? workIndex(bundle) : null;
   return (tick: number, fraction = 1, reducedMotion = false): ResidentView[] => {
     for (let t = beats.length; t <= tick; t++) {
       beats.push(buildBeat(bundle, t, beats[t - 1], placement, index));

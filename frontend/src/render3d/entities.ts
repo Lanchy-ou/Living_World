@@ -15,8 +15,8 @@ const polar = (radius: number, degrees: number) =>
 const OPEN = [225, 140, 10, 62, 180, 330].map(angle => polar(0.34, angle));
 const BESIDE = [20, 340, 58, 302, 92, 268].map(angle => polar(0.46, angle));
 /** Fire light at full night (candela, tiles): a burning fire and its embers. */
-const GLOW = { burning: { intensity: 2.4, reach: 4.2, colour: "#FF9B4E" },
-  embers: { intensity: 0.42, reach: 2.2, colour: "#F0602C" } } as const;
+const GLOW = { burning: { intensity: 2.0, reach: 4.6, height: 0.62, colour: "#FF9B4E" },
+  embers: { intensity: 0.2, reach: 1.8, height: 0.3, colour: "#E8703A" } } as const;
 /** The stage lights at most this many fires: the count is fixed so no shader is rebuilt. */
 const FIRE_LIGHTS = 2;
 
@@ -94,7 +94,7 @@ export function makeEntityLayer({ library, catalogue, clay, field }: EntityLayer
       lamp.color.set(glow.colour);
       lamp.intensity = glow.intensity * night;
       lamp.distance = glow.reach;
-      lamp.position.set(source.x, source.y + (source.state === "burning" ? 0.34 : 0.16), source.z);
+      lamp.position.set(source.x, source.y + glow.height, source.z);
     });
   }
 
