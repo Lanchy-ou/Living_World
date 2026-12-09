@@ -1,10 +1,9 @@
-// Runtime validation of a replay file: JSON parse, Ajv2020 against the generated schema,
-// payload/type agreement, then the cross-field rules. The file is never repaired or modified.
+// Runtime validation of a replay file: JSON parse, the version gate, Ajv2020 against that
+// version's generated schema, then its cross-field rules. The file is never repaired or modified.
 import Ajv2020 from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv/dist/2020.js";
-import type { DisplayReplay } from "../api/generated/display-v2.ts";
 import { checkCrossField } from "./crossField.ts";
-import type { LoadResult, ReplayError } from "./types.ts";
+import type { LoadResult, ReplayError, ReplayVersion, WireReplayBundle } from "./types.ts";
 
 const MAX_DETAILS = 8;
 
@@ -15,24 +14,31 @@ export interface ReplayValidator {
 
 const fail = (error: ReplayError): LoadResult => ({ ok: false, error });
 
-export function createReplayValidator(schema: object): ReplayValidator {
-  const ajv = new Ajv2020({ strict: true, inlineRefs: false, allErrors: false });
-  // Pydantic emits discriminator mappings as annotations. oneOf validates each variant.
-  ajv.addKeyword("discriminator");
-  ajv.addSchema(schema, "replay");
-  const root = ajv.getSchema("replay") as ValidateFunction;
+/** The generated standalone schema of each version Watch reads. */
+export type ReplaySchemas = Readonly<Record<ReplayVersion, object>>;
+
+export function createReplayValidator(schemas: ReplaySchemas): ReplayValidator {
+  const roots = new Map<unknown, ValidateFunction>();
+  for (const [version, schema] of Object.entries(schemas)) {
+    // One Ajv instance per version: both schemas use the same local $defs names.
+    const ajv = new Ajv2020({ strict: true, inlineRefs: false, allErrors: false });
+    // Pydantic emits discriminator mappings as annotations. oneOf validates each variant.
+    ajv.addKeyword("discriminator");
+    roots.set(version, ajv.compile(schema));
+  }
   function validateValue(value: unknown): LoadResult {
     const version =
       typeof value === "object" && value !== null
         ? (value as Record<string, unknown>)["replay_schema_version"]
         : undefined;
-    if (version !== "display/0.2") {
+    const root = roots.get(version);
+    if (root === undefined) {
       const message =
         typeof version !== "string"
           ? "Missing or invalid replay version."
           : version === "0.1"
             ? "This replay uses the retired 0.1 display format. Open it in the archived viewer. For a v2 run, use a new v2 display export."
-            : `Unsupported replay version ‘${version}’. This viewer supports display/0.2.`;
+            : `Unsupported replay version ‘${version}’. This viewer supports display/0.2 and display/0.3.`;
       return fail({ kind: "unknown_version", message, details: [] });
     }
     if (!root(value)) {
@@ -46,7 +52,7 @@ export function createReplayValidator(schema: object): ReplayValidator {
         details,
       });
     }
-    const bundle = value as DisplayReplay;
+    const bundle = value as WireReplayBundle;
     const crossField = checkCrossField(bundle);
     if (crossField !== null) return fail(crossField);
     return { ok: true, bundle };

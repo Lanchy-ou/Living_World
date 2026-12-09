@@ -1,18 +1,41 @@
-// Derive the viewer's read-only types from the generated replay contract.
+// Derive the viewer's read-only types from the generated replay contracts.
+// Watch reads display/0.2 and display/0.3 (display-envelope-v0.3 §7). A 0.3 file is a 0.2 file
+// with `entities` on every frame and a `script` control, so one type covers both versions as
+// they were read: a 0.2 frame simply has no `entities`.
+import type { DisplayReplay as WireReplayV2 } from "../api/generated/display-v2.ts";
 import type {
-  DisplayFrame as WireDisplayFrame,
-  DisplayReplay as WireReplayBundle,
+  DisplayFrame as WireFrameV3,
+  DisplayReplay as WireReplayV3,
+  EntityRow as WireEntityRow,
   ResidentFrame as WireResidentFrame,
-} from "../api/generated/display-v2.ts";
+} from "../api/generated/display-v3.ts";
 
 export type DeepReadonly<T> = T extends object
   ? { readonly [Key in keyof T]: DeepReadonly<T[Key]> }
   : T;
 
+export type ReplayVersion = WireReplayV2["replay_schema_version"] | WireReplayV3["replay_schema_version"];
+
+type WireDisplayFrame = Omit<WireFrameV3, "entities"> & { entities?: WireFrameV3["entities"] };
+
+/** A validated bundle of either version, unchanged from the file. */
+export type WireReplayBundle = Omit<WireReplayV3, "replay_schema_version" | "frames"> & {
+  replay_schema_version: ReplayVersion;
+  frames: [WireDisplayFrame, ...WireDisplayFrame[]];
+};
+
 export type DisplayFrame = DeepReadonly<WireDisplayFrame>;
 export type ReplayBundle = DeepReadonly<WireReplayBundle>;
 export type ResidentFrame = DeepReadonly<WireResidentFrame>;
+export type EntityRow = DeepReadonly<WireEntityRow>;
 export type WorldEvent = ReplayBundle["events"][number];
+
+const NO_ENTITIES: readonly EntityRow[] = [];
+
+/** A frame's pack entity rows. A display/0.2 frame has none. */
+export function frameEntities(frame: DisplayFrame): readonly EntityRow[] {
+  return frame.entities ?? NO_ENTITIES;
+}
 
 /** Why a file was refused. The viewer never repairs data. */
 export interface ReplayError {
