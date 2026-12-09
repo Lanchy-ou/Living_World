@@ -22,7 +22,7 @@ DOOR = (-DOOR_WIDTH / 2, DOOR_WIDTH / 2, 0.0, DOOR_HEIGHT)
 WINDOW = (-WINDOW_WIDTH / 2, WINDOW_WIDTH / 2, WINDOW_SILL, WINDOW_HEAD)
 
 STONE = [("D3CABA", "ACA291"), ("C8C0B2", "9F978A"), ("DAD0BC", "B5AA96"), ("CDBF9F", "B09F7E")]
-DRESSED = ("E0D8C8", "C9BFAD")
+DRESSED = ("D9D0BF", "C3B9A7")
 MORTAR = ("A39A8A", "8E8677")
 PLASTER = ("F2E7CF", "E3D4B3")
 OAK = ("5B4433", "745743")
@@ -64,7 +64,7 @@ PATTERN = _pattern()
 
 def _stone_tint(c, index):
     rng = random.Random(9000 + 97 * c + index)
-    light, dark = STONE[rng.choice((0, 0, 1, 1, 2, 3))]
+    light, dark = STONE[rng.choice((0, 0, 0, 1, 1, 1, 2, 2, 3))]
     return mix(light, dark, rng.random()), rng.uniform(0.0, 0.012)
 
 

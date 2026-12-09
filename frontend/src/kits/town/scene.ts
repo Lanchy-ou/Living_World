@@ -8,8 +8,9 @@ import type { ReplayStore } from "../../replay/store.ts";
 import type { ReplayBundle } from "../../replay/types.ts";
 import type { KitSet } from "./sets.ts";
 
-/** `height` (tiles) overrides the frame of the Close stop, to judge a sculpt from nearer. */
-export interface View { level: Distance; hour: number; height?: number }
+/** `height` (tiles) overrides the frame of the Close stop, to judge a sculpt from nearer;
+ * `piece` centres the view on one piece of the sheet. */
+export interface View { level: Distance; hour: number; height?: number; piece?: number }
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 const base = import.meta.env.BASE_URL;
 const load = async (path: string) => (await new GLTFLoader().loadAsync(base + path)).scene;
@@ -85,13 +86,14 @@ export async function openKit(canvas: HTMLCanvasElement, overlay: HTMLElement, s
   // directions, as it would in a town, so the camera sees its front and one side.
   const total = set.pieces.reduce((sum, piece) => sum + piece.room, 0);
   let along = -total / 2;
-  const bounds: THREE.Vector3[][] = [];
+  const bounds: THREE.Vector3[][] = [], places: { x: number; z: number }[] = [];
   for (const piece of set.pieces) {
     const at = along + piece.room / 2;
     along += piece.room;
     const ground = new THREE.Group();
     ground.position.set(CENTRE.x + right.x * at, 0, CENTRE.z + right.z * at);
     root.add(ground);
+    places.push({ x: ground.position.x, z: ground.position.z });
     switch (piece.kind) {
       case "piece": ground.add(clayMesh(piece.node)); break;
       case "resident": ground.add(resident(piece.resident)); break;
@@ -123,7 +125,7 @@ export async function openKit(canvas: HTMLCanvasElement, overlay: HTMLElement, s
   }
   if (view.level !== "Island") {
     rig.followId = "kit";
-    rig.follow("kit", CENTRE);
+    rig.follow("kit", view.piece === undefined ? CENTRE : places[view.piece]);
   }
 
   /** The box of the sheet, or of one of its pieces, on the stage in CSS pixels, for a capture to crop to. */

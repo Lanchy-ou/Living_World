@@ -11,20 +11,18 @@ from pathlib import Path
 
 from mathutils import Vector, noise
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / name) for name in ("props", "library")]
+# This folder first: the library family has a `catalogue` module of its own.
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / name) for name in ("town", "props", "library")]
 from clay import TAU, Sculpture, mix, shade, smooth, tone  # noqa: E402,F401
 from kit import merge, placed  # noqa: E402,F401  (library helpers)
 
-#: Height of one storey, ground to wall plate. A resident is 1.0 tall.
-STOREY = 1.5
+from catalogue import DOOR, STOREY, WALL  # noqa: E402,F401
+
 #: Stone courses per storey; openings start and stop on course lines.
 COURSES = 8
 COURSE = STOREY / COURSES
-#: Wall thickness. The outer face lies on the footprint's edge; the wall stands inside it.
-WALL = 0.14
-#: A doorway: clear width and height. A resident is 0.5 wide, 0.32 deep and 1.0 tall.
-DOOR_WIDTH = 0.62
-DOOR_HEIGHT = 7 * COURSE
+DOOR_WIDTH, DOOR_HEIGHT = DOOR
+assert abs(DOOR_HEIGHT - 7 * COURSE) < 1e-9
 #: A window: clear width, sill and head (course lines 3 and 6).
 WINDOW_WIDTH = 0.42
 WINDOW_SILL = 3 * COURSE

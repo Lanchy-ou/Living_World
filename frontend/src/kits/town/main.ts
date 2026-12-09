@@ -14,6 +14,7 @@ const levels: [string, Distance][] = [["Map", "Island"], ["Mid", "Mid"], ["Close
 const level = levels.find(([, name]) => name === query.get("level"))?.[1] ?? "Close";
 const hour = Number(query.get("hour") ?? 14);
 const height = query.has("height") ? Number(query.get("height")) : undefined;
+const piece = query.has("piece") ? Number(query.get("piece")) : undefined;
 document.body.dataset.bare = query.get("bare") ?? "0";
 
 const go = (change: Record<string, string>) => {
@@ -37,7 +38,7 @@ buttons("#hours", [["Day", "14"], ["Night", "23"]], String(hour), "hour");
 document.querySelector("#note")!.textContent = set.pieces.map(piece => piece.label).join("  |  ");
 
 const canvas = document.querySelector<HTMLCanvasElement>("#stage")!;
-const kit = await openKit(canvas, document.querySelector<HTMLElement>("#overlay")!, set, { level, hour, height });
+const kit = await openKit(canvas, document.querySelector<HTMLElement>("#overlay")!, set, { level, hour, height, piece });
 let frames = 0;
 kit.stage.onFrame(() => { if (++frames === 8) document.body.dataset.ready = "1"; });
 Object.assign(window, { townKit: { ...kit, set, sets } });

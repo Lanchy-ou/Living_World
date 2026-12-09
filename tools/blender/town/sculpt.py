@@ -5,6 +5,7 @@ import math
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 
 HERE = Path(__file__).resolve().parent
@@ -17,17 +18,18 @@ from shapes import Sculpture, grid, merge, mix, placed, wrap  # noqa: E402
 from clay import clay_material  # noqa: E402
 
 
-def floor():
+def floor(cells=2):
     """One tile of trodden earth inside a house."""
     b = Sculpture()
-    grid(b, (-0.5, 0.0, 0.5), (-0.5, 0.0, 0.5), lambda u, v: (u, v, 0.012),
+    lines = [-0.5 + k / cells for k in range(cells + 1)]
+    grid(b, lines, lines, lambda u, v: (u, v, 0.012),
          lambda p, u, v: mix("6F604D", "5C4F40", 0.5 + 0.5 * wrap(p, 5, 7.0)))
     return b
 
 
 def sculpts():
     """Node -> (the sculpt, its Map form), both as functions."""
-    out = {"floor_earth": (floor, floor)}
+    out = {"floor_earth": (floor, lambda: floor(1))}
     for material, wall, corner, gable in (("stone", walls.stone_wall, walls.stone_corner, walls.stone_gable),
                                           ("timber", walls.timber_wall, walls.timber_corner, walls.timber_gable)):
         for kind, holes in (("plain", ()), ("door", (walls.DOOR,)), ("window", (walls.WINDOW,))):
@@ -66,6 +68,16 @@ def level(source, suffix, ratio):
     return ob
 
 
+def weld(ob):
+    """Join the points that modules share along their edges, so a house is shaded across
+    its joints as one piece of clay."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
 def build(path):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mat = clay_material()
@@ -85,6 +97,7 @@ def build(path):
             merge(close, made[module][0], placed(x, y, z, turn))
             merge(far, made[module][1], placed(x, y, z, turn))
         ob = close.finish(node, mat)
+        weld(ob)
         level(ob, "_mid", min(0.3, 0.95 * catalogue.BUDGET["house"][1] / triangles(ob)))
         far.finish(node + "_map", mat)
         for i, (x, y, turn) in enumerate(doors):

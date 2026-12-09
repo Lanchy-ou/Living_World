@@ -9,6 +9,16 @@ FILE = "town.glb"
 SCRIPT = "tools/blender/town/build.py"
 LICENCE = "project original"
 
+#: Height of one storey, ground to wall plate, in tiles. A resident is 1.0 tall, so a
+#: storey is one and a half residents: room for a doorway with a lintel and a plate over it.
+STOREY = 1.5
+#: Wall thickness. The outer face lies on the footprint's edge; the wall stands inside it.
+WALL = 0.14
+#: A doorway's clear width and height. A resident is 0.5 wide, 0.32 deep and 1.0 tall, so
+#: one passes with 0.06 to spare at each shoulder and 0.31 over the head. The height is
+#: seven of a storey's eight stone courses.
+DOOR = (0.62, 1.3125)
+
 #: Triangle budgets per camera stop (asset-expansion-plan-v0.1 §3): Close, Mid, Map.
 BUDGET = {"module": (1500, 400, 60), "house": (12000, 3000, 400), "street": (1500, 400, 60)}
 
@@ -58,6 +68,11 @@ def rows(triangles):
     out = [{"node": node, "group": "module", "part": part, "material": material, "stands": stands,
             "footprint": list(footprint), "triangles": stops(node), "instancable": True}
            for node, part, material, stands, footprint in MODULES]
+    for row in out:
+        if row["part"].startswith("wall"):
+            row["height"] = STOREY
+        if row["part"] == "wall with door":
+            row["opening"] = list(DOOR)
     out += [{"node": house_node(name), "group": "house", "part": name, "material": "+".join((*spec["walls"], spec["roof"])),
              "stands": "tile", "footprint": list(spec["footprint"]), "storeys": len(spec["walls"]), "seed": spec["seed"],
              "triangles": stops(house_node(name)), "instancable": True}

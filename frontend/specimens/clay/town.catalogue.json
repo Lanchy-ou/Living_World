@@ -14,7 +14,8 @@
       "mid": 279,
       "map": 6
     },
-    "instancable": true
+    "instancable": true,
+    "height": 1.5
   },
   {
     "node": "wall_stone_door",
@@ -31,7 +32,12 @@
       "mid": 192,
       "map": 8
     },
-    "instancable": true
+    "instancable": true,
+    "height": 1.5,
+    "opening": [
+      0.62,
+      1.3125
+    ]
   },
   {
     "node": "wall_stone_window",
@@ -48,7 +54,8 @@
       "mid": 278,
       "map": 8
     },
-    "instancable": true
+    "instancable": true,
+    "height": 1.5
   },
   {
     "node": "wall_stone_corner",
@@ -99,7 +106,8 @@
       "mid": 108,
       "map": 12
     },
-    "instancable": true
+    "instancable": true,
+    "height": 1.5
   },
   {
     "node": "wall_timber_door",
@@ -116,7 +124,12 @@
       "mid": 198,
       "map": 14
     },
-    "instancable": true
+    "instancable": true,
+    "height": 1.5,
+    "opening": [
+      0.62,
+      1.3125
+    ]
   },
   {
     "node": "wall_timber_window",
@@ -133,7 +146,8 @@
       "mid": 138,
       "map": 14
     },
-    "instancable": true
+    "instancable": true,
+    "height": 1.5
   },
   {
     "node": "wall_timber_corner",
@@ -180,8 +194,8 @@
       1.0
     ],
     "triangles": {
-      "close": 176,
-      "mid": 105,
+      "close": 384,
+      "mid": 229,
       "map": 6
     },
     "instancable": true
@@ -197,8 +211,8 @@
       1.0
     ],
     "triangles": {
-      "close": 304,
-      "mid": 182,
+      "close": 528,
+      "mid": 315,
       "map": 8
     },
     "instancable": true
@@ -214,8 +228,8 @@
       1.0
     ],
     "triangles": {
-      "close": 304,
-      "mid": 182,
+      "close": 528,
+      "mid": 315,
       "map": 8
     },
     "instancable": true
@@ -248,8 +262,8 @@
       0
     ],
     "triangles": {
-      "close": 216,
-      "mid": 128,
+      "close": 220,
+      "mid": 132,
       "map": 4
     },
     "instancable": true
@@ -267,7 +281,7 @@
     "triangles": {
       "close": 8,
       "mid": 4,
-      "map": 8
+      "map": 2
     },
     "instancable": true
   },
@@ -284,9 +298,9 @@
     "storeys": 1,
     "seed": 61,
     "triangles": {
-      "close": 8886,
-      "mid": 2660,
-      "map": 274
+      "close": 9688,
+      "mid": 2846,
+      "map": 238
     },
     "instancable": true
   }

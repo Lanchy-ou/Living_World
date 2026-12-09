@@ -31,8 +31,7 @@ export function kitSets(rows: readonly KitRow[]): KitSet[] {
   const sets: KitSet[] = [];
   for (const material of new Set(modules.map(row => row.material))) {
     const parts = modules.filter(row => row.material === material);
-    const roof = parts.every(row => row.stands === "roof");
-    sets.push({ id: (roof ? "roof_" : "walls_") + material, title: `${material} modules`,
+    sets.push({ id: "modules_" + material, title: `${material} modules`,
       pieces: [...parts.map(piece), resident("ella")] });
   }
   for (const row of rows.filter(row => row.group === "house")) {

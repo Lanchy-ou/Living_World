@@ -18,9 +18,11 @@ VERGE = 0.15
 #: Thickness of the thatch, measured straight up.
 THATCH = 0.28
 #: Thatch is laid in courses; each shows this much of its length down the slope (in Y).
-LAP = 0.21
-STRAW = {"gold": "DDBE70", "old": "AD9869", "butt": "A88D52", "cut": "8F7848", "under": "5E4E36",
-         "ridge": "C4A862"}
+LAP = 0.25
+STRAW = {"gold": "DDBE70", "pale": "E8D08C", "old": "AD9869", "butt": "9C7F47", "cut": "8F7848", "under": "5E4E36",
+         "ridge": "BC9C5C"}
+#: Sections along one tile of slope: eight flutes of combed straw.
+COLUMNS = [-0.5 + k / 8 for k in range(9)]
 SCALLOP = (0.22, 0.07)
 
 MOUNT = {"slope": -EAVE, "ridge": -(SCALLOP[0] + SCALLOP[1] + 0.005)}
@@ -42,46 +44,52 @@ def thatch_loop(span, x):
     # Where one course ends and the next shows: a hand-laid line, not a ruled one.
     bounds = [half - (half + EAVE) * c / courses + (0.014 * lumps(x, 3.1 * c, 21.0) if 0 < c < courses else 0.0)
               for c in range(courses + 1)]
+    # Combed straw lies in bundles down the slope: each has its own tone and stands a little
+    # higher or lower than the next.
+    bundle = lumps(x * 3, 0.0, 33.0)
     for c in range(courses):
         high, low = bounds[c], bounds[c + 1]
         mid = (high + low) / 2
         weathered = 0.5 + 0.5 * lumps(x, mid, 5.0)
-        straw = mix(STRAW["gold"], STRAW["old"], 0.25 + 0.5 * weathered + 0.2 * smooth(0.0, half, mid))
-        swell = 0.012 * lumps(x, mid * 1.7, 9.0)
+        straw = mix(STRAW["gold"], STRAW["old"], 0.15 + 0.45 * weathered + 0.2 * smooth(0.0, half, mid))
+        straw = mix(straw, STRAW["pale"] if bundle > 0 else STRAW["butt"], 0.5 * abs(bundle))
+        swell = 0.012 * lumps(x, mid * 1.7, 9.0) + 0.012 * bundle
         if c:
             # The thin upper end of a course lies in the shade of the butts above it.
-            out.append((high - 0.008, high + THATCH + 0.004, shade(straw, 0.82)))
-        out.append((mid, mid + THATCH + 0.022 + swell, straw))
-        out.append((low, low + THATCH + 0.042 + 0.5 * swell, mix(straw, STRAW["butt"], 0.45)))
+            out.append((high - 0.006, high + THATCH + 0.002, mix(straw, STRAW["under"], 0.45)))
+        out.append((mid, mid + THATCH + 0.03 + swell, straw))
+        out.append((low + 0.035, low + THATCH + 0.066 + swell, mix(straw, STRAW["pale"], 0.25)))
+        out.append((low, low + THATCH + 0.05 + 0.5 * swell, mix(straw, STRAW["butt"], 0.6)))
     out.append((-EAVE - 0.035, -EAVE + 0.62 * THATCH, STRAW["cut"]))
     out.append((-EAVE - 0.022, -EAVE + 0.2 * THATCH, shade(STRAW["cut"], 0.85)))
     return out
 
 
-def _skin(b, loops, closed, mirrored):
+def _skin(b, loops, mirrored=False):
     """Skin sections placed along X. A mirrored piece runs towards -X, so its sections are
-    taken the other way round to keep the faces looking out."""
+    taken the other way round to keep the faces looking out. A piece is closed by a last
+    section pressed flat, as a thumb closes the end of a clay roll."""
     rows, colors = [], []
     for x, loop in loops:
         if mirrored:
             x, loop = -x, loop[::-1]
         rows.append([Vector((x, y, z)) for y, z, _ in loop])
         colors.append([color for *_, color in loop])
-    b.rings(rows, colors, closed=closed)
+    b.rings(rows, colors, closed=False)
 
 
 def thatch_slope(span, end=None):
     """One tile of thatched slope. `end` is None for a piece between two others, "r" for
     the piece at the +X gable (its thatch folds over the verge) and "l" for its mirror."""
     b = Sculpture()
-    loops = [(x, thatch_loop(span, x)) for x in (-0.5, -0.25, 0.0, 0.25, 0.5)]
+    loops = [(x, thatch_loop(span, x)) for x in COLUMNS]
     if end:
-        for reach, keep, droop in ((0.6, 0.94, 0.006), (1.0, 0.62, 0.03)):
+        for reach, keep, droop in ((0.6, 0.94, 0.006), (1.0, 0.62, 0.03), (1.1, 0.0, 0.075)):
             x = 0.5 + reach * VERGE
             # Towards the verge the thatch is pressed thinner around its middle and rolls down.
             loops.append((x, [(y, y + THATCH / 2 + (z - y - THATCH / 2) * keep - droop, color)
                               for y, z, color in thatch_loop(span, x)]))
-    _skin(b, loops, bool(end), end == "l")
+    _skin(b, loops, end == "l")
     lift(b, -MOUNT["slope"])
     return b
 
@@ -103,10 +111,12 @@ def thatch_ridge(end=False):
     b = Sculpture()
     loops = [(-0.5 + k / 8, ridge_loop(-0.5 + k / 8)) for k in range(9)]
     if end:
-        for reach, keep in ((0.7, 0.96), (1.12, 0.7)):
+        for reach, keep, flat in ((0.7, 0.96, 1.0), (1.12, 0.7, 1.0), (1.2, 0.55, 0.0)):
             x = 0.5 + reach * VERGE
-            loops.append((x, [(y * keep, z * keep - 0.012 * (1 - keep) * 10, color) for y, z, color in ridge_loop(0.5)]))
-    _skin(b, loops, end, False)
+            # The roll is pinched smaller towards its end and pressed flat onto the verge.
+            loops.append((x, [(y * keep, -abs(y * keep) + (z + abs(y)) * keep * flat - 0.12 * (1 - keep), color)
+                              for y, z, color in ridge_loop(0.5)]))
+    _skin(b, loops)
     lift(b, -MOUNT["ridge"])
     return b
 
