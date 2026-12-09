@@ -42,7 +42,7 @@ def main():
     record = [{"file": asset.name, "script": catalogue.SCRIPT, "sha256": hashlib.sha256(data).hexdigest(),
                "triangles": sum(meshes), "licence": catalogue.LICENCE}]
     asset.with_suffix(".record.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf8")
-    catalogue_file = {"file": asset.name, "budgets": catalogue.BUDGET, "shapes": {shape: {"mask": mask, "slant": slant} for shape, (mask, slant) in catalogue.SHAPES.items()},
+    catalogue_file = {"file": asset.name, "budgets": catalogue.BUDGET, "covers": catalogue.cover_rows(), "shapes": {shape: {"mask": mask, "slant": slant} for shape, (mask, slant) in catalogue.SHAPES.items()},
                       "pieces": rows}
     asset.with_suffix(".catalogue.json").write_text(json.dumps(catalogue_file, indent=2) + "\n", encoding="utf8")
 

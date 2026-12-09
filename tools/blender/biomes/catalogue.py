@@ -24,6 +24,16 @@ COVERS = [
     ("water", "temperate"), ("bank", "temperate"), ("shallows", "temperate"), ("sand", "temperate"),
     ("snow", "snow"), ("packed", "snow"), ("ice", "snow"), ("frozen", "snow"),
 ]
+#: The plain clay of each cover: (pigment, level in tiles, glaze). A swatch shows exactly
+#: this along its border, and `ground` kneads its looks around it. They are also the values
+#: a viewer would hand the field renderer to draw a cover as a pigment instead of a mesh.
+CLAY = {
+    "grass": ("8FA575", 0.0, 0.0), "meadow": ("9FB278", 0.0, 0.0), "forest": ("64633F", 0.006, 0.0),
+    "earth": ("9C7D5E", -0.004, 0.0), "water": ("358794", -0.075, 1.0), "bank": ("7C6C55", -0.03, 0.3),
+    "shallows": ("68C0BA", -0.05, 1.0), "sand": ("E2C99F", -0.006, 0.0),
+    "snow": ("E7EDF2", 0.03, 0.0), "packed": ("D0D1CC", 0.014, 0.1), "ice": ("AFD1DE", 0.004, 0.8),
+    "frozen": ("877E6C", 0.003, 0.0),
+}
 #: Swatch variants of every cover.
 COVER_VARIANTS = ("a", "b", "c")
 
@@ -79,7 +89,7 @@ SCATTER = [
 #: field (kit page, `view=stress`) showed that scatter, not ground, fills the Map stop: a
 #: tree keeps its outline with these, and a plant a few pixels wide needs no more.
 MAP_AIM = {
-    "broadleaf": 84, "conifer": 84, "snowconifer": 84, "wintertree": 84,
+    "broadleaf": 68, "conifer": 68, "snowconifer": 68, "wintertree": 68,
     "bush": 48, "boulder": 48, "snowboulder": 48, "log": 40,
     "tallgrass": 32, "flowers": 32, "rocks": 32, "reeds": 32, "icerocks": 32, "drygrass": 32,
 }
@@ -115,6 +125,12 @@ def pieces():
         for variant in variants:
             yield scatter_node(kind, variant), {"group": "scatter", "kind": kind, "landform": landform,
                                                 "variant": variant, "footprint": [1, 1], "stands_on": stands}
+
+
+def cover_rows():
+    """The plain clay of every cover, for the catalogue."""
+    return [{"cover": cover, "landform": landform, "pigment": "#" + CLAY[cover][0], "level": CLAY[cover][1],
+             "glaze": CLAY[cover][2]} for cover, landform in COVERS]
 
 
 def rows(triangles_of):

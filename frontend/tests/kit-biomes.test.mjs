@@ -159,6 +159,27 @@ test("ART-05 pieces whose corner covers agree share their border: no seam at any
   }
 });
 
+test("ART-05 the catalogue gives the plain clay of every cover: pigment, level and glaze", () => {
+  // What a viewer would hand the field renderer to draw a cover as a pigment, not a mesh.
+  const linear = n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+  assert.deepEqual(catalogue.covers.map(row => row.cover), [...new Set(rows.filter(row => row.group === "cover").map(row => row.kind))]);
+  for (const { cover, pigment, level, glaze } of catalogue.covers) {
+    assert.match(pigment, /^#[0-9A-F]{6}$/);
+    const clay = [1, 3, 5].map(at => linear(parseInt(pigment.slice(at, at + 2), 16) / 255));
+    for (const variant of ["a", "b", "c"]) for (const suffix of Object.values(stops)) {
+      // Every border point of a swatch is the plain clay.
+      for (const profile of borders(`cover_${cover}_${variant}${suffix}`)) for (const point of profile) {
+        const [, height, r, g, b, wet] = point;
+        assert.ok(Math.abs(height - level) < 1e-4 && Math.abs(wet - glaze) < 1e-3, `${cover} ${variant}${suffix}`);
+        [r, g, b].forEach((value, k) => assert.ok(Math.abs(value - clay[k]) < 2e-3, `${cover} ${variant}${suffix}`));
+      }
+    }
+  }
+  // The kit's grass is the grass of the present island.
+  assert.equal(catalogue.covers.find(row => row.cover === "grass").pigment, "#8FA575");
+  assert.match(readFileSync(new URL("src/render3d/field.ts", frontend), "utf8"), /",": 0x8fa575/);
+});
+
 test("ART-05 a mask turned by quarters follows the drawn turn of the piece", () => {
   // Corners NW, NE, SE, SW in (x, z); the stage turns a piece about the up axis by turnAngle.
   const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];

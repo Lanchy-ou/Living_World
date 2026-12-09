@@ -16,6 +16,7 @@ import random
 import bpy
 from mathutils import Vector
 
+from catalogue import CLAY
 from clay import mix, shade, smooth, tone
 
 TAU = math.tau
@@ -88,80 +89,92 @@ def choose(tag, *colors):
 
 
 # Each look gives (height, pigment, glaze) at a point for the marks of one piece. With the
-# marks at zero it is the plain cover: its level, its base pigment and its glaze.
+# marks at zero it is the plain cover: the pigment, level and glaze of `catalogue.CLAY`.
 
 def grass(x, y, m):
-    color = two_way("8FA575", "7C9963", "A7B47D", m.a(x, y))
+    base, level, _ = CLAY["grass"]
+    color = two_way(base, "7C9963", "A7B47D", m.a(x, y))
     tuft, _ = m.spots(x, y)
-    return 0.004 * m.b(x, y) + 0.003 * tuft, mix(color, "6F9058", 0.4 * tuft), 0.0
+    return level + 0.004 * m.b(x, y) + 0.003 * tuft, mix(color, "6F9058", 0.4 * tuft), 0.0
 
 
 def meadow(x, y, m):
-    color = two_way("9FB278", "8EA669", "B4BE80", m.a(x, y))
+    base, level, _ = CLAY["meadow"]
+    color = two_way(base, "8EA669", "B4BE80", m.a(x, y))
     bloom, tag = m.spots(x, y)
-    return 0.004 * m.b(x, y) + 0.005 * bloom, mix(color, choose(tag, "F4EAD0", "E9C75A", "DDA3B0", "F4EAD0"), 0.55 * bloom), 0.0
+    return level + 0.004 * m.b(x, y) + 0.005 * bloom, mix(color, choose(tag, "F4EAD0", "E9C75A", "DDA3B0", "F4EAD0"), 0.55 * bloom), 0.0
 
 
 def forest(x, y, m):
-    color = two_way("64633F", "596F40", "83683F", m.a(x, y), 0.7)
+    base, level, _ = CLAY["forest"]
+    color = two_way(base, "596F40", "83683F", m.a(x, y), 0.7)
     leaf, tag = m.spots(x, y)
-    return 0.006 + 0.006 * m.b(x, y) + 0.003 * leaf, mix(color, choose(tag, "A9853F", "8E5A36", "B79A52"), 0.5 * leaf), 0.0
+    return level + 0.006 * m.b(x, y) + 0.003 * leaf, mix(color, choose(tag, "A9853F", "8E5A36", "B79A52"), 0.5 * leaf), 0.0
 
 
 def earth(x, y, m):
-    color = two_way("9C7D5E", "84684E", "B1926F", m.a(x, y))
+    base, level, _ = CLAY["earth"]
+    color = two_way(base, "84684E", "B1926F", m.a(x, y))
     clod, tag = m.spots(x, y)
-    return -0.004 + 0.005 * m.b(x, y) + 0.004 * clod, mix(color, choose(tag, "7A6048", "B9A58A"), 0.45 * clod), 0.0
+    return level + 0.005 * m.b(x, y) + 0.004 * clod, mix(color, choose(tag, "7A6048", "B9A58A"), 0.45 * clod), 0.0
 
 
 def bank(x, y, m):
-    color = two_way("7C6C55", "66594A", "8D7C62", m.a(x, y))
+    base, level, glaze = CLAY["bank"]
+    color = two_way(base, "66594A", "8D7C62", m.a(x, y))
     pebble, tag = m.spots(x, y)
-    return (-0.03 + 0.003 * m.b(x, y) + 0.007 * pebble,
-            mix(color, choose(tag, "ACA69A", "8F8A82", "C2B9A8"), 0.55 * pebble), 0.3 * (1 - pebble))
+    return (level + 0.003 * m.b(x, y) + 0.007 * pebble,
+            mix(color, choose(tag, "ACA69A", "8F8A82", "C2B9A8"), 0.55 * pebble), glaze * (1 - pebble))
 
 
 def water(x, y, m):
-    color = two_way("358794", "2C7684", "469BA5", m.a(x, y))
+    base, level, glaze = CLAY["water"]
+    color = two_way(base, "2C7684", "469BA5", m.a(x, y))
     glint, _ = m.spots(x, y)
-    return -0.075, mix(color, "A6D8D6", 0.4 * glint), 1.0
+    return level, mix(color, "A6D8D6", 0.4 * glint), glaze
 
 
 def shallows(x, y, m):
-    color = two_way("68C0BA", "50AFB0", "8ED4C8", m.a(x, y))
+    base, level, glaze = CLAY["shallows"]
+    color = two_way(base, "50AFB0", "8ED4C8", m.a(x, y))
     glint, _ = m.spots(x, y)
-    return -0.05, mix(color, "D2EEDF", 0.5 * glint), 1.0
+    return level, mix(color, "D2EEDF", 0.5 * glint), glaze
 
 
 def sand(x, y, m):
-    color = two_way("E2C99F", "D6BC92", "ECD7B0", m.a(x, y))
+    base, level, _ = CLAY["sand"]
+    color = two_way(base, "D6BC92", "ECD7B0", m.a(x, y))
     bit, tag = m.spots(x, y)
-    return -0.006 + 0.003 * m.b(x, y), mix(color, choose(tag, "C9AE86", "F3E6CC"), 0.4 * bit), 0.0
+    return level + 0.003 * m.b(x, y), mix(color, choose(tag, "C9AE86", "F3E6CC"), 0.4 * bit), 0.0
 
 
 def snow(x, y, m):
     drift = m.a(x, y)
-    color = two_way("E7EDF2", "D2DDEA", "F7F8F8", drift, 0.8)
-    return 0.03 + 0.013 * drift, color, 0.0
+    base, level, _ = CLAY["snow"]
+    color = two_way(base, "D2DDEA", "F7F8F8", drift, 0.8)
+    return level + 0.013 * drift, color, 0.0
 
 
 def packed(x, y, m):
-    color = two_way("D0D1CC", "BEBDB5", "DEDFDA", m.a(x, y))
+    base, level, glaze = CLAY["packed"]
+    color = two_way(base, "BEBDB5", "DEDFDA", m.a(x, y))
     trodden, _ = m.spots(x, y)
-    return 0.014 + 0.003 * m.b(x, y) - 0.003 * trodden, mix(color, "A89D8C", 0.6 * trodden), 0.1
+    return level + 0.003 * m.b(x, y) - 0.003 * trodden, mix(color, "A89D8C", 0.6 * trodden), glaze
 
 
 def ice(x, y, m):
-    color = two_way("AFD1DE", "98C1D2", "C6E1EA", m.a(x, y))
+    base, level, glaze = CLAY["ice"]
+    color = two_way(base, "98C1D2", "C6E1EA", m.a(x, y))
     crack = (1 - smooth(0.0, 0.07, abs(m.b.raw(x, y)))) * smooth(0.02, 0.3, window(x, y))
-    return 0.004, mix(color, "EAF4F7", 0.75 * crack), 0.8 * (1 - 0.6 * crack)
+    return level, mix(color, "EAF4F7", 0.75 * crack), glaze * (1 - 0.6 * crack)
 
 
 def frozen(x, y, m):
-    color = two_way("877E6C", "787061", "978E7B", m.a(x, y))
+    base, level, _ = CLAY["frozen"]
+    color = two_way(base, "787061", "978E7B", m.a(x, y))
     frost, _ = m.spots(x, y)
     frost = max(frost, 0.7 * smooth(0.25, 0.9, m.b(x, y)))
-    return 0.003 + 0.004 * m.b(x, y), mix(color, "CBCECB", 0.75 * frost), 0.0
+    return level + 0.004 * m.b(x, y), mix(color, "CBCECB", 0.75 * frost), 0.0
 
 
 #: Cover looks with their blotches: (count, smallest and largest radius in tiles).
