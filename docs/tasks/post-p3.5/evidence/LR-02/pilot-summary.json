@@ -1,0 +1,233 @@
+{
+ "task": "LR-02",
+ "run_id": "lr02-starter-ella",
+ "mode": "paid",
+ "implementation_commit": "9e591f26f229164d6a52d3e667a5e5716ce6b6ff",
+ "provider": {
+  "provider": "deepseek-responses",
+  "model": "deepseek-flash",
+  "model_version": "DeepSeek-V4.1-Flash-1017",
+  "tariff": "off-peak CNY 0.02/1/4 per million (cache hit / cache miss / output)"
+ },
+ "dispatch": {
+  "window_beijing": "2026-12-09T22:30+08:00 to 2026-12-10T08:00+08:00",
+  "first_dispatch_utc": "2026-12-09T14:31:00.880831+00:00",
+  "last_dispatch_utc": "2026-12-09T14:43:53.730428+00:00",
+  "launched_by": "coordinator session in the owner's Terminal panel, card block unchanged"
+ },
+ "result": {
+  "reason": null,
+  "refusal": null,
+  "status": "completed",
+  "tick": 432
+ },
+ "spend": {
+  "cap_cny": "5",
+  "settled_cny": "0.89208604",
+  "outstanding_reserve_cny": "0",
+  "unbounded_attempts": 0,
+  "by_kind_cny": {
+   "consolidation_change_set": "0.059675",
+   "consolidation_selection": "0.047535",
+   "decision": "0.78225404",
+   "morning": "0.002622"
+  },
+  "by_day_cny": {
+   "1": "0.2483846",
+   "2": "0.36310004",
+   "3": "0.2806014"
+  },
+  "tokens": {
+   "cache_hit": 8580352,
+   "cache_miss": 523195,
+   "output": 49321,
+   "input": 9103547
+  }
+ },
+ "calls": {
+  "logical_by_kind": {
+   "consolidation_change_set": 1,
+   "consolidation_selection": 2,
+   "decision": 319,
+   "morning": 1
+  },
+  "attempts_by_kind": {
+   "consolidation_change_set": 1,
+   "consolidation_selection": 2,
+   "decision": 334,
+   "morning": 1
+  },
+  "logical_total": 323,
+  "attempts_total": 337,
+  "attempt_outcomes": {
+   "invalid_output": 19,
+   "returned": 318,
+   "no dispatch": 1
+  },
+  "attempt_outcomes_by_kind": {
+   "decision": {
+    "invalid_output": 19,
+    "returned": 315
+   },
+   "consolidation_change_set": {
+    "returned": 1
+   },
+   "consolidation_selection": {
+    "returned": 1,
+    "no dispatch": 1
+   },
+   "morning": {
+    "returned": 1
+   }
+  },
+  "undispatched": [
+   "p:ella:2:430:selection (consolidation selection prepared at tick 430; the horizon ended first)"
+  ]
+ },
+ "decisions": {
+  "turns": 319,
+  "by_day": {
+   "1": {
+    "turns": 113,
+    "fallback_turns": 2
+   },
+   "2": {
+    "turns": 101,
+    "fallback_turns": 0
+   },
+   "3": {
+    "turns": 105,
+    "fallback_turns": 2
+   }
+  },
+  "fallbacks": [
+   [
+    36,
+    "invalid_output"
+   ],
+   [
+    40,
+    "invalid_output"
+   ],
+   [
+    407,
+    "invalid_output"
+   ],
+   [
+    429,
+    "invalid_output"
+   ]
+  ]
+ },
+ "replay": {
+  "provider_calls": 0,
+  "uncommitted_attempts": 0,
+  "tick": 432,
+  "world_sha256": "5eca63946f78a7d888065dbbc66e3625921710a4c15189c124bfe2d91459e11b",
+  "store_sha256": "36a99459b4460a92f2a0c76c964be12a2c454ea7aeaf1de8f0f6d60db2e71d30"
+ },
+ "display": {
+  "version": "display/0.3",
+  "frames": 433,
+  "bytes": 4184208,
+  "sha256": "d8423d447f771b41d9f30bc65951c242c5854815b16b6c92ada17ee31caa3f4f",
+  "second_export_identical": true,
+  "watch_validator": "ok",
+  "controls": {
+   "ella": "model",
+   "mia": "script",
+   "ryan": "script"
+  },
+  "self_reports": {
+   "ella": 284
+  },
+  "speech": {
+   "ella:model": 17
+  }
+ },
+ "inspection_export": {
+  "decisions": 319,
+  "index_sha256": "62de87f658a848906336b8ddd417f3088c90d51a1c346edd9d2c615393af6f16"
+ },
+ "ledger_after_spend": {
+  "file": "runs/lr02-starter-ella/sanitized-evidence.json",
+  "sha256": "53adb3266760a94e32d8fbeb03c4d3fd9f94ac9c70cb4954cc290ff5a624310e",
+  "projection": "runs/lr02-starter-ella/ledger.md",
+  "projection_sha256": "f59bfe59102112f2b2ae3e89fead75a2e8bbb57db640bed79b607f811aebffb2"
+ },
+ "residents_at_tick": {
+  "144": {
+   "ella": {
+    "pos": [
+     52,
+     28
+    ],
+    "satiety": 4200,
+    "hydration": 6200,
+    "stamina": 6220,
+    "health": 10000
+   },
+   "mia": {
+    "step": "19/20",
+    "satiety": 3960,
+    "health": 10000
+   },
+   "ryan": {
+    "step": "36/37",
+    "satiety": 3960,
+    "health": 10000
+   }
+  },
+  "288": {
+   "ella": {
+    "pos": [
+     40,
+     23
+    ],
+    "satiety": 4960,
+    "hydration": 5240,
+    "stamina": 5330,
+    "health": 10000
+   },
+   "mia": {
+    "step": "19/20",
+    "satiety": 360,
+    "health": 10000
+   },
+   "ryan": {
+    "step": "36/37",
+    "satiety": 360,
+    "health": 10000
+   }
+  },
+  "432": {
+   "ella": {
+    "pos": [
+     52,
+     28
+    ],
+    "satiety": 1690,
+    "hydration": 4160,
+    "stamina": 4130,
+    "health": 10000
+   },
+   "mia": {
+    "step": "19/20",
+    "satiety": 0,
+    "hydration": 7740,
+    "health": 900
+   },
+   "ryan": {
+    "step": "36/37",
+    "satiety": 0,
+    "hydration": 5440,
+    "health": 900
+   }
+  }
+ },
+ "watch_frames": [
+  "watch-t060-ella-knaps-flint-at-the-spring.jpg",
+  "watch-t105-ella-speaks-at-night.jpg",
+  "watch-t250-night-day2.jpg"
+ ]
+}

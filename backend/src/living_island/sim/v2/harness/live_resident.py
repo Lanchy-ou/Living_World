@@ -1,16 +1,20 @@
-"""Run, verify and export the single M14 resident case."""
+"""Run, verify and export the single M14 resident case.
+
+The capture, budget, verification and export code is shared with other one-resident cases
+(LR-02) through the `ResidentCase` protocol. The M14 `Case` keeps its pinned constants.
+"""
 
 import argparse
 import os
 import sqlite3
 import subprocess
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import ExitStack, closing, contextmanager, nullcontext
 from dataclasses import asdict, dataclass
 from datetime import UTC, date, datetime, time, timedelta, timezone
 from pathlib import Path
 from time import sleep
-from typing import Any, Literal
+from typing import Any, Literal, Protocol
 
 from pydantic import AwareDatetime, Field, StrictBool, model_validator
 
@@ -74,7 +78,7 @@ from living_island.world.content import EffectiveConfig
 from living_island.world.v2.engine import World, initialize
 from living_island.world.v2.engine.snapshot import encode_snapshot
 from living_island.world.v2.engine.validate import WorldSetup
-from living_island.world.v2.rules import load_vocabulary
+from living_island.world.v2.rules import Pack, load_vocabulary
 
 ACTOR = "ella"
 RUN_ID = "m14-ev06-ella"
@@ -189,8 +193,54 @@ class ResidentRelease(Release):
             midnight += timedelta(days=1)
 
 
+class ResidentCase(Protocol):
+    """One fixed model resident in one world, with its pins, release rules and display."""
+
+    @property
+    def run_id(self) -> str: ...
+    @property
+    def actor(self) -> str: ...
+    @property
+    def horizon(self) -> int: ...
+    @property
+    def live_directory(self) -> Path: ...
+    @property
+    def task(self) -> str: ...
+    @property
+    def pack(self) -> Pack: ...
+    @property
+    def config(self) -> EffectiveConfig: ...
+    @property
+    def setup(self) -> WorldSetup: ...
+    @property
+    def manifest(self) -> RunManifest: ...
+    @property
+    def profiles(self) -> dict[str, OwnProfile]: ...
+
+    def session(
+        self,
+        world: World,
+        runtime: Runtime | None,
+        packets: PacketJournal,
+        journal: Journal,
+        caller: Caller,
+    ) -> ResidentSession: ...
+    def preflight(self, implementation: str) -> bytes: ...
+    def display(self) -> Display: ...
+    def bundle(self, display: Display) -> DisplayReplay: ...
+    def offline_transport(self) -> p3.ByteTransport: ...
+    def authority(self, authorization: bytes, ledger: bytes, preflight: bytes) -> "Authority": ...
+    def budget(self, authority: "Authority", audit: AuditReader, journal: Journal) -> "Budget": ...
+
+
 @dataclass(frozen=True)
 class Case:
+    run_id = RUN_ID
+    actor = ACTOR
+    horizon = HORIZON
+    live_directory = LIVE_DIRECTORY
+    task = "P3.5-EV-06"
+
     bound: BoundCompatPack
     config: EffectiveConfig
     setup: WorldSetup
@@ -221,6 +271,25 @@ class Case:
         return cls(
             bound, config, setup, profiles, selected, RunManifest.capture(RUN_ID, bound.pack)
         )
+
+    @property
+    def pack(self) -> Pack:
+        return self.bound.pack
+
+    def display(self) -> Display:
+        return Display(self.config, {ACTOR})
+
+    def bundle(self, display: Display) -> DisplayReplay:
+        return display.bundle(self.setup, self.bound.map_rows, self.profiles)
+
+    def offline_transport(self) -> p3.ByteTransport:
+        return OfflineTransport()
+
+    def authority(self, authorization: bytes, ledger: bytes, preflight: bytes) -> "Authority":
+        return Authority.load(authorization, ledger, preflight)
+
+    def budget(self, authority: "Authority", audit: AuditReader, journal: Journal) -> "Budget":
+        return Budget(authority, audit, journal)
 
     def session(
         self,
@@ -528,13 +597,13 @@ class Result(Fact):
 @dataclass(frozen=True)
 class Capture:
     directory: Path
-    case: Case
+    case: ResidentCase
     audit: AuditReader
     journal: Journal
     packets: CheckpointPackets
 
     @classmethod
-    def open(cls, directory: Path, case: Case, *, write: bool = True) -> "Capture":
+    def open(cls, directory: Path, case: ResidentCase, *, write: bool = True) -> "Capture":
         path = directory / "resident.sqlite"
         if write:
             writer = AuditWriter(path)
@@ -550,7 +619,7 @@ class Capture:
             case,
             AuditReader(path),
             journal,
-            CheckpointPackets(directory / "packets", RUN_ID, [0]),
+            CheckpointPackets(directory / "packets", case.run_id, [0]),
         )
 
     def boundaries(self) -> list[Boundary]:
@@ -561,7 +630,7 @@ class Capture:
         ]
 
     def start(self, caller: Caller) -> Recording:
-        world = initialize(self.case.bound.pack, self.case.setup)
+        world = initialize(self.case.pack, self.case.setup)
         session = self.case.session(world, None, self.packets, self.journal, caller)
         record = Recording.opening(session, self.packets, self.audit)
         record.save(self.directory / "checkpoints/0.json")
@@ -574,12 +643,12 @@ class Capture:
             if opening
             else max(directory.glob("*.json"), key=lambda p: int(p.stem))
         )
-        return load(path, self.case.bound.pack, self.packets, self.audit)
+        return load(path, self.case.pack, self.packets, self.audit)
 
     def resume(self, caller: Caller) -> Recording:
         terminal = self.directory / "terminal.json"
         if terminal.exists():
-            world, runtime = load(terminal, self.case.bound.pack, self.packets, self.audit)
+            world, runtime = load(terminal, self.case.pack, self.packets, self.audit)
             session = self.case.session(world, runtime, self.packets, self.journal, caller)
             session.runner.manifest.stop = runtime.stop
             return Recording(session, self.packets, self.audit)
@@ -627,7 +696,8 @@ class Capture:
             raise ValueError("resident case is already sealed")
         record = self.resume(caller) if resume else self.start(caller)
         session = record.session
-        budget = Budget(authority, self.audit, self.journal) if authority is not None else None
+        case = self.case
+        budget = case.budget(authority, self.audit, self.journal) if authority is not None else None
         active_guard = dispatch_admission(budget.admit) if budget else nullcontext()
         if budget:
             budget.refresh()
@@ -651,11 +721,11 @@ class Capture:
                         reason="interrupted_boundary",
                     )
                 )
-            if not session.world.state.residents[ACTOR].alive:
+            if not session.world.state.residents[case.actor].alive:
                 return self.save_result(
                     Result(status="incomplete", tick=tick, reason="resident_died")
                 )
-        if through <= tick and tick != HORIZON:
+        if through <= tick and tick != case.horizon:
             raise ValueError("resume target must be after the committed tick")
         with active_guard:
             while session.world.tick < through:
@@ -686,7 +756,7 @@ class Capture:
                 if result is None:
                     raise RuntimeError("resident runner stopped without a disposition")
                 record.save(self.directory / f"checkpoints/{tick}.json")
-                if not session.world.state.residents[ACTOR].alive:
+                if not session.world.state.residents[case.actor].alive:
                     return self.save_result(
                         Result(
                             status="incomplete",
@@ -694,7 +764,7 @@ class Capture:
                             reason="resident_died",
                         )
                     )
-        if through == HORIZON:
+        if through == case.horizon:
             return self.save_result(Result(status="completed", tick=through))
         return None
 
@@ -725,7 +795,7 @@ def verify(capture: Capture) -> Verified:
     directory = capture.directory
     end_path = directory / "terminal.json"
     if end_path.exists():
-        final, ending = load(end_path, capture.case.bound.pack, capture.packets, capture.audit)
+        final, ending = load(end_path, capture.case.pack, capture.packets, capture.audit)
     else:
         final, ending = capture.checkpoint()
     result_path = directory / "result.json"
@@ -733,15 +803,15 @@ def verify(capture: Capture) -> Verified:
     if result is not None and result.tick != final.tick:
         raise ValueError("result and final checkpoint ticks differ")
     opening, runtime = capture.checkpoint(opening=True)
-    display = Display(capture.case.config, {ACTOR})
-    packets = DisplayPackets(capture.packets.directory, RUN_ID, display)
+    display = capture.case.display()
+    packets = DisplayPackets(capture.packets.directory, capture.case.run_id, display)
     count = final.tick + int(end_path.exists())
     if len(capture.boundaries()) != count:
         raise ValueError("capture has a committed boundary beyond its checkpoint; resume it first")
     through = runtime.cursor
     world_hash = digest(encode_snapshot(opening))
     store_hash = runtime.resident.period.store.restore(KindRegistry()).store_hash
-    seed = MemoryStore(ACTOR)
+    seed = MemoryStore(capture.case.actor)
     list(replay_revisions(History(capture.audit, runtime.cursor), 0, seed))
     if seed.snapshot.store_hash != store_hash:
         raise ValueError("opening store does not match the recorded founding revision")
@@ -795,7 +865,7 @@ def verify(capture: Capture) -> Verified:
         world_hash,
         store_hash,
         sum(key.endswith(".dispatch.json") for key in capture.tail(through)),
-        display.bundle(capture.case.setup, capture.case.bound.map_rows, capture.case.profiles),
+        capture.case.bundle(display),
     )
 
 
@@ -804,6 +874,7 @@ def ledger_bundle(
     base: bytes | None,
     through: int,
     capture_directory: Path,
+    run_id: str = RUN_ID,
 ) -> bytes:
     data: dict[str, Any] = (
         read_json(base)
@@ -887,7 +958,7 @@ def ledger_bundle(
         if base is not None
         else FakeClock().now().date()
     )
-    data["runs"][RUN_ID] = {
+    data["runs"][run_id] = {
         "stage": "resident_run",
         "mode": "paid" if base is not None else "fake",
         "date": settled_day.isoformat(),
@@ -904,7 +975,9 @@ def ledger_bundle(
     return json_bytes(data)
 
 
-def close_view(audit: AuditReader, source: Path, through: int, count: int) -> AuditReader:
+def close_view(
+    audit: AuditReader, source: Path, through: int, count: int, run_id: str = RUN_ID
+) -> AuditReader:
     """Materialize a read-only view of the verified boundary prefix for EV-01."""
     writer = AuditWriter(source / "resident.sqlite")
     with closing(sqlite3.connect(writer.path, uri=True)) as view, view:
@@ -912,7 +985,7 @@ def close_view(audit: AuditReader, source: Path, through: int, count: int) -> Au
         view.execute(
             "INSERT INTO facts SELECT * FROM recorded.facts "
             "WHERE seq <= ? OR name = ? ORDER BY seq",
-            (through, Journal.cursor(RUN_ID, f"{count - 1}.boundary")),
+            (through, Journal.cursor(run_id, f"{count - 1}.boundary")),
         )
     view_audit = AuditReader(writer.path)
     journal = Journal(writer.keep, writer.create)
@@ -950,9 +1023,12 @@ def base_ledger(directory: Path) -> bytes | None:
 def publish_ledger(verified: Verified) -> spend.Ledger:
     capture = verified.capture
     end = capture.audit.cursor()
-    data = ledger_bundle(capture.audit, base_ledger(capture.directory), end, capture.directory)
+    run_id = capture.case.run_id
+    data = ledger_bundle(
+        capture.audit, base_ledger(capture.directory), end, capture.directory, run_id
+    )
     ledger = spend.project(spend.read_evidence(data))
-    run = next(row for row in ledger.runs if row.run_id == RUN_ID)
+    run = next(row for row in ledger.runs if row.run_id == run_id)
     if run.mode == "paid":
         keys = set(capture.audit.keys(0, end))
         for call in run.calls:
@@ -985,7 +1061,8 @@ def export_verified(verified: Verified, destination: Path) -> ia.InspectionIndex
     # capture stays intact, including any uncommitted paid attempt tails.
     source = destination.with_name(f"{destination.name}-source")
     source.mkdir()
-    view = close_view(capture.audit, source, verified.through, verified.row_count)
+    run_id = capture.case.run_id
+    view = close_view(capture.audit, source, verified.through, verified.row_count, run_id)
     (source / "packets").mkdir()
     packet_pins = []
     for tick in range(verified.row_count):
@@ -994,12 +1071,12 @@ def export_verified(verified: Verified, destination: Path) -> ia.InspectionIndex
         packet_pins.append(digest(raw))
     base = base_ledger(capture.directory)
     ledger_path = source / "sanitized-evidence.json"
-    atomic_create(ledger_path, ledger_bundle(view, base, view.cursor(), capture.directory))
+    atomic_create(ledger_path, ledger_bundle(view, base, view.cursor(), capture.directory, run_id))
     replay_path, seal_path = source / "replay.json", source / "finished.json"
     atomic_create(replay_path, verified.replay.model_dump_json(by_alias=True).encode())
     seal = FinishedRun(
         status="finished",
-        run_id=RUN_ID,
+        run_id=run_id,
         arm="on",
         pack_ids=[
             ia.PackPin(pack_id=row.pack_id, sha256=row.pack_hash)
@@ -1050,16 +1127,16 @@ def export_verified(verified: Verified, destination: Path) -> ia.InspectionIndex
 
 
 @contextmanager
-def lock(path: Path) -> Iterator[None]:
+def lock(path: Path, task: str = "P3.5-EV-06") -> Iterator[None]:
     with path.open("x", encoding="utf-8") as stream:
-        stream.write(f"P3.5-EV-06 {datetime.now(UTC).isoformat()}\n")
+        stream.write(f"{task} {datetime.now(UTC).isoformat()}\n")
     try:
         yield
     finally:
         path.unlink()
 
 
-def checked_capture(directory: Path, case: Case, *, write: bool = False) -> Capture:
+def checked_capture(directory: Path, case: ResidentCase, *, write: bool = False) -> Capture:
     raw = (directory / "preflight.json").read_bytes()
     revision = implementation(
         read_json(raw)["implementation_commit"], check_sources=base_ledger(directory) is not None
@@ -1069,11 +1146,11 @@ def checked_capture(directory: Path, case: Case, *, write: bool = False) -> Capt
     return Capture.open(directory, case, write=write)
 
 
-def run_command(args: argparse.Namespace, case: Case) -> int:
+def run_command(args: argparse.Namespace, case: ResidentCase) -> int:
     directory: Path = args.out.resolve()
-    if args.live and directory != LIVE_DIRECTORY.resolve():
+    if args.live and directory != case.live_directory.resolve():
         raise ValueError(
-            f"live output must use the preflight's one-time directory {LIVE_DIRECTORY}"
+            f"live output must use the preflight's one-time directory {case.live_directory}"
         )
     if args.resume:
         if args.release is not None or args.ledger is not None or args.implementation is not None:
@@ -1084,8 +1161,8 @@ def run_command(args: argparse.Namespace, case: Case) -> int:
         raise ValueError("live capture requires both --release and --ledger")
     elif not args.live and (args.release is not None or args.ledger is not None):
         raise ValueError("release and ledger are only used for live capture")
-    if not 0 < args.through <= HORIZON:
-        raise ValueError(f"--through must be between 1 and {HORIZON}")
+    if not 0 < args.through <= case.horizon:
+        raise ValueError(f"--through must be between 1 and {case.horizon}")
 
     if args.resume:
         preflight = (directory / "preflight.json").read_bytes()
@@ -1102,7 +1179,7 @@ def run_command(args: argparse.Namespace, case: Case) -> int:
     preflight = case.preflight(revision)
     authority = None
     if authorization is not None and base is not None:
-        authority = Authority.load(authorization, base, preflight)
+        authority = case.authority(authorization, base, preflight)
         clock = SystemClock()
         if not authority.release.covers(clock.now()):
             raise ValueError("outside the owner's released UTC dispatch window")
@@ -1113,19 +1190,19 @@ def run_command(args: argparse.Namespace, case: Case) -> int:
             ProtectedTransport(p3.HTTPSByteTransport(key), key.encode(), lambda: None), clock, sleep
         )
     else:
-        caller = Caller(OfflineTransport(), FakeClock(), lambda _: None)
+        caller = Caller(case.offline_transport(), FakeClock(), lambda _: None)
 
     with ExitStack() as locks:
         if authority is not None:
-            locks.enter_context(lock(args.lock))
+            locks.enter_context(lock(args.lock, case.task))
         if args.resume:
-            locks.enter_context(lock(directory / ".writer.lock"))
+            locks.enter_context(lock(directory / ".writer.lock", case.task))
             capture = checked_capture(directory, case, write=True)
             if (directory / "preflight.json").read_bytes() != preflight:
                 raise ValueError("resume preflight differs from the capture")
         else:
             directory.mkdir()
-            locks.enter_context(lock(directory / ".writer.lock"))
+            locks.enter_context(lock(directory / ".writer.lock", case.task))
             atomic_create(directory / "preflight.json", preflight)
             if authorization is not None and base is not None:
                 atomic_create(directory / "release.json", authorization)
@@ -1142,8 +1219,8 @@ def run_command(args: argparse.Namespace, case: Case) -> int:
         return 0
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(load: Callable[[], ResidentCase] | None = None, description: str | None = None) -> int:
+    parser = argparse.ArgumentParser(description=description or __doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     pre = commands.add_parser("preflight", help="print the immutable owner release inputs")
     pre.add_argument("--implementation", default="HEAD")
@@ -1156,7 +1233,7 @@ def main() -> int:
     run.add_argument("--ledger", type=Path)
     run.add_argument("--implementation")
     run.add_argument("--resume", action="store_true")
-    run.add_argument("--through", type=int, default=HORIZON, help="pause after a committed tick")
+    run.add_argument("--through", type=int, help="pause after a committed tick")
     run.add_argument("--lock", type=Path, default=Path("C:/Temp/li-heavy.lock"))
     offline = commands.add_parser("replay", help="verify the capture without a provider")
     offline.add_argument("--out", type=Path, required=True)
@@ -1165,18 +1242,23 @@ def main() -> int:
     )
     inspection.add_argument("--out", type=Path, required=True)
     inspection.add_argument("--destination", type=Path, required=True)
+    watch = commands.add_parser("display", help="verify and write the Watch display file")
+    watch.add_argument("--out", type=Path, required=True)
+    watch.add_argument("--destination", type=Path, required=True)
     args = parser.parse_args()
     try:
-        case = Case.load()
+        case = (load or Case.load)()
         if args.command == "preflight":
             raw = case.preflight(implementation(args.implementation, check_sources=True))
             print(
                 json_bytes({"preflight_sha256": digest(raw), "preflight": read_json(raw)}).decode()
             )
         elif args.command == "run":
+            if args.through is None:
+                args.through = case.horizon
             return run_command(args, case)
         else:
-            with lock(args.out / ".writer.lock"):
+            with lock(args.out / ".writer.lock", case.task):
                 verified = verify(checked_capture(args.out, case))
                 publish_ledger(verified)
                 if args.command == "export":
@@ -1186,6 +1268,18 @@ def main() -> int:
                             {
                                 "index": str(args.destination / "index.json"),
                                 "decisions": len(index.decisions),
+                            }
+                        ).decode()
+                    )
+                elif args.command == "display":
+                    body = verified.replay.model_dump_json(by_alias=True).encode()
+                    atomic_create(args.destination, body)
+                    print(
+                        json_bytes(
+                            {
+                                "display": str(args.destination),
+                                "sha256": digest(body),
+                                "frames": len(verified.replay.frames),
                             }
                         ).decode()
                     )

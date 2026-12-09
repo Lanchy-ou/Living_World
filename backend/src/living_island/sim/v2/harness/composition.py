@@ -1,6 +1,10 @@
-"""Start the M14 model resident alongside standalone rule-controlled companions."""
+"""Start one model resident alongside standalone companions.
 
-from collections.abc import Mapping
+M14 companions are rule-controlled. A case may supply another companion host, such as
+LR-02's scripted craft itineraries, through the same policy-host port.
+"""
+
+from collections.abc import Callable, Mapping
 from pathlib import Path
 
 from living_island.agents.types import OwnProfile, PolicyConfig
@@ -21,6 +25,8 @@ from living_island.sim.v2.harness.session import (
 )
 from living_island.world.v2.engine import World
 
+type CompanionFactory = Callable[[str, OwnProfile, PolicyCheckpoint | None], PolicyHost]
+
 
 def compose(
     world: World,
@@ -37,6 +43,7 @@ def compose(
     compat: BoundCompatPack | None = None,
     stop_file: Path | None = None,
     restored: tuple[Mapping[str, PolicyCheckpoint], ResidentContinuation] | None = None,
+    companion: CompanionFactory | None = None,
 ) -> ResidentSession:
     pack = world.pack
     fatigue = pack.physiology.mental_fatigue
@@ -53,14 +60,13 @@ def compose(
         bridge=bridge,
         restored=policies[actor] if restored else None,
     )
+
+    def rule(_key: str, profile: OwnProfile, state: PolicyCheckpoint | None) -> PolicyHost:
+        return PolicyHost(config, profile, sleep_ticks, bridge=bridge, restored=state)
+
+    make = companion or rule
     companions = {
-        key: PolicyHost(
-            config,
-            profile,
-            sleep_ticks,
-            bridge=bridge,
-            restored=policies[key] if restored else None,
-        )
+        key: make(key, profile, policies[key] if restored else None)
         for key, profile in profiles.items()
         if key != actor
     }
