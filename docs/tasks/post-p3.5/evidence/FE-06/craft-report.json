@@ -1,0 +1,276 @@
+{
+  "island-gather-day": {
+    "tick": 11,
+    "triangles": 229302,
+    "calls": 57,
+    "pieces": 10,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "knap-close-day": {
+    "tick": 11,
+    "triangles": 137193,
+    "calls": 18,
+    "pieces": 10,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "gather-close-day": {
+    "tick": 11,
+    "triangles": 144345,
+    "calls": 18,
+    "pieces": 10,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "axe-close-day": {
+    "tick": 54,
+    "triangles": 171531,
+    "calls": 35,
+    "pieces": 13,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "cut-close-day": {
+    "tick": 60,
+    "triangles": 235383,
+    "calls": 18,
+    "pieces": 13,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "light-close-day": {
+    "tick": 78,
+    "triangles": 174507,
+    "calls": 40,
+    "pieces": 15,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "fire-mid-day": {
+    "tick": 80,
+    "triangles": 263628,
+    "calls": 48,
+    "pieces": 15,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "fire-close-day": {
+    "tick": 80,
+    "triangles": 175403,
+    "calls": 38,
+    "pieces": 15,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "fire-mid-night": {
+    "tick": 91,
+    "triangles": 264508,
+    "calls": 50,
+    "pieces": 18,
+    "markers": 0,
+    "lights": [
+      2,
+      0
+    ],
+    "glow": 1
+  },
+  "fire-close-night": {
+    "tick": 91,
+    "triangles": 176283,
+    "calls": 40,
+    "pieces": 18,
+    "markers": 0,
+    "lights": [
+      2,
+      0
+    ],
+    "glow": 1
+  },
+  "embers-site-marked-close-night": {
+    "tick": 94,
+    "triangles": 175925,
+    "calls": 39,
+    "pieces": 18,
+    "markers": 0,
+    "lights": [
+      0.2,
+      0
+    ],
+    "glow": 1
+  },
+  "island-busiest-night": {
+    "tick": 104,
+    "triangles": 234204,
+    "calls": 72,
+    "pieces": 16,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 1
+  },
+  "site-stocked-close-night": {
+    "tick": 110,
+    "triangles": 179679,
+    "calls": 40,
+    "pieces": 17,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 1
+  },
+  "site-worked-mid-night": {
+    "tick": 116,
+    "triangles": 266236,
+    "calls": 51,
+    "pieces": 17,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 1
+  },
+  "site-worked-close-night": {
+    "tick": 116,
+    "triangles": 179231,
+    "calls": 41,
+    "pieces": 17,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 1
+  },
+  "site-nearly-done-close-night": {
+    "tick": 118,
+    "triangles": 180291,
+    "calls": 41,
+    "pieces": 17,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 1
+  },
+  "shelter-mid-night": {
+    "tick": 123,
+    "triangles": 261238,
+    "calls": 43,
+    "pieces": 17,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 1
+  },
+  "shelter-close-night": {
+    "tick": 123,
+    "triangles": 174453,
+    "calls": 33,
+    "pieces": 17,
+    "markers": 0,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 1
+  },
+  "budget-Island": {
+    "ticks": 127,
+    "most_triangles": 234204,
+    "at_tick": 104,
+    "least_triangles": 226785
+  },
+  "budget-Mid": {
+    "ticks": 127,
+    "most_triangles": 267092,
+    "at_tick": 104,
+    "least_triangles": 243294
+  },
+  "budget-Close": {
+    "ticks": 127,
+    "most_triangles": 180643,
+    "at_tick": 104,
+    "least_triangles": 126257
+  },
+  "inspector-91-en": [
+    "Name: Campfire",
+    "Place: On tile (38, 32)",
+    "Dryness: damp",
+    "Fire: burning",
+    "Hardness: soft",
+    "Length: short",
+    "Edge: blunt",
+    "Strength: weak"
+  ],
+  "inspector-91-zh": [
+    "名称: 营火",
+    "位置: 在格子 (38, 32)",
+    "干湿: 潮",
+    "火势: 燃烧",
+    "硬度: 软",
+    "长短: 短",
+    "刃口: 钝",
+    "结实程度: 不结实"
+  ],
+  "inspector-118-en": [
+    "Name: Shelter site",
+    "Place: On tile (39, 31)",
+    "Dryness: damp",
+    "Hardness: soft",
+    "Length: short",
+    "Progress: nearly done",
+    "Edge: blunt",
+    "Strength: weak"
+  ],
+  "inspector-118-zh": [
+    "名称: 庇护所工地",
+    "位置: 在格子 (39, 31)",
+    "干湿: 潮",
+    "硬度: 软",
+    "长短: 短",
+    "进度: 快完成",
+    "刃口: 钝",
+    "结实程度: 不结实"
+  ]
+}

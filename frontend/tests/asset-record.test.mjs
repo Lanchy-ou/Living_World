@@ -4,8 +4,6 @@ import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
 const clay = new URL("../public/clay/", import.meta.url);
-// The library and the poses: read by the dev-only specimen gallery, not copied by `vite build`.
-const specimens = new URL("../specimens/clay/", import.meta.url);
 const reader = dir => name => readFileSync(new URL(name, dir));
 const fields = ["file", "licence", "script", "sha256", "triangles"];
 function verify(entry, load) {
@@ -20,13 +18,13 @@ function verify(entry, load) {
 }
 
 test("CV-T20 every clay GLB has a matching original asset record", () => {
-  for (const dir of [clay, specimens]) {
-    const read = reader(dir);
-    const files = readdirSync(dir);
-    const records = files.filter(name => name.endsWith(".record.json")).flatMap(name => JSON.parse(read(name)));
-    assert.deepEqual(records.map(entry => entry.file).sort(), files.filter(name => name.endsWith(".glb")).sort());
-    for (const entry of records) verify(entry, read);
-  }
+  const read = reader(clay);
+  const files = readdirSync(clay);
+  const records = files.filter(name => name.endsWith(".record.json")).flatMap(name => JSON.parse(read(name)));
+  assert.deepEqual(records.map(entry => entry.file).sort(), files.filter(name => name.endsWith(".glb")).sort());
+  // The library and the poses are among them again: Watch draws them (FE-06).
+  assert.ok(records.some(entry => entry.file === "library.glb") && records.some(entry => entry.file === "poses.glb"));
+  for (const entry of records) verify(entry, read);
 });
 
 test("CV-T20 rejects a changed byte or a missing GLB", () => {

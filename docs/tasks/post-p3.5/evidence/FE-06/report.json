@@ -1,0 +1,200 @@
+{
+  "camp-mid-day": {
+    "triangles": 297151,
+    "calls": 80,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "camp-mid-night": {
+    "triangles": 297151,
+    "calls": 80,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  },
+  "camp-island-day": {
+    "triangles": 239758,
+    "calls": 95,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "camp-island-night": {
+    "triangles": 239758,
+    "calls": 95,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  },
+  "deposits-close-west-day": {
+    "triangles": 158935,
+    "calls": 26,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "deposits-close-west-night": {
+    "triangles": 158935,
+    "calls": 26,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  },
+  "deposits-close-east-day": {
+    "triangles": 183215,
+    "calls": 37,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "deposits-close-east-night": {
+    "triangles": 183215,
+    "calls": 37,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  },
+  "items-fires-close-day": {
+    "triangles": 249875,
+    "calls": 57,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "items-fires-close-night": {
+    "triangles": 249875,
+    "calls": 57,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  },
+  "sites-shelter-close-day": {
+    "triangles": 255269,
+    "calls": 49,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "sites-shelter-close-night": {
+    "triangles": 255269,
+    "calls": 49,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  },
+  "work-close-day": {
+    "triangles": 215751,
+    "calls": 58,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "work-close-night": {
+    "triangles": 215751,
+    "calls": 58,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  },
+  "builders-close-day": {
+    "triangles": 255717,
+    "calls": 41,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "builders-close-night": {
+    "triangles": 255717,
+    "calls": 41,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  },
+  "sleepers-close-day": {
+    "triangles": 295113,
+    "calls": 35,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      0,
+      0
+    ],
+    "glow": 0.12
+  },
+  "sleepers-close-night": {
+    "triangles": 295113,
+    "calls": 35,
+    "pieces": 42,
+    "markers": 2,
+    "lights": [
+      2,
+      0.2
+    ],
+    "glow": 1
+  }
+}

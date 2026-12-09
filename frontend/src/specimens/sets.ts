@@ -1,31 +1,6 @@
-/** One catalogue row of `specimens/clay/library.record.json` (tools/blender/library/catalogue.py). */
-export interface CatalogueRow {
-  node: string;
-  group: "deposit" | "item" | "structure";
-  archetype: string;
-  /** Deposits and items. */
-  material?: string;
-  state: string;
-  /** Deposits: the kind of §5.8, what it holds and the ground it stands on. */
-  kind?: string;
-  holds?: string;
-  terrain?: "grass" | "woods";
-  /** Piles, carried items and the occupied shelter: the mesh they place or stand in. */
-  mesh?: string;
-  /** Piles and the occupied shelter: how many child transforms the node has. */
-  slots?: number;
-  triangles: { close: number; mid: number; map: number };
-}
+import type { CatalogueRow, PoseRow } from "../render3d/entityRows.ts";
 
-/** One posed figure of `specimens/clay/poses.record.json` (tools/blender/poses/catalogue.py). */
-export interface PoseRow {
-  node: string;
-  figure: string;
-  verb: string;
-  /** The library items its rules put in the figure's hands, each under its own hold node. */
-  holds: { node: string; mesh: string; rule: string }[];
-  triangles: number;
-}
+export type { CatalogueRow, PoseRow };
 
 /** One thing standing on the plot, with the room it takes along the line, in tiles. */
 export type Piece = { room: number; label: string } & (

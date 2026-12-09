@@ -117,13 +117,16 @@ export interface Look {
   prints: { value: number };
 }
 
-function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][] }, figure = false) {
+function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][] }, figure = false,
+  glow?: { value: number }) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
   mat.userData.look = look;
-  mat.customProgramCacheKey = () => ground ? "clay-ground" : figure ? "clay-figure" : "clay";
+  mat.customProgramCacheKey = () => ground ? "clay-ground" : figure ? "clay-figure" : glow ? "clay-fire" : "clay";
   if (ground) mat.defines = { CLAY_GROUND: "" };
   if (figure) mat.defines = { CLAY_FIGURE: "" };
+  if (glow) mat.defines = { CLAY_FIRE: "" };
   mat.onBeforeCompile = (shader) => {
+    if (glow) shader.uniforms.clayGlow = glow;
     shader.uniforms.clayStamp = { value: look.stamp };
     shader.uniforms.claySky = look.sky;
     shader.uniforms.clayGraze = look.graze;
@@ -172,6 +175,9 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
         uniform float clayDents, clayPrints;
         varying vec3 clayPosition, clayNormal;
         varying float clayGlaze;
+        #ifdef CLAY_FIRE
+          uniform float clayGlow;
+        #endif
         #ifdef CLAY_GROUND
           uniform sampler2D clayMarks;
           uniform vec3 clayPigments[7];
@@ -189,6 +195,11 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
         // The broad sample is turned so the two repeats never line up.
         vec4 broad = clayPress(mat3(.8,.6,0., -.6,.8,0., 0.,0.,1.) * clayPosition.xzy / ${BROAD.toFixed(1)}, clayW.xzy);
         float matte = 1. - clayGlaze, marks = 0., wet = 0.;
+        #ifdef CLAY_FIRE
+          // The flame and coal pigments are the only saturated reds and oranges of a fire.
+          vec3 clayEmber = diffuseColor.rgb * smoothstep(.34, .58, diffuseColor.r - diffuseColor.g)
+            * (1. - smoothstep(.06, .16, diffuseColor.b));
+        #endif
         #ifdef CLAY_GROUND
           // Covers are inlaid like coloured clays pressed flat: the smooth cover weights are
           // nudged by slow noise for a hand-cut edge, then sharpened into a narrow seam.
@@ -255,7 +266,10 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
         // A broad grazing response approximates light scattered in the clay.
         float graze = 1. - max(dot(normal, geometryViewDir), 0.);
         reflectedLight.indirectDiffuse += diffuseColor.rgb * clayGraze * graze * graze * matte;
-        reflectedLight.indirectSpecular += clayGlaze * clayGlaze * claySky * (.05 + .6 * graze * graze * graze);`);
+        reflectedLight.indirectSpecular += clayGlaze * clayGlaze * claySky * (.05 + .6 * graze * graze * graze);
+        #ifdef CLAY_FIRE
+          totalEmissiveRadiance += 1.0 * clayGlow * clayEmber;
+        #endif`);
   };
   return mat;
 }
@@ -284,6 +298,16 @@ export function clayMaterial(): THREE.MeshStandardMaterial {
  */
 export function figureMaterial(clay: THREE.Material): THREE.MeshStandardMaterial {
   return build(clay.userData.look as Look, undefined, true);
+}
+
+/**
+ * Clay for a campfire. It is the stage's clay, and its flame and coal pigments also give
+ * off light of their own, scaled by `userData.glow.value` (0 none, 1 full night).
+ */
+export function fireMaterial(clay: THREE.Material): THREE.MeshStandardMaterial {
+  const glow = { value: 0 }, mat = build(clay.userData.look as Look, undefined, false, glow);
+  mat.userData.glow = glow;
+  return mat;
 }
 
 /**

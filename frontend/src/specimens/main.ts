@@ -1,18 +1,24 @@
 // The specimen gallery of the asset library: a development page, served by `vite` and not
-// linked from the app. The production build has one entry, index.html, and never includes it;
-// the library and pose files it reads sit in specimens/clay/, outside public/, so the build
-// does not copy them either.
+// linked from the app. The production build has one entry, index.html, and never includes it.
+// It reads the library and pose files of public/clay/, which Watch draws too (FE-06).
 import type { Distance } from "../render3d/description.ts";
 import { openGallery } from "./gallery.ts";
 import { specimenSets, type CatalogueRow, type PoseRow } from "./sets.ts";
 
 const query = new URLSearchParams(location.search);
 const base = import.meta.env.BASE_URL;
+// `?replay=<path>` shows a replay file in the Watch scene in place of a specimen set.
+if (query.has("replay")) {
+  const { openReplay } = await import("./replay.ts");
+  await openReplay(query);
+  // The page's own script ends here: the gallery below is not built.
+  await new Promise(() => {});
+}
 const json = async (path: string) => (await fetch(base + path)).json();
 // The island of the present scene gives the gallery its Island stop and its coast.
 const [[record], [posed], fixture] = await Promise.all([
-  json("specimens/clay/library.record.json") as Promise<[{ specimens: CatalogueRow[] }]>,
-  json("specimens/clay/poses.record.json") as Promise<[{ figures: PoseRow[] }]>,
+  json("clay/library.record.json") as Promise<[{ specimens: CatalogueRow[] }]>,
+  json("clay/poses.record.json") as Promise<[{ figures: PoseRow[] }]>,
   json("tests/fixtures/display-v2/dialogue.json") as Promise<{ map: { rows: string[] } }>]);
 const sets = specimenSets(record.specimens, posed.figures);
 const set = sets.find(candidate => candidate.id === query.get("set")) ?? sets[0];
