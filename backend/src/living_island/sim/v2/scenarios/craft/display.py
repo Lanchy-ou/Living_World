@@ -14,7 +14,7 @@ from pathlib import Path
 from living_island.contract.display_v3 import DisplayReplay
 from living_island.persistence.v2.journal import PacketJournal
 from living_island.sim.v2 import cli
-from living_island.sim.v2.compat import load_compat_pack
+from living_island.sim.v2.compat import BoundCompatPack, load_compat_pack
 from living_island.sim.v2.harness.display import Display
 from living_island.sim.v2.scenarios.runtime import scripted
 from living_island.world.content import EffectiveConfig
@@ -26,16 +26,20 @@ from .route import START
 from .script import CraftScript
 
 
-def export() -> DisplayReplay:
-    world, _, _ = opening()
-    # The starter pack overlays its compat-v1 base. The base holds the effective config and map.
-    base = load_compat_pack(
+def base_pack() -> BoundCompatPack:
+    """The starter pack's compat-v1 base, which holds the run's effective config and map."""
+    return load_compat_pack(
         cli.ROOT / "content/worlds/default.toml",
         cli.PACK,
         load_vocabulary(cli.VOCABULARY),
         map_path=cli.ROOT / "content/worlds/default-island.map",
         seed=SEED,
     )
+
+
+def export() -> DisplayReplay:
+    world, _, _ = opening()
+    base = base_pack()
     display = Display(EffectiveConfig.model_validate(base.config), (), START)
     with tempfile.TemporaryDirectory() as scratch:
         session = scripted(CraftScript)(
