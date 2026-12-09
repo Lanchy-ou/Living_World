@@ -54,10 +54,10 @@ def build(path):
     budget = catalogue.BUDGET["scatter"]
     for node, row in catalogue.pieces():
         if row["group"] == "cover":
-            ground.build_piece(node, ground.swatch(row["kind"], row["variant"]), mat)
+            ground.build_piece(node, lambda cells: ground.swatch(row["kind"], row["variant"], cells), mat)
         elif row["group"] == "edge":
             first, second = row["covers"]
-            ground.build_piece(node, ground.edge(first, second, row["mask"], row["variant"]), mat)
+            ground.build_piece(node, lambda cells: ground.edge(first, second, row["mask"], row["variant"], cells), mat)
         else:
             ob = scatter.SCULPTS[row["kind"]](node, row["variant"]).finish(node, mat, depth=0.9)
             for stop, suffix in catalogue.STOPS.items():

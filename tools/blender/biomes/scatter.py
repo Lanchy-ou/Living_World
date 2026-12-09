@@ -167,4 +167,35 @@ def boulder(node, variant):
     return b
 
 
-SCULPTS = {"broadleaf": broadleaf, "conifer": conifer, "boulder": boulder}
+#: Petal clays of a flower patch per variant; every bloom has a warm heart.
+PETALS = {"a": ("F6EBD2", "F6EBD2", "EBC95E"), "b": ("EBC95E", "F0D680", "F6EBD2"), "c": ("DDA3B0", "E8BCC4", "F6EBD2")}
+
+
+def flowers(node, variant):
+    """A loose patch of blooms on short stems among a few blades, about half a tile wide.
+    The blooms are large for their stems, as a child would model them, so the patch still
+    reads as flowers at the Mid stop."""
+    rng = random.Random(node)
+    b = Sculpture()
+    for i in range(rng.choice((6, 7, 8))):
+        a, r = rng.uniform(0, TAU), 0.3 * math.sqrt(rng.random())
+        x, y = r * math.cos(a), r * math.sin(a)
+        height = rng.uniform(0.09, 0.17)
+        lean = (rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02))
+        top = Vector((x + lean[0], y + lean[1], height))
+        b.coil([((x, y, -0.01), 0.011), ((x + lean[0] * 0.6, y + lean[1] * 0.6, height * 0.6), 0.009), (tuple(top), 0.009)],
+               "6F9455", segments=5)
+        petal = rng.choice(PETALS[variant])
+        size = rng.uniform(0.04, 0.052)
+        b.pellet(top + Vector((0, 0, 0.006)), (size, size, size * 0.3), petal, rot=(rng.uniform(-14, 14), rng.uniform(-14, 14), 0),
+                 lobes=5, pinch=0.22, segments=10, bands=4, core=0)
+        b.pellet(top + Vector((0, 0, 0.016)), (size * 0.38, size * 0.38, size * 0.3),
+                 "D9A441" if petal != "EBC95E" else "B4743A", segments=6, bands=3, core=0)
+    for i in range(5):
+        a, r = rng.uniform(0, TAU), rng.uniform(0.05, 0.3)
+        props.blade(b, r * math.cos(a), r * math.sin(a), rng.uniform(0.07, 0.13), rng.uniform(0, TAU),
+                    rng.uniform(0.03, 0.07), "587F4A", "98B866")
+    return b
+
+
+SCULPTS = {"broadleaf": broadleaf, "conifer": conifer, "boulder": boulder, "flowers": flowers}

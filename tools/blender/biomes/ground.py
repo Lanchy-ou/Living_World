@@ -1,12 +1,13 @@
 """Ground covers and the edges between them, as one-tile sheets of pressed clay.
 
 A piece is a square sheet from -0.5 to 0.5 in x and y (Blender frame, north is +y), centred
-on a corner of the world's tiles. Everything a neighbour can see is a function of where a
-point lies in the world, not of the piece: the slow pigment and height fields of each cover
-repeat once per tile and do not change under a quarter turn, so a swatch beside an edge
-piece, or an edge piece turned four ways, meets its neighbours without a seam. What makes
-one variant differ from another is pressed in under a window that is zero, and flat, along
-the border.
+on a corner of the world's tiles. Along its border a piece shows only what its neighbour
+shows there: the plain pigment and level of the cover, or, between two corners of different
+covers, the same straight fade from one to the other. Everything that gives a piece its
+own face (kneaded blotches, flowers, pebbles, drifts, the bends of a seam) is pressed in
+under a window that is zero, and flat, along the border. So any two pieces whose corner
+covers agree meet without a seam, at any quarter turn, and the slow variation across many
+tiles is left to the clay material, which kneads its tone in world space.
 """
 
 import math
@@ -22,200 +23,167 @@ TAU = math.tau
 RESOLUTION = {"": 14, "_mid": 7, "_map": 3}
 
 
-class Waves:
-    """A smooth field in about -1..1 made of plane waves with whole-number frequencies, so
-    it repeats once per tile. `turned` sums it over the four quarter turns about a tile
-    corner, so it reads the same in a piece turned by any whole number of quarters."""
-
-    def __init__(self, seed, count=6, reach=3, turned=True):
-        rng = random.Random(seed)
-        self.terms = []
-        while len(self.terms) < count:
-            kx, ky = rng.randint(-reach, reach), rng.randint(-reach, reach)
-            if kx or ky:
-                self.terms.append((kx, ky, rng.uniform(0, TAU)))
-        self.turns = 4 if turned else 1
-        self.scale = 1.5 / math.sqrt(count * self.turns)
-
-    def __call__(self, x, y):
-        total = 0.0
-        for _ in range(self.turns):
-            total += sum(math.cos(TAU * (kx * x + ky * y) + phase) for kx, ky, phase in self.terms)
-            x, y = -y, x
-        return total * self.scale
+def window(x, y):
+    """One in the middle of a piece; zero, with zero slope, on its border."""
+    return (math.cos(math.pi * x) * math.cos(math.pi * y)) ** 2
 
 
 class Detail:
-    """Variant detail: free waves (not periodic) under a window that vanishes, with its
-    slope, on the border of the piece."""
+    """Kneaded variation in about -1..1: a few free waves, under the window."""
 
-    def __init__(self, seed, count=5, reach=2.6):
+    def __init__(self, seed, count=5, reach=2.4):
         rng = random.Random(seed)
         self.terms = [(rng.uniform(-reach, reach), rng.uniform(-reach, reach), rng.uniform(0, TAU))
                       for _ in range(count)]
         self.scale = 1.5 / math.sqrt(count)
 
+    def raw(self, x, y):
+        return self.scale * sum(math.cos(TAU * (kx * x + ky * y) + p) for kx, ky, p in self.terms)
+
     def __call__(self, x, y):
-        window = (math.cos(math.pi * x) * math.cos(math.pi * y)) ** 2
-        return window * self.scale * sum(math.cos(TAU * (kx * x + ky * y) + p) for kx, ky, p in self.terms)
+        return window(x, y) * self.raw(x, y)
 
 
-def window(x, y):
-    return (math.cos(math.pi * x) * math.cos(math.pi * y)) ** 2
+class Spots:
+    """Soft pressed-in blotches (a drift of flowers, a patch of gravel) at seeded places
+    clear of the border. A sheet of vertex pigments cannot hold a mark much smaller than
+    its cells (it breaks into sparks), so a blotch fades out on a sheet too coarse for it;
+    single flowers and pebbles are scatter, not ground. Calling it gives (strength 0..1, a
+    fixed number 0..1 that tells one blotch from another)."""
+
+    def __init__(self, seed, count, small, large, cells):
+        rng = random.Random(seed)
+        self.marks = []
+        for _ in range(count):
+            r = rng.uniform(small, large)
+            reach = 0.47 - r
+            self.marks.append((rng.uniform(-reach, reach), rng.uniform(-reach, reach), r, rng.random(),
+                               smooth(0.8, 1.5, r * cells)))
+
+    def __call__(self, x, y):
+        best, which = 0.0, 0.0
+        for cx, cy, r, tag, shown in self.marks:
+            strength = shown * smooth(1.0, 0.2, math.hypot(x - cx, y - cy) / r)
+            if strength > best:
+                best, which = strength, tag
+        return best, which
 
 
-class Cover:
-    """One cover's look: `look(x, y, detail)` gives (height, linear pigment, glaze)."""
+class Marks:
+    """What one piece presses into one cover: two kneaded fields and a set of blotches."""
 
-    def __init__(self, name, look):
-        self.name = name
-        self.look = look
-
-
-def _waves(name, *salts, **kw):
-    return [Waves(f"{name}:{salt}", **kw) for salt in salts]
+    def __init__(self, seed, spots, cells):
+        self.a = Detail(f"{seed}:a")
+        self.b = Detail(f"{seed}:b")
+        self.spots = Spots(f"{seed}:spots", *spots, cells)
 
 
-def grass_look(name="grass", low="7E9966", high="9CB17D", lush="6F8C58", dry="B2B57D"):
-    w1, w2, w3, w4 = _waves(name, 1, 2, 3, 4)
-
-    def look(x, y, d):
-        tint = 0.5 + 0.42 * w2(x, y)
-        color = mix(low, high, tint)
-        color = mix(color, lush, 0.5 * smooth(0.2, 0.7, w3(x, y) + d))
-        color = mix(color, dry, 0.45 * smooth(0.35, 0.8, w4(x, y) - d))
-        return 0.004 * w1(x, y) + 0.004 * d, shade(color, 1 + 0.04 * w1(x, y)), 0.0
-    return look
+def two_way(base, low, high, value, share=0.6):
+    """`base` kneaded towards `low` where value is negative and `high` where positive."""
+    return mix(mix(base, low, share * smooth(0.05, 0.9, -value)), high, share * smooth(0.05, 0.9, value))
 
 
-def meadow_look():
-    base = grass_look("meadow", low="93AA6D", high="AFBC7C", lush="86A260", dry="C2C182")
-    w5, w6, w7 = _waves("meadow-flowers", 5, 6, 7, reach=4)
-
-    def look(x, y, d):
-        h, color, g = base(x, y, d)
-        bloom = smooth(0.42, 0.75, w5(x, y) + 0.4 * d)
-        petal = "F1E6CB" if w6(x, y) > 0.1 else ("E7C45A" if w7(x, y) > -0.2 else "D9A0AE")
-        return h, mix(color, petal, 0.7 * bloom), g
-    return look
+def choose(tag, *colors):
+    return colors[min(len(colors) - 1, int(tag * len(colors)))]
 
 
-def forest_look():
-    w1, w2, w3, w4 = _waves("forest", 1, 2, 3, 4, reach=4)
+# Each look gives (height, pigment, glaze) at a point for the marks of one piece. With the
+# marks at zero it is the plain cover: its level, its base pigment and its glaze.
 
-    def look(x, y, d):
-        color = mix("575A3A", "6E6B45", 0.5 + 0.45 * w2(x, y))
-        color = mix(color, "8A6C45", 0.55 * smooth(0.3, 0.75, w3(x, y) + 0.5 * d))  # fallen leaves
-        color = mix(color, "5E7342", 0.5 * smooth(0.35, 0.8, w4(x, y) - 0.5 * d))  # moss
-        return 0.006 + 0.007 * w1(x, y) + 0.006 * d, color, 0.0
-    return look
+def grass(x, y, m):
+    color = two_way("8FA575", "7C9963", "A7B47D", m.a(x, y))
+    tuft, _ = m.spots(x, y)
+    return 0.004 * m.b(x, y) + 0.003 * tuft, mix(color, "6F9058", 0.4 * tuft), 0.0
 
 
-def earth_look():
-    w1, w2, w3 = _waves("earth", 1, 2, 3, reach=4)
-
-    def look(x, y, d):
-        color = mix("8F7155", "AC8C69", 0.5 + 0.45 * w2(x, y))
-        color = mix(color, "7A5F48", 0.5 * smooth(0.4, 0.8, w3(x, y) + 0.6 * d))
-        return -0.004 + 0.006 * w1(x, y) + 0.005 * d, color, 0.0
-    return look
+def meadow(x, y, m):
+    color = two_way("9FB278", "8EA669", "B4BE80", m.a(x, y))
+    bloom, tag = m.spots(x, y)
+    return 0.004 * m.b(x, y) + 0.005 * bloom, mix(color, choose(tag, "F4EAD0", "E9C75A", "DDA3B0", "F4EAD0"), 0.55 * bloom), 0.0
 
 
-def bank_look():
-    w1, w2, w3 = _waves("bank", 1, 2, 3, reach=5)
-
-    def look(x, y, d):
-        color = mix("6E604B", "86765E", 0.5 + 0.45 * w2(x, y))
-        pebble = smooth(0.45, 0.7, w3(x, y) + 0.5 * d)
-        color = mix(color, "A9A397", 0.75 * pebble)
-        return -0.03 + 0.004 * w1(x, y) + 0.004 * pebble, color, 0.3 * (1 - pebble)
-    return look
+def forest(x, y, m):
+    color = two_way("64633F", "596F40", "83683F", m.a(x, y), 0.7)
+    leaf, tag = m.spots(x, y)
+    return 0.006 + 0.006 * m.b(x, y) + 0.003 * leaf, mix(color, choose(tag, "A9853F", "8E5A36", "B79A52"), 0.5 * leaf), 0.0
 
 
-def water_look(name="water", deep="2C7684", light="4196A0"):
-    w1, w2 = _waves(name, 1, 2)
-
-    def look(x, y, d):
-        return -0.075, mix(deep, light, 0.5 + 0.4 * w1(x, y) + 0.2 * d), 1.0
-    return look
+def earth(x, y, m):
+    color = two_way("9C7D5E", "84684E", "B1926F", m.a(x, y))
+    clod, tag = m.spots(x, y)
+    return -0.004 + 0.005 * m.b(x, y) + 0.004 * clod, mix(color, choose(tag, "7A6048", "B9A58A"), 0.45 * clod), 0.0
 
 
-def shallows_look():
-    w1, w2 = _waves("shallows", 1, 2, reach=4)
-
-    def look(x, y, d):
-        color = mix("4FAFB0", "86CFC5", 0.5 + 0.4 * w1(x, y) + 0.3 * d)
-        color = mix(color, "C4E6D8", 0.5 * smooth(0.5, 0.8, w2(x, y)))  # light on sand ripples
-        return -0.05, color, 1.0
-    return look
+def bank(x, y, m):
+    color = two_way("7C6C55", "66594A", "8D7C62", m.a(x, y))
+    pebble, tag = m.spots(x, y)
+    return (-0.03 + 0.003 * m.b(x, y) + 0.007 * pebble,
+            mix(color, choose(tag, "ACA69A", "8F8A82", "C2B9A8"), 0.55 * pebble), 0.3 * (1 - pebble))
 
 
-def sand_look():
-    w1, w2 = _waves("sand", 1, 2)
-
-    def look(x, y, d):
-        ripple = math.sin(TAU * (3 * x + y) + 2.0 * w1(x, y))
-        color = mix("D8BE94", "EAD3AA", 0.5 + 0.3 * w2(x, y) + 0.2 * ripple + 0.3 * d)
-        return -0.006 + 0.0025 * ripple, color, 0.0
-    return look
+def water(x, y, m):
+    color = two_way("358794", "2C7684", "469BA5", m.a(x, y))
+    glint, _ = m.spots(x, y)
+    return -0.075, mix(color, "A6D8D6", 0.4 * glint), 1.0
 
 
-def snow_look():
-    w1, w2, w3 = _waves("snow", 1, 2, 3)
-
-    def look(x, y, d):
-        drift = w1(x, y) + 0.6 * d
-        color = mix("D3DEEA", "F3F5F6", smooth(-0.8, 0.6, drift + 0.3 * w2(x, y)))
-        color = mix(color, "FFFDF8", 0.4 * smooth(0.5, 0.9, w3(x, y)))
-        return 0.03 + 0.014 * drift, color, 0.0
-    return look
+def shallows(x, y, m):
+    color = two_way("68C0BA", "50AFB0", "8ED4C8", m.a(x, y))
+    glint, _ = m.spots(x, y)
+    return -0.05, mix(color, "D2EEDF", 0.5 * glint), 1.0
 
 
-def packed_look():
-    w1, w2, w3 = _waves("packed", 1, 2, 3, reach=4)
-
-    def look(x, y, d):
-        color = mix("C3C4BE", "DADBD6", 0.5 + 0.45 * w2(x, y))
-        color = mix(color, "AFA595", 0.5 * smooth(0.35, 0.75, w3(x, y) + 0.5 * d))  # trodden earth
-        return 0.014 + 0.004 * w1(x, y), color, 0.1
-    return look
+def sand(x, y, m):
+    color = two_way("E2C99F", "D6BC92", "ECD7B0", m.a(x, y))
+    bit, tag = m.spots(x, y)
+    return -0.006 + 0.003 * m.b(x, y), mix(color, choose(tag, "C9AE86", "F3E6CC"), 0.4 * bit), 0.0
 
 
-def ice_look():
-    w1, w2 = _waves("ice", 1, 2, reach=4)
-
-    def look(x, y, d):
-        color = mix("98C1D2", "C4E0EA", 0.5 + 0.45 * w1(x, y) + 0.3 * d)
-        crack = 1 - smooth(0.0, 0.07, abs(w2(x, y)))
-        return 0.004, mix(color, "EAF4F7", 0.7 * crack), 0.8 * (1 - 0.6 * crack)
-    return look
+def snow(x, y, m):
+    drift = m.a(x, y)
+    color = two_way("E7EDF2", "D2DDEA", "F7F8F8", drift, 0.8)
+    return 0.03 + 0.013 * drift, color, 0.0
 
 
-def frozen_look():
-    w1, w2, w3 = _waves("frozen", 1, 2, 3, reach=4)
-
-    def look(x, y, d):
-        color = mix("7C7465", "958B78", 0.5 + 0.45 * w2(x, y))
-        frost = smooth(0.15, 0.6, w3(x, y) + 0.5 * d)
-        return 0.003 + 0.005 * w1(x, y), mix(color, "C8CBC8", 0.75 * frost), 0.0
-    return look
+def packed(x, y, m):
+    color = two_way("D0D1CC", "BEBDB5", "DEDFDA", m.a(x, y))
+    trodden, _ = m.spots(x, y)
+    return 0.014 + 0.003 * m.b(x, y) - 0.003 * trodden, mix(color, "A89D8C", 0.6 * trodden), 0.1
 
 
+def ice(x, y, m):
+    color = two_way("AFD1DE", "98C1D2", "C6E1EA", m.a(x, y))
+    crack = (1 - smooth(0.0, 0.07, abs(m.b.raw(x, y)))) * smooth(0.02, 0.3, window(x, y))
+    return 0.004, mix(color, "EAF4F7", 0.75 * crack), 0.8 * (1 - 0.6 * crack)
+
+
+def frozen(x, y, m):
+    color = two_way("877E6C", "787061", "978E7B", m.a(x, y))
+    frost, _ = m.spots(x, y)
+    frost = max(frost, 0.7 * smooth(0.25, 0.9, m.b(x, y)))
+    return 0.003 + 0.004 * m.b(x, y), mix(color, "CBCECB", 0.75 * frost), 0.0
+
+
+#: Cover looks with their blotches: (count, smallest and largest radius in tiles).
 COVERS = {
-    "grass": grass_look(), "meadow": meadow_look(), "forest": forest_look(), "earth": earth_look(),
-    "water": water_look(), "bank": bank_look(), "shallows": shallows_look(), "sand": sand_look(),
-    "snow": snow_look(), "packed": packed_look(), "ice": ice_look(), "frozen": frozen_look(),
+    "grass": (grass, (2, 0.11, 0.15)), "meadow": (meadow, (4, 0.1, 0.14)),
+    "forest": (forest, (3, 0.1, 0.14)), "earth": (earth, (2, 0.1, 0.14)),
+    "water": (water, (2, 0.11, 0.16)), "bank": (bank, (3, 0.1, 0.14)),
+    "shallows": (shallows, (2, 0.11, 0.16)), "sand": (sand, (2, 0.1, 0.13)),
+    "snow": (snow, (0, 0.1, 0.12)), "packed": (packed, (3, 0.1, 0.14)),
+    "ice": (ice, (0, 0.1, 0.12)), "frozen": (frozen, (3, 0.11, 0.16)),
 }
 
 #: How a pair meets: (half width of the pigment seam, half width of the slope, wobble).
-#: Wobble bends the seam like a hand-cut edge; a wide seam is a soft fade.
+#: Wobble is how far, in tiles, the seam may bend from its line, like a hand-cut edge; a
+#: wide seam is a soft fade.
 MEETING = {
-    ("grass", "meadow"): (0.2, 0.3, 0.42), ("grass", "forest"): (0.12, 0.25, 0.36),
-    ("grass", "earth"): (0.08, 0.2, 0.34), ("grass", "bank"): (0.08, 0.32, 0.3),
-    ("bank", "water"): (0.06, 0.3, 0.26), ("grass", "sand"): (0.1, 0.25, 0.34),
-    ("sand", "shallows"): (0.1, 0.35, 0.3), ("snow", "packed"): (0.1, 0.25, 0.3),
-    ("snow", "ice"): (0.06, 0.3, 0.28), ("snow", "frozen"): (0.14, 0.25, 0.42),
-    ("grass", "snow"): (0.12, 0.28, 0.48), ("snow", "water"): (0.06, 0.3, 0.26),
+    ("grass", "meadow"): (0.2, 0.3, 0.2), ("grass", "forest"): (0.12, 0.25, 0.2),
+    ("grass", "earth"): (0.07, 0.2, 0.18), ("grass", "bank"): (0.07, 0.32, 0.16),
+    ("bank", "water"): (0.05, 0.3, 0.14), ("grass", "sand"): (0.08, 0.25, 0.18),
+    ("sand", "shallows"): (0.09, 0.35, 0.16), ("snow", "packed"): (0.1, 0.25, 0.16),
+    ("snow", "ice"): (0.05, 0.3, 0.15), ("snow", "frozen"): (0.12, 0.25, 0.2),
+    ("grass", "snow"): (0.1, 0.28, 0.22), ("snow", "water"): (0.05, 0.3, 0.14),
 }
 
 
@@ -225,37 +193,58 @@ def corners_of(mask):
 
 
 def blend(x, y, corners):
-    """Bilinear share of the second cover; u runs west to east and v north to south."""
+    """Share of the second cover at a point; u runs west to east and v north to south.
+    Along every border it is the straight fade between that border's two corners, whatever
+    the other two hold, so pieces agree where they meet. Inside, one odd corner is cut off
+    by a quarter circle about it (four of them make a lone tile round), two corners side
+    by side by a straight line, and two opposite corners join across the middle."""
     u, v = x + 0.5, 0.5 - y
+    places = ((0, 0), (1, 0), (1, 1), (0, 1))
+    reach = [max(0.0, 1 - math.hypot(u - cu, v - cv)) for cu, cv in places]
+    held = sum(corners)
+    if held == 1:
+        return reach[corners.index(1.0)]
+    if held == 3:
+        return 1 - reach[corners.index(0.0)]
+    if held == 2 and corners[0] == corners[2]:
+        return min(1.0, sum(r for r, c in zip(reach, corners) if c))
     nw, ne, se, sw = corners
     return nw * (1 - u) * (1 - v) + ne * u * (1 - v) + se * u * v + sw * (1 - u) * v
 
 
-def swatch(cover, variant):
-    """The look function of a swatch variant: (x, y) -> (height, pigment, glaze)."""
-    look = COVERS[cover]
-    detail = Detail(f"{cover}:{variant}") if variant != "a" else (lambda x, y: 0.0)
-    return lambda x, y: look(x, y, 0.8 * detail(x, y))
+def swatch(cover, variant, cells):
+    """The look of a swatch variant on a sheet of `cells` cells a side:
+    (x, y) -> (height, pigment, glaze)."""
+    look, spots = COVERS[cover]
+    marks = Marks(f"{cover}:{variant}", spots, cells)
+    return lambda x, y: look(x, y, marks)
 
 
-def edge(first, second, mask, variant):
+def edge(first, second, mask, variant, cells):
+    """The look of an edge piece on a sheet of `cells` cells a side. A seam narrower than
+    a cell would break into teeth along the grid, so a coarser sheet gets a wider seam."""
     seam, slope, wobble = MEETING[(first, second)]
-    bend = Waves(f"{first}-{second}:seam", count=5, reach=2)
-    detail = Detail(f"{first}-{second}:{mask}:{variant}", count=4, reach=1.8)
+    seam, slope = max(seam, 1.0 / cells), max(slope, 1.4 / cells)
+    name = f"{first}-{second}:{mask}:{variant}"
+    bend = Detail(f"{name}:seam", count=4, reach=1.7)
     corners = corners_of(mask)
-    a, b = COVERS[first], COVERS[second]
+    (a, spots_a), (b, spots_b) = COVERS[first], COVERS[second]
+    marks_a, marks_b = Marks(f"{name}:{first}", spots_a, cells), Marks(f"{name}:{second}", spots_b, cells)
 
     def look(x, y):
         t = blend(x, y, corners)
-        t += wobble * (bend(x, y) + 0.8 * detail(x, y)) * 4 * t * (1 - t)
+        # The bend is zero on the border, where the neighbour decides, and far from the seam.
+        t += wobble * max(-1.0, min(1.0, bend(x, y))) * (4 * t * (1 - t)) ** 2
         w = smooth(0.5 - seam, 0.5 + seam, t)
         rise = smooth(0.5 - slope, 0.5 + slope, t)
-        ha, ca, ga = a(x, y, 0.0)
-        hb, cb, gb = b(x, y, 0.0)
+        ha, ca, ga = a(x, y, marks_a)
+        hb, cb, gb = b(x, y, marks_b)
         # A shallow groove where the two clays were pressed together.
         groove = max(0.0, 1 - abs(2 * w - 1)) ** 3
         color = shade(mix(ca, cb, w), 1 - 0.08 * groove)
-        return ha + (hb - ha) * rise - 0.002 * groove, color, ga + (gb - ga) * w
+        # The slope between two levels stays matte: a glazed slope would mirror the sky.
+        level = 1 - 4 * rise * (1 - rise) if abs(hb - ha) > 0.01 else 1.0
+        return ha + (hb - ha) * rise - 0.002 * groove, color, (ga + (gb - ga) * w) * level
     return look
 
 
@@ -280,8 +269,13 @@ def sheet(name, look, mat, n):
     for j in range(n):
         for i in range(n):
             a = j * (n + 1) + i
-            faces.append((a, a + 1, a + n + 2))
-            faces.append((a, a + n + 2, a + n + 1))
+            # The diagonals alternate, so a seam at any angle is cut the same way.
+            if (i + j) % 2:
+                faces.append((a, a + 1, a + n + 2))
+                faces.append((a, a + n + 2, a + n + 1))
+            else:
+                faces.append((a, a + 1, a + n + 1))
+                faces.append((a + 1, a + n + 2, a + n + 1))
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(points, [], faces)
     mesh.update()
@@ -299,6 +293,7 @@ def sheet(name, look, mat, n):
     return ob
 
 
-def build_piece(node, look, mat):
+def build_piece(node, look_for, mat):
+    """The three stops of a piece; `look_for(cells)` gives its look on a sheet that fine."""
     for suffix, n in RESOLUTION.items():
-        sheet(node + suffix, look, mat, n)
+        sheet(node + suffix, look_for(n), mat, n)

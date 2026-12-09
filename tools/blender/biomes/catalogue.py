@@ -47,6 +47,7 @@ SCATTER = [
     ("broadleaf", "temperate", ("a", "b", "c", "small_a", "small_b"), "grass, meadow, forest"),
     ("conifer", "temperate", ("a", "b", "c", "small_a", "small_b"), "grass, forest"),
     ("boulder", "temperate", ("a", "b", "c"), "grass, earth, forest"),
+    ("flowers", "temperate", ("a", "b", "c"), "meadow, grass"),
 ]
 
 STOPS = {"close": "", "mid": "_mid", "map": "_map"}
