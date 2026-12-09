@@ -1,0 +1,293 @@
+[
+  {
+    "node": "wall_stone",
+    "group": "module",
+    "part": "wall",
+    "material": "stone",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 466,
+      "mid": 279,
+      "map": 6
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_stone_door",
+    "group": "module",
+    "part": "wall with door",
+    "material": "stone",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 320,
+      "mid": 192,
+      "map": 8
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_stone_window",
+    "group": "module",
+    "part": "wall with window",
+    "material": "stone",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 466,
+      "mid": 278,
+      "map": 8
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_stone_corner",
+    "group": "module",
+    "part": "corner",
+    "material": "stone",
+    "stands": "corner",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 198,
+      "mid": 118,
+      "map": 22
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_stone_gable_s2",
+    "group": "module",
+    "part": "gable",
+    "material": "stone",
+    "stands": "plate",
+    "footprint": [
+      2,
+      0
+    ],
+    "triangles": {
+      "close": 686,
+      "mid": 380,
+      "map": 4
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_timber",
+    "group": "module",
+    "part": "wall",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 180,
+      "mid": 108,
+      "map": 12
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_timber_door",
+    "group": "module",
+    "part": "wall with door",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 330,
+      "mid": 198,
+      "map": 14
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_timber_window",
+    "group": "module",
+    "part": "wall with window",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 230,
+      "mid": 138,
+      "map": 14
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_timber_corner",
+    "group": "module",
+    "part": "corner",
+    "material": "timber",
+    "stands": "corner",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 82,
+      "mid": 48,
+      "map": 22
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_timber_gable_s2",
+    "group": "module",
+    "part": "gable",
+    "material": "timber",
+    "stands": "plate",
+    "footprint": [
+      2,
+      0
+    ],
+    "triangles": {
+      "close": 130,
+      "mid": 78,
+      "map": 6
+    },
+    "instancable": true
+  },
+  {
+    "node": "roof_thatch_slope_s2",
+    "group": "module",
+    "part": "roof slope",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.0
+    ],
+    "triangles": {
+      "close": 176,
+      "mid": 105,
+      "map": 6
+    },
+    "instancable": true
+  },
+  {
+    "node": "roof_thatch_gable_s2_l",
+    "group": "module",
+    "part": "roof gable end, left",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.0
+    ],
+    "triangles": {
+      "close": 304,
+      "mid": 182,
+      "map": 8
+    },
+    "instancable": true
+  },
+  {
+    "node": "roof_thatch_gable_s2_r",
+    "group": "module",
+    "part": "roof gable end, right",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.0
+    ],
+    "triangles": {
+      "close": 304,
+      "mid": 182,
+      "map": 8
+    },
+    "instancable": true
+  },
+  {
+    "node": "roof_thatch_ridge",
+    "group": "module",
+    "part": "roof ridge",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 160,
+      "mid": 96,
+      "map": 4
+    },
+    "instancable": true
+  },
+  {
+    "node": "roof_thatch_ridge_end",
+    "group": "module",
+    "part": "roof ridge end",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 216,
+      "mid": 128,
+      "map": 4
+    },
+    "instancable": true
+  },
+  {
+    "node": "floor_earth",
+    "group": "module",
+    "part": "floor",
+    "material": "earth",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 8,
+      "mid": 4,
+      "map": 8
+    },
+    "instancable": true
+  },
+  {
+    "node": "house_cottage",
+    "group": "house",
+    "part": "cottage",
+    "material": "stone+thatch",
+    "stands": "tile",
+    "footprint": [
+      3,
+      2
+    ],
+    "storeys": 1,
+    "seed": 61,
+    "triangles": {
+      "close": 8886,
+      "mid": 2660,
+      "map": 274
+    },
+    "instancable": true
+  }
+]
