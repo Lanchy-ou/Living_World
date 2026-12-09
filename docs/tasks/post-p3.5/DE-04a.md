@@ -229,3 +229,10 @@ Checked against the code at `c1f84c5`:
 For the owner: the seven choices in OQ-DE-04-1 are reversible and none touches world rules.
 Item 2 (whole visible list, about 1.23 MB, against observe-only, about 0.80 MB) and item 6
 (look ahead to the settled rule to put the right item in a hand) are the two worth a look.
+
+## Gate 3 (2026-12-09)
+
+The owner signed the spec as proposed ("Sign as proposed"), accepting all seven
+OQ-DE-04-1 choices, including the whole visible descriptor list (item 2) and the look-ahead
+for held items (item 6). The spec's status and the OQ entry record it. DE-04b and FE-06 may
+start from this spec.

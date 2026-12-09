@@ -1,6 +1,7 @@
 # V2 display envelope 0.3
 
-Status: proposed for owner Gate 3, task DE-04a (2026-12-09). It follows the accepted
+Status: accepted (owner, Gate 3, 2026-12-09, "Sign as proposed"), task DE-04a, with every
+OQ-DE-04-1 choice as written. It follows the accepted
 [starter display plan](../plans/starter-display-plan-v0.1.md). Choices the code does not
 settle are marked "Choice" and listed in
 [OQ-DE-04-1](open-questions.md#oq-de-04-1-display03-choices).

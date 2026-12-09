@@ -1629,7 +1629,8 @@ rules. The owner settled the checkpoint questions "all as recommended".
 
 ## OQ-DE-04-1: display/0.3 choices
 
-**Entered at DE-04a (2026-12-09).** The code does not settle these. The
+**Entered at DE-04a (2026-12-09). Accepted by the owner with the spec at Gate 3 the same
+day ("Sign as proposed"): every choice below stands.** The code does not settle these. The
 [display/0.3 spec](display-envelope-v0.3.md) makes the smallest reversible choice for
 each, and the owner's Gate 3 signature on that spec accepts them unless the owner says
 otherwise. None changes world rules, the WAP or IA protocols, or `display/0.2`.
