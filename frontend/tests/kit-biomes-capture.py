@@ -6,6 +6,11 @@ Requires Playwright, Pillow and Chrome. Start the dev server first:
 Each sheet shows one view of the kit page in frames of 1600 x 1000 CSS pixels: the Close and
 Mid stops at their own size, and the Map stop at its own size and enlarged four times without
 smoothing, by day and at night. `report.json` records the triangles each frame drew.
+
+The stress sheet shows the 256 x 256 field at its four stops with the page's own note, and
+`report.json` records what each stop drew: triangles, draw calls, the median time from one
+frame to the next over 240 frames, and the graphics adapter. Chrome runs headless here, so
+frames are not held to a visible window, but they still follow the display's refresh.
 """
 import argparse
 from io import BytesIO
@@ -24,6 +29,7 @@ SHEETS = (("map", "map", ("Close", "Mid", "Map"), False), ("covers", "cover", ("
           ("covers_unlabelled", "cover", ("Mid",), False), ("edge_pieces", "edge", ("Mid",), True),
           ("edge_cases", "edges", ("Close", "Mid", "Map"), False), ("scatter", "scatter", ("Close", "Mid", "Map"), True),
           ("scatter_unlabelled", "scatter", ("Mid",), False))
+STRESS = ("Field", "Map", "Mid", "Close")
 
 
 def tag(picture, text):
@@ -99,6 +105,17 @@ def main():
                 head = Image.new("RGB", (max(row.width for row in rows), 22), PAPER)
                 ImageDraw.Draw(head).text((6, 4), name if not labelled else f"{name} (labels are node names)", fill=INK)
                 stack([head] + rows).save(args.out / f"{name}.webp", quality=args.quality, method=6)
+            frames, report[f"{landform}_stress"] = [], {}
+            for stop in STRESS:
+                page.goto(args.url + "/kits-biomes.html?" + urlencode({"view": "stress", "landform": landform, "stop": stop}))
+                page.wait_for_selector("body[data-ready='1']", timeout=180000)
+                page.wait_for_function("kit.measure().frames >= 240", timeout=180000)
+                # The page's note is refreshed every thirty frames.
+                page.wait_for_timeout(1500)
+                frames.append(tag(Image.open(BytesIO(page.screenshot())).convert("RGB").resize((SIZE[0] // 2, SIZE[1] // 2), Image.LANCZOS),
+                                  f"{stop}, day (half size)"))
+                report[f"{landform}_stress"][stop] = page.evaluate("({ ...kit.measure(), field: kit.field })")
+            stack([beside(frames[:2]), beside(frames[2:])]).save(args.out / f"{landform}_stress.webp", quality=args.quality, method=6)
         browser.close()
     kept.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     assert not problems, problems

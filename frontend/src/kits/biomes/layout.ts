@@ -254,6 +254,26 @@ export function sampleMap(landform: Landform, size: number, seed: number, catalo
   return { landform, size, seed, covers, ground: ground.pieces, undrawn: ground.undrawn, scatter, stand };
 }
 
+/** Side of the stress field in tiles, and the seed the kit page fills it from. */
+export const STRESS_SIZE = 256;
+export const STRESS_SEED = 7;
+/** Scatter kinds counted as trees when a density is stated. */
+export const TREES = ["broadleaf", "conifer", "snowconifer", "wintertree"];
+
+/**
+ * The stress field: `STRESS_SIZE` x `STRESS_SIZE` tiles of one landform, laid out and
+ * filled like a sample map, with the densities it came to (pieces per tile of the field).
+ */
+export function stressField(landform: Landform, seed: number, catalogue: Catalogue) {
+  const size = STRESS_SIZE;
+  const covers = coverMap(landform, size, seed, pairsOf(catalogue));
+  const ground = groundOf(covers, seed, catalogue);
+  const scatter = scatterOf(covers, landform, seed, catalogue);
+  const trees = scatter.filter(piece => TREES.some(kind => piece.node.startsWith(kind + "_"))).length;
+  return { landform, size, seed, covers, ground: ground.pieces, undrawn: ground.undrawn, scatter,
+    perTile: { trees: trees / (size * size), scatter: scatter.length / (size * size) } };
+}
+
 /** A labelled piece of a kit sheet. */
 export interface Shown extends Placement { label: string }
 const GAP = 1.5;

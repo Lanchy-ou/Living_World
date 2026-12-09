@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { DENSITY, EDGE_PATTERN, coverMap, edgePatches, groundOf, pairsOf, pieceSheet, sampleMap, turnAngle, turnMask }
+import { DENSITY, EDGE_PATTERN, STRESS_SEED, STRESS_SIZE, TREES, coverMap, edgePatches, pairsOf, pieceSheet, sampleMap, stressField,
+  turnAngle, turnMask }
   from "../src/kits/biomes/layout.ts";
 
 const frontend = new URL("../", import.meta.url);
@@ -221,10 +222,7 @@ test("ART-05 the sample maps and the edge cases draw from the kit alone, the sam
       }
     }
     assert.notDeepEqual(coverMap(landform, 16, 1, pairs), coverMap(landform, 16, 2, pairs));
-    // A larger field stays drawable too.
-    const field = groundOf(coverMap(landform, 96, 7, pairs), 7, catalogue);
-    assert.equal(field.undrawn, 0);
-    agree(field.pieces, 97, `${landform} field`);
+
   }
   // The samples the kit page shows hold every cover of their landform; the snow sample
   // also has open water and a thawed patch of grass, so water and grass meet snow.
@@ -235,6 +233,26 @@ test("ART-05 the sample maps and the edge cases draw from the kit alone, the sam
   for (const landform of landforms) {
     const placed = new Set(Object.values(DENSITY[landform]).flat().map(({ kind }) => kind));
     assert.deepEqual(placed, new Set(rows.filter(row => row.group === "scatter" && row.landform === landform).map(row => row.kind)));
+  }
+});
+
+test("ART-05 the stress field is 256 x 256, drawable, and the same for the same seed", () => {
+  assert.equal(STRESS_SIZE, 256);
+  for (const landform of landforms) {
+    const field = stressField(landform, STRESS_SEED, catalogue);
+    assert.equal(JSON.stringify(stressField(landform, STRESS_SEED, catalogue)), JSON.stringify(field));
+    assert.notEqual(JSON.stringify(stressField(landform, STRESS_SEED + 1, catalogue).covers), JSON.stringify(field.covers));
+    assert.equal(field.covers.length, 256);
+    assert.equal(field.ground.length, 257 * 257);
+    assert.equal(field.undrawn, 0);
+    assert.ok(agree(field.ground, 257, `${landform} field`) > 100, "the field has diagonal runs");
+    // The stated densities are those of the field itself, and every kind of the landform stands in it.
+    const trees = field.scatter.filter(piece => TREES.includes(byNode.get(piece.node).kind)).length;
+    assert.equal(field.perTile.trees, trees / 65536);
+    assert.equal(field.perTile.scatter, field.scatter.length / 65536);
+    assert.ok(trees > 0 && trees < field.scatter.length);
+    assert.deepEqual(new Set(field.scatter.map(piece => byNode.get(piece.node).kind)),
+      new Set(rows.filter(row => row.group === "scatter" && row.landform === landform).map(row => row.kind)));
   }
 });
 

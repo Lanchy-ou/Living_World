@@ -11,8 +11,11 @@ import { makeLens } from "../../render3d/lens.ts";
 import { clayMaterial, figureMaterial } from "../../render3d/material.ts";
 import { turnAngle, type Placement } from "./layout.ts";
 
-/** The kit's name for the far stop is Map; the camera calls it Island. */
-export type Stop = "Close" | "Mid" | "Map";
+/**
+ * The kit's name for the far stop is Map; the camera calls it Island. Field is the far stop
+ * drawn back until the whole ground is in view, which only the stress field needs.
+ */
+export type Stop = "Close" | "Mid" | "Map" | "Field";
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 /**
  * Height of the Map stop in tiles. The present island fills its Island stop at about this
@@ -33,8 +36,11 @@ export interface StageOptions {
   hour: number;
   /** Where the Close and Mid stops look. */
   focus: { x: number; z: number };
-  /** Height of the far stop in tiles when it must hold more than `MAP_HEIGHT` (the stress field). */
-  mapHeight?: number;
+  /**
+   * The ground is far larger than a map view (the stress field): the Map stop is then
+   * `MAP_HEIGHT` tall at the focus, not drawn back until the ground fits.
+   */
+  vast?: boolean;
 }
 
 export async function openKitStage(canvas: HTMLCanvasElement, options: StageOptions) {
@@ -108,26 +114,29 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
     renderer.shadowMap.needsUpdate = true;
   }
 
-  /** Every instanced layer, with the node whose mesh it draws at the present stop. */
-  const layers: { mesh: THREE.InstancedMesh; node: string }[] = [];
+  /**
+   * Every instanced layer: the node whose mesh it draws at the present stop, the matrices
+   * of all its pieces and, for a culled layer, their places and how far (in tiles, on the
+   * screen) a piece may reach beyond its place.
+   */
+  interface Layer { mesh: THREE.InstancedMesh; node: string; matrices: Float32Array; places?: Float32Array; reach: [number, number] }
+  const layers: Layer[] = [];
   const shape = (node: string, level: Distance) =>
     (kit.getObjectByName(node + suffix[level]) as THREE.Mesh | undefined)?.geometry;
   const matrix = new THREE.Matrix4(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
   /**
    * Draw placements as instances: one InstancedMesh per node, all with the one clay
-   * material. `chunk` splits the field into squares of that many tiles, each with its own
-   * meshes, so the renderer culls what the camera does not see.
+   * material. With `cull`, each frame draws only the pieces in view: a large field then
+   * costs what the camera sees, in one draw call per node in view.
    */
-  function instances(placements: readonly Placement[], cast: boolean, chunk = Infinity) {
+  function instances(placements: readonly Placement[], cast: boolean, cull = false) {
     const groups = new Map<string, Placement[]>();
     for (const piece of placements) {
-      const key = `${piece.node}|${Math.floor(piece.x / chunk)}|${Math.floor(piece.z / chunk)}`;
-      const group = groups.get(key);
-      if (group) group.push(piece); else groups.set(key, [piece]);
+      const group = groups.get(piece.node);
+      if (group) group.push(piece); else groups.set(piece.node, [piece]);
     }
     const root = new THREE.Group();
-    for (const group of groups.values()) {
-      const node = group[0].node;
+    for (const [node, group] of groups) {
       const mesh = new THREE.InstancedMesh(shape(node, rig.level)!, clay, group.length);
       group.forEach((piece, i) => {
         turn.setFromAxisAngle(up, turnAngle(piece.turn));
@@ -136,12 +145,43 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
       });
       mesh.castShadow = cast;
       mesh.receiveShadow = true;
+      // A culled layer is tested piece by piece below; the others by their bounding sphere.
+      mesh.frustumCulled = !cull;
       mesh.computeBoundingSphere();
-      layers.push({ mesh, node });
+      layers.push({ mesh, node, matrices: Float32Array.from(mesh.instanceMatrix.array),
+        places: cull ? Float32Array.from(group.flatMap(piece => [piece.x, piece.z])) : undefined,
+        // What stands on the ground rises up the screen, and its shadow falls beside it.
+        reach: cast ? [2.2, 2.6] : [0.9, 0.9] });
       root.add(mesh);
     }
     scene.add(root);
+    viewKey = "";
     return root;
+  }
+  let viewKey = "";
+  const seen = new THREE.Matrix4();
+  /** Keep, in every culled layer, the pieces whose place is on the screen or within reach of it. */
+  function cull() {
+    const key = [rig.target.x, rig.target.z, rig.height, rig.camera.right].join();
+    if (key === viewKey) return;
+    viewKey = key;
+    const e = seen.multiplyMatrices(rig.camera.projectionMatrix, rig.camera.matrixWorldInverse).elements;
+    for (const { mesh, matrices, places, reach } of layers) {
+      if (!places) continue;
+      const wide = 1 + reach[0] / rig.camera.right, tall = 1 + reach[1] / rig.camera.top;
+      const target = mesh.instanceMatrix.array;
+      let count = 0;
+      for (let i = 0; i < places.length / 2; i++) {
+        const x = places[2 * i], z = places[2 * i + 1];
+        // The camera is orthographic: the place on the screen is linear in (x, z).
+        if (Math.abs(e[0] * x + e[8] * z + e[12]) > wide || Math.abs(e[1] * x + e[9] * z + e[13]) > tall) continue;
+        target.set(matrices.subarray(16 * i, 16 * i + 16), 16 * count++);
+      }
+      mesh.count = count;
+      mesh.visible = count > 0;
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+    renderer.shadowMap.needsUpdate = true;
   }
 
   /** A plain clay table under pieces shown alone, `y` tiles above the ground level. */
@@ -173,7 +213,6 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
     renderer.shadowMap.needsUpdate = true;
   }
 
-  const mapHeight = options.mapHeight ?? MAP_HEIGHT;
   function frame() {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
@@ -181,10 +220,13 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
     const size = renderer.getDrawingBufferSize(new THREE.Vector2());
     lens.resize(size.x, size.y);
     rig.resize(w, h);
-    rig.stop(options.stop === "Map" ? "Island" : options.stop);
-    if (options.stop === "Map") {
+    rig.stop(options.stop === "Map" || options.stop === "Field" ? "Island" : options.stop);
+    if (options.stop === "Field") {
+      // The camera's own far stop: the whole ground.
+    } else if (options.stop === "Map") {
       // The far stop at the scale of a real map; a pan of nothing applies the height.
-      rig.height = Math.max(rig.height, mapHeight);
+      rig.height = options.vast ? MAP_HEIGHT : Math.max(rig.height, MAP_HEIGHT);
+      if (options.vast) rig.target.set(options.focus.x, 0, options.focus.z);
     } else {
       rig.followId = "focus";
       rig.follow("focus", options.focus);
@@ -195,24 +237,31 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
   observer.observe(canvas);
   frame();
 
-  const stats = { frames: 0, calls: 0, triangles: 0, shadowTriangles: 0, frameMs: [] as number[] };
+  /**
+   * What the last frames drew. `frameMs` holds the time from one frame to the next (the
+   * display's refresh at best) and `drawMs` the time this thread spent issuing a frame.
+   */
+  const stats = { frames: 0, calls: 0, triangles: 0, shadowTriangles: 0, frameMs: [] as number[], drawMs: [] as number[] };
+  const debug = renderer.getContext().getExtension("WEBGL_debug_renderer_info");
+  const gpu = String(debug ? renderer.getContext().getParameter(debug.UNMASKED_RENDERER_WEBGL) : "unknown");
   const subscribers = new Set<() => void>();
   let shown: Distance | undefined, last = 0;
   function draw(now: number) {
     if (rig.level !== shown) {
       shown = rig.level;
-      for (const { mesh, node } of layers) {
-        mesh.geometry = shape(node, shown) ?? shape(node, "Close")!;
-        mesh.computeBoundingSphere();
-      }
+      for (const { mesh, node } of layers) mesh.geometry = shape(node, shown) ?? shape(node, "Close")!;
       renderer.shadowMap.needsUpdate = true;
     }
+    cull();
     fitShadow();
     look.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.15, 1);
     look.prints.value = THREE.MathUtils.clamp((rig.pxPerTile - 75) / 45, 0, 1);
     const shadows = renderer.shadowMap.needsUpdate;
     renderer.info.reset();
+    const began = performance.now();
     lens.draw(renderer, scene, rig.camera, lensStrength("Watch", rig.level, false));
+    stats.drawMs.push(performance.now() - began);
+    if (stats.drawMs.length > 240) stats.drawMs.shift();
     // A frame that also drew the shadow map counts its triangles twice; keep them apart.
     if (shadows) stats.shadowTriangles = renderer.info.render.triangles;
     else stats.triangles = renderer.info.render.triangles;
@@ -237,7 +286,7 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
     rig.zoom(Math.exp(-e.deltaY * 0.0015), e.clientX - box.left, e.clientY - box.top);
   }, { passive: false });
 
-  return { kit, scene, rig, clay, stats, instances, resident, table, renderer,
+  return { kit, scene, rig, clay, stats, gpu, instances, resident, table, renderer,
     onFrame(fn: () => void) { subscribers.add(fn); return () => subscribers.delete(fn); },
     /** The box of a ground rectangle (and what stands `tall` above it) on the canvas, in CSS pixels. */
     box(x0: number, z0: number, x1: number, z1: number, tall = 0) {

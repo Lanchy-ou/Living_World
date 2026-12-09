@@ -65,7 +65,7 @@ def build(path):
             # A piece well under its budget still thins with distance.
             close = triangles(within(ob, "", budget["close"]))
             within(ob, "_mid", min(budget["mid"], int(MID * close)))
-            within(ob, "_map", min(budget["map"], int(MAP * close)))
+            within(ob, "_map", min(budget["map"], catalogue.MAP_AIM[row["kind"]], int(MAP * close)))
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_attributes=True)
 
 

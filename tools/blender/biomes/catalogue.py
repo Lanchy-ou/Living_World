@@ -75,6 +75,15 @@ SCATTER = [
     ("drygrass", "snow", ("a", "b", "c"), "frozen, snow, grass"),
 ]
 
+#: Triangles the Map copy of a scatter kind aims at, under its budget of 150. The stress
+#: field (kit page, `view=stress`) showed that scatter, not ground, fills the Map stop: a
+#: tree keeps its outline with these, and a plant a few pixels wide needs no more.
+MAP_AIM = {
+    "broadleaf": 84, "conifer": 84, "snowconifer": 84, "wintertree": 84,
+    "bush": 48, "boulder": 48, "snowboulder": 48, "log": 40,
+    "tallgrass": 32, "flowers": 32, "rocks": 32, "reeds": 32, "icerocks": 32, "drygrass": 32,
+}
+
 STOPS = {"close": "", "mid": "_mid", "map": "_map"}
 
 
