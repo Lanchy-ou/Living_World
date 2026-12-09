@@ -576,3 +576,28 @@ Result commits: `beae200` (clays, budgets, plan §3, build), `da142e2` (evidence
 `READY_FOR_REVIEW`. `rework_rounds` is now 2: the second is the owner's Gate 3 decision on
 the two cover pairs.
 
+
+## Gate 2 re-check after the Gate 3 rework (coordinator, 2026-12-09)
+
+Reviewed `eda0620`: the rework (`beae200`, `da142e2`, `05a76c6`) merged with `origin/main`
+`e632916` (FE-06 and ART-06 in) using `git -c merge.directoryRenames=false`. `biomes.*` and
+`town.*` stay in `frontend/specimens/clay/`; nothing of either kit is under `public/`.
+
+**Verdict: PASS.**
+
+- Look: on the unlabelled Mid sheets, meadow (`#B9BE6B`, yellow-green) now stands apart
+  from grass, and packed snow (`#A4A8A9`, grey) from snow, by day and at night. Every cover
+  and scatter kind can be named.
+- Plan §3 carries the owner's scatter Map budget (45; a tree 70; the bare winter tree 110),
+  and the build and the test check it.
+
+| Command | Result |
+|---|---|
+| `ruff check`, `ruff format --check`, `mypy src`, `lint-imports --no-cache` | exit 0 |
+| `pytest --basetemp <new>` | 1,697 passed, 21 skipped |
+| `pnpm lint` / `typecheck` / `build` / `test:schema` | exit 0 |
+| `pnpm run test` | 262 pass, 0 fail |
+| Three type generators, then `git status` | clean |
+| `tools/blender/build.py` twice into fresh folders | every family equal in both builds and to the committed files; `biomes.glb` `2a38f617…7187b2` |
+
+The owner's Gate 3 decisions are met; ready to merge.
