@@ -61,8 +61,18 @@ SHAPE_VARIANTS = {"c2": ("a", "b"), "c1s": ("a", "b"), "c3s": ("a", "b")}
 SCATTER = [
     ("broadleaf", "temperate", ("a", "b", "c", "small_a", "small_b"), "grass, meadow, forest"),
     ("conifer", "temperate", ("a", "b", "c", "small_a", "small_b"), "grass, forest"),
-    ("boulder", "temperate", ("a", "b", "c"), "grass, earth, forest"),
+    ("bush", "temperate", ("a", "b", "c"), "grass, meadow, forest"),
+    ("tallgrass", "temperate", ("a", "b", "c"), "grass, meadow"),
     ("flowers", "temperate", ("a", "b", "c"), "meadow, grass"),
+    ("log", "temperate", ("a", "b", "c"), "forest, grass, earth"),
+    ("boulder", "temperate", ("a", "b", "c"), "grass, earth, forest"),
+    ("rocks", "temperate", ("a", "b", "c"), "earth, grass, bank, sand"),
+    ("reeds", "temperate", ("a", "b", "c"), "bank"),
+    ("snowconifer", "snow", ("a", "b", "c", "small_a"), "snow"),
+    ("wintertree", "snow", ("a", "b", "c"), "snow, frozen"),
+    ("snowboulder", "snow", ("a", "b", "c"), "snow, frozen"),
+    ("icerocks", "snow", ("a", "b", "c"), "ice, snow"),
+    ("drygrass", "snow", ("a", "b", "c"), "frozen, snow, grass"),
 ]
 
 STOPS = {"close": "", "mid": "_mid", "map": "_map"}

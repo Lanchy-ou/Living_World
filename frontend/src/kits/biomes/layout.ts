@@ -125,7 +125,7 @@ export function coverMap(landform: Landform, size: number, seed: number, pairs: 
     lay("ice", (x, z) => drift(x + 0.5, z + 0.5, 5.2, seed ^ 0x31) > 0.7);
     lay("packed", (x, z) => Math.abs(z + 0.5 - size * 0.62 - (drift(x + 0.5, 0, 4, seed ^ 0x32) - 0.5) * 6) % 40 < 0.8);
     lay("frozen", (x, z) => drift(x + 0.5, z + 0.5, 2.6, seed ^ 0x33) > 0.7);
-    lay("grass", (x, z) => drift(x + 0.5, z + 0.5, 5.5, seed ^ 0x34) > 0.74);
+    lay("grass", (x, z) => drift(x + 0.5, z + 0.5, 5.5, seed ^ 0x34) > 0.7);
   }
   return grid;
 }
@@ -189,17 +189,34 @@ export function groundOf(covers: readonly (readonly string[])[], seed: number, c
   return { pieces, undrawn };
 }
 
-/** Scatter per tile of each cover: the first kind whose chance comes up stands there. */
-export const DENSITY: Record<string, { kind: string; perTile: number }[]> = {
-  forest: [{ kind: "broadleaf", perTile: 0.5 }, { kind: "conifer", perTile: 0.38 }, { kind: "boulder", perTile: 0.03 }],
-  grass: [{ kind: "broadleaf", perTile: 0.035 }, { kind: "conifer", perTile: 0.02 }, { kind: "boulder", perTile: 0.03 },
-    { kind: "flowers", perTile: 0.05 }],
-  meadow: [{ kind: "flowers", perTile: 0.7 }, { kind: "broadleaf", perTile: 0.02 }],
-  earth: [{ kind: "boulder", perTile: 0.12 }],
+/**
+ * Scatter per tile of each cover of a landform: the first kind whose chance comes up stands
+ * there. These are the densities the sample maps and the stress field are filled at.
+ */
+export const DENSITY: Record<Landform, Record<string, { kind: string; perTile: number }[]>> = {
+  temperate: {
+    forest: [{ kind: "broadleaf", perTile: 0.46 }, { kind: "conifer", perTile: 0.34 }, { kind: "bush", perTile: 0.06 },
+      { kind: "log", perTile: 0.04 }, { kind: "boulder", perTile: 0.02 }],
+    grass: [{ kind: "broadleaf", perTile: 0.03 }, { kind: "conifer", perTile: 0.02 }, { kind: "bush", perTile: 0.04 },
+      { kind: "tallgrass", perTile: 0.08 }, { kind: "flowers", perTile: 0.05 }, { kind: "boulder", perTile: 0.02 },
+      { kind: "rocks", perTile: 0.03 }, { kind: "log", perTile: 0.01 }],
+    meadow: [{ kind: "flowers", perTile: 0.6 }, { kind: "tallgrass", perTile: 0.12 }, { kind: "bush", perTile: 0.03 },
+      { kind: "broadleaf", perTile: 0.02 }],
+    earth: [{ kind: "rocks", perTile: 0.14 }, { kind: "boulder", perTile: 0.08 }, { kind: "log", perTile: 0.03 }],
+    bank: [{ kind: "reeds", perTile: 0.3 }, { kind: "rocks", perTile: 0.06 }],
+    sand: [{ kind: "rocks", perTile: 0.05 }],
+  },
+  snow: {
+    snow: [{ kind: "snowconifer", perTile: 0.14 }, { kind: "wintertree", perTile: 0.05 }, { kind: "snowboulder", perTile: 0.03 },
+      { kind: "drygrass", perTile: 0.07 }, { kind: "icerocks", perTile: 0.01 }],
+    ice: [{ kind: "icerocks", perTile: 0.12 }],
+    frozen: [{ kind: "drygrass", perTile: 0.3 }, { kind: "snowboulder", perTile: 0.08 }, { kind: "wintertree", perTile: 0.05 }],
+    grass: [{ kind: "drygrass", perTile: 0.25 }, { kind: "wintertree", perTile: 0.06 }],
+  },
 };
 
 /** The scatter of a cover map: at most one piece per tile, placed, turned and sized by the seed. */
-export function scatterOf(covers: readonly (readonly string[])[], seed: number, catalogue: Catalogue) {
+export function scatterOf(covers: readonly (readonly string[])[], landform: Landform, seed: number, catalogue: Catalogue) {
   const variants = new Map<string, string[]>();
   for (const row of catalogue.pieces) {
     if (row.group === "scatter") variants.set(row.kind, [...variants.get(row.kind) ?? [], row.node]);
@@ -207,9 +224,8 @@ export function scatterOf(covers: readonly (readonly string[])[], seed: number, 
   const pieces: Placement[] = [];
   covers.forEach((row, z) => row.forEach((cover, x) => {
     let roll = noise(x, z, seed ^ 0x81);
-    for (const { kind, perTile } of DENSITY[cover] ?? []) {
-      const nodes = variants.get(kind);
-      if (!nodes) continue;
+    for (const { kind, perTile } of DENSITY[landform][cover] ?? []) {
+      const nodes = variants.get(kind)!;
       if (roll < perTile) {
         pieces.push({ node: nodes[Math.floor(noise(x, z, seed ^ 0x82) * nodes.length)],
           x: x + 0.5 + (noise(x, z, seed ^ 0x83) - 0.5) * 0.5, z: z + 0.5 + (noise(x, z, seed ^ 0x84) - 0.5) * 0.5,
@@ -226,7 +242,7 @@ export function scatterOf(covers: readonly (readonly string[])[], seed: number, 
 export function sampleMap(landform: Landform, size: number, seed: number, catalogue: Catalogue) {
   const covers = coverMap(landform, size, seed, pairsOf(catalogue));
   const ground = groundOf(covers, seed, catalogue);
-  const scatter = scatterOf(covers, seed, catalogue);
+  const scatter = scatterOf(covers, landform, seed, catalogue);
   // The resident stands on the open tile nearest the middle with nothing on it.
   const taken = new Set(scatter.map(piece => `${Math.floor(piece.x)},${Math.floor(piece.z)}`));
   const open = landform === "temperate" ? "grass" : "snow";

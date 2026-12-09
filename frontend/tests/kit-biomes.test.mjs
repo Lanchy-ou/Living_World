@@ -217,7 +217,7 @@ test("ART-05 the sample maps and the edge cases draw from the kit alone, the sam
       // Scatter stands only where the stated densities put it.
       for (const piece of map.scatter) {
         const cover = map.covers[Math.floor(piece.z)][Math.floor(piece.x)];
-        assert.ok(DENSITY[cover].some(({ kind }) => piece.node.startsWith(kind + "_")), `${piece.node} on ${cover}`);
+        assert.ok(DENSITY[landform][cover].some(({ kind }) => piece.node.startsWith(kind + "_")), `${piece.node} on ${cover}`);
       }
     }
     assert.notDeepEqual(coverMap(landform, 16, 1, pairs), coverMap(landform, 16, 2, pairs));
@@ -226,10 +226,16 @@ test("ART-05 the sample maps and the edge cases draw from the kit alone, the sam
     assert.equal(field.undrawn, 0);
     agree(field.pieces, 97, `${landform} field`);
   }
-  // The temperate sample shows every temperate cover.
-  const shown = new Set(sampleMap("temperate", 16, 5, catalogue).covers.flat());
-  assert.deepEqual([...shown].sort(), rows.filter(row => row.group === "cover" && row.landform === "temperate")
-    .map(row => row.kind).filter((kind, i, all) => all.indexOf(kind) === i).sort());
+  // The samples the kit page shows hold every cover of their landform; the snow sample
+  // also has open water and a thawed patch of grass, so water and grass meet snow.
+  const covers = landform => rows.filter(row => row.group === "cover" && row.landform === landform).map(row => row.kind);
+  assert.deepEqual(new Set(sampleMap("temperate", 16, 5, catalogue).covers.flat()), new Set(covers("temperate")));
+  assert.deepEqual(new Set(sampleMap("snow", 16, 12, catalogue).covers.flat()), new Set([...covers("snow"), "water", "grass"]));
+  // Every scatter kind stands somewhere in the densities of its landform.
+  for (const landform of landforms) {
+    const placed = new Set(Object.values(DENSITY[landform]).flat().map(({ kind }) => kind));
+    assert.deepEqual(placed, new Set(rows.filter(row => row.group === "scatter" && row.landform === landform).map(row => row.kind)));
+  }
 });
 
 test("ART-05 the edge cases need every shape of every pair at every turn", () => {

@@ -15,6 +15,8 @@ from clay import clay_material  # noqa: E402
 #: Share of the scatter budget a distance copy aims at; the decimation then steps down
 #: until the copy is within budget.
 AIM = 0.9
+#: The most a distance copy keeps of the Close triangles, whatever its budget.
+MID, MAP = 0.6, 0.3
 
 
 def triangles(ob):
@@ -60,8 +62,10 @@ def build(path):
             ground.build_piece(node, lambda cells: ground.edge(first, second, row["mask"], row["slant"], row["variant"], cells), mat)
         else:
             ob = scatter.SCULPTS[row["kind"]](node, row["variant"]).finish(node, mat, depth=0.9)
-            for stop, suffix in catalogue.STOPS.items():
-                within(ob, suffix, budget[stop])
+            # A piece well under its budget still thins with distance.
+            close = triangles(within(ob, "", budget["close"]))
+            within(ob, "_mid", min(budget["mid"], int(MID * close)))
+            within(ob, "_map", min(budget["map"], int(MAP * close)))
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_attributes=True)
 
 

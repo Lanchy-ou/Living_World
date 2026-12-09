@@ -18,7 +18,7 @@ const stops: Stop[] = ["Map", "Mid", "Close"];
 const stop = stops.find(name => name === query.get("stop")) ?? "Mid";
 const hour = Number(query.get("hour") ?? 14);
 /** Seeds of the sample maps; `?seed=` shows another. */
-const SEEDS = { temperate: 5, snow: 3 };
+const SEEDS = { temperate: 5, snow: 12 };
 const seed = Number(query.get("seed") ?? SEEDS[landform]);
 document.body.dataset.bare = query.get("bare") ?? "0";
 
