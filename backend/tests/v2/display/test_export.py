@@ -17,8 +17,9 @@ from v2.resident_analysis.test_cost import billing
 from v2.resident_replay.replay_fixture import verify
 
 EXAMPLE = Path(__file__).resolve().parents[4] / "frontend/tests/fixtures/display-v2/replay.json"
-INSPECTION = EXAMPLE.with_name("short-inspection.json.gz")
 EXAMPLE_V3 = EXAMPLE.parents[1] / "display-v3/compat.json"
+# The 0.2 inspection golden stays for Watch's 0.2 import tests. New exports write 0.3.
+INSPECTION = EXAMPLE_V3.with_name("short-inspection.json.gz")
 
 
 def as_display_v2(data: bytes) -> bytes:

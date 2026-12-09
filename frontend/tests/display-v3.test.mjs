@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { createServer } from "vite";
+import { inspectionRouter, makeLoader } from "../src/features/v2-inspection/import.ts";
 import { messages } from "../src/i18n/watch.ts";
 import { lineText } from "../src/panels/eventView.ts";
 import { createReplayLoadCoordinator, readReplayFile } from "../src/replay/loadCoordinator.ts";
@@ -299,4 +301,29 @@ test("the craft example is fetched only when picked, and a failed fetch is a rea
   const controls = readFileSync(here("../src/controls/LoadControls.tsx"), "utf8");
   assert.match(controls, /onFile\(exampleAsFile\(craftExampleFile\)\)/);
   for (const language of ["zh", "en"]) assert.ok(messages[language].craftExample && messages[language].craftExampleTitle);
+});
+
+// Inspection binds to the replay's digest, run, final tick and roster in either version.
+async function importInspection(version, replayText = null) {
+  const fixture = JSON.parse(gunzipSync(readFileSync(here(`./fixtures/display-${version}/short-inspection.json.gz`))));
+  const replay = replayText ?? fixture.replay;
+  const schema = (name) => JSON.parse(readFileSync(here(`../src/features/v2-inspection/generated/${name}.schema.json`)));
+  let state;
+  const router = inspectionRouter(makeLoader(schema("index"), schema("shard")), (next) => { state = next; });
+  const files = Object.entries(fixture.files).map(([name, text]) => new File([text], name));
+  await router.select(files, { bundle: JSON.parse(replay), bytes: await new Blob([replay]).arrayBuffer() });
+  return state;
+}
+
+test("inspection imports against a 0.2 and a 0.3 replay", async () => {
+  for (const version of ["v2", "v3"]) {
+    const state = await importInspection(version);
+    assert.equal(state.status, "ready", `${version}: ${state.message}`);
+  }
+  const v3 = JSON.parse(gunzipSync(readFileSync(here("./fixtures/display-v3/short-inspection.json.gz")))).replay;
+  const other = JSON.parse(v3);
+  other.replay_schema_version = "display/0.4";
+  const refused = await importInspection("v3", JSON.stringify(other));
+  assert.equal(refused.status, "error");
+  assert.match(refused.message, /requires a display\/0\.2 or display\/0\.3 replay/);
 });
