@@ -18,6 +18,7 @@ from v2.resident_replay.replay_fixture import verify
 
 EXAMPLE = Path(__file__).resolve().parents[4] / "frontend/tests/fixtures/display-v2/replay.json"
 INSPECTION = EXAMPLE.with_name("short-inspection.json.gz")
+EXAMPLE_V3 = EXAMPLE.parents[1] / "display-v3/compat.json"
 
 
 def as_display_v2(data: bytes) -> bytes:
@@ -87,6 +88,7 @@ def test_example_reproduces(tmp_path):
     inputs = example_inputs(tmp_path)
     # A compat-v1 run exported now is the 0.2 fixture plus the version and empty rows.
     assert as_display_v2(inputs[2].read_bytes()) == EXAMPLE.read_bytes()
+    assert inputs[2].read_bytes() == EXAMPLE_V3.read_bytes()
     short = example_inputs(tmp_path / "short", 1)
     _, manifest, replay = short
     out = browser_inspection(tmp_path, short)

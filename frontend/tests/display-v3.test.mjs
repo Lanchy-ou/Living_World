@@ -1,8 +1,7 @@
 // display/0.3 in Watch (DE-04b): version gating, per-version schemas, the entity cross-field
 // rules of display-envelope-v0.3 §2, the bundled craft run and the scripted labels.
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
@@ -63,7 +62,6 @@ test("the craft example is the scripted M13 craft run at display/0.3", () => {
     assert.deepEqual(Object.keys(row), ["id", "kind", "archetype_id", "material_id", "quantity", "where", "position", "descriptors"]);
     for (const d of row.descriptors) assert.equal(typeof d.value, "string");
   }
-  assert.ok(createHash("sha256").update(craftBytes).digest("hex").length === 64);
 });
 
 test("a compat-v1 export at 0.3 is its 0.2 file with the version and empty rows", () => {
@@ -266,6 +264,11 @@ test("Watch labels script residents and their lines as scripted, never as model"
     assert.equal(content.words.label, messages[language].scriptTemplate);
   }
   assert.match(lineText(line), /script · Script template/);
+});
+
+const dist = here("../dist");
+test("the build serves the craft example unchanged", { skip: !existsSync(dist) && "no dist: run the build first" }, () => {
+  assert.ok(readFileSync(`${dist}/examples/craft-scripted.json`).equals(craftBytes));
 });
 
 // The second example is fetched on demand, like the first, and offered in the picker.
