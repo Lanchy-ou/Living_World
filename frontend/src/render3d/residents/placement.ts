@@ -1,4 +1,5 @@
 import type { DisplayFrame, ResidentFrame } from "../../replay/types.ts";
+import { entitiesOf } from "../entityRows.ts";
 
 export type Tile = ResidentFrame["position"];
 export interface GroundPoint { readonly x: number; readonly z: number }
@@ -19,9 +20,22 @@ export function standAt(tile: Tile, placement: ResidentPlacement): GroundPoint {
   return placement.landmark(tile)?.stand ?? placement.tileCenter(tile);
 }
 
+/**
+ * A tile that a deposit, a structure or a process stands on in this frame (display/0.3)
+ * is used like a landmark tile: its middle is taken, so a resident there stands on the
+ * tile edge facing the camera, and a sleeper lies along that edge.
+ */
+function besideEntity(tile: Tile, placement: ResidentPlacement) {
+  const centre = placement.tileCenter(tile), stand = { x: centre.x + Math.tan(placement.cameraYaw) * 0.5, z: centre.z + 0.5 };
+  // The edge line runs from 0.04 to 0.96 of the tile, as a landmark's does.
+  return { stand, sleeperYaw: Math.PI / 2, halfSpan: centre.x + 0.46 - stand.x };
+}
+
 /** Slots depend on frame occupants (including remains), in the validated roster order. */
 export function frameSlots(frame: DisplayFrame, placement: ResidentPlacement) {
   const corpses = new Map(frame.corpses.map(c => [c.resident_id, c]));
+  const taken = new Set(entitiesOf(frame).filter(row => row.where.kind === "tile" && row.kind !== "item")
+    .map(row => row.where.id));
   const groups = new Map<string, string[]>();
   const occupants = frame.residents.flatMap(resident => {
     const corpse = resident.alive ? undefined : corpses.get(resident.id);
@@ -34,7 +48,7 @@ export function frameSlots(frame: DisplayFrame, placement: ResidentPlacement) {
     return [{ resident, corpseId: corpse?.id ?? null, tile, group, index }];
   });
   return occupants.map(({ resident, corpseId, tile, group, index }) => {
-    const landmark = placement.landmark(tile);
+    const landmark = placement.landmark(tile) ?? (taken.has(`${tile.x},${tile.y}`) ? besideEntity(tile, placement) : null);
     const centre = landmark?.stand ?? placement.tileCenter(tile);
     const axis = landmark?.sleeperYaw ?? Math.PI / 2;
     const span = Math.min(.28, landmark?.halfSpan ?? .28);

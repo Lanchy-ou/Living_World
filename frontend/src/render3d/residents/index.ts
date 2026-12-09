@@ -1,6 +1,8 @@
 import type { ReplayBundle, WorldEvent } from "../../replay/types.ts";
 import { rosterDesigns, type ResidentDesign } from "./identity.ts";
+import { entitiesOf, type EntityRow } from "../entityRows.ts";
 import { frameSlots, standAt, type GroundPoint, type ResidentPlacement, type Tile } from "./placement.ts";
+import { workIndex, workOf, workPlace, type Stance, type WorkIndex } from "./work.ts";
 
 export type { GroundPoint, ResidentPlacement, Tile } from "./placement.ts";
 
@@ -18,6 +20,12 @@ export interface ResidentView {
   readonly handApples: number;
   readonly canteenServings: number | null;
   readonly bubbleId: string | null;
+  /** The work stance of the active action's verb, while the figure is at rest (display/0.3). */
+  readonly stance: Stance | null;
+  /** The rule whose items a stance holds; null for empty hands. */
+  readonly rule: string | null;
+  /** The held entity row a standing figure shows in its hand: the one it has held least long. */
+  readonly carried: EntityRow | null;
   /** Conservative ground disc, including the full length of a horizontal figure. */
   readonly footprint: GroundPoint & { readonly radius: number };
 }
@@ -50,6 +58,11 @@ interface Beat extends Slot {
   lastYaw: number;
   socialYaw: number | null;
   line: Line | null;
+  /** The stance and, where the frame shows the target, the place and facing of the work. */
+  work: { stance: Stance; rule: string | null; position: GroundPoint; yaw: number | null } | null;
+  /** The tick since which each row this resident holds has been in its hands. */
+  held: ReadonlyMap<string, number>;
+  carried: EntityRow | null;
 }
 
 function direction(from: GroundPoint, to: GroundPoint): number {
@@ -89,19 +102,39 @@ function tickEvents(bundle: ReplayBundle, tick: number) {
 }
 
 function buildBeat(bundle: ReplayBundle, tick: number, previous: ReadonlyMap<string, Beat> | undefined,
-                   placement: ResidentPlacement) {
+                   placement: ResidentPlacement, index: WorkIndex) {
   const events = tickEvents(bundle, tick);
-  const slots = frameSlots(bundle.frames[tick], placement);
+  const frame = bundle.frames[tick], rows = entitiesOf(frame);
+  const slots = frameSlots(frame, placement);
   const positions = new Map(slots.map(slot => [slot.resident.id, slot.position]));
   const result = new Map<string, Beat>();
+  const workers = new Map<string, number>();
   for (const slot of slots) {
     const id = slot.resident.id;
     const prior = previous?.get(id);
+    // A living resident at work stands by its target; the others keep their slot.
+    const doing = slot.corpseId === null ? workOf(frame, slot.resident.active_action, index) : null;
+    let work: Beat["work"] = null;
+    if (doing) {
+      const key = `${slot.tile.x},${slot.tile.y}`, nth = workers.get(key) ?? 0;
+      const place = doing.target ? workPlace(slot.tile, doing.target, nth, placement) : null;
+      if (place) workers.set(key, nth + 1);
+      work = { stance: doing.stance, rule: doing.rule, position: place?.position ?? slot.position, yaw: place?.yaw ?? null };
+    }
+    const rest = work?.position ?? slot.position;
+    const held = new Map<string, number>();
+    let carried: EntityRow | null = null;
+    for (const row of rows) {
+      if (row.where.kind !== "held" || row.where.id !== id) continue;
+      const since = prior?.held.get(row.id) ?? tick;
+      held.set(row.id, since);
+      if (carried === null || since >= held.get(carried.id)!) carried = row;
+    }
     const path = prior ? route(prior.tile, slot.tile, events.moves.get(id) ?? []) : [slot.tile];
     const steps: Step[] = [];
-    let from = prior?.position ?? slot.position;
+    let from = prior?.work?.position ?? prior?.position ?? slot.position;
     for (let i = 1; i < path.length; i++) {
-      const to = i === path.length - 1 ? slot.position : standAt(path[i], placement);
+      const to = i === path.length - 1 ? rest : standAt(path[i], placement);
       const yaw = direction(placement.tileCenter(path[i - 1]), placement.tileCenter(path[i]));
       steps.push({ from, to, yaw });
       from = to;
@@ -120,7 +153,7 @@ function buildBeat(bundle: ReplayBundle, tick: number, previous: ReadonlyMap<str
     }
     const latest = events.lines.get(id) ?? prior?.line;
     const line = latest && tick - latest.tick <= 3 ? latest : null;
-    result.set(id, { ...slot, steps, lastYaw, socialYaw, line });
+    result.set(id, { ...slot, steps, lastYaw, socialYaw, line, work, held, carried });
   }
   return result;
 }
@@ -146,12 +179,17 @@ function sample(beat: Beat, design: ResidentDesign, fraction: number, reducedMot
     yaw = segment.yaw;
     if (!reducedMotion) bob = .035 * Math.abs(Math.sin(2 * Math.PI * t));
   }
-  yaw = (lying ? beat.sleeperYaw : undefined) ?? beat.socialYaw ?? yaw;
+  // A figure takes its stance once it has arrived. Speech does not turn a working figure.
+  const work = pose === "upright" ? beat.work : null;
+  if (work) position = work.position;
+  yaw = (lying ? beat.sleeperYaw : undefined) ?? work?.yaw ?? (work ? null : beat.socialYaw) ?? yaw;
   return {
     id: resident.id, design, tile: beat.tile, position, yaw, pose, bob,
     corpseId, greyed: pose === "dead", tag: design.letter + (pose === "dead" ? " ×" : ""),
     handApples: Math.min(resident.fruit_count, 2), canteenServings: resident.canteen_servings,
-    bubbleId: beat.line?.id ?? null, footprint: { ...position, radius: lying ? .75 : .28 },
+    bubbleId: beat.line?.id ?? null, stance: work?.stance ?? null, rule: work?.rule ?? null,
+    carried: lying || work ? null : beat.carried,
+    footprint: { ...position, radius: lying ? .75 : .28 },
   };
 }
 
@@ -162,9 +200,10 @@ export function createResidentModel(bundle: ReplayBundle, placement: ResidentPla
   const roster = rosterDesigns(bundle.residents);
   const designs = new Map(bundle.residents.map((r, i) => [r.id, roster[i]]));
   const beats: Map<string, Beat>[] = [];
+  const index = workIndex(bundle);
   return (tick: number, fraction = 1, reducedMotion = false): ResidentView[] => {
     for (let t = beats.length; t <= tick; t++) {
-      beats.push(buildBeat(bundle, t, beats[t - 1], placement));
+      beats.push(buildBeat(bundle, t, beats[t - 1], placement, index));
     }
     return Array.from(beats[tick].values(), beat =>
       sample(beat, designs.get(beat.resident.id)!, fraction, reducedMotion));
