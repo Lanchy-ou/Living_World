@@ -1,7 +1,7 @@
 # Starter display plan v0.1 (DE-04, FE-06)
 
-Status: proposed by Claude Code on 2026-12-09, at the owner's request ("Plan DE-04/FE-06").
-The decisions in §5 are open. Nothing here changes a frozen spec; DE-04 proposes a spec
+Status: accepted by the owner on 2026-12-09 (all four decisions in §5 as recommended).
+Proposed by Claude Code the same day, at the owner's request ("Plan DE-04/FE-06"). Nothing here changes a frozen spec; DE-04 proposes a spec
 change that needs the owner's Gate 3 signature.
 
 ## 1. Goal
@@ -96,7 +96,9 @@ This reverses LIB-01 for the two files: they move back under `public/clay/` beca
 production viewer now uses them. The LIB-01 test is changed to say they are loaded
 lazily, not that they are absent.
 
-## 5. Decisions for the owner
+## 5. Owner decisions (2026-12-09)
+
+The owner chose the recommended option for each.
 
 1. **Which run comes first.** Recommended: export the scripted craft run now (free,
    deterministic, shows nearly every asset). Alternative: build LR-02 first and wait for a
