@@ -493,3 +493,86 @@ questions 2 to 4.
 Merge note: if FE-06 merges first, merge `main` with
 `git -c merge.directoryRenames=false merge`, so `biomes.*` stays in
 `frontend/specimens/clay/` and is not moved to `public/`.
+
+## Rework after Gate 3 (executor, 2026-12-09)
+
+The owner decided two things at Gate 3 on 2026-12-09, relayed by the coordinator. Where
+this section and the Handoff above differ (pigments, SHA-256, the scatter budget at Map),
+this section holds.
+
+### 1. Grass and meadow, snow and packed snow told apart
+
+Each pair had to be named from `*_covers_unlabelled.webp` at Mid, by day and at night.
+Grass stays `#8FA575` (the field's grass); meadow and packed snow moved.
+
+| Cover | Before | Now | Why it reads |
+| --- | --- | --- | --- |
+| meadow | `#9FB278`, level 0, glaze 0 | `#B9BE6B`, level 0, glaze 0 | A sunlit yellow-green, lighter than grass by day and still lighter at night; its blooms are stronger (white, yellow, pink). |
+| packed snow | `#D0D1CC`, level 0.014, glaze 0.1 | `#A4A8A9`, level 0.008, glaze 0.1 | A cool grey, clearly darker than snow by day and at night, with darker trodden marks; it lies lower, so the step down from snow (0.03) shows at the seam. Neutral grey keeps it apart from ice (blue, glazed) and frozen ground (brown). |
+
+A beige grey (`#BDB8AB`, `#A8A397`) was tried first and dropped: by day it read as sand or
+soil. The looks around the two clays (`ground.py`: the kneaded lighter and darker tones,
+bloom and trodden pigments) moved with them. Nothing else in the kit changed: scatter
+meshes are the same triangle for triangle.
+
+The cover table in "Covers as meshes or as field pigments" changes in these two rows only;
+`biomes.catalogue.json` (`covers`) has the values, and the test that every swatch border
+shows exactly its cover's clay passes.
+
+### 2. Scatter budget at Map (proposal 1, accepted)
+
+`docs/plans/asset-expansion-plan-v0.1.md` §3 (added to this task's allowed files for this
+change only): scatter at Map is ≤ 45, a tree ≤ 70, the bare winter tree ≤ 110, with a note
+that this is the owner's decision of 2026-12-09 and why.
+
+- `catalogue.py`: `BUDGET` has the lines `scatter`, `tree`, `bare tree` and `ground`;
+  `BUDGET_OF` names the kinds on the two tree lines (broadleaf, conifer, snow-laden conifer;
+  bare winter tree). Every catalogue row names its line (`budget`).
+- `build.py` refuses a piece over its own line. Largest Map copies: tree 61, bare winter
+  tree 110, other scatter 43.
+- `kit-biomes.test.mjs` has the four lines and which kind is on which written out, and
+  checks every row against them.
+- No mesh changed for this: the Map copies were already within the new limits.
+
+### Result
+
+- `biomes.glb`: 5,837,632 bytes, 177,173 triangles, SHA-256
+  `2a38f6171f873c1fd6a38cdb07db023d66f5d6fbd13abdcb6daaf09ca17187b2`. A second build into
+  a scratch folder gives the same SHA-256 and byte-identical record and catalogue.
+- Evidence recaptured, all 16 sheets and `report.json` (covers, edge pieces, edge cases,
+  maps, and the scatter and stress sheets, whose ground also changed).
+- The stress page draws what it drew before (ground and scatter meshes have the same
+  triangle counts): temperate 3,076,383 / 378,344 / 378,160 / 254,841 and snow 2,039,341 /
+  234,731 / 182,982 / 130,803 at Field / Map / Mid / Close, at the same frame ticks.
+- Merged `origin/main` (`ad55b24`) with `git -c merge.directoryRenames=false merge`: no
+  conflict. `biomes.glb`, `biomes.record.json` and `biomes.catalogue.json` are in
+  `frontend/specimens/clay/`; nothing of the kit is under `frontend/public/`, and `dist/`
+  has no kit page and no biomes file.
+- **FE-06 was not on `origin/main` yet** when this was done (its branch
+  `origin/task/FE-06-watch-starter` was at `9629cd0`). A trial merge of this branch with
+  that one (`git -c merge.directoryRenames=false merge-tree --write-tree`, nothing written
+  to the branch) is clean and leaves the three `biomes.*` files in
+  `frontend/specimens/clay/`. The checks below were not run on that trial merge.
+
+### Commands and results
+
+| Command | Result |
+| --- | --- |
+| `python tools/blender/biomes/build.py --blender <blender> --out frontend/specimens/clay` | exit 0; SHA-256 above |
+| The same build with `--out <scratch>` | exit 0; the same SHA-256 |
+| `python frontend/tests/kit-biomes-capture.py --chrome <chrome> --out docs/tasks/post-p3.5/evidence/ART-05` | exit 0; 16 sheets and `report.json` |
+| `git -c merge.directoryRenames=false merge origin/main` | exit 0; no conflict |
+| `pnpm --dir frontend install --frozen-lockfile`, `uv sync --directory backend --locked` | exit 0 |
+| `pnpm --dir frontend lint` | exit 0; 0 errors, 5 warnings in generated files as on main |
+| `pnpm --dir frontend typecheck` | exit 0 |
+| `pnpm --dir frontend build` | exit 0 |
+| `pnpm --dir frontend run test:schema` | exit 0; 17, 3 and 4 checks passed |
+| `pnpm --dir frontend run test` (after the build) | exit 0; 215 tests, 215 pass, 0 fail, 0 skipped |
+| `gen_types.py`, `gen_p3_inspection_types.py`, `gen_v2_inspection_types.py`, `git diff --exit-code` | exit 0; no difference |
+| Backend lint, mypy, import-linter, pytest | `NOT_RUN`: no backend file changed |
+
+Result commits: `beae200` (clays, budgets, plan §3, build), `da142e2` (evidence), `a5aba94`
+(merge of `origin/main`); this section is the commit after them. Status:
+`READY_FOR_REVIEW`. `rework_rounds` is now 2: the second is the owner's Gate 3 decision on
+the two cover pairs.
+
