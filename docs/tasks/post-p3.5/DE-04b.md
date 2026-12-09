@@ -193,3 +193,27 @@ reach it).
 5. `rework_rounds`: 0.
 6. `verification`: every AGENTS.md backend, frontend and contract command, results above.
 7. `open_questions`: none new.
+
+## Gate 2 review (2026-12-09)
+
+Reviewer: Claude Code (coordinating session; did not write the code). Verdict: **PASS**.
+
+Ran in a detached review worktree at `afdb1e8` merged with `main` `51a4de4` (after #92, #93):
+
+- Backend: `ruff check`, `ruff format --check`, `mypy src`, `lint-imports --no-cache` rc 0;
+  `pytest` 1697 passed, 21 skipped (new `--basetemp`, `core.longpaths` by command scope).
+- Frontend: lint 0 errors (5 warnings, all in pre-existing generated inspection files),
+  typecheck, build, `test:schema` (17 + 3 + 4 checks), `test` 203 of 203.
+- Contract: the three generators leave `git status` clean.
+- Craft export run twice: both SHA-256 `f9a27bb9…af1b`, equal to the committed
+  `frontend/public/examples/craft-scripted.json`.
+- Scope: every changed path is in the Allocation or the coordinator-approved scope change
+  (`analysis/v2/export.py`, `features/v2-inspection/import.ts`, their tests).
+- Read against the signed spec: `harness/display.py::entity_row` uses `sight_place` and
+  `inspect_view(..., inspect=False)`, drops trees and corpses, folds held or ground fruit and
+  the canteen into their 0.2 members and makes them rows only inside a process (OQ-DE-04-1
+  item 1); `crossField.ts::checkEntities` implements §2 rules 1–5; `script` speech is tied
+  to `script` control both ways.
+
+Nit, not blocking: `checkEntities` tests `x < 0 || y < 0` before `inMap`, which already
+rules those out.
