@@ -447,3 +447,49 @@ Windows 11, Blender 5.2.5, Node and pnpm as in the README, locked dependencies.
 6. `verification`: see "Commands and results". Every command listed there exits 0; 202 frontend tests pass. `NOT_RUN`: backend lint, mypy,
    import-linter and pytest.
 7. `open_questions`: the seven above; none blocks review.
+
+## Gate 2 review (coordinator, 2026-12-09)
+
+Reviewer: Claude Code coordinator session (wrote none of this task's code).
+Reviewed `c6e89e7` in a detached worktree merged with `origin/main` `ad55b24`.
+
+**Verdict: PASS**, with one look finding for the owner at Gate 3.
+
+Commands, all exit 0:
+
+| Command | Result |
+|---|---|
+| `uv sync --locked`, `pnpm install --frozen-lockfile` | exit 0 |
+| `ruff check`, `ruff format --check`, `mypy src`, `lint-imports --no-cache` | exit 0 |
+| `pytest --basetemp <new>` | 1,697 passed, 21 skipped |
+| `pnpm lint` / `typecheck` / `build` / `test:schema` | exit 0; lint 0 errors, 5 warnings in generated files as on main |
+| `pnpm run test` | 215 pass, 0 fail (main's tests plus this kit's 12) |
+| Three type generators, then `git status` | clean |
+| `tools/blender/build.py --specimens-out` twice into fresh folders | `biomes.glb` `d77f806f…474b1e` both times, equal to `frontend/specimens/clay/biomes.glb` |
+
+What was checked:
+
+- Library, not scene: only `src/kits/biomes/` reads the kit, the folder is named in
+  `kits-biomes.html`, and `dist/` holds no kit file (test-backed).
+- The diagonal fix: `temperate_map.webp` shows the river and the bank as straight 45-degree
+  runs with soft bends at single steps; the coast follows a line.
+- Naming from the unlabelled Mid sheets. Scatter, temperate and snow: every kind can be
+  named (conifer, broadleaf, bush, tall grass, flowers, log, boulder, small rocks, reeds;
+  snow-laden conifer, bare tree, snow-capped boulder, ice rocks, dry grass). Covers:
+  forest floor, bare earth, river water, river bank, sea shallows, beach sand, ice and
+  frozen ground can be named.
+- **Finding (look, for the owner):** two pairs are hard to tell apart on the plain-table
+  sheet at Mid: **grass** (`#8FA575`) and **meadow** (`#9FB278`), and **snow** (`#E7EDF2`)
+  and **packed snow** (`#D0D1CC`). On the sample maps they read through context (seam and
+  scatter), but alone they are borderline for acceptance item 2. The fix is a pigment change
+  in `catalogue.py` and a rebuild; the owner decides whether it is needed.
+- Budgets: every row is within plan §3 (test-backed); the stress page holds 400,000 at
+  Close, Mid and Map in both landforms.
+
+The owner decides at Gate 3: the look and the two-pair finding; proposal 1 (scatter Map
+budget about 70 for a tree and 45 for other scatter), which changes plan §3; and open
+questions 2 to 4.
+
+Merge note: if FE-06 merges first, merge `main` with
+`git -c merge.directoryRenames=false merge`, so `biomes.*` stays in
+`frontend/specimens/clay/` and is not moved to `public/`.
