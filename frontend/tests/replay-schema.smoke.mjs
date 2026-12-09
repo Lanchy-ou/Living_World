@@ -69,3 +69,13 @@ assert.ok(watch(readJson(here("./fixtures/display-v2/replay.json"))));
 assert.ok(watch(readJson(here("./fixtures/display-v2/dialogue.json"))));
 assert.ok(!watch(valid));
 console.log("display/0.2 schema smoke test: 3 checks passed");
+
+const v3Schema = readJson(here("../src/api/generated/display-v3.schema.json"));
+const watchV3 = new Ajv2020({ strict: true, inlineRefs: false });
+watchV3.addKeyword("discriminator");
+const v3 = watchV3.compile(v3Schema);
+assert.ok(v3(readJson(here("../public/examples/craft-scripted.json"))));
+assert.ok(v3(readJson(here("./fixtures/display-v3/compat.json"))));
+assert.ok(!v3(readJson(here("./fixtures/display-v2/replay.json"))));
+assert.ok(!watch(readJson(here("../public/examples/craft-scripted.json"))));
+console.log("display/0.3 schema smoke test: 4 checks passed");

@@ -67,7 +67,7 @@ export function makeLoader(indexSchema: object, shardSchema: object) {
   const checkIndex = ajv.compile<InspectionIndex>(indexSchema);
   const checkShard = ajv.compile<InspectionShard>(shardSchema);
   return async (files: readonly LocalInspectionFile[], replay: ReplayFileSource, index: unknown): Promise<Inspection> => {
-    requireInspection(replay.bundle.replay_schema_version === "display/0.2", "Inspection requires a display/0.2 replay.");
+    requireInspection(["display/0.2", "display/0.3"].includes(replay.bundle.replay_schema_version), "Inspection requires a display/0.2 or display/0.3 replay.");
     requireInspection(checkIndex(index), "Invalid v2 inspection index.");
     const revisionRefs = index.revisions;
     const callRefs = index.calls;

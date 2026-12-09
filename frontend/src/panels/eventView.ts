@@ -2,7 +2,7 @@
 // summaries only restate payload fields: the viewer never explains why something happened.
 import type { Filters } from "../replay/store.ts";
 import type { ReplayBundle, WorldEvent } from "../replay/types.ts";
-import type { Terms } from "../api/generated/display-v2.ts";
+import type { Terms } from "../api/generated/display-v3.ts";
 
 export function eventInvolvesResident(event: WorldEvent, id: string): boolean {
   if (event.actor_id === id || event.target_id === id) return true;
@@ -68,7 +68,8 @@ export type Spoken = Extract<WorldEvent, { type: "utterance_spoken" }>;
 export function lineText(line: Spoken): string {
   const p = line.payload;
   const words =
-    p.text !== "" ? `“${p.text}”` : line.speech_origin === "model" ? "Empty text" : "Rule template";
+    p.text !== "" ? `“${p.text}”` : line.speech_origin === "model" ? "Empty text" :
+      line.speech_origin === "script" ? "Script template" : "Rule template";
   return [line.actor_id, line.speech_origin, words, p.speech_act, p.terms && describeTerms(p.terms)]
     .filter(Boolean)
     .join(" · ");

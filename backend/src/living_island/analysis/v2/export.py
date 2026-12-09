@@ -5,7 +5,7 @@ from collections import defaultdict
 from collections.abc import Sequence
 from hashlib import file_digest
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, JsonValue, TypeAdapter
 
@@ -17,8 +17,17 @@ from living_island.analysis.v2.cost import context_cost
 from living_island.analysis.v2.joins import Audit, Events, calls, instance
 from living_island.analysis.v2.learning import resident_analysis
 from living_island.analysis.v2.shards import INDEX_LIMIT, encoded, write_shard
+from living_island.contract import display_v2, display_v3
 from living_island.contract import inspection_v2 as ia
-from living_island.contract.display_v2 import DisplayReplay
+
+# Watch reads display/0.2 and display/0.3 (display-envelope-v0.3 §7). Inspection reads only the
+# run ID, final tick and roster, which both versions carry alike.
+REPLAY: TypeAdapter[display_v2.DisplayReplay | display_v3.DisplayReplay] = TypeAdapter(
+    Annotated[
+        display_v2.DisplayReplay | display_v3.DisplayReplay,
+        Field(discriminator="replay_schema_version"),
+    ]
+)
 
 
 class FinishedRun(ia.View):
@@ -524,7 +533,7 @@ def export(run: Path, manifest: Path, replay: Path, destination: Path) -> ia.Ins
                 raise ValueError(f"{path.name}: source hash differs")
 
     verify()
-    bundle = DisplayReplay.model_validate_json(replay.read_bytes())
+    bundle = REPLAY.validate_json(replay.read_bytes())
     if (
         bundle.run_id != seal.run_id
         or bundle.frames[-1].tick != seal.final_tick
