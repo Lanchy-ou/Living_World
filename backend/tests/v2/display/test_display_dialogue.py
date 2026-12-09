@@ -7,7 +7,7 @@ from living_island.sim.v2.harness.display import Display
 from living_island.sim.v2.harness.live_resident import Case
 from living_island.world.v2 import protocol as wap
 from living_island.world.v2.engine import initialize
-from v2.display.test_export import EXAMPLE
+from v2.display.test_export import EXAMPLE, as_display_v2
 from v2.inspection_export.short_capture import start
 
 DIALOGUE = EXAMPLE.with_name("dialogue.json")
@@ -166,7 +166,7 @@ def conversation(work):
 def test_dialogue_fixture(tmp_path):
     replay = conversation(tmp_path)
     data = replay.model_dump_json(by_alias=True).encode()
-    assert data == DIALOGUE.read_bytes()
+    assert as_display_v2(data) == DIALOGUE.read_bytes()
     assert b"private-fragment-id" not in data
     assert len(replay.self_reports) == 2
     assert [

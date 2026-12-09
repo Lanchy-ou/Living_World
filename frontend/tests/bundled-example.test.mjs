@@ -37,7 +37,8 @@ test("no source file imports the example; the loader fetches it by URL", () => {
   const naming = sources.filter((f) => readFileSync(f, "utf8").includes("showcase-day1"));
   assert.deepEqual(naming.map((f) => relative(here(".."), f).replaceAll("\\", "/")), ["src/replay/loader.ts"]);
   const loader = readFileSync(here("../src/replay/loader.ts"), "utf8");
-  assert.match(loader, /fetch\(EXAMPLE_URL\)/);
+  assert.match(loader, /bundledExample\(EXAMPLE_NAME, EXAMPLE_URL\)/);
+  assert.match(loader, /fetch\(url\)/);
   assert.doesNotMatch(loader, /^import [^\n]*(showcase-day1|fixtures\/display-v2)[^\n]*$/m);
   for (const file of sources) assert.ok(!readFileSync(file, "utf8").includes(marker), `${file} holds showcase text`);
 });

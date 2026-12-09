@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from pydantic.json_schema import models_json_schema
 
 from living_island import contract
-from living_island.contract.display_v2 import DisplayReplay
+from living_island.contract import display_v2, display_v3
 from living_island.contract.replay import ReplayBundle
 from living_island.world.facts import PAYLOAD_MODEL_BY_TYPE
 
@@ -92,8 +92,12 @@ def main() -> int:
     # The replay schema keeps pydantic's field order so the generated TS follows the spec order.
     write_text(REPLAY_SCHEMA_PATH, render_schema(build_replay_schema()))
 
-    display = {"$schema": JSON_SCHEMA_2020_12, **DisplayReplay.model_json_schema()}
-    write_text(OUT_DIR / "display-v2.schema.json", render_schema(display))
+    for name, model in (
+        ("display-v2", display_v2.DisplayReplay),
+        ("display-v3", display_v3.DisplayReplay),
+    ):
+        display = {"$schema": JSON_SCHEMA_2020_12, **model.model_json_schema()}
+        write_text(OUT_DIR / f"{name}.schema.json", render_schema(display))
 
     pnpm = shutil.which("pnpm")
     if pnpm is None:

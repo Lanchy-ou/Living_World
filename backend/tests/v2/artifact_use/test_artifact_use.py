@@ -303,7 +303,7 @@ def test_artifact_use_export_repeats_the_same_recorded_rows(tmp_path, monkeypatc
     from living_island.analysis.v2.artifact_use import artifact_use_metrics
     from living_island.analysis.v2.export import export, fingerprint
     from living_island.analysis.v2.shards import InspectionArchive
-    from living_island.contract.display_v2 import DisplayReplay
+    from living_island.contract.display_v3 import DisplayReplay
     from v2.inspection_export.short_capture import seal_capture, start
 
     source = tmp_path / "run"

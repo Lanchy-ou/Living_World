@@ -1,4 +1,4 @@
-import type { SpeechAct, SpeechOrigin, Terms } from "../api/generated/display-v2.ts";
+import type { SpeechAct, SpeechOrigin, Terms } from "../api/generated/display-v3.ts";
 import { defaultLanguage, messages, type Language } from "../i18n/watch.ts";
 import { isDelivery, type Spoken } from "../panels/eventView.ts";
 import type { ReplayBundle } from "../replay/types.ts";
@@ -64,7 +64,8 @@ export function lineContent(line: Spoken, language: Language = defaultLanguage):
   else
     words = {
       treatment: "template",
-      label: copy.template,
+      // A script resident's line is the script's, never a model's (display-envelope-v0.3 §4).
+      label: line.speech_origin === "script" ? copy.scriptTemplate : copy.template,
       text: [copy.templateText[act], slip?.text].filter(Boolean).join(" · "),
     };
   return {

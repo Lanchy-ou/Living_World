@@ -1,7 +1,8 @@
-// Validate the physical DTOs and display/0.2 joins at the file boundary.
+// Validate the physical DTOs and display/0.2 and display/0.3 joins at the file boundary.
 import { compareUtf8, formatEventId, mapHashOf } from "./canon.ts";
-import type { Terms } from "../api/generated/display-v2.ts";
-import type { ReplayBundle, ReplayError, WorldEvent } from "./types.ts";
+import type { Terms } from "../api/generated/display-v3.ts";
+import { frameEntities } from "./types.ts";
+import type { EntityRow, ReplayBundle, ReplayError, WorldEvent } from "./types.ts";
 
 class RuleError extends Error {
   readonly rule: string;
@@ -198,6 +199,7 @@ function checkEventReferences(b: ReplayBundle): void {
         const p = e.payload;
         if (p.utterance_id !== e.event_id || e.actor_id === null ||
             (e.speech_origin === "rule") !== (actors.get(e.actor_id) === "rule") ||
+            (e.speech_origin === "script") !== (actors.get(e.actor_id) === "script") ||
             e.target_id !== p.addressee_id || (p.addressee_id !== null && !actors.has(p.addressee_id)) ||
             (p.addressee_id === null && p.speech_act !== "statement") ||
             (p.speech_act === "propose") !== (p.terms !== null) ||
@@ -339,6 +341,48 @@ function checkNamespaces(b: ReplayBundle): void {
   }
 }
 
+// display-envelope-v0.3 §2: row order and contents, then cross-field rules 1 to 5.
+function checkEntities(b: ReplayBundle): void {
+  const taken = new Set<string>(b.residents.map((r) => r.id));
+  for (const t of b.frames[0].fruit_trees) taken.add(t.id);
+  for (const f of b.frames) for (const c of f.corpses) taken.add(c.id);
+  for (const e of b.events) if (e.type === "corpse_created") taken.add(e.payload.corpse_id);
+  const identity = new Map<string, string>();
+  for (const f of b.frames) {
+    const rows = frameEntities(f);
+    requireStrictlyAscending(rows.map((row) => row.id), compareUtf8, "entities", "entity row id");
+    const byId = new Map<string, EntityRow>(rows.map((row) => [row.id, row]));
+    const positions = new Map(f.residents.map((r) => [r.id, r.position]));
+    for (const row of rows) {
+      requireStrictlyAscending(row.descriptors.map((d) => d.property_id), compareUtf8, "entities",
+        `descriptor of ${row.id}`);
+      if ((row.quantity === null) === (row.kind === "item"))
+        throw new RuleError("entities", `${row.id} must carry a quantity exactly when it is an item`);
+      if (taken.has(row.id))
+        throw new RuleError("entities", `row ${row.id} shares an id with a resident, tree or corpse`);
+      const key = JSON.stringify([row.kind, row.archetype_id, row.material_id]);
+      if ((identity.get(row.id) ?? key) !== key)
+        throw new RuleError("entities", `row ${row.id} changes kind, archetype or material at ${f.tick}`);
+      identity.set(row.id, key);
+      if (row.archetype_id === "fruit_tree" ||
+          (row.archetype_id === "fruit" || row.archetype_id === "canteen") && row.where.kind !== "in")
+        throw new RuleError("entities", `row ${row.id} duplicates a 0.2 member at ${f.tick}`);
+      const { x, y } = row.position;
+      if (x < 0 || y < 0 || !inMap(row.position, b.map.width, b.map.height))
+        throw new RuleError("coords", `row ${row.id} outside the map at ${f.tick}`);
+      const same = (p: Coord | undefined) => p !== undefined && p.x === x && p.y === y;
+      const place = row.where;
+      if (place.kind === "tile" ? place.id !== `${x},${y}` :
+          place.kind === "held" ? !same(positions.get(place.id)) :
+          byId.get(place.id)?.kind !== "process" || !same(byId.get(place.id)?.position))
+        throw new RuleError("entities", `row ${row.id} is not where its place says at ${f.tick}`);
+    }
+    if (rows.some((row) => row.archetype_id === "canteen") &&
+        (f.ground_canteen !== null || f.residents.some((r) => r.canteen_servings !== null)))
+      throw new RuleError("entities", `a canteen row leaves the 0.2 canteen members null at ${f.tick}`);
+  }
+}
+
 /** Checks cross-field constraints after validating the generated schema. Returns null when all hold. */
 export function checkCrossField(b: ReplayBundle): ReplayError | null {
   try {
@@ -357,6 +401,7 @@ export function checkCrossField(b: ReplayBundle): ReplayError | null {
     checkEventReferences(b);
     checkFrames(b);
     checkNamespaces(b);
+    checkEntities(b);
     return null;
   } catch (err) {
     if (err instanceof RuleError)

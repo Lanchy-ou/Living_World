@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { messages, type Language } from "../i18n/watch.ts";
+import { craftExampleFile, exampleAsFile } from "../replay/loader.ts";
 import { Icon } from "./icons.tsx";
 
 interface Props {
@@ -37,6 +38,14 @@ export function LoadControls({ onFile, onExample, fileName, language }: Props) {
       </button>
       <button type="button" className="text-button" onClick={onExample} title={copy.exampleTitle}>
         {copy.example}
+      </button>
+      <button
+        type="button"
+        className="text-button"
+        onClick={() => onFile(exampleAsFile(craftExampleFile))}
+        title={copy.craftExampleTitle}
+      >
+        {copy.craftExample}
       </button>
     </section>
   );
