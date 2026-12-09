@@ -15,13 +15,14 @@ export interface CatalogueRow {
   covers?: [string, string];
   shape?: string;
   mask?: number;
+  slant?: number;
   triangles: { close: number; mid: number; map: number };
   instancable: boolean;
 }
 export interface Catalogue {
   file: string;
   budgets: Record<"scatter" | "ground", { close: number; mid: number; map: number }>;
-  shapes: Record<string, number>;
+  shapes: Record<string, { mask: number; slant: number }>;
   pieces: CatalogueRow[];
 }
 /** One drawn piece: the node, its place in tiles and its turn. */
@@ -36,7 +37,10 @@ function drift(x: number, z: number, scale: number, seed: number) {
     + (noise(i, j + 1, seed) * (1 - fu) + noise(i + 1, j + 1, seed) * fu) * fv;
 }
 
-/** Corner bits of a ground piece: NW = 1, NE = 2, SE = 4, SW = 8. */
+/**
+ * Corner bits of a ground piece: NW = 1, NE = 2, SE = 4, SW = 8. Border bits (N = 1, E = 2,
+ * S = 4, W = 8; border k runs clockwise from corner k to the next) turn the same way.
+ */
 export const turnMask = (mask: number, quarters: number) => ((mask << quarters) | (mask >> (4 - quarters))) & 15;
 /** The turn about the up axis that draws a piece `quarters` quarter turns clockwise from above (north is -z). */
 export const turnAngle = (quarters: number) => -quarters * Math.PI / 2;
@@ -107,7 +111,7 @@ export function coverMap(landform: Landform, size: number, seed: number, pairs: 
     const shore = near("shallows", 1), beach = near("shallows", 2), coast = near("shallows", 5);
     for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
       if (grid[z][x] !== base) continue;
-      if (shore[z][x] || (beach[z][x] && noise(x, z, seed ^ 0x12) < 0.55)) grid[z][x] = "sand";
+      if (shore[z][x] || (beach[z][x] && drift(x + 0.5, z + 0.5, 3.2, seed ^ 0x12) > 0.45)) grid[z][x] = "sand";
       else if (!coast[z][x] && stream(x, z)) grid[z][x] = "water";
     }
     const wet = near("water", 1);
@@ -126,10 +130,24 @@ export function coverMap(landform: Landform, size: number, seed: number, pairs: 
   return grid;
 }
 
+/** The corner whose cover differs from the other three, if a piece has one. */
+function oddCorner(corners: readonly string[]) {
+  const odd = corners.findIndex(cover => corners.filter(other => other === cover).length === 1);
+  return corners.filter(cover => cover === corners[odd]).length === 1 && new Set(corners).size === 2 ? odd : -1;
+}
+/** The two tiles beyond border k of the piece at tile corner (0, 0), as (x, z) steps. */
+const BEYOND = [[[-1, -2], [0, -2]], [[1, -1], [1, 0]], [[0, 1], [-1, 1]], [[-2, 0], [-2, -1]]];
+
 /**
  * The ground pieces of a cover map. A piece sits on every tile corner (i, j) and takes the
  * covers of the four tiles around it; beyond the map the border tiles repeat. `undrawn`
  * counts corners whose covers the kit has no piece for (drawn with their first cover).
+ *
+ * A seam crosses a border squarely unless both pieces at that border cut one odd corner
+ * off and the two corners are the two ends of the border: then the seam is on a diagonal
+ * run and both pieces take the shape that crosses that border on the slant. For a piece
+ * with an odd corner that is so where the two tiles beyond the border have the odd
+ * corner's cover.
  */
 export function groundOf(covers: readonly (readonly string[])[], seed: number, catalogue: Catalogue) {
   const height = covers.length, width = covers[0].length;
@@ -151,8 +169,13 @@ export function groundOf(covers: readonly (readonly string[])[], seed: number, c
       if (rows) {
         const second = rows[0].covers![1];
         const mask = corners.reduce((bits, cover, corner) => bits | (cover === second ? 1 << corner : 0), 0);
+        const odd = oddCorner(corners);
+        let slant = 0;
+        if (odd >= 0) for (const border of [(odd + 3) % 4, odd]) {
+          if (BEYOND[border].every(([dx, dz]) => at(i + dx, j + dz) === corners[odd])) slant |= 1 << border;
+        }
         for (let quarters = 0; quarters < 4 && !node; quarters++) {
-          const fitting = rows.filter(row => turnMask(row.mask!, quarters) === mask);
+          const fitting = rows.filter(row => turnMask(row.mask!, quarters) === mask && turnMask(row.slant!, quarters) === slant);
           if (fitting.length) { node = pick(fitting, 0x71).node; turn = quarters; }
         }
       }
@@ -243,24 +266,27 @@ export function pieceSheet(catalogue: Catalogue, group: CatalogueRow["group"], l
 }
 
 /**
- * The edge cases of every pair of a landform, each as a 9 x 7 patch of the first cover
- * with the second pressed in: a ring around a lone tile of the first, a lone tile of the
- * second, and two diagonal pairs. Together they need every edge shape at every turn.
+ * The edge cases of every pair of a landform, each as a patch of the first cover with the
+ * second pressed in: a ring around a lone tile of the first, a small diamond, a block with
+ * a diamond of the first cut out, a lone tile of the second, and two diagonal pairs.
+ * Together they need every edge shape at every turn.
  */
 export const EDGE_PATTERN = [
-  ".........",
-  ".###...#.",
-  ".#.#..#..",
-  ".###.....",
-  "......#..",
-  ".#.....#.",
-  ".........",
+  "...............",
+  ".###..#..#####.",
+  ".#.#.###.##.##.",
+  ".###..#..#...#.",
+  ".........##.##.",
+  ".#..#.#..#####.",
+  "...#...#.......",
+  "...............",
 ];
 export function edgePatches(catalogue: Catalogue, landform: Landform, seed: number) {
   const pairs = [...new Map(catalogue.pieces.filter(row => row.group === "edge" && row.landform === landform)
     .map(row => [row.kind, row.covers!])).values()];
   const columns = 2, wide = EDGE_PATTERN[0].length + 2, deep = EDGE_PATTERN.length + 2;
   const pieces: Shown[] = [];
+  const labels: { text: string; x: number; z: number }[] = [];
   let undrawn = 0;
   pairs.forEach(([first, second], p) => {
     const covers = EDGE_PATTERN.map(line => [...line].map(mark => mark === "#" ? second : first));
@@ -268,6 +294,7 @@ export function edgePatches(catalogue: Catalogue, landform: Landform, seed: numb
     undrawn += ground.undrawn;
     const x0 = (p % columns) * wide + 1, z0 = Math.floor(p / columns) * deep + 1;
     for (const piece of ground.pieces) pieces.push({ ...piece, x: piece.x + x0, z: piece.z + z0, label: `${first}-${second}` });
+    labels.push({ text: `${first} / ${second}`, x: x0 + (wide - 2) / 2, z: z0 + deep - 1.4 });
   });
-  return { pairs, pieces, undrawn, width: Math.min(columns, pairs.length) * wide, depth: Math.ceil(pairs.length / columns) * deep };
+  return { pairs, pieces, labels, undrawn, width: Math.min(columns, pairs.length) * wide, depth: Math.ceil(pairs.length / columns) * deep };
 }

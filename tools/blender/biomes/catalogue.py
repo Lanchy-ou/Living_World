@@ -4,7 +4,7 @@ Python), so node names and catalogue rows cannot drift apart.
 Ground is drawn on the dual grid: a ground piece is one tile wide and centred on a corner
 of the world's tiles, and its four corners take the covers of the four tiles that meet
 there. A piece whose corners all share a cover is a swatch; a piece whose corners hold two
-covers is an edge piece of that pair. Every piece is drawn at its tile corner without a
+covers is an edge piece of that pair, in the shape its corners and its neighbours ask for. Every piece is drawn at its tile corner without a
 turn (swatch) or with whole quarter turns (edge), and identical pieces share one mesh and
 one material, so a viewer draws each node as instances."""
 
@@ -35,12 +35,27 @@ PAIRS = [
     ("snow", "packed", "snow"), ("snow", "ice", "snow"), ("snow", "frozen", "snow"),
     ("grass", "snow", "snow"), ("snow", "water", "snow"),
 ]
-#: Edge shapes by the corners that hold the second cover, as a mask over the corners
-#: NW = 1, NE = 2, SE = 4, SW = 8 (north is up a row). A piece turned clockwise by k
-#: quarter turns moves each corner bit k places up, NW -> NE -> SE -> SW -> NW.
-SHAPES = {"c1": 0b0010, "c2": 0b0110, "c2d": 0b1010, "c3": 0b1110}
-#: Edge variants: a straight edge repeats most, so it has two.
-SHAPE_VARIANTS = {"c1": ("a",), "c2": ("a", "b"), "c2d": ("a",), "c3": ("a",)}
+#: Edge shapes: (mask, slant). The mask names the corners that hold the second cover, over
+#: the corners NW = 1, NE = 2, SE = 4, SW = 8 (north is up a row). The slant names the
+#: borders the seam crosses at 45 degrees, over the borders N = 1, E = 2, S = 4, W = 8
+#: (border k runs clockwise from corner k to the next); elsewhere the seam crosses a border
+#: squarely. A piece turned clockwise by k quarter turns moves each corner bit and each
+#: border bit k places up, NW -> NE -> SE -> SW -> NW.
+#:
+#: A seam cuts one odd corner off (c1: one corner of the second cover; c3: one of the
+#: first), runs straight across (c2) or cuts two opposite corners off (c2d). The plain c1
+#: and c3 cut a quarter circle, which rounds the corner of a patch. Where the next piece
+#: along the seam cuts off the corner at the other end of the shared border, the seam is on
+#: a diagonal run: the `s` shapes cut the corner straight, so a staircase of tiles is drawn
+#: as one straight diagonal, and the `p` and `q` shapes (slant on the border before or
+#: after the odd corner, clockwise) bend from a square crossing into the diagonal.
+SHAPES = {
+    "c1": (0b0010, 0b0000), "c1p": (0b0010, 0b0001), "c1q": (0b0010, 0b0010), "c1s": (0b0010, 0b0011),
+    "c2": (0b0110, 0b0000), "c2d": (0b1010, 0b0000),
+    "c3": (0b1110, 0b0000), "c3p": (0b1110, 0b1000), "c3q": (0b1110, 0b0001), "c3s": (0b1110, 0b1001),
+}
+#: Edge variants: the pieces of a long straight run repeat most, so they have two.
+SHAPE_VARIANTS = {"c2": ("a", "b"), "c1s": ("a", "b"), "c3s": ("a", "b")}
 
 #: Scatter kinds: (kind, landform, variants, what it stands on).
 SCATTER = [
@@ -72,11 +87,11 @@ def pieces():
             yield cover_node(cover, variant), {"group": "cover", "kind": cover, "landform": landform,
                                                "variant": variant, "footprint": [1, 1]}
     for first, second, landform in PAIRS:
-        for shape, mask in SHAPES.items():
-            for variant in SHAPE_VARIANTS[shape]:
+        for shape, (mask, slant) in SHAPES.items():
+            for variant in SHAPE_VARIANTS.get(shape, ("a",)):
                 yield edge_node(first, second, shape, variant), {
                     "group": "edge", "kind": f"{first}-{second}", "landform": landform, "variant": variant,
-                    "footprint": [1, 1], "covers": [first, second], "shape": shape, "mask": mask}
+                    "footprint": [1, 1], "covers": [first, second], "shape": shape, "mask": mask, "slant": slant}
     for kind, landform, variants, stands in SCATTER:
         for variant in variants:
             yield scatter_node(kind, variant), {"group": "scatter", "kind": kind, "landform": landform,

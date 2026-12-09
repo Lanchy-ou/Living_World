@@ -57,7 +57,7 @@ def build(path):
             ground.build_piece(node, lambda cells: ground.swatch(row["kind"], row["variant"], cells), mat)
         elif row["group"] == "edge":
             first, second = row["covers"]
-            ground.build_piece(node, lambda cells: ground.edge(first, second, row["mask"], row["variant"], cells), mat)
+            ground.build_piece(node, lambda cells: ground.edge(first, second, row["mask"], row["slant"], row["variant"], cells), mat)
         else:
             ob = scatter.SCULPTS[row["kind"]](node, row["variant"]).finish(node, mat, depth=0.9)
             for stop, suffix in catalogue.STOPS.items():

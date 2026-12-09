@@ -54,8 +54,7 @@ if (view === "map") {
 } else if (view === "edges") {
   const patches = edgePatches(catalogue, landform, seed);
   ({ pieces: ground, width, depth } = patches);
-  labels = patches.pairs.map(([first, second], p) => ({ text: `${first} / ${second}`,
-    x: (p % 2) * 11 + 5.5, z: Math.floor(p / 2) * 9 + 8.6 }));
+  ({ labels } = patches);
   note = `${patches.pairs.length} pairs, every shape at every turn`;
 } else {
   const sheet = pieceSheet(catalogue, view, landform);

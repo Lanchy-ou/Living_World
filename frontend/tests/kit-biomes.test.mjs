@@ -86,7 +86,12 @@ test("ART-05 covers, pairs and scatter kinds have their variants", () => {
     assert.deepEqual([...new Set(edges.filter(row => row.kind === kind).map(row => row.shape))].sort(),
       Object.keys(catalogue.shapes).sort(), kind);
   }
-  for (const row of edges) assert.equal(row.mask, catalogue.shapes[row.shape]);
+  for (const row of edges) assert.deepEqual({ mask: row.mask, slant: row.slant }, catalogue.shapes[row.shape]);
+  // A seam slants only across a border it crosses, at the piece's one odd corner.
+  for (const { mask, slant } of Object.values(catalogue.shapes)) {
+    const odd = [1, 2, 4, 8].includes(mask) ? Math.log2(mask) : [14, 13, 11, 7].includes(mask) ? Math.log2(15 - mask) : -1;
+    assert.equal(slant & ~(odd < 0 ? 0 : turnMask(0b1001, odd)), 0);
+  }
   const scatter = rows.filter(row => row.group === "scatter");
   for (const kind of new Set(scatter.map(row => row.kind))) {
     assert.ok(scatter.filter(row => row.kind === kind).length >= 3, kind);
@@ -120,7 +125,7 @@ function borders(node) {
 test("ART-05 pieces whose corner covers agree share their border: no seam at any turn", () => {
   const ground = rows.filter(row => row.group !== "scatter");
   for (const suffix of Object.values(stops)) {
-    /** The first profile seen for each ordered pair of corner covers. */
+    /** The first profile seen for each kind of border: its two corner covers and its crossing. */
     const seen = new Map();
     for (const row of ground) {
       const corners = [0, 1, 2, 3].map(corner => row.group === "cover" ? row.kind : row.covers[row.mask >> corner & 1]);
@@ -131,7 +136,9 @@ test("ART-05 pieces whose corner covers agree share their border: no seam at any
           [from, to] = [to, from];
           profile = profile.map(([t, ...rest]) => [1 - t, ...rest]).reverse();
         }
-        const key = `${from}>${to}`, first = seen.get(key);
+        // A seam that crosses the border on the slant is another border: the share runs on
+        // through it, so its normals differ from those of a square crossing.
+        const key = `${from}>${to}${row.slant >> side & 1 ? " on the slant" : ""}`, first = seen.get(key);
         if (!first) { seen.set(key, { profile, node: row.node }); return; }
         assert.equal(profile.length, first.profile.length);
         profile.forEach((point, i) => point.forEach((value, k) => {
@@ -142,7 +149,7 @@ test("ART-05 pieces whose corner covers agree share their border: no seam at any
     }
     // A border between two corners of one cover is plain: one height and one pigment.
     for (const [key, { profile, node }] of seen) {
-      const [from, to] = key.split(">");
+      const [from, to] = key.split(" ")[0].split(">");
       if (from !== to) continue;
       for (const point of profile) for (let k = 1; k < 6; k++) {
         assert.ok(Math.abs(point[k] - profile[0][k]) < 1e-4, `${node}${suffix} ${key}`);
@@ -164,6 +171,39 @@ test("ART-05 a mask turned by quarters follows the drawn turn of the piece", () 
   }
 });
 
+const byNode = new Map(rows.map(row => [row.node, row]));
+/** The borders a placed piece's seam crosses on the slant, and the corner it cuts off, as drawn. */
+function drawn(piece) {
+  const row = byNode.get(piece.node);
+  if (row.group !== "edge" || !row.slant) return { slant: 0, odd: -1 };
+  const lone = [1, 2, 4, 8].includes(row.mask) ? row.mask : 15 - row.mask;
+  return { slant: turnMask(row.slant, piece.turn), odd: Math.log2(turnMask(lone, piece.turn)) };
+}
+/**
+ * Neighbouring pieces of a ground, `wide` to a row, agree on how the seam crosses their
+ * shared border; on a slanted border they cut off the corners at its two ends.
+ */
+function agree(ground, wide, name) {
+  let slanted = 0;
+  ground.forEach((piece, index) => {
+    const here = drawn(piece);
+    // The border to the east (1) is the eastern neighbour's west (3); south (2) meets north (0).
+    for (const [step, mine, theirs] of [[1, 1, 3], [wide, 2, 0]]) {
+      if (step === 1 && index % wide === wide - 1) continue;
+      const other = ground[index + step];
+      if (!other) continue;
+      const there = drawn(other), crossing = here.slant >> mine & 1;
+      assert.equal(crossing, there.slant >> theirs & 1, `${name}: ${piece.node} and ${other.node} at ${piece.x},${piece.z}`);
+      if (!crossing) continue;
+      slanted++;
+      // Corner k and border k: border `mine` runs from corner `mine` to the next, and the
+      // neighbour's border runs the other way, so cutting off opposite ends reads the same.
+      assert.equal((here.odd - mine + 4) % 4, (there.odd - theirs + 4) % 4, `${name}: ${piece.node} and ${other.node}`);
+    }
+  });
+  return slanted;
+}
+
 test("ART-05 the sample maps and the edge cases draw from the kit alone, the same for the same seed", () => {
   const pairs = pairsOf(catalogue), known = new Set(rows.map(row => row.node));
   for (const landform of landforms) {
@@ -172,6 +212,7 @@ test("ART-05 the sample maps and the edge cases draw from the kit alone, the sam
       assert.deepEqual(sampleMap(landform, 16, seed, catalogue), map);
       assert.equal(map.undrawn, 0, `${landform} seed ${seed}`);
       assert.equal(map.ground.length, 17 * 17);
+      agree(map.ground, 17, `${landform} seed ${seed}`);
       for (const piece of [...map.ground, ...map.scatter]) assert.ok(known.has(piece.node), piece.node);
       // Scatter stands only where the stated densities put it.
       for (const piece of map.scatter) {
@@ -181,7 +222,9 @@ test("ART-05 the sample maps and the edge cases draw from the kit alone, the sam
     }
     assert.notDeepEqual(coverMap(landform, 16, 1, pairs), coverMap(landform, 16, 2, pairs));
     // A larger field stays drawable too.
-    assert.equal(groundOf(coverMap(landform, 96, 7, pairs), 7, catalogue).undrawn, 0);
+    const field = groundOf(coverMap(landform, 96, 7, pairs), 7, catalogue);
+    assert.equal(field.undrawn, 0);
+    agree(field.pieces, 97, `${landform} field`);
   }
   // The temperate sample shows every temperate cover.
   const shown = new Set(sampleMap("temperate", 16, 5, catalogue).covers.flat());
@@ -195,11 +238,13 @@ test("ART-05 the edge cases need every shape of every pair at every turn", () =>
     const patches = edgePatches(catalogue, landform, 1);
     assert.equal(patches.undrawn, 0);
     for (const [first, second] of patches.pairs) {
-      const drawn = patches.pieces.filter(piece => piece.label === `${first}-${second}`);
-      const turns = shape => new Set(drawn.filter(piece => piece.node.startsWith(`edge_${first}_${second}_${shape}_`))
-        .map(piece => piece.turn));
-      for (const shape of ["c1", "c2", "c3"]) assert.equal(turns(shape).size, 4, `${first}-${second} ${shape}`);
-      assert.equal(turns("c2d").size, 2, `${first}-${second} c2d`);
+      const shown = patches.pieces.filter(piece => piece.label === `${first}-${second}`);
+      const turns = shape => new Set(shown.filter(piece => byNode.get(piece.node).shape === shape).map(piece => piece.turn));
+      // Two opposite corners look the same after a half turn; every other shape has four turns.
+      for (const shape of Object.keys(catalogue.shapes)) {
+        assert.equal(turns(shape).size, shape === "c2d" ? 2 : 4, `${first}-${second} ${shape}`);
+      }
+      assert.ok(agree(shown.map(({ label: _, ...piece }) => piece), EDGE_PATTERN[0].length + 1, `${first}-${second}`) > 0);
     }
   }
 });

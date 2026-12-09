@@ -192,24 +192,51 @@ def corners_of(mask):
     return [float(mask >> i & 1) for i in range(4)]
 
 
-def blend(x, y, corners):
-    """Share of the second cover at a point; u runs west to east and v north to south.
-    Along every border it is the straight fade between that border's two corners, whatever
-    the other two hold, so pieces agree where they meet. Inside, one odd corner is cut off
-    by a quarter circle about it (four of them make a lone tile round), two corners side
-    by side by a straight line, and two opposite corners join across the middle."""
+#: The corners NW, NE, SE, SW in (u, v): u runs west to east and v north to south.
+PLACES = ((0, 0), (1, 0), (1, 1), (0, 1))
+#: How much wider a seam is drawn across a slanted border, so it is as wide on a diagonal
+#: (where the share changes faster across the seam) as on a straight run.
+DIAGONAL = math.sqrt(2)
+
+
+def cut(u, v, corner, slant):
+    """The share of an odd corner, cut off from the other three: (share, lean).
+
+    p and q run from the corner along the border before it and the border after it,
+    clockwise. A square crossing is the quarter circle 1 - |(p, q)|, whose share does not
+    change across the border; a slanted crossing is the plane 1 - (p + q), whose share
+    runs on straight through the border into the next piece, which cuts off the corner at
+    the other end. Both give the same straight fade along the border. `lean` (0..1) says
+    how much of the plane a point has: it turns about the corner from one border to the
+    other, flat on both, so each border has the crossing its slant bit names."""
+    (cu, cv), (bu, bv), (au, av) = PLACES[corner], PLACES[corner - 1], PLACES[(corner + 1) % 4]
+    p = (u - cu) * (bu - cu) + (v - cv) * (bv - cv)
+    q = (u - cu) * (au - cu) + (v - cv) * (av - cv)
+    before, after = slant >> (corner - 1) % 4 & 1, slant >> corner & 1
+    turn = smooth(0.0, 1.0, math.atan2(q, p) / (math.pi / 2))
+    lean = before * (1 - turn) + after * turn
+    circle, plane = 1 - math.hypot(p, q), 1 - (p + q)
+    return circle + (plane - circle) * lean, lean
+
+
+def blend(x, y, corners, slant=0):
+    """Share of the second cover at a point and how far the seam leans to the diagonal
+    there. Along every border the share is the straight fade between that border's two
+    corners, whatever the other two hold, so pieces agree where they meet. Inside, one odd
+    corner is cut off (see `cut`; four quarter circles make a lone tile round), two
+    corners side by side by a straight line, and two opposite corners join across the
+    middle."""
     u, v = x + 0.5, 0.5 - y
-    places = ((0, 0), (1, 0), (1, 1), (0, 1))
-    reach = [max(0.0, 1 - math.hypot(u - cu, v - cv)) for cu, cv in places]
     held = sum(corners)
     if held == 1:
-        return reach[corners.index(1.0)]
+        return cut(u, v, corners.index(1.0), slant)
     if held == 3:
-        return 1 - reach[corners.index(0.0)]
-    if held == 2 and corners[0] == corners[2]:
-        return min(1.0, sum(r for r, c in zip(reach, corners) if c))
+        share, lean = cut(u, v, corners.index(0.0), slant)
+        return 1 - share, lean
+    if corners[0] == corners[2]:
+        return min(1.0, sum(max(0.0, 1 - math.hypot(u - cu, v - cv)) for (cu, cv), c in zip(PLACES, corners) if c)), 0.0
     nw, ne, se, sw = corners
-    return nw * (1 - u) * (1 - v) + ne * u * (1 - v) + se * u * v + sw * (1 - u) * v
+    return nw * (1 - u) * (1 - v) + ne * u * (1 - v) + se * u * v + sw * (1 - u) * v, 0.0
 
 
 def swatch(cover, variant, cells):
@@ -220,23 +247,26 @@ def swatch(cover, variant, cells):
     return lambda x, y: look(x, y, marks)
 
 
-def edge(first, second, mask, variant, cells):
+def edge(first, second, mask, slant, variant, cells):
     """The look of an edge piece on a sheet of `cells` cells a side. A seam narrower than
     a cell would break into teeth along the grid, so a coarser sheet gets a wider seam."""
     seam, slope, wobble = MEETING[(first, second)]
     seam, slope = max(seam, 1.0 / cells), max(slope, 1.4 / cells)
-    name = f"{first}-{second}:{mask}:{variant}"
+    name = f"{first}-{second}:{mask}{f'/{slant}' if slant else ''}:{variant}"
     bend = Detail(f"{name}:seam", count=4, reach=1.7)
     corners = corners_of(mask)
     (a, spots_a), (b, spots_b) = COVERS[first], COVERS[second]
     marks_a, marks_b = Marks(f"{name}:{first}", spots_a, cells), Marks(f"{name}:{second}", spots_b, cells)
 
     def look(x, y):
-        t = blend(x, y, corners)
+        t, lean = blend(x, y, corners, slant)
+        t = max(0.0, min(1.0, t))
         # The bend is zero on the border, where the neighbour decides, and far from the seam.
         t += wobble * max(-1.0, min(1.0, bend(x, y))) * (4 * t * (1 - t)) ** 2
-        w = smooth(0.5 - seam, 0.5 + seam, t)
-        rise = smooth(0.5 - slope, 0.5 + slope, t)
+        # Half a tile is the widest fade that still ends, flat, at the corners.
+        wide = 1 + (DIAGONAL - 1) * lean
+        w = smooth(0.5 - min(0.5, seam * wide), 0.5 + min(0.5, seam * wide), t)
+        rise = smooth(0.5 - min(0.5, slope * wide), 0.5 + min(0.5, slope * wide), t)
         ha, ca, ga = a(x, y, marks_a)
         hb, cb, gb = b(x, y, marks_b)
         # A shallow groove where the two clays were pressed together.
@@ -269,8 +299,17 @@ def sheet(name, look, mat, n):
     for j in range(n):
         for i in range(n):
             a = j * (n + 1) + i
-            # The diagonals alternate, so a seam at any angle is cut the same way.
-            if (i + j) % 2:
+
+            def apart(p, q):
+                """How unlike two corners of a cell are, in level, pigment and glaze."""
+                return ((40 * (points[p].z - points[q].z)) ** 2 + (glaze[p] - glaze[q]) ** 2
+                        + sum((c - d) ** 2 for c, d in zip(colors[p], colors[q])))
+            # A seam that runs along one diagonal of a cell is cut along it: cut across,
+            # it would fold into teeth. Everywhere else the diagonals alternate, so a seam
+            # at any other angle is cut the same way on both sides.
+            falling, rising = apart(a, a + n + 2), apart(a + 1, a + n + 1)
+            along = max(falling, rising) > 4e-3 and min(falling, rising) < 0.25 * max(falling, rising)
+            if falling < rising if along else (i + j) % 2:
                 faces.append((a, a + 1, a + n + 2))
                 faces.append((a, a + n + 2, a + n + 1))
             else:

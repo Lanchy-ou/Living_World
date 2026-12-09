@@ -2,8 +2,8 @@
   {
     "file": "biomes.glb",
     "script": "tools/blender/biomes/build.py",
-    "sha256": "c5a9b99ff4f7b757dc61bb6ef677267fa25b77fbce6a97ee0ecc46c03565e70e",
-    "triangles": 84220,
+    "sha256": "6ae037958d000994a23d3cdbf6d32ca717e2c0e7fa151b873f3839656ef7bd3f",
+    "triangles": 132988,
     "licence": "project original"
   }
 ]
