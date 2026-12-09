@@ -98,3 +98,33 @@ Open risks / deferred decisions:
   --specimens-out <scratch>`), so the check does not overwrite committed files.
 - Commit on `task/ART-06-town-kit`; push; do not open a PR or merge.
 - Append the Handoff with the seven required fields when done.
+
+## Checkpoint (2026-12-09, executor)
+
+Reached the mandatory checkpoint; waiting for the owner's verdict before the rest. This is
+not the Handoff.
+
+- Built: stone and timber wall modules (plain, door, window, corner, gable for a span of
+  2 tiles), a thatch roof (slope, left and right gable ends, ridge, ridge end), an earth
+  floor tile, and one cottage (3 x 2 tiles, stone and thatch, seed 61) assembled only from
+  the modules by `tools/blender/town/houses.py`.
+- Sheets (Day and Night at Close, Mid and Map): `evidence/ART-06/house_cottage.webp`,
+  `modules_stone.webp`, `modules_timber.webp`, `modules_thatch.webp`.
+- Measures (`tools/blender/town/catalogue.py`): a storey is 1.5 tiles from the ground to the
+  wall plate; a doorway is 0.62 wide and 1.3125 high (seven of a storey's eight stone
+  courses); walls are 0.14 thick and stand inside the footprint; every roof has a 45-degree
+  pitch; thatch hangs 0.25 over the eave and 0.15 over the gable. A resident is 0.50 wide,
+  0.32 deep and 1.00 tall.
+- Triangles, Close / Mid / Map: cottage 9,688 / 2,846 / 238 (budget 12,000 / 3,000 / 400);
+  largest module, the stone gable, 686 / 380 / 4 (budget 1,500 / 400 / 60). `town.glb` holds
+  20,744 triangles in 746 KB. Three builds gave the same SHA-256 (`50085d90...8f31`).
+- Checks run: `node --test tests/kit-town.test.mjs` (7 pass), `pnpm lint` (no errors),
+  `pnpm typecheck`. Not yet run: the full frontend test suite after a build, the contract
+  commands.
+- Look at it: `pnpm --dir frontend exec vite --host 127.0.0.1 --port 5212 --strictPort`,
+  then `/kits-town.html?set=house_cottage` (also `modules_stone`, `modules_timber`,
+  `modules_thatch`; `&height=4` frames nearer than Close, `&piece=N` centres one piece).
+- Left: shutters, wall end and second-storey variants; tile roof; roof corner (hip) pieces
+  and the 3-tile span; chimney, steps, lean-to; three more houses; all street pieces; the
+  seeded 12 x 12 street scene; smooth shading across the joint of two free-standing modules
+  (a house is already welded); the remaining tests, evidence and the Handoff.
