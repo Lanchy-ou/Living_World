@@ -1,7 +1,7 @@
 """Build the pose GLB and its record from the triangles actually exported.
 
-The committed files live in frontend/specimens/clay/, outside frontend/public/: only the
-dev-only specimen gallery reads them, so the production build must not copy them.
+The committed files live in frontend/public/clay/: Watch draws the stances for a replay
+whose frames carry entity rows (FE-06), and the dev-only specimen gallery shows them all.
 """
 import argparse
 import hashlib

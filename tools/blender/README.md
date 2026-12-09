@@ -1,6 +1,6 @@
 # Rebuilding clay assets
 
-From the repository root, run `python tools/blender/build.py --blender /path/to/blender` with Blender 5.2.5. It writes `props.glb` and `residents.glb` to `frontend/public/clay/`, and `library.glb` and `poses.glb` to `frontend/specimens/clay/`. For an independent rebuild, pass `--out DIRECTORY` (props and residents) and `--specimens-out DIRECTORY` (library and poses). Each family has a Python entry point accepting `--blender` and `--out`. A normal frontend build uses the checked-in files.
+From the repository root, run `python tools/blender/build.py --blender /path/to/blender` with Blender 5.2.5. It writes `props.glb`, `residents.glb`, `library.glb` and `poses.glb` to `frontend/public/clay/`. For an independent rebuild, pass `--out DIRECTORY`. `--specimens-out DIRECTORY` (default `frontend/specimens/clay/`) is for the families that only the specimen gallery reads, the `biomes` and `town` of the asset expansion; no such family is built yet. Each family has a Python entry point accepting `--blender` and `--out`. A normal frontend build uses the checked-in files.
 
 ## Props
 
@@ -14,7 +14,7 @@ The GLB is a specimen library in tile units with Y up. All root origins are at g
 
 `library.glb` is the asset library of the frozen `starter-v1` content pack: the six deposit kinds, the twelve item archetypes and the three structure archetypes, as clay specimens with the same conventions as the props (tile units, Y up, origins at ground contact, baked seam occlusion, the `_glaze` attribute). `library/build.py` builds it and writes `library.record.json`, which also holds the catalogue: one row per specimen with its pack, archetype or instance kind, state, node, script, triangles per distance copy and licence. `library/catalogue.py` lists the world ids, `library/deposits.py`, `library/items.py` and `library/structures.py` hold the sculpts, and `library/kit.py` adds the shared shapes to `props/clay.py`.
 
-The library is not the scene. No production module reads `library.glb`; only the development page `frontend/specimens.html` shows it (`pnpm --dir frontend dev`, then open `/specimens.html`). So the library and poses files live in `frontend/specimens/clay/`, which the dev server serves at `/specimens/clay/` and `vite build` does not copy: `dist/` holds only what `frontend/public/` holds. `frontend/tests/library-capture.py` photographs that page into contact sheets.
+Watch draws the library and the poses only for a replay whose frames carry entity rows (display/0.3 with a pack beyond `compat-v1`, FE-06): it then fetches `library.glb`, `poses.glb` and their records from `frontend/public/clay/`, and any other replay fetches none of them. The development page `frontend/specimens.html` shows every catalogue row (`pnpm --dir frontend dev`, then open `/specimens.html`), and `frontend/tests/library-capture.py` photographs that page into contact sheets.
 
 - The clay bank, the grass patch and the flint scatter have bare ground under them. It has no edge: towards its rim it takes the grass pigment of `frontend/src/render3d/field.ts` (`GRASS` in `library/kit.py`, to be changed together) and slips under the ground. All three stand on grass tiles in `starter-v1`.
 - A deposit is `deposit_<kind>_<state>`, with `<state>` one of `full`, `partial` and `empty`. Each has a `_mid` and a `_map` copy. The build refuses a deposit above 6,000 triangles.
@@ -37,4 +37,4 @@ The library is not the scene. No production module reads `library.glb`; only the
 - `residents.glb` does not change when the poses do: `residents/build.py` and `poses/build.py` run the same sculpt, and the standing build adds no rings and moves no point.
 - `python tools/blender/poses/build.py --blender <executable> --out <directory> --only ella` builds a subset for a quick look. The committed file holds all six figures.
 - The node contract of a posed figure is in `residents/README.md`.
-- Like the library, the poses are not the scene: no production module reads `poses.glb`, and only the specimen gallery shows it (sets `poses_<figure>`).
+- Like the library, the poses are fetched only for a replay with entity rows: Watch then shows a resident in the stance of its active verb (display-envelope-v0.3 §6). The specimen gallery shows every stance (sets `poses_<figure>`).

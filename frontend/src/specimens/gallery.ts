@@ -15,13 +15,13 @@ export interface View { level: Distance | "Detail"; hour: number; piece?: number
 const DETAIL = { item: 1.44, deposit: 2.6, pose: 1.9 };
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 const base = import.meta.env.BASE_URL;
-/** A GLB by its path from the base: `clay/` (public) or `specimens/clay/` (dev server only). */
+/** A GLB of `public/clay/` by its path from the base. */
 const load = async (path: string) => (await new GLTFLoader().loadAsync(base + path)).scene;
 
 /**
  * Open the production Watch stage (its clay material, light rig, camera stops and lens) on
- * a plain plot and stand one set of library specimens on it. The library is drawn here and
- * nowhere else: the Watch scene never loads `library.glb` (asset-library-plan-v0.1 §2.1).
+ * a plain plot and stand one set of library specimens on it. Every catalogue row is on show
+ * here; the Watch scene draws only those a file's entity rows name (FE-06).
  */
 export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElement, set: SpecimenSet,
   island: readonly string[], view: View) {
@@ -37,8 +37,8 @@ export async function openGallery(canvas: HTMLCanvasElement, overlay: HTMLElemen
   const posing = set.pieces.some(piece => piece.kind === "posed");
   const [stage, library, residents, poses] = await Promise.all([
     openStage(canvas, overlay, store, bundle, new AbortController().signal, wording),
-    load("specimens/clay/library.glb"), load("clay/residents.glb"),
-    posing ? load("specimens/clay/poses.glb") : undefined]);
+    load("clay/library.glb"), load("clay/residents.glb"),
+    posing ? load("clay/poses.glb") : undefined]);
   if (!stage) throw new Error("the stage did not open");
   const { rig, scene, clay } = stage;
   // The plot is plain: the island's own scatter is not drawn around the specimens.

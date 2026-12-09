@@ -27,7 +27,11 @@ export function disposeLibrary(library: THREE.Object3D) {
     }
   });
   geometries.forEach(g => g.dispose());
-  materials.forEach(m => m.dispose());
+  materials.forEach(m => {
+    // A figure's face paint is a texture of the file.
+    (m as THREE.MeshStandardMaterial).map?.dispose();
+    m.dispose();
+  });
 }
 
 export function makeProps(library: THREE.Group, field: TerrainField, first: DisplayFrame,

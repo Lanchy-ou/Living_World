@@ -5,6 +5,7 @@ import type { ReplayStore } from "../replay/store.ts";
 import { useReplayState } from "../replay/useStore.ts";
 import { DRAWER_TABS, DRAWER_TITLES } from "./drawerTabs.ts";
 import type { DrawerTab } from "./drawerTabs.ts";
+import { EntityPanel } from "./EntityPanel.tsx";
 import { EventList } from "./EventList.tsx";
 import { ResourcesPanel } from "./ResourcesPanel.tsx";
 
@@ -33,8 +34,8 @@ export function NoInspection() {
 }
 
 /**
- * On-demand detail: the full event list with filters and raw JSON, the resource list and the
- * legend. It overlays the lower part of the map and does not resize it.
+ * On-demand detail: the full event list with filters and raw JSON, the resource list, the
+ * entity rows of a display/0.3 frame and the legend. It overlays the lower part of the map and does not resize it.
  */
 export function InfoDrawer({ store, tab, onTab, onClose, inspection }: Props) {
   const { bundle } = useReplayState(store);
@@ -71,6 +72,7 @@ export function InfoDrawer({ store, tab, onTab, onClose, inspection }: Props) {
       <div className="drawer-body" role="tabpanel">
         {tab === "events" && <EventList store={store} />}
         {tab === "resources" && <ResourcesPanel store={store} />}
+        {tab === "entities" && <EntityPanel store={store} />}
         {tab === "legend" && <Legend bundle={bundle} />}
         {tab === "inspection" && (inspection ?? <NoInspection />)}
       </div>
