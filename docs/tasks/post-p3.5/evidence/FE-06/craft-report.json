@@ -132,13 +132,13 @@
     "glow": 1
   },
   "island-busiest-night": {
-    "tick": 95,
-    "triangles": 230046,
-    "calls": 67,
-    "pieces": 18,
+    "tick": 104,
+    "triangles": 234204,
+    "calls": 72,
+    "pieces": 16,
     "markers": 0,
     "lights": [
-      0.2,
+      0,
       0
     ],
     "glow": 1

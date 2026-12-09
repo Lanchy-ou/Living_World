@@ -63,7 +63,7 @@ CRAFT_VIEWS = [
     ("fire-mid", "Mid", CAMP, 91),
     ("fire-close", "Close", CAMP, 91),
     ("embers-site-marked-close", "Close", CAMP, 94),
-    ("island-busiest", "Island", None, 95),
+    ("island-busiest", "Island", None, 104),
     ("site-stocked-close", "Close", CAMP, 110),
     ("site-worked-mid", "Mid", CAMP, 116),
     ("site-worked-close", "Close", CAMP, 116),
