@@ -126,3 +126,77 @@ docs-only change, but the branch must not break CI.
 
 Append below: what changed, commands and results, deviations, open questions, and the
 seven required fields (see `docs/tasks/_template.md`).
+
+### What changed
+
+- New [display/0.3 spec](../../spec/display-envelope-v0.3.md), written as a delta on
+  0.2. It answers the eight questions: membership (§1), row fields (§2), public state
+  (§3), scripted control (§4), processes (§5), poses (§6), versions (§7) and the craft
+  run's size (§8). It states which 0.2 sections it replaces, and that a `compat-v1` export
+  at 0.3 differs only in the version string and an empty `entities` list per frame.
+- New [source inventory](DE-04a-inventory.md): each new or changed field with its source
+  path and symbol and whether a resident could perceive it, the card's facts checked
+  against the code, and the craft run measurement.
+- `OQ-DE-04-1` appended to `docs/spec/open-questions.md` with seven numbered choices.
+
+Answers in one line each:
+
+1. Membership: rows for every perceivable entity outside the 0.2 members (all
+   `starter-v1` deposits, items, campfire, shelter site, shelter). Water in the canteen or a pot is
+   never a row. Fruit and the canteen become rows only inside a process. A compat export has an empty
+   list.
+2. Rows: `id` (the instance ID for placed entities, so no separate instance member),
+   `kind`, `archetype_id`, `material_id`, `quantity`, `where` (0.2 endpoint encoding:
+   tile, held, in), `position` and `descriptors`. Unique per frame, sorted by `id`.
+3. Public state: descriptor words copied from `inspect_view(…, inspect=False)`, never raw
+   values. The campfire words match the library exactly. A pot inside the fire is not
+   perceivable, so it has no row.
+4. Processes: site row with the `progress` word, contents as `in` rows, contributors
+   from active actions and `action_started.target_id`. The raw work count is not
+   public. Four-stage mapping given.
+5. Scripted control: `control = "script"`, `speech_origin = "script"`, no self-reports.
+6. Poses: the verb picks every stance. The rule within `combine` and `light`, and shelter
+   sleep, are known only at `act_settled`. `contribute` has no stance.
+7. Versions: exporters write `display/0.3`; Watch reads 0.2 and 0.3. Only the
+   unsupported-version sentence changes; the 0.1 and missing-version messages stay.
+8. Size: 127 frames, about 1.23 MB (26 KB gzipped). It fits beside the 565 KB showcase.
+
+### Commands and results
+
+- `uv sync --directory backend --locked`: exit 0 (fresh worktree environment).
+- Three scratch probes outside the repository, run with `uv run --directory backend
+  python <scratchpad>/probe_*.py`. Each stepped the scripted craft run in memory, using
+  the same calls as `tests/v2/m13/craft/test_craft_witnesses.py::trace`. All exit 0. No
+  model calls, nothing written under `runs/` or in the repository. The figures are in
+  the inventory.
+- A Python check that every relative link and anchor in the four edited files
+  resolves: no missing targets.
+- `git diff --check main...HEAD`: clean (see Verification below).
+- `git diff --stat main...HEAD`: only the four allocated paths.
+
+### Deviations
+
+- The plan's outline named the row state `observed` and limited it to the `observe`
+  fields. The spec names it `descriptors`, after the WAP type it copies, and carries the
+  whole visible list (OQ-DE-04-1 item 2).
+- The plan said process rows carry "recorded work ticks and stage". A resident perceives
+  only the `progress` word, so the raw work count is not carried (spec §5).
+- `position` is added beside `where`, so FE-06 does not resolve holders or containers.
+
+### Open questions
+
+`OQ-DE-04-1` items 1–7. Item 1 also notes that the 0.2 snapshot code cannot place fruit
+or the canteen inside a container, which DE-04b must handle.
+
+### Required fields
+
+1. `base_commit` / `result_commit`: `606edf9` / the commit that adds this handoff on
+   `task/DE-04a-display-envelope-v03` (see `git log`).
+2. `status`: `READY_FOR_REVIEW`
+3. `scope_changed`: no.
+4. `human_interventions`: 0.
+5. `rework_rounds`: 0.
+6. `verification`: `git diff --check main...HEAD` exit 0; `git diff --stat main...HEAD`
+   lists only the allocated paths; link check clean; craft probes exit 0. No CI command
+   is required for docs only: backend and frontend CI `NOT_RUN`.
+7. `open_questions`: OQ-DE-04-1 (7 items).

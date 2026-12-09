@@ -1626,3 +1626,32 @@ rules. The owner settled the checkpoint questions "all as recommended".
 9. **Verbs without a stance or held item of their own.** `combine` stands for
    every combine rule and `light` for lighting and feeding a fire;
    `bind_snaps`, `shape_pot` and `feed_fire` have no held item in the record.
+
+## OQ-DE-04-1: display/0.3 choices
+
+**Entered at DE-04a (2026-12-09).** The code does not settle these. The
+[display/0.3 spec](display-envelope-v0.3.md) makes the smallest reversible choice for
+each, and the owner's Gate 3 signature on that spec accepts them unless the owner says
+otherwise. None changes world rules, the WAP or IA protocols, or `display/0.2`.
+
+1. **Fruit and the canteen inside a process.** They stay in their 0.2 members while held
+   or on a tile, and become `entities` rows when inside a shelter site (spec §1). The 0.2
+   exporter does not handle these places: `snapshot` skips fruit inside a container and
+   cannot place the canteen there. DE-04b must handle both.
+2. **Which descriptors a row carries.** Choice: the whole visible list that perception
+   gives (spec §3), about 1.23 MB for the craft run. Alternative: only `observe` fields
+   and `progress`, about 0.80 MB. The plan's outline named only the `observe` fields.
+3. **Deposit look.** Choice: `plenty` draws the full deposit, `a little` the partial one
+   and `empty` the empty one. The library's states compare the count with capacity,
+   which no resident perceives. In the craft run every deposit stays `plenty`.
+4. **Scripted control.** Choice: a third `control` value `script`, with
+   `speech_origin = "script"` and no self-reports (spec §4). Alternative: a run-level
+   driver field.
+5. **Shelter site stage.** Choice: `nearly_done` draws nearly done, `halfway` draws
+   worked, and `started` draws stocked with contents or marked without (spec §5). The
+   worked stage then shows from 8 work ticks instead of 1 (OQ-ART-04-1 item 1).
+6. **The rule of a running act.** Choice: FE-06 may look ahead to the `act_settled` row
+   with the same `intent_id` to pick a rule's held item (`combine`, `light`) or the
+   shelter sleep. Otherwise it draws the stance with empty hands (spec §6).
+7. **`contribute` has no stance** in the poses catalogue. For FE-06: the `build` stance
+   or the standing figure.
