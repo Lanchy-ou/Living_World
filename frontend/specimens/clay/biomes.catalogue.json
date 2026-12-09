@@ -5368,7 +5368,7 @@
       "triangles": {
         "close": 1108,
         "mid": 596,
-        "map": 35
+        "map": 110
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -5387,7 +5387,7 @@
       "triangles": {
         "close": 1352,
         "mid": 720,
-        "map": 33
+        "map": 104
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -5406,7 +5406,7 @@
       "triangles": {
         "close": 1332,
         "mid": 718,
-        "map": 33
+        "map": 104
       },
       "instancable": true,
       "anchor": "ground contact"

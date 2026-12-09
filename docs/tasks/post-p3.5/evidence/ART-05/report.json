@@ -1,28 +1,28 @@
 {
   "temperate_map": {
     "Close day": {
-      "triangles": 163873,
-      "calls": 61
+      "triangles": 179551,
+      "calls": 82
     },
     "Close night": {
-      "triangles": 163873,
-      "calls": 61
+      "triangles": 179551,
+      "calls": 82
     },
     "Mid day": {
-      "triangles": 63998,
-      "calls": 66
+      "triangles": 74884,
+      "calls": 97
     },
     "Mid night": {
-      "triangles": 63998,
-      "calls": 66
+      "triangles": 74884,
+      "calls": 97
     },
     "Map day": {
-      "triangles": 23175,
-      "calls": 65
+      "triangles": 21258,
+      "calls": 96
     },
     "Map night": {
-      "triangles": 23175,
-      "calls": 65
+      "triangles": 21258,
+      "calls": 96
     }
   },
   "temperate_covers": {
@@ -63,74 +63,356 @@
   },
   "temperate_edge_pieces": {
     "Mid day": {
-      "triangles": 3433,
-      "calls": 37
+      "triangles": 8921,
+      "calls": 93
     },
     "Mid night": {
-      "triangles": 3433,
-      "calls": 37
+      "triangles": 8921,
+      "calls": 93
     }
   },
   "temperate_edge_cases": {
     "Close day": {
-      "triangles": 176401,
-      "calls": 23
+      "triangles": 274401,
+      "calls": 36
     },
     "Close night": {
-      "triangles": 176401,
-      "calls": 23
+      "triangles": 274401,
+      "calls": 36
     },
     "Mid day": {
-      "triangles": 53705,
-      "calls": 42
+      "triangles": 91729,
+      "calls": 83
     },
     "Mid night": {
-      "triangles": 53705,
-      "calls": 42
+      "triangles": 91729,
+      "calls": 83
     },
     "Map day": {
-      "triangles": 10080,
-      "calls": 44
+      "triangles": 18144,
+      "calls": 110
     },
     "Map night": {
-      "triangles": 10080,
-      "calls": 44
+      "triangles": 18144,
+      "calls": 110
     }
   },
   "temperate_scatter": {
     "Close day": {
-      "triangles": 21821,
-      "calls": 18
+      "triangles": 12967,
+      "calls": 16
     },
     "Close night": {
-      "triangles": 21821,
-      "calls": 18
+      "triangles": 12967,
+      "calls": 16
     },
     "Mid day": {
-      "triangles": 11519,
-      "calls": 18
+      "triangles": 17049,
+      "calls": 33
     },
     "Mid night": {
-      "triangles": 11519,
-      "calls": 18
+      "triangles": 17049,
+      "calls": 33
     },
     "Map day": {
-      "triangles": 2120,
-      "calls": 17
+      "triangles": 1223,
+      "calls": 32
     },
     "Map night": {
-      "triangles": 2120,
-      "calls": 17
+      "triangles": 1223,
+      "calls": 32
     }
   },
   "temperate_scatter_unlabelled": {
     "Mid day": {
-      "triangles": 11519,
+      "triangles": 17049,
+      "calls": 33
+    },
+    "Mid night": {
+      "triangles": 17049,
+      "calls": 33
+    }
+  },
+  "temperate_stress": {
+    "Field": {
+      "triangles": 3076383,
+      "calls": 136,
+      "frameMs": 18.199999999999818,
+      "fps": 54.945054945055496,
+      "drawMs": 0.5999999977648258,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": {
+        "tiles": 65536,
+        "ground": 66049,
+        "scatter": 39215,
+        "perTile": {
+          "trees": 0.36602783203125,
+          "scatter": 0.5983734130859375
+        }
+      }
+    },
+    "Map": {
+      "triangles": 378344,
+      "calls": 110,
+      "frameMs": 6.100000000000364,
+      "fps": 163.93442622949843,
+      "drawMs": 0.5,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": {
+        "tiles": 65536,
+        "ground": 66049,
+        "scatter": 39215,
+        "perTile": {
+          "trees": 0.36602783203125,
+          "scatter": 0.5983734130859375
+        }
+      }
+    },
+    "Mid": {
+      "triangles": 378160,
+      "calls": 89,
+      "frameMs": 6.199999999999818,
+      "fps": 161.2903225806499,
+      "drawMs": 0.5,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": {
+        "tiles": 65536,
+        "ground": 66049,
+        "scatter": 39215,
+        "perTile": {
+          "trees": 0.36602783203125,
+          "scatter": 0.5983734130859375
+        }
+      }
+    },
+    "Close": {
+      "triangles": 254841,
+      "calls": 57,
+      "frameMs": 6.100000000000364,
+      "fps": 163.93442622949843,
+      "drawMs": 0.5,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": {
+        "tiles": 65536,
+        "ground": 66049,
+        "scatter": 39215,
+        "perTile": {
+          "trees": 0.36602783203125,
+          "scatter": 0.5983734130859375
+        }
+      }
+    }
+  },
+  "snow_map": {
+    "Close day": {
+      "triangles": 193121,
+      "calls": 60
+    },
+    "Close night": {
+      "triangles": 193121,
+      "calls": 60
+    },
+    "Mid day": {
+      "triangles": 75786,
+      "calls": 68
+    },
+    "Mid night": {
+      "triangles": 75786,
+      "calls": 68
+    },
+    "Map day": {
+      "triangles": 22172,
+      "calls": 67
+    },
+    "Map night": {
+      "triangles": 22172,
+      "calls": 67
+    }
+  },
+  "snow_covers": {
+    "Close day": {
+      "triangles": 4707,
+      "calls": 14
+    },
+    "Close night": {
+      "triangles": 4707,
+      "calls": 14
+    },
+    "Mid day": {
+      "triangles": 1179,
+      "calls": 14
+    },
+    "Mid night": {
+      "triangles": 1179,
+      "calls": 14
+    },
+    "Map day": {
+      "triangles": 218,
+      "calls": 13
+    },
+    "Map night": {
+      "triangles": 218,
+      "calls": 13
+    }
+  },
+  "snow_covers_unlabelled": {
+    "Mid day": {
+      "triangles": 1179,
+      "calls": 14
+    },
+    "Mid night": {
+      "triangles": 1179,
+      "calls": 14
+    }
+  },
+  "snow_edge_pieces": {
+    "Mid day": {
+      "triangles": 6373,
+      "calls": 67
+    },
+    "Mid night": {
+      "triangles": 6373,
+      "calls": 67
+    }
+  },
+  "snow_edge_cases": {
+    "Close day": {
+      "triangles": 222657,
+      "calls": 33
+    },
+    "Close night": {
+      "triangles": 222657,
+      "calls": 33
+    },
+    "Mid day": {
+      "triangles": 66739,
+      "calls": 68
+    },
+    "Mid night": {
+      "triangles": 66739,
+      "calls": 68
+    },
+    "Map day": {
+      "triangles": 12960,
+      "calls": 82
+    },
+    "Map night": {
+      "triangles": 12960,
+      "calls": 82
+    }
+  },
+  "snow_scatter": {
+    "Close day": {
+      "triangles": 18477,
+      "calls": 18
+    },
+    "Close night": {
+      "triangles": 18477,
+      "calls": 18
+    },
+    "Mid day": {
+      "triangles": 8835,
       "calls": 18
     },
     "Mid night": {
-      "triangles": 11519,
+      "triangles": 8835,
       "calls": 18
+    },
+    "Map day": {
+      "triangles": 818,
+      "calls": 17
+    },
+    "Map night": {
+      "triangles": 818,
+      "calls": 17
+    }
+  },
+  "snow_scatter_unlabelled": {
+    "Mid day": {
+      "triangles": 8835,
+      "calls": 18
+    },
+    "Mid night": {
+      "triangles": 8835,
+      "calls": 18
+    }
+  },
+  "snow_stress": {
+    "Field": {
+      "triangles": 2039341,
+      "calls": 97,
+      "frameMs": 18.199999999999818,
+      "fps": 54.945054945055496,
+      "drawMs": 0.5,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": {
+        "tiles": 65536,
+        "ground": 66049,
+        "scatter": 17833,
+        "perTile": {
+          "trees": 0.1278228759765625,
+          "scatter": 0.2721099853515625
+        }
+      }
+    },
+    "Map": {
+      "triangles": 234731,
+      "calls": 96,
+      "frameMs": 6.100000000000364,
+      "fps": 163.93442622949843,
+      "drawMs": 0.5,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": {
+        "tiles": 65536,
+        "ground": 66049,
+        "scatter": 17833,
+        "perTile": {
+          "trees": 0.1278228759765625,
+          "scatter": 0.2721099853515625
+        }
+      }
+    },
+    "Mid": {
+      "triangles": 182982,
+      "calls": 75,
+      "frameMs": 6.199999999999818,
+      "fps": 161.2903225806499,
+      "drawMs": 0.5,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": {
+        "tiles": 65536,
+        "ground": 66049,
+        "scatter": 17833,
+        "perTile": {
+          "trees": 0.1278228759765625,
+          "scatter": 0.2721099853515625
+        }
+      }
+    },
+    "Close": {
+      "triangles": 130803,
+      "calls": 51,
+      "frameMs": 6.099999999999454,
+      "fps": 163.93442622952287,
+      "drawMs": 0.5999999977648258,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": {
+        "tiles": 65536,
+        "ground": 66049,
+        "scatter": 17833,
+        "perTile": {
+          "trees": 0.1278228759765625,
+          "scatter": 0.2721099853515625
+        }
+      }
     }
   }
 }

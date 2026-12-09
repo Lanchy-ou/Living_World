@@ -82,7 +82,8 @@ fills its maps at are `DENSITY` in `layout.ts`.
 Distance copies are decimated from the sculpt after its occlusion is baked. Mid keeps at
 most 60 percent of the sculpt or its budget of 800 triangles. Map aims at `MAP_AIM` in
 `catalogue.py` (68 for a tree, 32 for a small plant), below the budget of 150: the stress
-field showed that scatter, not ground, fills the Map stop.
+field showed that scatter, not ground, fills the Map stop. The bare winter tree is the one
+exception (140): it is all thin boughs, and with fewer triangles they break apart.
 
 ## Cover clays
 
