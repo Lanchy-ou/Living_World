@@ -204,3 +204,28 @@ or the canteen inside a container, which DE-04b must handle.
    606edf9 HEAD` lists only the allocated paths; link check clean; craft probes exit 0. No CI command
    is required for docs only: backend and frontend CI `NOT_RUN`.
 7. `open_questions`: OQ-DE-04-1 (7 items).
+
+## Gate 2 review (2026-12-09)
+
+Reviewer: Claude Code (coordinating session; did not write the spec). Verdict: **PASS**,
+for the owner's Gate 3.
+
+Checked against the code at `c1f84c5`:
+
+- Scope: only the four allocated files changed; `git diff --check` clean; every relative
+  link resolves.
+- Membership follows `observe.py::sight_place`: tile and held places are visible, contents
+  of a process are visible, any other container is not (§1).
+- Descriptor words and thresholds match `content/vocabulary/vocab-0.1.toml`
+  (`fire_state` out 0, embers 1–3, burning 4+; `stock_amount` empty, a little, plenty) and
+  `items.py::progress_descriptor` (thirds of `work_required`: 0–7, 8–15, 16–23 of 24) (§3, §5).
+- `EntityView.kind` and `observable_signs` in `world/v2/protocol.py`: signs are resident-only
+  (`weak`, `dehydrated`, `fatigued`), so rows rightly omit them.
+- The craft run's `FINAL_TICK = 126` (127 frames) and its scripted reasons staying out of
+  the file (§4, §8).
+- The privacy rule holds for each new field: words only, no component values, ownership,
+  lineage or true values behind apparent ones.
+
+For the owner: the seven choices in OQ-DE-04-1 are reversible and none touches world rules.
+Item 2 (whole visible list, about 1.23 MB, against observe-only, about 0.80 MB) and item 6
+(look ahead to the settled rule to put the right item in a hand) are the two worth a look.
