@@ -1,0 +1,172 @@
+{
+ "alive_at_432": {
+  "ella": true,
+  "mia": true,
+  "ryan": true
+ },
+ "attempts_by_day_and_kind": {
+  "1:consolidation_change_set": {
+   "attempts": 3,
+   "max": 36880,
+   "mean": 30124,
+   "tokens_sum": 90373
+  },
+  "1:consolidation_selection": {
+   "attempts": 3,
+   "max": 16922,
+   "mean": 10474,
+   "tokens_sum": 31424
+  },
+  "1:decision": {
+   "attempts": 27,
+   "max": 25012,
+   "mean": 18810,
+   "tokens_sum": 507870
+  },
+  "1:decision_after_recall": {
+   "attempts": 1,
+   "max": 18226,
+   "mean": 18226,
+   "tokens_sum": 18226
+  },
+  "1:morning": {
+   "attempts": 2,
+   "max": 1435,
+   "mean": 1409,
+   "tokens_sum": 2818
+  },
+  "1:recall": {
+   "attempts": 1,
+   "max": 275,
+   "mean": 275,
+   "tokens_sum": 275
+  },
+  "2:consolidation_change_set": {
+   "attempts": 3,
+   "max": 31106,
+   "mean": 28192,
+   "tokens_sum": 84578
+  },
+  "2:consolidation_selection": {
+   "attempts": 3,
+   "max": 11148,
+   "mean": 8234,
+   "tokens_sum": 24704
+  },
+  "2:decision": {
+   "attempts": 11,
+   "max": 19905,
+   "mean": 17444,
+   "tokens_sum": 191891
+  },
+  "2:decision_after_recall": {
+   "attempts": 1,
+   "max": 16459,
+   "mean": 16459,
+   "tokens_sum": 16459
+  },
+  "2:morning": {
+   "attempts": 3,
+   "max": 1664,
+   "mean": 1624,
+   "tokens_sum": 4873
+  },
+  "2:recall": {
+   "attempts": 1,
+   "max": 275,
+   "mean": 275,
+   "tokens_sum": 275
+  },
+  "3:consolidation_change_set": {
+   "attempts": 2,
+   "max": 29941,
+   "mean": 28528,
+   "tokens_sum": 57056
+  },
+  "3:consolidation_selection": {
+   "attempts": 2,
+   "max": 9983,
+   "mean": 8570,
+   "tokens_sum": 17140
+  },
+  "3:decision": {
+   "attempts": 9,
+   "max": 19210,
+   "mean": 17200,
+   "tokens_sum": 154802
+  },
+  "3:decision_after_recall": {
+   "attempts": 1,
+   "max": 17543,
+   "mean": 17543,
+   "tokens_sum": 17543
+  },
+  "3:morning": {
+   "attempts": 2,
+   "max": 1662,
+   "mean": 1604,
+   "tokens_sum": 3209
+  },
+  "3:recall": {
+   "attempts": 1,
+   "max": 275,
+   "mean": 275,
+   "tokens_sum": 275
+  }
+ },
+ "audit_bytes": 29913088,
+ "command": "python -m living_island.sim.v2.harness.starter_resident run --out ../runs/lr02-fake --implementation 9e591f2",
+ "display": {
+  "bytes": 3080385,
+  "frames": 433,
+  "sha256_both_exports": "b2388e5089c4f324cfeed792dd56ca1154f39fa874952a33c9867eafebfe46c4",
+  "version": "display/0.3",
+  "watch_import_check": "accepted (frontend/src/replay/validate.ts, display/0.3 schema and cross-field rules)"
+ },
+ "final_tick": 432,
+ "implementation_commit": "9e591f26f229164d6a52d3e667a5e5716ce6b6ff",
+ "inspection_export_decisions": 47,
+ "kind": "fake-provider pilot, offline",
+ "preflight_sha256": "9185fec1de1dc288e73865ddd4ab503fdbe6a2918f3011add1aa157dd94fd6d2",
+ "replay": {
+  "provider_calls": 0,
+  "store_sha256": "836361749ec5c88a35b663071f9d6639b3935213be8a7d505f301d5acc661281",
+  "tick": 432,
+  "uncommitted_attempts": 0,
+  "world_sha256": "62c8fa884420c2a908f56b051caf02edaf5e58ad989e8d5204d9fedb33cd4586"
+ },
+ "residents": [
+  [
+   "ella",
+   "model"
+  ],
+  [
+   "mia",
+   "script"
+  ],
+  [
+   "ryan",
+   "script"
+  ]
+ ],
+ "result": {
+  "reason": null,
+  "refusal": null,
+  "status": "completed",
+  "tick": 432
+ },
+ "self_reports": {
+  "ella": 15
+ },
+ "speech_origins": {
+  "model": 1
+ },
+ "task": "LR-02",
+ "terminals": {
+  "ok": 76
+ },
+ "totals": {
+  "attempts": 76,
+  "tokens": 1223791
+ }
+}
