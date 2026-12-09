@@ -375,3 +375,9 @@ small docs follow-up outside this card.
 Merge note: if FE-06 merges first, merge `main` with
 `git -c merge.directoryRenames=false merge`, so `town.*` stays in
 `frontend/specimens/clay/` and is not moved to `public/`.
+
+## Gate 3 (owner, 2026-12-09)
+
+The owner looked at `street_scene.webp` and `house_townhouse.webp` and signed the look:
+**PASS**. Open questions 1 (a one-tile hip ridge for 3 x 2 and 4 x 3 hipped roofs) and 5
+(the lean-to's height) are left for a later round; those footprints stay gabled only.
