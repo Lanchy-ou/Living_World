@@ -333,3 +333,45 @@ file of theirs changed. Every changed file is inside the card's allowed list.
    sheets by a reviewer; a second machine's build.
 7. `open_questions`: the seven above. 1 and 5 are for the owner; 2 to 4 for the scene and
    spec work; 6 and 7 for the coordinator.
+
+## Gate 2 review (coordinator, 2026-12-09)
+
+Reviewer: Claude Code coordinator session (wrote none of this task's code).
+Reviewed `d12a163` in a detached worktree merged with `origin/main` `ad55b24` (this answers
+open question 7: the merge is clean).
+
+**Verdict: PASS.**
+
+Commands, all exit 0:
+
+| Command | Result |
+|---|---|
+| `uv sync --locked`, `pnpm install --frozen-lockfile` | exit 0 |
+| `ruff check`, `ruff format --check`, `mypy src`, `lint-imports --no-cache` | exit 0 |
+| `pytest --basetemp <new>` | 1,697 passed, 21 skipped |
+| `pnpm lint` / `typecheck` / `build` / `test:schema` | exit 0; lint 0 errors, 5 warnings in generated files as on main |
+| `pnpm run test` | 216 pass, 0 fail (main's tests plus this kit's 13) |
+| Three type generators, then `git status` | clean |
+| `tools/blender/build.py --specimens-out` twice into fresh folders | `town.glb` `75728603…5864b` both times, equal to `frontend/specimens/clay/town.glb` |
+
+What was checked:
+
+- Library, not scene: only `src/kits/town/` reads the kit, the folder is named in
+  `kits-town.html`, and `dist/` holds no kit file (test-backed). The page reuses
+  `render3d/stage.ts`, `field.ts`, `material.ts` and `description.ts` read-only; FE-06
+  keeps every export it uses (`openStage`, `YAW`, `figureMaterial`, `Distance`).
+- Naming without labels (the handoff's `NOT_RUN` item): on `street_scene.webp` at Mid and
+  Close, each house type (stone cottage with thatch, two-storey townhouse, timber workshop,
+  hipped-roof shop) and each street piece (well, stalls, handcart, barrels, crates, bench,
+  lamp post, signpost, fence and gate, low wall, paved and dirt roads) can be named.
+- Scale: a resident fits every doorway at Close (`house_townhouse.webp`), as accepted at the
+  checkpoint; the Map copies keep each house's outline and roof colour.
+- The ray tests close walls at every corner and turn, and roofs over every listed footprint.
+
+The owner decides at Gate 3: the look, and open questions 1 (one-tile hip ridge) and 5
+(lean-to height). Open question 6 (`tools/blender/README.md` lacks the `town` family) is a
+small docs follow-up outside this card.
+
+Merge note: if FE-06 merges first, merge `main` with
+`git -c merge.directoryRenames=false merge`, so `town.*` stays in
+`frontend/specimens/clay/` and is not moved to `public/`.
