@@ -170,3 +170,13 @@ Found on the way (for the Handoff's open questions):
   `frontend/src/` outside the gallery contains the word `specimens`, but plan §5 puts the kit
   files in `frontend/specimens/clay/`. The kit page therefore names that folder in
   `kits-biomes.html` (`data-files`), not in its modules. ART-06 will meet the same test.
+
+### Checkpoint verdict (owner, 2026-12-09)
+
+PASS, continue, with one change. Diagonal borders between covers read as stair steps at Mid
+and Map (the sand and grass coast, the earth patches, the forest floor), while the present
+island's ground draws straight diagonals and round bays. The kit must draw a diagonal run of
+a cover border as a straight diagonal and convex or concave bends as rounded, not as tile
+steps, within the plan's per-tile budgets and with the seamless-border test kept. The method
+is the executor's choice and is described in the Handoff. The `specimens` word workaround in
+`kits-biomes.html` stands; FE-06 owns that test and will revisit it.
