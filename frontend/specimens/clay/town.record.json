@@ -2,8 +2,8 @@
   {
     "file": "town.glb",
     "script": "tools/blender/town/build.py",
-    "sha256": "50085d90c17abf764baaab34bc0b4a846a3f5abaeaf9ed9ab160280fe3388f31",
-    "triangles": 20744,
+    "sha256": "5d3a4510b31260130c994ce31d1da9c0e0da19669a0d02fb7e40f1c99b74c939",
+    "triangles": 82373,
     "licence": "project original"
   }
 ]

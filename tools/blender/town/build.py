@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue  # noqa: E402
+import houses  # noqa: E402
 
 
 def main():
@@ -32,7 +33,7 @@ def main():
     meshes = [sum(gltf["accessors"][prim["indices"]]["count"] // 3 for prim in mesh["primitives"])
               for mesh in gltf["meshes"]]
     nodes = {node["name"]: meshes[node["mesh"]] for node in gltf["nodes"] if "mesh" in node}
-    rows = catalogue.rows(nodes.__getitem__)
+    rows = catalogue.rows(nodes.__getitem__, {name: houses.plan(spec) for name, spec in catalogue.HOUSES.items()})
     for row in rows:
         for stop, budget in zip(("close", "mid", "map"), catalogue.BUDGET[row["group"]]):
             count = row["triangles"][stop]

@@ -14,7 +14,7 @@ from mathutils import Vector, noise
 # This folder first: the library family has a `catalogue` module of its own.
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / name) for name in ("town", "props", "library")]
 from clay import TAU, Sculpture, mix, shade, smooth, tone  # noqa: E402,F401
-from kit import merge, placed  # noqa: E402,F401  (library helpers)
+from kit import GRASS, merge, placed, turned  # noqa: E402,F401  (library helpers)
 
 from catalogue import DOOR, STOREY, WALL  # noqa: E402,F401
 
@@ -117,6 +117,44 @@ def block(b, x0, x1, y0, y1, z0, z1, paint, *, r=0.012, steps=1, bottom=False):
     b.faces.append(tuple(range(last, last + n)))
     if bottom:
         b.faces.append(tuple(reversed(range(offset, offset + n))))
+
+
+def box(b, o, ax, ay, az, paint, skip=""):
+    """A sharp-edged box from its corner `o` along three edges (ax x ay must point along az).
+    `paint(p)` colours a point. `skip` names faces to leave out: "x", "X", "y", "Y", "z", "Z"
+    for the faces looking against and along each edge."""
+    o, ax, ay, az = Vector(o), Vector(ax), Vector(ay), Vector(az)
+    faces = {"z": (o, o + ay, o + ax + ay, o + ax), "Z": (o + az, o + az + ax, o + az + ax + ay, o + az + ay),
+             "y": (o, o + ax, o + ax + az, o + az), "Y": (o + ay, o + ay + az, o + ay + az + ax, o + ay + ax),
+             "x": (o, o + az, o + az + ay, o + ay), "X": (o + ax, o + ax + ay, o + ax + ay + az, o + ax + az)}
+    for name, corners in faces.items():
+        if name not in skip:
+            quad(b, corners, lambda p, u, v: paint(p))
+
+
+def boards(b, origin, along, up, width, height, count, paint, *, thick=0.022, groove=0.01, back=True, rows=2):
+    """A panel of `count` boards side by side with a groove between each two. `origin` is
+    its lower left corner seen from the front, `along` runs across the boards and `up` along
+    them; the front looks along `along` x `up`. `paint(board, p, v)` colours a board at `v`
+    (0 at its foot, 1 at its head)."""
+    origin, along, up = Vector(origin), Vector(along).normalized(), Vector(up).normalized()
+    front = along.cross(up)
+    us = [0.0]
+    for k in range(1, count):
+        us += [k * width / count - groove, k * width / count, k * width / count + groove]
+    us.append(width)
+    seams = {round(k * width / count, 6) for k in range(1, count)}
+
+    def at(u, v):
+        return origin + along * u + up * (v * height) + front * (thick * (0.35 if round(u, 6) in seams else 1.0))
+
+    def colour(p, u, v):
+        wood = paint(min(count - 1, int(u / width * count)), p, v)
+        return shade(wood, 0.55) if round(u, 6) in seams else wood
+
+    grid(b, us, [k / (rows - 1) for k in range(rows)], at, colour)
+    edge = lambda p: shade(paint(min(count - 1, max(0, int((p - origin).dot(along) / width * count))), p, 0.5), 0.8)
+    box(b, origin + front * thick, along * width, -front * thick, up * height, edge, skip="y" if back else "yY")
 
 
 def lift(b, dz):

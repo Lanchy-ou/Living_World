@@ -8,9 +8,10 @@ import type { ReplayStore } from "../../replay/store.ts";
 import type { ReplayBundle } from "../../replay/types.ts";
 import type { KitSet } from "./sets.ts";
 
-/** `height` (tiles) overrides the frame of the Close stop, to judge a sculpt from nearer;
- * `piece` centres the view on one piece of the sheet. */
-export interface View { files: string; level: Distance; hour: number; height?: number; piece?: number }
+/** `height` (tiles) overrides the stop's frame, to judge a sculpt from nearer or to fit a
+ * scene; `piece` centres the view on one piece of the sheet, and `at` on a point of the first
+ * piece, in tiles on the catalogue's axes (x right, y away from the front). */
+export interface View { files: string; level: Distance; hour: number; height?: number; piece?: number; at?: [number, number] }
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
 const base = import.meta.env.BASE_URL;
 const load = async (path: string) => (await new GLTFLoader().loadAsync(base + path)).scene;
@@ -84,16 +85,10 @@ export async function openKit(canvas: HTMLCanvasElement, overlay: HTMLElement, s
 
   // The pieces stand in one line across the screen. Each keeps the tile grid's own
   // directions, as it would in a town, so the camera sees its front and one side.
-  const total = set.pieces.reduce((sum, piece) => sum + piece.room, 0);
-  let along = -total / 2;
-  const bounds: THREE.Vector3[][] = [], places: { x: number; z: number }[] = [];
+  const grounds: THREE.Group[] = [], spans: [number, number][] = [];
   for (const piece of set.pieces) {
-    const at = along + piece.room / 2;
-    along += piece.room;
     const ground = new THREE.Group();
-    ground.position.set(CENTRE.x + right.x * at, 0, CENTRE.z + right.z * at);
     root.add(ground);
-    places.push({ x: ground.position.x, z: ground.position.z });
     switch (piece.kind) {
       case "piece": ground.add(clayMesh(piece.node)); break;
       case "resident": ground.add(resident(piece.resident)); break;
@@ -107,9 +102,38 @@ export async function openKit(canvas: HTMLCanvasElement, overlay: HTMLElement, s
           ground.add(body);
         });
         break;
+      case "assembly":
+        // The catalogue's axes are Blender's: its y runs away from the camera, its z up.
+        for (const [node, x, y, z, turn] of piece.modules) {
+          const mesh = clayMesh(node);
+          mesh.position.set(x, z, -y);
+          mesh.rotation.y = turn * Math.PI / 180;
+          ground.add(mesh);
+        }
+        for (const { asset, x, y, z, turn } of piece.residents) {
+          const body = resident(asset, turn);
+          body.position.set(x, z, -y);
+          ground.add(body);
+        }
+        break;
     }
-    bounds.push(corners(ground));
+    // How far the piece reaches along the line, to either side of its origin.
+    const reach = corners(ground).map(corner => corner.x * right.x + corner.z * right.z);
+    grounds.push(ground);
+    spans.push([Math.min(...reach), Math.max(...reach)]);
   }
+  const gap = 0.45, total = spans.reduce((sum, [low, high]) => sum + high - low, 0) + gap * (spans.length - 1);
+  let along = -total / 2;
+  const bounds: THREE.Vector3[][] = [], places: { x: number; z: number }[] = [];
+  grounds.forEach((ground, i) => {
+    const at = along - spans[i][0];
+    along += spans[i][1] - spans[i][0] + gap;
+    ground.position.set(CENTRE.x + right.x * at, 0, CENTRE.z + right.z * at);
+    bounds.push(corners(ground));
+    // A piece is looked at around the middle of its box, not its origin.
+    const middle = bounds[i].reduce((sum, corner) => sum.add(corner), new THREE.Vector3()).divideScalar(8);
+    places.push({ x: middle.x, z: middle.z });
+  });
 
   let shown: Distance | undefined;
   stage.onFrame(() => {
@@ -125,7 +149,9 @@ export async function openKit(canvas: HTMLCanvasElement, overlay: HTMLElement, s
   }
   if (view.level !== "Island") {
     rig.followId = "kit";
-    rig.follow("kit", view.piece === undefined ? CENTRE : places[view.piece]);
+    const origin = grounds[0].position;
+    rig.follow("kit", view.at ? { x: origin.x + view.at[0], z: origin.z - view.at[1] }
+      : view.piece === undefined ? CENTRE : places[view.piece]);
   }
 
   /** The box of the sheet, or of one of its pieces, on the stage in CSS pixels, for a capture to crop to. */

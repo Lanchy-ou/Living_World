@@ -12,7 +12,7 @@
     "triangles": {
       "close": 466,
       "mid": 279,
-      "map": 6
+      "map": 2
     },
     "instancable": true,
     "height": 1.5
@@ -30,7 +30,7 @@
     "triangles": {
       "close": 320,
       "mid": 192,
-      "map": 8
+      "map": 4
     },
     "instancable": true,
     "height": 1.5,
@@ -52,7 +52,61 @@
     "triangles": {
       "close": 466,
       "mid": 278,
-      "map": 8
+      "map": 4
+    },
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "wall_stone_shutters",
+    "group": "module",
+    "part": "wall with shutters",
+    "material": "stone",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 550,
+      "mid": 330,
+      "map": 6
+    },
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "wall_stone_upper",
+    "group": "module",
+    "part": "wall, upper storey",
+    "material": "stone",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 500,
+      "mid": 300,
+      "map": 2
+    },
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "wall_stone_upper_window",
+    "group": "module",
+    "part": "wall with window, upper storey",
+    "material": "stone",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 500,
+      "mid": 300,
+      "map": 4
     },
     "instancable": true,
     "height": 1.5
@@ -70,9 +124,27 @@
     "triangles": {
       "close": 198,
       "mid": 118,
-      "map": 22
+      "map": 4
     },
     "instancable": true
+  },
+  {
+    "node": "wall_stone_end",
+    "group": "module",
+    "part": "wall end",
+    "material": "stone",
+    "stands": "end",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 198,
+      "mid": 117,
+      "map": 8
+    },
+    "instancable": true,
+    "height": 1.5
   },
   {
     "node": "wall_stone_gable_s2",
@@ -85,9 +157,26 @@
       0
     ],
     "triangles": {
-      "close": 686,
+      "close": 362,
+      "mid": 217,
+      "map": 1
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_stone_gable_s3",
+    "group": "module",
+    "part": "gable",
+    "material": "stone",
+    "stands": "plate",
+    "footprint": [
+      3,
+      0
+    ],
+    "triangles": {
+      "close": 776,
       "mid": 380,
-      "map": 4
+      "map": 1
     },
     "instancable": true
   },
@@ -104,7 +193,7 @@
     "triangles": {
       "close": 180,
       "mid": 108,
-      "map": 12
+      "map": 8
     },
     "instancable": true,
     "height": 1.5
@@ -122,7 +211,7 @@
     "triangles": {
       "close": 330,
       "mid": 198,
-      "map": 14
+      "map": 10
     },
     "instancable": true,
     "height": 1.5,
@@ -144,7 +233,61 @@
     "triangles": {
       "close": 230,
       "mid": 138,
-      "map": 14
+      "map": 10
+    },
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "wall_timber_shutters",
+    "group": "module",
+    "part": "wall with shutters",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 314,
+      "mid": 188,
+      "map": 12
+    },
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "wall_timber_upper",
+    "group": "module",
+    "part": "wall, upper storey",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 164,
+      "mid": 98,
+      "map": 8
+    },
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "wall_timber_upper_window",
+    "group": "module",
+    "part": "wall with window, upper storey",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 230,
+      "mid": 138,
+      "map": 10
     },
     "instancable": true,
     "height": 1.5
@@ -162,9 +305,27 @@
     "triangles": {
       "close": 82,
       "mid": 48,
-      "map": 22
+      "map": 4
     },
     "instancable": true
+  },
+  {
+    "node": "wall_timber_end",
+    "group": "module",
+    "part": "wall end",
+    "material": "timber",
+    "stands": "end",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 82,
+      "mid": 48,
+      "map": 8
+    },
+    "instancable": true,
+    "height": 1.5
   },
   {
     "node": "wall_timber_gable_s2",
@@ -179,9 +340,48 @@
     "triangles": {
       "close": 130,
       "mid": 78,
-      "map": 6
+      "map": 3
     },
     "instancable": true
+  },
+  {
+    "node": "wall_timber_gable_s3",
+    "group": "module",
+    "part": "gable",
+    "material": "timber",
+    "stands": "plate",
+    "footprint": [
+      3,
+      0
+    ],
+    "triangles": {
+      "close": 162,
+      "mid": 97,
+      "map": 3
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_timber_open",
+    "group": "module",
+    "part": "wall with open shop front",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 386,
+      "mid": 230,
+      "map": 12
+    },
+    "instancable": true,
+    "height": 1.5,
+    "opening": [
+      0.84,
+      0.66
+    ]
   },
   {
     "node": "roof_thatch_slope_s2",
@@ -198,7 +398,8 @@
       "mid": 229,
       "map": 6
     },
-    "instancable": true
+    "instancable": true,
+    "mount": -0.25
   },
   {
     "node": "roof_thatch_gable_s2_l",
@@ -215,7 +416,8 @@
       "mid": 315,
       "map": 8
     },
-    "instancable": true
+    "instancable": true,
+    "mount": -0.25
   },
   {
     "node": "roof_thatch_gable_s2_r",
@@ -232,7 +434,98 @@
       "mid": 315,
       "map": 8
     },
-    "instancable": true
+    "instancable": true,
+    "mount": -0.25
+  },
+  {
+    "node": "roof_thatch_corner_s2",
+    "group": "module",
+    "part": "roof corner (hip)",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1.0,
+      1.0
+    ],
+    "triangles": {
+      "close": 732,
+      "mid": 380,
+      "map": 6
+    },
+    "instancable": true,
+    "mount": -0.25
+  },
+  {
+    "node": "roof_thatch_slope_s3",
+    "group": "module",
+    "part": "roof slope",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.5
+    ],
+    "triangles": {
+      "close": 512,
+      "mid": 306,
+      "map": 6
+    },
+    "instancable": true,
+    "mount": -0.25
+  },
+  {
+    "node": "roof_thatch_gable_s3_l",
+    "group": "module",
+    "part": "roof gable end, left",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.5
+    ],
+    "triangles": {
+      "close": 704,
+      "mid": 380,
+      "map": 8
+    },
+    "instancable": true,
+    "mount": -0.25
+  },
+  {
+    "node": "roof_thatch_gable_s3_r",
+    "group": "module",
+    "part": "roof gable end, right",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.5
+    ],
+    "triangles": {
+      "close": 704,
+      "mid": 379,
+      "map": 8
+    },
+    "instancable": true,
+    "mount": -0.25
+  },
+  {
+    "node": "roof_thatch_corner_s3",
+    "group": "module",
+    "part": "roof corner (hip)",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1.5,
+      1.5
+    ],
+    "triangles": {
+      "close": 1180,
+      "mid": 380,
+      "map": 6
+    },
+    "instancable": true,
+    "mount": -0.25
   },
   {
     "node": "roof_thatch_ridge",
@@ -249,7 +542,8 @@
       "mid": 96,
       "map": 4
     },
-    "instancable": true
+    "instancable": true,
+    "mount": -0.015
   },
   {
     "node": "roof_thatch_ridge_end",
@@ -266,7 +560,188 @@
       "mid": 132,
       "map": 4
     },
-    "instancable": true
+    "instancable": true,
+    "mount": -0.015
+  },
+  {
+    "node": "roof_tile_slope_s2",
+    "group": "module",
+    "part": "roof slope",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.0
+    ],
+    "triangles": {
+      "close": 224,
+      "mid": 134,
+      "map": 6
+    },
+    "instancable": true,
+    "mount": -0.18
+  },
+  {
+    "node": "roof_tile_gable_s2_l",
+    "group": "module",
+    "part": "roof gable end, left",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.0
+    ],
+    "triangles": {
+      "close": 308,
+      "mid": 183,
+      "map": 8
+    },
+    "instancable": true,
+    "mount": -0.18
+  },
+  {
+    "node": "roof_tile_gable_s2_r",
+    "group": "module",
+    "part": "roof gable end, right",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.0
+    ],
+    "triangles": {
+      "close": 308,
+      "mid": 183,
+      "map": 8
+    },
+    "instancable": true,
+    "mount": -0.18
+  },
+  {
+    "node": "roof_tile_corner_s2",
+    "group": "module",
+    "part": "roof corner (hip)",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1.0,
+      1.0
+    ],
+    "triangles": {
+      "close": 792,
+      "mid": 380,
+      "map": 6
+    },
+    "instancable": true,
+    "mount": -0.18
+  },
+  {
+    "node": "roof_tile_slope_s3",
+    "group": "module",
+    "part": "roof slope",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.5
+    ],
+    "triangles": {
+      "close": 288,
+      "mid": 172,
+      "map": 6
+    },
+    "instancable": true,
+    "mount": -0.18
+  },
+  {
+    "node": "roof_tile_gable_s3_l",
+    "group": "module",
+    "part": "roof gable end, left",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.5
+    ],
+    "triangles": {
+      "close": 396,
+      "mid": 237,
+      "map": 8
+    },
+    "instancable": true,
+    "mount": -0.18
+  },
+  {
+    "node": "roof_tile_gable_s3_r",
+    "group": "module",
+    "part": "roof gable end, right",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1.5
+    ],
+    "triangles": {
+      "close": 396,
+      "mid": 236,
+      "map": 8
+    },
+    "instancable": true,
+    "mount": -0.18
+  },
+  {
+    "node": "roof_tile_corner_s3",
+    "group": "module",
+    "part": "roof corner (hip)",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1.5,
+      1.5
+    ],
+    "triangles": {
+      "close": 1328,
+      "mid": 379,
+      "map": 6
+    },
+    "instancable": true,
+    "mount": -0.18
+  },
+  {
+    "node": "roof_tile_ridge",
+    "group": "module",
+    "part": "roof ridge",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 208,
+      "mid": 124,
+      "map": 4
+    },
+    "instancable": true,
+    "mount": -0.03
+  },
+  {
+    "node": "roof_tile_ridge_end",
+    "group": "module",
+    "part": "roof ridge end",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 256,
+      "mid": 152,
+      "map": 4
+    },
+    "instancable": true,
+    "mount": -0.03
   },
   {
     "node": "floor_earth",
@@ -286,6 +761,58 @@
     "instancable": true
   },
   {
+    "node": "chimney_stone",
+    "group": "module",
+    "part": "chimney",
+    "material": "stone",
+    "stands": "roof",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 382,
+      "mid": 228,
+      "map": 10
+    },
+    "instancable": true,
+    "mount": -0.25
+  },
+  {
+    "node": "steps_stone",
+    "group": "module",
+    "part": "steps",
+    "material": "stone",
+    "stands": "door",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 66,
+      "mid": 39,
+      "map": 4
+    },
+    "instancable": true
+  },
+  {
+    "node": "lean_to",
+    "group": "module",
+    "part": "lean-to",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      2,
+      1
+    ],
+    "triangles": {
+      "close": 522,
+      "mid": 312,
+      "map": 14
+    },
+    "instancable": true
+  },
+  {
     "node": "house_cottage",
     "group": "house",
     "part": "cottage",
@@ -295,12 +822,1444 @@
       3,
       2
     ],
+    "triangles": {
+      "close": 9848,
+      "mid": 2845,
+      "map": 130
+    },
+    "instancable": true,
     "storeys": 1,
     "seed": 61,
+    "roof": "gable",
+    "modules": [
+      [
+        "wall_stone_corner",
+        -1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_window",
+        -1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_door",
+        0.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone",
+        1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_corner",
+        1.5,
+        -1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_stone_window",
+        1.5,
+        -0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_stone",
+        1.5,
+        0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_stone_corner",
+        1.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_window",
+        1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_window",
+        0.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_window",
+        -1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_corner",
+        -1.5,
+        1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_stone_window",
+        -1.5,
+        0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_stone",
+        -1.5,
+        -0.5,
+        0.0,
+        270
+      ],
+      [
+        "floor_earth",
+        -1.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_gable_s2",
+        1.5,
+        0.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_stone_gable_s2",
+        -1.5,
+        0.0,
+        1.5,
+        270
+      ],
+      [
+        "roof_thatch_gable_s2_l",
+        -1.0,
+        -1.0,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_gable_s2_r",
+        -1.0,
+        1.0,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge_end",
+        -1.0,
+        0.0,
+        2.485,
+        180
+      ],
+      [
+        "roof_thatch_slope_s2",
+        0.0,
+        -1.0,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_slope_s2",
+        0.0,
+        1.0,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge",
+        0.0,
+        0.0,
+        2.485,
+        0
+      ],
+      [
+        "roof_thatch_gable_s2_r",
+        1.0,
+        -1.0,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_gable_s2_l",
+        1.0,
+        1.0,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge_end",
+        1.0,
+        0.0,
+        2.485,
+        0
+      ],
+      [
+        "chimney_stone",
+        -0.95,
+        0.0,
+        2.25,
+        0
+      ]
+    ],
+    "doors": [
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0
+      ]
+    ]
+  },
+  {
+    "node": "house_townhouse",
+    "group": "house",
+    "part": "townhouse",
+    "material": "stone+timber+tile",
+    "stands": "tile",
+    "footprint": [
+      3,
+      2
+    ],
     "triangles": {
-      "close": 9688,
+      "close": 11202,
+      "mid": 2832,
+      "map": 260
+    },
+    "instancable": true,
+    "storeys": 2,
+    "seed": 23,
+    "roof": "gable",
+    "modules": [
+      [
+        "wall_stone_corner",
+        -1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone",
+        -1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "steps_stone",
+        0.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_door",
+        0.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_shutters",
+        1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_corner",
+        1.5,
+        -1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_stone_window",
+        1.5,
+        -0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_stone",
+        1.5,
+        0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_stone_corner",
+        1.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_shutters",
+        1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_shutters",
+        0.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_shutters",
+        -1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_corner",
+        -1.5,
+        1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_stone_shutters",
+        -1.5,
+        0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_stone_shutters",
+        -1.5,
+        -0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber_corner",
+        -1.5,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper_window",
+        -1.0,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper_window",
+        0.0,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper_window",
+        1.0,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_corner",
+        1.5,
+        -1.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_upper_window",
+        1.5,
+        -0.5,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_upper",
+        1.5,
+        0.5,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_corner",
+        1.5,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper",
+        1.0,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper_window",
+        0.0,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper_window",
+        -1.0,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_corner",
+        -1.5,
+        1.0,
+        1.5,
+        270
+      ],
+      [
+        "wall_timber_upper",
+        -1.5,
+        0.5,
+        1.5,
+        270
+      ],
+      [
+        "wall_timber_upper",
+        -1.5,
+        -0.5,
+        1.5,
+        270
+      ],
+      [
+        "floor_earth",
+        -1.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_gable_s2",
+        1.5,
+        0.0,
+        3.0,
+        90
+      ],
+      [
+        "wall_timber_gable_s2",
+        -1.5,
+        0.0,
+        3.0,
+        270
+      ],
+      [
+        "roof_tile_gable_s2_l",
+        -1.0,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_gable_s2_r",
+        -1.0,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge_end",
+        -1.0,
+        0.0,
+        3.97,
+        180
+      ],
+      [
+        "roof_tile_slope_s2",
+        0.0,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_slope_s2",
+        0.0,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge",
+        0.0,
+        0.0,
+        3.97,
+        0
+      ],
+      [
+        "roof_tile_gable_s2_r",
+        1.0,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_gable_s2_l",
+        1.0,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge_end",
+        1.0,
+        0.0,
+        3.97,
+        0
+      ],
+      [
+        "chimney_stone",
+        0.95,
+        0.0,
+        3.75,
+        0
+      ]
+    ],
+    "doors": [
+      [
+        0.0,
+        -1.0,
+        0.06,
+        0
+      ]
+    ]
+  },
+  {
+    "node": "house_workshop",
+    "group": "house",
+    "part": "workshop",
+    "material": "timber+thatch",
+    "stands": "tile",
+    "footprint": [
+      4,
+      3
+    ],
+    "triangles": {
+      "close": 9788,
       "mid": 2846,
-      "map": 238
+      "map": 260
+    },
+    "instancable": true,
+    "storeys": 1,
+    "seed": 12,
+    "roof": "gable",
+    "modules": [
+      [
+        "wall_timber_corner",
+        -2.0,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_window",
+        -1.5,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_window",
+        -0.5,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_door",
+        0.5,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_window",
+        1.5,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_corner",
+        2.0,
+        -1.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber",
+        2.0,
+        -1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber",
+        2.0,
+        0.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber",
+        2.0,
+        1.0,
+        0.0,
+        90
+      ],
+      [
+        "lean_to",
+        2.0,
+        0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber_corner",
+        2.0,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber",
+        1.5,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber",
+        0.5,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_shutters",
+        -0.5,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_window",
+        -1.5,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_corner",
+        -2.0,
+        1.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber",
+        -2.0,
+        1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber",
+        -2.0,
+        0.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber_window",
+        -2.0,
+        -1.0,
+        0.0,
+        270
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_gable_s3",
+        2.0,
+        0.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_gable_s3",
+        -2.0,
+        0.0,
+        1.5,
+        270
+      ],
+      [
+        "roof_thatch_gable_s3_l",
+        -1.5,
+        -1.5,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_gable_s3_r",
+        -1.5,
+        1.5,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge_end",
+        -1.5,
+        0.0,
+        2.985,
+        180
+      ],
+      [
+        "roof_thatch_slope_s3",
+        -0.5,
+        -1.5,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_slope_s3",
+        -0.5,
+        1.5,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge",
+        -0.5,
+        0.0,
+        2.985,
+        0
+      ],
+      [
+        "roof_thatch_slope_s3",
+        0.5,
+        -1.5,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_slope_s3",
+        0.5,
+        1.5,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge",
+        0.5,
+        0.0,
+        2.985,
+        0
+      ],
+      [
+        "roof_thatch_gable_s3_r",
+        1.5,
+        -1.5,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_gable_s3_l",
+        1.5,
+        1.5,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge_end",
+        1.5,
+        0.0,
+        2.985,
+        0
+      ]
+    ],
+    "doors": [
+      [
+        0.5,
+        -1.5,
+        0.0,
+        0
+      ]
+    ]
+  },
+  {
+    "node": "house_shop",
+    "group": "house",
+    "part": "shop",
+    "material": "timber+tile",
+    "stands": "tile",
+    "footprint": [
+      2,
+      2
+    ],
+    "triangles": {
+      "close": 4862,
+      "mid": 1447,
+      "map": 130
+    },
+    "instancable": true,
+    "storeys": 1,
+    "seed": 5,
+    "roof": "hip",
+    "modules": [
+      [
+        "wall_timber_corner",
+        -1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_open",
+        -0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_open",
+        0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_corner",
+        1.0,
+        -1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber_door",
+        1.0,
+        -0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber",
+        1.0,
+        0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber_corner",
+        1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber",
+        0.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_shutters",
+        -0.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_corner",
+        -1.0,
+        1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber_shutters",
+        -1.0,
+        0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber",
+        -1.0,
+        -0.5,
+        0.0,
+        270
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "roof_tile_corner_s2",
+        -1.0,
+        -1.0,
+        1.32,
+        0
+      ],
+      [
+        "roof_tile_corner_s2",
+        1.0,
+        -1.0,
+        1.32,
+        90
+      ],
+      [
+        "roof_tile_corner_s2",
+        1.0,
+        1.0,
+        1.32,
+        180
+      ],
+      [
+        "roof_tile_corner_s2",
+        -1.0,
+        1.0,
+        1.32,
+        270
+      ]
+    ],
+    "doors": [
+      [
+        1.0,
+        -0.5,
+        0.0,
+        90
+      ]
+    ]
+  },
+  {
+    "node": "well",
+    "group": "street",
+    "part": "well",
+    "material": "stone",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 804,
+      "mid": 378,
+      "map": 28
+    },
+    "instancable": true
+  },
+  {
+    "node": "stall",
+    "group": "street",
+    "part": "market stall",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      2,
+      1
+    ],
+    "triangles": {
+      "close": 540,
+      "mid": 323,
+      "map": 16
+    },
+    "instancable": true
+  },
+  {
+    "node": "handcart",
+    "group": "street",
+    "part": "handcart",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      2,
+      1
+    ],
+    "triangles": {
+      "close": 884,
+      "mid": 379,
+      "map": 16
+    },
+    "instancable": true
+  },
+  {
+    "node": "barrels",
+    "group": "street",
+    "part": "barrels",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 636,
+      "mid": 380,
+      "map": 30
+    },
+    "instancable": true
+  },
+  {
+    "node": "crates",
+    "group": "street",
+    "part": "crates",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 450,
+      "mid": 270,
+      "map": 30
+    },
+    "instancable": true
+  },
+  {
+    "node": "bench",
+    "group": "street",
+    "part": "bench",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 172,
+      "mid": 102,
+      "map": 10
+    },
+    "instancable": true
+  },
+  {
+    "node": "lamp_post",
+    "group": "street",
+    "part": "lamp post, unlit",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 162,
+      "mid": 96,
+      "map": 22
+    },
+    "instancable": true
+  },
+  {
+    "node": "signpost",
+    "group": "street",
+    "part": "signpost",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 184,
+      "mid": 110,
+      "map": 18
+    },
+    "instancable": true
+  },
+  {
+    "node": "fence",
+    "group": "street",
+    "part": "fence",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 176,
+      "mid": 105,
+      "map": 14
+    },
+    "instancable": true
+  },
+  {
+    "node": "fence_gate",
+    "group": "street",
+    "part": "fence gate",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 216,
+      "mid": 129,
+      "map": 14
+    },
+    "instancable": true
+  },
+  {
+    "node": "fence_post",
+    "group": "street",
+    "part": "fence post",
+    "material": "timber",
+    "stands": "corner",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 34,
+      "mid": 20,
+      "map": 10
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_low",
+    "group": "street",
+    "part": "low wall",
+    "material": "stone",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 344,
+      "mid": 206,
+      "map": 6
+    },
+    "instancable": true
+  },
+  {
+    "node": "wall_low_pier",
+    "group": "street",
+    "part": "low wall pier",
+    "material": "stone",
+    "stands": "corner",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 132,
+      "mid": 79,
+      "map": 10
+    },
+    "instancable": true
+  },
+  {
+    "node": "road_paved",
+    "group": "street",
+    "part": "paved road",
+    "material": "stone",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 282,
+      "mid": 169,
+      "map": 2
+    },
+    "instancable": true
+  },
+  {
+    "node": "road_paved_edge",
+    "group": "street",
+    "part": "paved road edge",
+    "material": "stone",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 66,
+      "mid": 39,
+      "map": 2
+    },
+    "instancable": true
+  },
+  {
+    "node": "road_paved_corner",
+    "group": "street",
+    "part": "paved road corner",
+    "material": "stone",
+    "stands": "corner",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 22,
+      "mid": 12,
+      "map": 2
+    },
+    "instancable": true
+  },
+  {
+    "node": "road_dirt",
+    "group": "street",
+    "part": "dirt road",
+    "material": "earth",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 72,
+      "mid": 43,
+      "map": 2
+    },
+    "instancable": true
+  },
+  {
+    "node": "road_dirt_edge",
+    "group": "street",
+    "part": "dirt road edge",
+    "material": "earth",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 32,
+      "mid": 18,
+      "map": 2
+    },
+    "instancable": true
+  },
+  {
+    "node": "road_dirt_corner",
+    "group": "street",
+    "part": "dirt road corner",
+    "material": "earth",
+    "stands": "corner",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 16,
+      "mid": 8,
+      "map": 2
     },
     "instancable": true
   }

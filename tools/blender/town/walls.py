@@ -9,7 +9,7 @@ import math
 import random
 
 from shapes import (COURSE, COURSES, DOOR_HEIGHT, DOOR_WIDTH, STOREY, WALL, WINDOW_HEAD, WINDOW_SILL, WINDOW_WIDTH,
-                    Sculpture, beam, block, grid, mix, quad, rounded, shade, smooth, wrap)
+                    Sculpture, add_point, beam, block, boards, box, grid, mix, quad, rounded, shade, smooth, wrap)
 from mathutils import Vector
 
 #: Half the width of a mortar joint, and how far the joint lies behind the wall's face.
@@ -28,6 +28,9 @@ PLASTER = ("F2E7CF", "E3D4B3")
 OAK = ("5B4433", "745743")
 INSIDE = ("4A4038", "3A322C")
 GLASS = ("27323B", "3D4C57")
+#: Painted woodwork: shutters and the shop's awning.
+PAINT = ("6F9490", "587B78")
+PLANK = ("8A6A4C", "A27F5C")
 
 
 def oak(seed=0.0):
@@ -62,27 +65,32 @@ def _pattern():
 PATTERN = _pattern()
 
 
-def _stone_tint(c, index):
+def _stone_tint(c, index, palette=STONE):
     rng = random.Random(9000 + 97 * c + index)
-    light, dark = STONE[rng.choice((0, 0, 0, 1, 1, 1, 2, 2, 3))]
+    light, dark = palette[rng.choice((0, 0, 0, 1, 1, 1, 2, 2, 3))]
     return mix(light, dark, rng.random()), rng.uniform(0.0, 0.012)
 
 
-def stone_face(b, x0, x1, c0, c1, holes=(), *, width=None, tiles_from=None):
+def stone_face(b, x0, x1, c0, c1, holes=(), *, width=None, tiles_from=None, course=COURSE, palette=STONE):
     """The coursed face of a stone wall between x0 and x1, courses c0 to c1 (the face starts
     at z = 0 with course c0). Every stone has its own tint and stands a little proud of its
     joints. `holes` are (x0, x1, z0, z1) openings on course lines: stones stop at a jamb, a
     long stone bridges the top of each opening and the stones around it are dressed pale.
     `width(z)` is the half-width of a gable at height z. `tiles_from` is where the first
-    tile starts (default x0), so the pattern lines up with the wall below."""
-    first = x0 if tiles_from is None else tiles_from
+    tile starts (default x0), so the pattern lines up with the wall below. `course` is the
+    height of a course and `palette` the stones' pigments (a street is paved with the same
+    face laid flat)."""
+    first, low, high = x0 if tiles_from is None else tiles_from, x0, x1
     for c in range(c0, c1):
-        z0, z1 = (c - c0) * COURSE, (c - c0 + 1) * COURSE
+        z0, z1 = (c - c0) * course, (c - c0 + 1) * course
+        if width is not None:
+            # A gable's course is only as long as the gable is wide at its foot.
+            x0, x1 = max(low, -width(z0)), min(high, width(z0))
         beside = [h for h in holes if h[2] <= z0 + 1e-6 and z1 <= h[3] + 1e-6]
         above = [h for h in holes if abs(h[3] - z0) < 1e-6]
         joints = []
         for n in range(math.floor(x0 - first) - 1, math.ceil(x1 - first) + 1):
-            for index, j in enumerate(PATTERN[c]):
+            for index, j in enumerate(PATTERN[c % len(PATTERN)]):
                 x = first + n + 0.5 + j
                 if x0 + 3 * JOINT < x < x1 - 3 * JOINT:
                     joints.append((x, index + 1))
@@ -102,7 +110,7 @@ def stone_face(b, x0, x1, c0, c1, holes=(), *, width=None, tiles_from=None):
             if kind != "jamb":
                 dressed = bool(above) and any(hx0 - 0.2 < (at + x) / 2 < hx1 + 0.2 for hx0, hx1, *_ in above)
                 dressed = dressed or what == "jamb" or kind == "open"
-                tint, bulge = _stone_tint(c, index % len(PATTERN[c]))
+                tint, bulge = _stone_tint(c, index % len(PATTERN[c % len(PATTERN)]), palette)
                 if dressed:
                     tint, bulge = mix(DRESSED[0], DRESSED[1], 0.5 + 0.5 * math.sin(7.3 * c + index)), 0.012
                 left = at + JOINT if kind == "joint" else at
@@ -216,15 +224,44 @@ def door_fill(b, hole=DOOR, swing=30.0, step=True):
               lambda p, n: mix(DRESSED[0], DRESSED[1], 0.5 + 0.4 * wrap(p, 8, 1.0)), r=0.02)
 
 
+def shutters(b, hole=WINDOW, y=-0.04):
+    """Two board shutters folded back against the wall, one on each side of a window."""
+    hx0, hx1, hz0, hz1 = hole
+    leaf = (hx1 - hx0) / 2
+
+    def paint(board, p, v):
+        return shade(mix(PAINT[0], PAINT[1], 0.5 + 0.5 * math.sin(2.3 * board + 11 * p.x)), 1 - 0.12 * smooth(0.3, 0.0, v))
+
+    for x in (hx0 - leaf - 0.012, hx1 + 0.012):
+        boards(b, (x, y, hz0), (1, 0, 0), (0, 0, 1), leaf, hz1 - hz0, 3, paint, back=False)
+        for z in (hz0 + 0.09, hz1 - 0.09):
+            box(b, (x + 0.012, y - 0.034, z - 0.025), (leaf - 0.024, 0, 0), (0, 0.012, 0), (0, 0, 0.05),
+                lambda p: shade(PAINT[1], 0.82), skip="Y")
+
+
+def string_course(b):
+    """A band of dressed stone at the foot of an upper storey."""
+    beam(b, [(-0.5, -0.012, 0.045), (0.5, -0.012, 0.045)], 0.06, 0.09,
+         lambda p, n: mix(DRESSED[0], DRESSED[1], 0.5 + 0.5 * wrap(p, 5, 2.0)), r=0.02)
+
+
 def stone_wall(kind="plain"):
+    """One tile of stone wall: plain, with a door, a window or a shuttered window, or one of
+    the two upper-storey pieces, whose courses carry on from the storey below."""
     b = Sculpture()
-    holes = {"plain": (), "door": (DOOR,), "window": (WINDOW,)}[kind]
-    stone_face(b, -0.5, 0.5, 0, COURSES, holes)
+    upper = kind.startswith("upper")
+    holes = (DOOR,) if kind == "door" else (WINDOW,) if kind in ("window", "shutters", "upper_window") else ()
+    first = COURSES if upper else 0
+    stone_face(b, -0.5, 0.5, first, first + COURSES, holes)
     shell(b, holes)
-    if kind == "window":
+    if holes == (WINDOW,):
         window_fill(b)
-    elif kind == "door":
+    if kind == "shutters":
+        shutters(b)
+    if kind == "door":
         door_fill(b)
+    if upper:
+        string_course(b)
     return b
 
 
@@ -242,6 +279,26 @@ def stone_corner():
             return shade(tint, 1 + 0.06 * math.sin(9 * p.x + 7 * p.y + 5 * c))
 
         block(b, -proud, lx, -proud, ly, z0, z1, paint, r=0.022)
+    return b
+
+
+#: An end piece is as deep as the wall and a little more; it stands on the wall's middle
+#: plane, so it closes a wall's left end as well when turned half round.
+END_DEPTH = WALL / 2 + 0.02
+
+
+def stone_end():
+    """Dressed stones that close a wall where it stops short of a corner. The wall comes
+    from -X and ends at x = 0; y = 0 is the middle of the wall's thickness."""
+    b = Sculpture()
+    block(b, -0.03, 0.05, -WALL / 2 - 0.004, WALL / 2 + 0.004, 0.0, STOREY, lambda p, n: mix(MORTAR[0], MORTAR[1], 0.5),
+          r=0.004)
+    for c in range(COURSES):
+        z0, z1 = c * COURSE + 0.6 * JOINT, (c + 1) * COURSE - 0.6 * JOINT
+        reach = 0.22 if c % 2 == 0 else 0.11
+        tint = mix(DRESSED[0], DRESSED[1], 0.5 + 0.5 * math.sin(3.3 * c + 2.0))
+        block(b, -reach, 0.07, -END_DEPTH, END_DEPTH, z0, z1,
+              lambda p, n, tint=tint, c=c: shade(tint, 1 + 0.06 * math.sin(9 * p.x + 7 * p.y + 5 * c)), r=0.022)
     return b
 
 
@@ -288,12 +345,15 @@ TIMBER_D = 0.06
 def timber_wall(kind="plain"):
     """A timber frame with plaster panels. The post stands on the module's left edge, half
     over its neighbour, so a run of modules shows whole posts and no seam; the corner module
-    closes the right end of a run."""
+    closes the right end of a run. An upper-storey piece stands on a heavy beam, and its
+    frame is studded where the ground storey's is braced."""
     b = Sculpture()
-    holes = {"plain": (), "door": (DOOR,), "window": (WINDOW,)}[kind]
-    _plaster(b, holes)
+    upper = kind.startswith("upper")
+    window = kind in ("window", "shutters", "upper_window")
+    holes = (DOOR,) if kind == "door" else (WINDOW,) if window else ()
+    _plaster(b, holes, seed=17.0 if upper else 11.0)
     shell(b, holes, reveal=OAK)
-    wood, y = oak(1.0), TIMBER_Y
+    wood, y = oak(5.0 if upper else 1.0), TIMBER_Y
 
     def horizontal(x0, x1, z, d=0.11):
         beam(b, [(x0, y, z), (x1, y, z)], TIMBER_D, d, wood)
@@ -305,9 +365,12 @@ def timber_wall(kind="plain"):
     def post(x, z0, z1, w=0.09):
         beam(b, [(x, y, z0), (x, y, z1)], w, TIMBER_D, wood)
 
-    low, high = 0.11, STOREY - 0.11
+    low, high = (0.15 if upper else 0.11), STOREY - 0.11
     horizontal(-0.5, 0.5, STOREY - 0.055)
     post(-0.5, low, high, 0.1)
+    if upper:
+        # The beam that carries an upper storey is deeper than a sill and stands further out.
+        beam(b, [(-0.5, y - 0.014, 0.075), (0.5, y - 0.014, 0.075)], TIMBER_D + 0.028, 0.15, wood, r=0.024)
     if kind == "door":
         hx0, hx1 = DOOR[0], DOOR[1]
         horizontal(-0.5, hx0 - 0.08, 0.055)
@@ -318,24 +381,76 @@ def timber_wall(kind="plain"):
         post(hx1 + 0.04, 0.0, high, 0.08)
         horizontal(hx0, hx1, DOOR_HEIGHT + 0.03, 0.06)
         door_fill(b)
-    else:
+        return b
+    if not upper:
         horizontal(-0.5, 0.5, 0.055)
-        if kind == "window":
-            hx0, hx1 = WINDOW[0], WINDOW[1]
-            post(hx0 - 0.035, low, high, 0.07)
-            post(hx1 + 0.035, low, high, 0.07)
-            rail(-0.5, 0.5, WINDOW_SILL - 0.04)
-            horizontal(hx0, hx1, WINDOW_HEAD + 0.04, 0.08)
-            window_fill(b, sill=False)
-        else:
-            rail(-0.5, 0.5, 0.76)
-            post(0.0, low, high, 0.07)
-            # Two braces rise from the posts to the plate.
-            for side in (-1, 1):
-                foot = Vector((side * 0.44, y + 0.008, 0.86))
-                head = Vector((side * 0.1, y + 0.008, STOREY - 0.12))
-                bow = (foot + head) / 2 + Vector((side * 0.035, 0, -0.035))
-                beam(b, [foot, bow, head], TIMBER_D - 0.016, 0.06, wood)
+    if window:
+        hx0, hx1 = WINDOW[0], WINDOW[1]
+        post(hx0 - 0.035, low, high, 0.07)
+        post(hx1 + 0.035, low, high, 0.07)
+        rail(-0.5, 0.5, WINDOW_SILL - 0.04)
+        horizontal(hx0, hx1, WINDOW_HEAD + 0.04, 0.08)
+        window_fill(b, sill=False)
+        if kind == "shutters":
+            shutters(b, y=-0.046)
+    elif upper:
+        rail(-0.5, 0.5, 0.8)
+        for x in (-0.17, 0.17):
+            post(x, low, 0.76, 0.06)
+        # Two straight braces meet under the plate.
+        for side in (-1, 1):
+            beam(b, [(side * 0.43, y + 0.008, 0.87), (side * 0.03, y + 0.008, STOREY - 0.13)], TIMBER_D - 0.016, 0.06, wood)
+    else:
+        rail(-0.5, 0.5, 0.76)
+        post(0.0, low, high, 0.07)
+        # Two braces rise from the posts to the plate.
+        for side in (-1, 1):
+            foot = Vector((side * 0.44, y + 0.008, 0.86))
+            head = Vector((side * 0.1, y + 0.008, STOREY - 0.12))
+            bow = (foot + head) / 2 + Vector((side * 0.035, 0, -0.035))
+            beam(b, [foot, bow, head], TIMBER_D - 0.016, 0.06, wood)
+    return b
+
+
+#: The shop front: the counter's top and how far it stands out of the wall.
+COUNTER = 0.63
+
+
+def timber_open():
+    """An open shop front: a board counter on a low boarded wall, the bay above it open to
+    the dark inside, and a board awning propped up over it."""
+    b = Sculpture()
+    wood, y = oak(6.0), TIMBER_Y
+    beam(b, [(-0.5, y, STOREY - 0.055), (0.5, y, STOREY - 0.055)], TIMBER_D, 0.11, wood)
+    beam(b, [(-0.5, y, 0.0), (-0.5, y, STOREY - 0.11)], 0.1, TIMBER_D, wood)
+    # The wall over the opening: the plate's back and underside.
+    box(b, (-0.5, 0.02, STOREY - 0.11), (1, 0, 0), (0, WALL - 0.02, 0), (0, 0, 0.11),
+        lambda p: mix(INSIDE[0], INSIDE[1], 0.4), skip="xX")
+    for side in (-1, 1):
+        foot, head = Vector((side * 0.45, y + 0.008, 1.02)), Vector((side * 0.2, y + 0.008, STOREY - 0.12))
+        beam(b, [foot, (foot + head) / 2 + Vector((side * 0.04, 0, -0.04)), head], TIMBER_D - 0.016, 0.06, wood)
+
+    def plank(board, p, v):
+        return shade(mix(PLANK[0], PLANK[1], 0.5 + 0.5 * math.sin(2.1 * board + 0.7)), 1 - 0.2 * smooth(0.5, 0.0, v))
+
+    boards(b, (-0.45, 0.03, 0.0), (1, 0, 0), (0, 0, 1), 0.9, COUNTER - 0.05, 5, plank, back=False)
+    box(b, (-0.45, 0.03, 0.0), (0.9, 0, 0), (0, WALL - 0.03, 0), (0, 0, COUNTER - 0.05),
+        lambda p: mix(INSIDE[0], INSIDE[1], 0.5), skip="yzZ")
+    block(b, -0.45, 0.45, -0.15, WALL + 0.01, COUNTER - 0.05, COUNTER,
+          lambda p, n: mix("B08A62", "C29C72", 0.5 + 0.5 * wrap(p, 9, 4.0)), r=0.016, bottom=True)
+    # The awning hangs from the plate and is propped on two sticks from the counter.
+    hinge, edge = Vector((0, -0.045, STOREY - 0.13)), Vector((0, -0.43, STOREY - 0.3))
+
+    def painted(board, p, v):
+        return shade(mix(PAINT[0], PAINT[1], 0.5 + 0.5 * math.sin(1.7 * board + 2.0)), 0.92 + 0.12 * v)
+
+    boards(b, edge + Vector((-0.44, 0, 0)), (1, 0, 0), hinge - edge, 0.88, (hinge - edge).length, 4, painted, thick=0.026)
+    for x in (-0.4, 0.4):
+        beam(b, [(x, -0.12, COUNTER - 0.01), (x, edge.y + 0.03, edge.z + 0.012)], 0.024, 0.024, wood, r=0.006)
+    # Two loaves on the counter say what the opening is for.
+    for x, turn in ((-0.16, 20), (0.12, -35)):
+        b.pellet((x, -0.04, COUNTER + 0.035), (0.085, 0.055, 0.042), lambda p, n: mix("B9783F", "D9A566", smooth(-0.2, 0.9, n.z)),
+                 rot=(0, 0, turn), segments=8, bands=4, core=0)
     return b
 
 
@@ -345,6 +460,17 @@ def timber_corner():
     loop = rounded(0.165, 0.165, 0.028, 2)
     rows = [[(0.0325 + x, 0.0325 + y, z) for x, y in loop] for z in (0.0, 0.5, 1.0, STOREY)]
     b.rings(rows, oak(2.0), closed=False)
+    last = len(b.points) - len(loop)
+    b.faces.append(tuple(range(last, last + len(loop))))
+    return b
+
+
+def timber_end():
+    """The post that closes a frame where a wall stops short of a corner (see `stone_end`)."""
+    b = Sculpture()
+    loop = rounded(0.11, 2 * END_DEPTH, 0.024, 2)
+    rows = [[(x, y, z) for x, y in loop] for z in (0.0, 0.5, 1.0, STOREY)]
+    b.rings(rows, oak(7.0), closed=False)
     last = len(b.points) - len(loop)
     b.faces.append(tuple(range(last, last + len(loop))))
     return b
@@ -366,17 +492,18 @@ def timber_gable(span):
     return b
 
 
-def far_wall(material, holes=(), x0=-0.5, x1=0.5, height=STOREY, gable=False):
+def far_wall(material, holes=(), x0=-0.5, x1=0.5, height=STOREY, gable=False, shuttered=False):
     """A wall as seen from the map stop: one flat face in the wall's mean pigment, its
-    openings as dark patches."""
+    frame as dark bands and its openings as dark patches."""
     b = Sculpture()
     tint = mix(STONE[0][0], STONE[1][1], 0.5) if material == "stone" else mix(PLASTER[0], PLASTER[1], 0.5)
     if gable:
-        grid(b, (x0, 0.0, x1), (0.0, height), lambda u, v: (u * (1 - v / height), 0.0, v), lambda p, u, v: tint)
+        base = len(b.points)
+        for x, z in ((x0, 0.0), (x1, 0.0), (0.0, height)):
+            add_point(b, (x, 0.0, z), tint)
+        b.faces.append((base, base + 1, base + 2))
     else:
-        grid(b, (x0, x1), (0.0, height / 2, height), lambda u, v: (u, 0.0, v),
-             lambda p, u, v: shade(tint, 0.92 + 0.08 * v / height))
-        grid(b, (x0, x1), (0.0, WALL), lambda u, v: (u, v, height), lambda p, u, v: shade(tint, 0.8))
+        quad(b, [(x0, 0, 0), (x1, 0, 0), (x1, 0, height), (x0, 0, height)], lambda p, u, v: shade(tint, 0.92 + 0.08 * v))
     if material == "timber":
         dark = mix(OAK[0], OAK[1], 0.5)
         for z in ((0.05, height - 0.06) if not gable else (0.05,)):
@@ -385,13 +512,33 @@ def far_wall(material, holes=(), x0=-0.5, x1=0.5, height=STOREY, gable=False):
             grid(b, (x0 - 0.05, x0 + 0.05), (0.0, height), lambda u, v: (u, -0.012, v), lambda p, u, v: dark)
     for hx0, hx1, hz0, hz1 in holes:
         door = hz0 == 0
-        grid(b, (hx0, hx1), (hz0, hz1), lambda u, v: (u, -0.014, v),
+        if shuttered:
+            grid(b, (2 * hx0, 2 * hx1), (hz0, hz1), lambda u, v: (u, -0.014, v), lambda p, u, v: mix(PAINT[0], PAINT[1], 0.5))
+        grid(b, (hx0, hx1), (hz0, hz1), lambda u, v: (u, -0.016, v),
              lambda p, u, v: mix("8A6A4C", INSIDE[1], 0.5) if door else GLASS[0])
     return b
 
 
+def far_open():
+    """The shop front from the map stop: its frame, the dark opening and the awning."""
+    b = far_wall("timber", ((-0.42, 0.42, COUNTER, STOREY - 0.12),))
+    quad(b, [(-0.44, -0.43, STOREY - 0.3), (0.44, -0.43, STOREY - 0.3), (0.44, -0.04, STOREY - 0.12),
+             (-0.44, -0.04, STOREY - 0.12)], lambda p, u, v: mix(PAINT[0], PAINT[1], 0.5))
+    return b
+
+
 def far_corner(material):
+    """A corner from the map stop: its two outer faces."""
     b = Sculpture()
     tint = mix(DRESSED[0], DRESSED[1], 0.5) if material == "stone" else mix(OAK[0], OAK[1], 0.5)
-    block(b, -0.03, 0.14, -0.03, 0.14, 0.0, STOREY, lambda p, n: tint, r=0.01)
+    grid(b, (-0.03, 0.14), (0.0, STOREY), lambda u, v: (u, -0.03, v), lambda p, u, v: tint)
+    grid(b, (0.14, -0.03), (0.0, STOREY), lambda u, v: (-0.03, u, v), lambda p, u, v: tint)
+    return b
+
+
+def far_end(material):
+    """A wall end from the map stop: its end face and its two sides."""
+    b = Sculpture()
+    tint = mix(DRESSED[0], DRESSED[1], 0.5) if material == "stone" else mix(OAK[0], OAK[1], 0.5)
+    box(b, (-0.1, -END_DEPTH, 0), (0.17, 0, 0), (0, 2 * END_DEPTH, 0), (0, 0, STOREY), lambda p: tint, skip="xz")
     return b
