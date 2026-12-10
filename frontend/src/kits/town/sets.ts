@@ -93,6 +93,13 @@ export function kitSets(rows: readonly KitRow[], seed = STREET_SEED): KitSet[] {
       })),
     }));
   }
+  // The lean-to against two tiles of wall, with two residents standing under its front beam:
+  // a resident stands under the whole roof.
+  sets.push({ id: "lean_to", title: "lean-to with residents under its roof", pieces: [
+    { kind: "assembly", label: "lean-to", residents: [
+      { asset: "leo", x: -0.3, y: -0.8, z: 0, turn: 0 }, { asset: "hana", x: 0.35, y: -0.78, z: 0, turn: 340 }],
+    modules: [["wall_timber", -0.5, 0, 0, 0], ["wall_timber", 0.5, 0, 0, 0], ["lean_to", 0, 0, 0, 0]] },
+    resident("ella")] });
   const street = streetScene(rows, seed);
   sets.push({ id: "street_scene", title: `street scene, ${street.size} x ${street.size} tiles, seed ${seed}`,
     pieces: [{ kind: "assembly", modules: street.placements, residents: street.residents, label: "street" }] });
