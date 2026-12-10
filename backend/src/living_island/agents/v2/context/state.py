@@ -1,8 +1,10 @@
 """Render the state replaced at each turn from the latest resident-safe inputs."""
 
 from dataclasses import dataclass
+from functools import partial
 from typing import Literal
 
+from living_island.agents.v2.calls.contracts import P35_WORDING, Wording
 from living_island.agents.v2.calls.guard import Part, Ref
 from living_island.memory.v2.projections import ProjectedRevision
 from living_island.world.v2 import protocol as wap
@@ -64,10 +66,35 @@ def _entity(view: wap.EntityView) -> str:
     return words
 
 
-def _sight(view: wap.Perception) -> str:
-    lines = [_entity(entity) for entity in view.visible_entities]
+def _distance(view: wap.Perception, position: wap.Coord) -> str:
+    own = view.own_position
+    steps = abs(position.x - own.x) + abs(position.y - own.y)
+    if steps == 0:
+        return "here"
+    return "next to you" if steps == 1 else f"{steps} steps away"
+
+
+def _entity_0_2(view: wap.Perception, entity: wap.EntityView) -> str:
+    """state/0.2: the exact id first, then kind and look, then delivered distance."""
+    details = [word for word in (entity.archetype_id, entity.material_id) if word is not None]
+    details.extend(f"{d.property_id} {d.value}" for d in entity.descriptors)
+    look = f" ({', '.join(details)})" if details else ""
+    words = (
+        f"{entity.entity_id}: {entity.kind}{look} at {_coord(entity.position)}, "
+        f"{_distance(view, entity.position)}"
+    )
+    if entity.quantity is not None:
+        words += f", quantity {entity.quantity}"
+    if entity.observable_signs:
+        words += f", looks {', '.join(entity.observable_signs)}"
+    return words
+
+
+def _sight(view: wap.Perception, wording: Wording = P35_WORDING) -> str:
+    line = partial(_entity_0_2, view) if wording.state == "state/0.2" else _entity
+    lines = [line(entity) for entity in view.visible_entities]
     lines.extend(
-        f"Passing sight at step {sighting.seen_at_step}: {_entity(sighting)}"
+        f"Passing sight at step {sighting.seen_at_step}: {line(sighting)}"
         for sighting in view.transient_sightings
     )
     for cue in view.environmental_cues:
@@ -79,7 +106,15 @@ def _sight(view: wap.Perception) -> str:
     return "In sight: " + ("\n".join(lines) if lines else "nothing")
 
 
-def _explored_map(view: wap.Perception) -> str:
+# state-map/0.4 (LR-03): explored notable tiles by coordinate, like the springs.
+_LISTED: tuple[tuple[wap.Terrain, str], ...] = (
+    ("fruit_tree", "Explored fruit tree tiles"),
+    ("cave", "Explored cave tiles"),
+    ("damp_moss", "Explored damp moss tiles"),
+)
+
+
+def _explored_map(view: wap.Perception, wording: Wording = P35_WORDING) -> str:
     tiles = {
         (tile.position.x, tile.position.y): tile.terrain for tile in view.explored_static_tiles
     }
@@ -100,6 +135,11 @@ def _explored_map(view: wap.Perception) -> str:
     ]
     if springs:
         lines.append("Explored spring tiles (drink from a tile next to one): " + ", ".join(springs))
+    if wording.state_map == "state-map/0.4":
+        for terrain, heading in _LISTED:
+            found = [f"({x},{y})" for (x, y), kind in sorted(tiles.items()) if kind == terrain]
+            if found:
+                lines.append(f"{heading}: " + ", ".join(found))
     return "\n".join(lines)
 
 
@@ -117,11 +157,12 @@ def render_current_state(
     mute: tuple[NotificationClass, ...] = (),
     intention: ProjectedRevision | None = None,
     dialogue: tuple[DialogueSession, ...] = (),
+    wording: Wording = P35_WORDING,
 ) -> CurrentState:
     """The coordinator supplies scheduled reasons, local clock words and action mute state."""
     view = packet.perception
 
-    def part(name: str, words: str, version: str = "state/0.1") -> Part:
+    def part(name: str, words: str, version: str = wording.state) -> Part:
         ref = Ref(kind="current_state", id=f"{packet.delivery_id}/{name}", version=version)
         return Part("current_state", ref, words)
 
@@ -139,7 +180,10 @@ def render_current_state(
         )
     )
     items = [f"{look_words(item)}, quantity {item.quantity}" for item in view.inventory]
-    parts.append(part("inventory", "Carrying: " + ("\n".join(items) or "nothing")))
+    carrying = "Carrying: "
+    if wording.state == "state/0.2" and items:
+        carrying = f"Carrying {sum(item.quantity for item in view.inventory)} things:\n"
+    parts.append(part("inventory", carrying + ("\n".join(items) or "nothing")))
     running = view.running_action
     if running is None:
         action = "No action is running. Choose an action."
@@ -163,5 +207,10 @@ def render_current_state(
                 f"Current intention {intention.ref.id}: {intention.record.text}",
             )
         )
-    parts.extend((part("sight", _sight(view)), part("map", _explored_map(view), "state-map/0.3")))
+    parts.extend(
+        (
+            part("sight", _sight(view, wording)),
+            part("map", _explored_map(view, wording), wording.state_map),
+        )
+    )
     return CurrentState(tuple(parts), pressure_at)

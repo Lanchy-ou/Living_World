@@ -259,7 +259,7 @@ itself carries only identifiers authorized by this resident's own delivery.
 
 | Type | Written from | Template (fixed wording, pinned version) |
 |---|---|---|
-| `own_response` | An adopted `TurnOutput` | The response exactly as returned; from `day-log/0.2` (CR-LR03-A) a compact template: "You chose: {action words}. Reason: {reason}." then "Intention: set "{text}"." or "Intention: cleared." when it changed, then "You said to {addressee}: "{text}"" when it spoke, with recall requests as "You tried to recall: {query}". Empty fields, `mute` and `cite` are left out |
+| `own_response` | An adopted `TurnOutput` | The response exactly as returned; from `day-log/0.2` (CR-LR03-A) a compact template: "You chose: {action words}. Reason: {reason}." then "Intention: set "{text}"." or "Intention: cleared." when it changed, then "You said to {addressee}: "{text}"" when it spoke. Empty fields, `mute` and `cite` are left out |
 | `action_result` | An `action_feedback` entry | "Your {action} ended: {status}{, failure}. {phenomena texts}" with the looks of its `items_used` ("using a long vine cord, …"); from `day-log/0.2` (CR-LR03-B) an entity target also shows its position when the same packet shows that entity in sight, and the entry ends "(you at x,y)" |
 | `utterance_result` | A `last_utterance_feedback` | "You said to {addressee}: "{text}"" on success, "Your words to {addressee} were not said: {reason words}" on failure |
 | `heard_speech` | A heard utterance | "{speaker} said to {you/addressee/everyone}: "{text}"" plus terms in words |

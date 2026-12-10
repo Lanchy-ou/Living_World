@@ -842,7 +842,7 @@ def verify(capture: Capture) -> Verified:
     # prepared/attempt records still need verification and spend reconciliation.
     tail = History(capture.audit, capture.audit.cursor())
     verbs = tuple(spec.shape for spec in opening.pack.verbs.values())
-    tail.verify_calls(through, verbs)
+    tail.verify_calls(through, verbs, tuple(opening.pack.source.vocabulary.phenomena))
     list(replay_revisions(tail, through, MemoryStore.from_snapshot(store)))
     if result and result.refusal:
         dispatch = result.refusal.dispatch

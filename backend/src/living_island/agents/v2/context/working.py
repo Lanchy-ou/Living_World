@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field, replace
 from typing import Literal
 
-from living_island.agents.v2.calls.contracts import INSTRUCTIONS, Contract, prompt_version_for
+from living_island.agents.v2.calls.contracts import Contract
 from living_island.agents.v2.calls.guard import Assembly, Call, Part, Prepared, Ref, prepare
 from living_island.agents.v2.calls.journal import Journal
 from living_island.memory.v2.projections import ResidentView
@@ -40,10 +40,11 @@ class FrozenPeriod:
     def parts(self) -> tuple[Part, ...]:
         # Consolidation has its own system message. Retain the resident's decision
         # instructions here as part of the waking context it actually had.
+        wording = self.prefix.wording
         instructions = Part(
             "prefix",
-            Ref(kind="template", id="decision", version=prompt_version_for("decision")),
-            INSTRUCTIONS["decision"],
+            Ref(kind="template", id="decision", version=wording.prompt_version("decision")),
+            wording.instructions["decision"],
         )
         return (
             instructions,
@@ -88,7 +89,9 @@ class WorkingContext:
                 if entry.id in protected_recall_ids
             ),
         )
-        prepared = prepare(call, Contract(stage, self.prefix.enabled_verbs), assembly, journal)
+        prepared = prepare(
+            call, Contract(stage, self.prefix.enabled_verbs, self.prefix.wording), assembly, journal
+        )
         (cue,) = prepared.record.candidates[0].manifest.derived
         pressure_line = Part(
             "current_state",

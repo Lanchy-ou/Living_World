@@ -89,13 +89,77 @@ INSTRUCTIONS: dict[CallKind, str] = {
 }
 
 
-def prompt_version_for(kind: CallKind) -> str:
-    if kind in ("consolidation_selection", "consolidation_change_set"):
-        return f"{kind}/0.5"
-    if kind in ("decision", "decision_after_recall"):
-        return f"{kind}/0.4"
-    version = "0.2" if kind == "recall" else "0.3"
-    return f"{kind}/{version}"
+# LR-03 (owner, 2026-12-10). Decision 0.5 adds the id-copy line and the
+# no-effect cue. Change set 0.6 adds the skill paragraph.
+DECISION_0_5 = (
+    DECISION + " Copy target ids exactly as shown under In sight or Carrying. "
+    "If an action shows no effect, change something before repeating it."
+)
+SKILL_0_6 = (
+    " For a skill, use an enabled verb and list as expected only phenomenon IDs, such as "
+    "the phenomenon: witness keys of the results you saw. A null target means acting with no "
+    "target at all. Only attempts that end done count as practice, so describe what to do "
+    "and what follows, not a failure."
+)
+LR03_INSTRUCTIONS: dict[CallKind, str] = {
+    **INSTRUCTIONS,
+    "decision": DECISION_0_5 + " You may first ask to recall a memory." + JSON_ONLY,
+    "decision_after_recall": DECISION_0_5 + " You have recalled once. Act now." + JSON_ONLY,
+    "consolidation_change_set": INSTRUCTIONS["consolidation_change_set"].removesuffix(JSON_ONLY)
+    + SKILL_0_6
+    + JSON_ONLY,
+}
+
+
+@dataclass(frozen=True)
+class Wording:
+    """One case's pinned prompt and template versions. A case never mixes two sets.
+
+    The opened prefix records its set in the version of its verbs part, so a
+    restored or replayed period finds the same wording without a new saved field.
+    """
+
+    decision: str
+    change_set: str
+    prefix: str
+    state: str
+    state_map: str
+    day_log: str
+
+    @property
+    def instructions(self) -> dict[CallKind, str]:
+        return LR03_INSTRUCTIONS if self == LR03_WORDING else INSTRUCTIONS
+
+    def prompt_version(self, kind: CallKind) -> str:
+        if kind == "consolidation_change_set":
+            return f"{kind}/{self.change_set}"
+        if kind == "consolidation_selection":
+            return f"{kind}/0.5"
+        if kind in ("decision", "decision_after_recall"):
+            return f"{kind}/{self.decision}"
+        version = "0.2" if kind == "recall" else "0.3"
+        return f"{kind}/{version}"
+
+
+P35_WORDING = Wording("0.4", "0.5", "prefix/0.1", "state/0.1", "state-map/0.3", "day-log/0.1")
+LR03_WORDING = Wording("0.5", "0.6", "prefix/0.2", "state/0.2", "state-map/0.4", "day-log/0.2")
+WORDINGS = (P35_WORDING, LR03_WORDING)
+
+
+def prompt_version_for(kind: CallKind, wording: Wording = P35_WORDING) -> str:
+    return wording.prompt_version(kind)
+
+
+def wording_for(kind: CallKind, prompt_version: str) -> Wording:
+    """The set a recorded call used. Shared versions name the same instructions and schema."""
+    for wording in WORDINGS:
+        if wording.prompt_version(kind) == prompt_version:
+            return wording
+    raise ValueError(f"unknown prompt version {prompt_version!r}")
+
+
+def wording_of_prefix(version: str | None) -> Wording:
+    return LR03_WORDING if version == LR03_WORDING.prefix else P35_WORDING
 
 
 def json_bytes(value: object) -> bytes:
@@ -202,24 +266,70 @@ def check_schema(schema: dict[str, Any]) -> None:
     visit(schema)
 
 
+def _vocabulary_schema(
+    schema: dict[str, Any], verbs: tuple[EnabledVerb, ...], phenomena: tuple[str, ...]
+) -> dict[str, Any]:
+    """Change set 0.6: a skill names an enabled verb and expects phenomenon IDs (MM §3.4)."""
+    hypothesis = schema["$defs"]["SkillHypothesis"]["properties"]
+    hypothesis["verb"]["enum"] = sorted(verb.id for verb in verbs)
+    hypothesis["expected"]["items"]["enum"] = sorted(phenomena)
+    return schema
+
+
 @dataclass(frozen=True)
 class Contract:
     kind: CallKind
     verbs: tuple[EnabledVerb, ...] = ()
+    wording: Wording = P35_WORDING
+    # Vocabulary phenomenon IDs. Only the 0.6 change-set contract reads them.
+    phenomena: tuple[str, ...] = ()
     schema: bytes = field(init=False)
 
     @property
     def instructions(self) -> str:
-        return INSTRUCTIONS[self.kind]
+        return self.wording.instructions[self.kind]
 
     @property
     def prompt_version(self) -> str:
-        return prompt_version_for(self.kind)
+        return self.wording.prompt_version(self.kind)
+
+    @property
+    def checks_vocabulary(self) -> bool:
+        return self.kind == "consolidation_change_set" and self.wording.change_set == "0.6"
+
+    def off_vocabulary(self, operation: object) -> bool:
+        """True for a 0.6 skill addition whose verb or expected outcome the schema forbids.
+
+        The change set reaches MF operation by operation (MF §3.5). The caller gives
+        such an operation its own format verdict, so its siblings still stage.
+        """
+        # The operation is still raw JSON here. MF owns every other format check.
+        if not self.checks_vocabulary or not isinstance(operation, dict):
+            return False
+        record = operation.get("record")
+        if operation.get("op") not in ("add", "merge") or not isinstance(record, dict):
+            return False
+        content = record.get("content")
+        if record.get("kind") != "skill" or not isinstance(content, dict):
+            return False
+        hypothesis = content.get("hypothesis")
+        if not isinstance(hypothesis, dict):
+            return False
+        expected = hypothesis.get("expected")
+        return (
+            hypothesis.get("verb") not in {verb.id for verb in self.verbs}
+            or not isinstance(expected, list)
+            or any(item not in self.phenomena for item in expected)
+        )
 
     def __post_init__(self) -> None:
         kind = self.kind
         if kind in ("decision", "decision_after_recall"):
             schema = _decision_schema(kind, self.verbs)
+        elif self.checks_vocabulary:
+            schema = _vocabulary_schema(
+                ChangeSetSchema.model_json_schema(), self.verbs, self.phenomena
+            )
         elif kind == "consolidation_change_set":
             schema = ChangeSetSchema.model_json_schema()
         elif kind == "consolidation_selection":

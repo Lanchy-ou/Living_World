@@ -7,7 +7,7 @@ from typing import Literal, Self
 
 from living_island.agents.llm import provider as p3
 
-from .contracts import CallKind, Contract, digest, prompt_version_for
+from .contracts import CallKind, Contract, digest, prompt_version_for, wording_for
 from .journal import Fact, Journal
 from .wire import (
     FRAMING_VERSION,
@@ -320,7 +320,9 @@ def rebuild(candidate: Candidate, settings: Settings, resolved_parts: tuple[byte
     instructions_bytes, *user, shape = resolved_parts
     instructions = instructions_bytes.decode()
     expected = Settings(
-        prompt_version=prompt_version_for(manifest.call_kind),
+        prompt_version=prompt_version_for(
+            manifest.call_kind, wording_for(manifest.call_kind, settings.prompt_version)
+        ),
         prompt_sha256=digest(instructions_bytes),
         schema_sha256=digest(shape),
     )

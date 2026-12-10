@@ -1,9 +1,16 @@
 """Append-only working memory built from a resident's own deliveries."""
 
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
-from typing import Literal
+from dataclasses import dataclass, replace
+from typing import Literal, cast
 
+from living_island.agents.v2.calls.contracts import (
+    P35_WORDING,
+    ActStep,
+    ClearIntention,
+    SetIntention,
+    Wording,
+)
 from living_island.agents.v2.calls.journal import Journal
 from living_island.memory.v2.projections import ProjectedRevision, RevisionRef
 from living_island.world.v2 import protocol as wap
@@ -94,6 +101,58 @@ def _target(look: wap.StartTarget | None, target: wap.Target | None, keys: set[s
     return target.id
 
 
+def _choice(item: wap.ItemChoice) -> str:
+    return item.id if isinstance(item, wap.NamedItem) else f"held {item.archetype_id}"
+
+
+def _action_words(intent: wap.IntentShape) -> str:
+    words = [intent.verb or intent.action]
+    target = intent.target
+    if isinstance(target, wap.TileTarget):
+        words.append(f"({target.position.x},{target.position.y})")
+    elif target is not None:
+        words.append(target.id)
+    if intent.instruments:
+        words.append("with " + ", ".join(_choice(item) for item in intent.instruments))
+    if intent.inputs:
+        words.append(
+            "using " + ", ".join(f"{e.quantity} × {_choice(e.item)}" for e in intent.inputs)
+        )
+    head = " ".join(words)
+    params = []
+    for key, value in intent.params.items():
+        if isinstance(value, dict):  # A kernel transfer's item choice, validated by WAP.
+            value = value.get("id") or f"held {value.get('archetype_id')}"
+        params.append(f"{key} {value}")
+    return ", ".join([head, *params])
+
+
+def compact_response(output: ActStep) -> str:
+    """day-log/0.2 (CR-LR03-A): the adopted choice in words, without keys, mute or cite."""
+    action = output.action
+    if action.kind == "continue":
+        words = "You chose: continue the running action."
+    else:
+        intent = action.intent
+        words = f"You chose: {_action_words(intent)}."
+        if intent.reason:
+            reason = intent.reason.strip()
+            words += f" Reason: {reason}" + ("" if reason.endswith((".", "!", "?")) else ".")
+    if isinstance(output.intention, SetIntention):
+        words += f' Intention: set "{output.intention.set}".'
+    elif isinstance(output.intention, ClearIntention):
+        words += " Intention: cleared."
+    if (spoken := output.utterance) is not None:
+        words += f' You said to {spoken.addressee_id or "everyone"}: "{spoken.text}"'
+    return words
+
+
+# day-log/0.2 (CR-LR03-B): own perceptions show where the resident was.
+_LOCATED: frozenset[EntryType] = frozenset(
+    ("action_result", "body_change", "sleep", "progress", "inspection")
+)
+
+
 @dataclass(frozen=True)
 class _Note:
     """Entry content before allocating its period-local ordinal."""
@@ -115,10 +174,12 @@ class DayLog:
         *,
         phenomena: Mapping[str, str],
         prior_awareness: Awareness = "awake",
+        wording: Wording = P35_WORDING,
     ) -> None:
         self.period_id = period_id
         self._journal = journal
         self._phenomena = phenomena
+        self._located = wording.day_log == "day-log/0.2"
         self._awareness = prior_awareness
         self._looks: dict[str, LookSignature] = {}
         self._entries: list[DayEntry] = []
@@ -159,11 +220,18 @@ class DayLog:
         self._entries.append(entry)
         return entry
 
-    def response(self, tick: int, turn_id: str, adopted_raw: str | None) -> DayEntry | None:
-        """Sim supplies the exact adopted response text, or None on fallback/non-adoption."""
+    def response(
+        self, tick: int, turn_id: str, adopted_raw: str | None, output: ActStep | None = None
+    ) -> DayEntry | None:
+        """Sim supplies the exact adopted response, or None on fallback/non-adoption.
+
+        From day-log/0.2 the entry shows the parsed output in words. The exact text
+        stays in the call and decision records.
+        """
         if adopted_raw is None:
             return None
-        return self._append(tick, _Note("own_response", adopted_raw, TurnRef(turn_id=turn_id), ()))
+        text = compact_response(cast(ActStep, output)) if self._located else adopted_raw
+        return self._append(tick, _Note("own_response", text, TurnRef(turn_id=turn_id), ()))
 
     def recall(
         self, tick: int, ref: DeliberateRecall | LocalRecall, revision: ProjectedRevision
@@ -205,7 +273,11 @@ class DayLog:
         )
 
     def _result(
-        self, feedback: wap.ActionFeedback, verb: str, paths: tuple[str, ...]
+        self,
+        feedback: wap.ActionFeedback,
+        verb: str,
+        paths: tuple[str, ...],
+        view: wap.Perception,
     ) -> Iterable[_Note]:
         keys = {f"verb:{verb}", *(f"phenomenon:{key}" for key in feedback.phenomena)}
         words = f"Your {verb.replace('_', ' ')} ended: {feedback.status}"
@@ -217,6 +289,15 @@ class DayLog:
         target = _target(feedback.start_target, None, keys)
         if target:
             words += " at " + target
+        look = feedback.start_target
+        if self._located and look is not None and not isinstance(look, wap.TileStartTarget):
+            for index, entity in enumerate(view.visible_entities):
+                if entity.entity_id == look.id:
+                    place = _place(entity.position)
+                    words += " at " + place
+                    keys.add(f"place:{place}")
+                    paths += (f"perception.visible_entities[{index}]",)
+                    break
         words += "."
         if feedback.phenomena:
             words += " " + " ".join(self._phenomena[key] for key in feedback.phenomena)
@@ -353,7 +434,7 @@ class DayLog:
                 f"perception.action_feedback[{source.position}]",
                 reports["action_ended", feedback.intent_id],
             )
-            yield from self._result(feedback, source.action, paths)
+            yield from self._result(feedback, source.action, paths, view)
         if delivery.own_speech is not None:
             feedback_s = delivery.own_speech.feedback
             spoken = delivery.own_speech.utterance
@@ -429,9 +510,23 @@ class DayLog:
         # Blob writes are content-addressed. Commit the log and its change
         # detector together only after every blob in the delivery is durable.
         looks = self._looks.copy()
+        notes: Iterable[_Note] = self._notes(delivery, looks)
+        if self._located:
+            own = _place(packet.perception.own_position)
+            notes = (
+                replace(
+                    note,
+                    text=f"{note.text} (you at {own})",
+                    paths=(*note.paths, "perception.own_position"),
+                    keys=(*note.keys, f"place:{own}"),
+                )
+                if note.type in _LOCATED
+                else note
+                for note in notes
+            )
         entries = tuple(
             self._store(ordinal, packet.observed_tick, note, packet.delivery_id)
-            for ordinal, note in enumerate(self._notes(delivery, looks), len(self._entries) + 1)
+            for ordinal, note in enumerate(notes, len(self._entries) + 1)
         )
         self._entries.extend(entries)
         self._looks = looks

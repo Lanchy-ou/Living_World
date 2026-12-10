@@ -5,7 +5,13 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import Literal, cast
 
-from living_island.agents.v2.calls.contracts import ActStep, MorningIDs, SetIntention
+from living_island.agents.v2.calls.contracts import (
+    P35_WORDING,
+    ActStep,
+    MorningIDs,
+    SetIntention,
+    Wording,
+)
 from living_island.agents.v2.calls.guard import Call, Prepared, Ref
 from living_island.agents.v2.calls.journal import Fact, Journal
 from living_island.agents.v2.context.delivery import FilteredDelivery
@@ -115,6 +121,7 @@ class ResidentLoop:
     staged: RecallTurn | None = None
     stopped: TerminalStop | None = None
     use_updates: list[UsedRevision] = field(default_factory=list)
+    wording: Wording = P35_WORDING
 
     def credit(
         self, batch: DecisionDispatch, publish: Callable[[StoreWrite], None]
@@ -145,6 +152,7 @@ class ResidentLoop:
         gap_ticks: int,
         phenomena: Mapping[str, str],
         caller: Caller,
+        wording: Wording = P35_WORDING,
     ) -> "ResidentLoop":
         store = MemoryStore(resident_id)
         identity.profile.initialize(store)
@@ -162,11 +170,19 @@ class ResidentLoop:
             waking=CurrentState((), 0),
             journal=journal,
             select=lambda _: None,
+            wording=wording,
         )
         period = PeriodCoordinator(
-            store, journal, cast(FrozenPrefix, prefix), memory_on=memory_on, phenomena=phenomena
+            store,
+            journal,
+            cast(FrozenPrefix, prefix),
+            memory_on=memory_on,
+            phenomena=phenomena,
+            wording=wording,
         )
-        return cls(identity, verbs, period, DialogueState(resident_id, gap_ticks), caller)
+        return cls(
+            identity, verbs, period, DialogueState(resident_id, gap_ticks), caller, wording=wording
+        )
 
     def memory(self) -> tuple[int, ResidentView]:
         snapshot = self.period.store.snapshot
@@ -226,6 +242,7 @@ class ResidentLoop:
             mute=self.muted,
             intention=view.current_intention,
             dialogue=self.dialogue.sessions,
+            wording=self.wording,
         )
         context = period.context
         if context is None:
@@ -257,6 +274,7 @@ class ResidentLoop:
                 waking=state,
                 journal=journal,
                 select=select,
+                wording=self.wording,
             )
             if isinstance(prefix, MorningStop):
                 return TerminalStop("stopped_unfit", prefix.prepared.cursor)
@@ -309,7 +327,9 @@ class ResidentLoop:
             returned = cast(ResidentReply, stages[-1].returned)
             output = cast(ActStep, returned.parsed)
             citations = bind_adopted_act(returned, period.log.entries, period.journal)
-            response = cast(DayEntry, period.log.response(tick, turn_id, returned.response_text))
+            response = cast(
+                DayEntry, period.log.response(tick, turn_id, returned.response_text, output)
+            )
             added.append(response)
             if output.action.kind == "intent":
                 self.muted = tuple(output.mute)
