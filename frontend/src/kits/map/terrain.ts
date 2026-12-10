@@ -168,6 +168,14 @@ export function makeLand(seed: number, size = SIZE): Land {
       water[z][x] = true;
       if (river[z * size + x] < 0) river[z * size + x] = r;
     };
+    /** The course on from tile `at` down the distance field's path, to the sea. */
+    const seaward = (at: number) => {
+      for (let next = parent[at]; next >= 0; next = parent[next]) {
+        const x = next % size, z = (next - x) / size;
+        course.push({ x, z });
+        mark(x, z);
+      }
+    };
     for (let step = 0, length = 0; step < size * 8; step++, length += 0.5) {
       const bend = 1.25 * (2 * lattice(length, r * 17.3, 24, salt(22)) - 1) + 0.55 * (2 * lattice(length, r * 5.1, 7, salt(23)) - 1);
       let turn = downhill() + bend - heading;
@@ -176,7 +184,8 @@ export function makeLand(seed: number, size = SIZE): Land {
       px += 0.5 * Math.cos(heading);
       pz += 0.5 * Math.sin(heading);
       let x = Math.floor(px), z = Math.floor(pz);
-      if (!inside(x, z)) break;
+      // A walker about to leave the map follows the distance field's own path to the sea.
+      if (!inside(x, z)) { seaward(last); break; }
       const at = z * size + x;
       if (at !== last) {
         // Keep the course edge-connected: a diagonal step also takes the nearer side tile.
@@ -200,14 +209,7 @@ export function makeLand(seed: number, size = SIZE): Land {
       }
       // A walker that stops getting nearer the sea follows the distance field's own path.
       const here = cost[at];
-      if (here < best - 2) { best = here; since = 0; } else if (++since > 120) {
-        for (let next = parent[at]; next >= 0; next = parent[next]) {
-          x = next % size; z = (next - x) / size;
-          course.push({ x, z });
-          mark(x, z);
-        }
-        break;
-      }
+      if (here < best - 2) { best = here; since = 0; } else if (++since > 120) { seaward(at); break; }
     }
     return course;
   });

@@ -5,8 +5,11 @@ Requires Playwright, Pillow and Chrome. Start the dev server first:
 
 For each seed:
 - `seed<N>_field.webp`: the whole map at the Field stop, by day and at night;
-- `seed<N>_<spot>.webp` for the town, the river mouth and the snow line: the Map, Mid and
-  Close stops there, by day and at night.
+- `seed<N>_<spot>.webp` for the town, the river mouth, the snow line (where a river leaves
+  the snow) and the town edge with the most forest beyond it: the Map, Mid and Close stops
+  there, by day and at night.
+With `--hard`, `hard_<NN>.webp`: every patch of the hard-case board (`view=hard`) at the Mid
+stop (a crop at full size) and the Close stop (a crop at half size), by day and at night.
 `report.json` records, per frame, the triangles drawn (a frame without the shadow map),
 draw calls, the median time from one frame to the next over 240 frames, the graphics
 adapter, and the map's own numbers (generation time, hash, pieces, joiners).
@@ -26,7 +29,9 @@ from playwright.sync_api import sync_playwright
 SIZE = (1600, 1000)
 HOURS = (("day", 14), ("night", 23))
 PAPER, INK = (255, 249, 235), (40, 34, 28)
-SPOTS = ("town", "mouth", "snowline")
+SPOTS = ("town", "mouth", "snowline", "edge")
+CROP = (560, 350)
+PER_SHEET, PER_ROW = 12, 3
 STOPS = ("Map", "Mid", "Close")
 
 
@@ -70,7 +75,35 @@ def shoot(page, url, query, measure):
         page.wait_for_function("mapKit.measure().frames >= 240", timeout=180000)
     page.wait_for_timeout(400)
     picture = Image.open(BytesIO(page.screenshot())).convert("RGB")
-    return picture, page.evaluate("({ ...mapKit.measure(), map: mapKit.map })")
+    numbers = page.evaluate("({ ...mapKit.measure(), map: mapKit.map })")
+    numbers["map"]["hard"] = len(numbers["map"]["hard"])
+    return picture, numbers
+
+
+def hard(page, url, out, quality):
+    """The hard-case sheets: every patch at Mid and Close, by day and at night."""
+    crops = {}
+    for stop, scale in (("Mid", 1), ("Close", 2)):
+        for time, hour in HOURS:
+            page.goto(url + "/maps.html?" + urlencode({"view": "hard", "stop": stop, "hour": hour, "bare": 1}))
+            page.wait_for_selector("body[data-ready='1']", timeout=180000)
+            cases = page.evaluate("mapKit.board")
+            w, h = CROP[0] * scale, CROP[1] * scale
+            clip = {"x": (SIZE[0] - w) / 2, "y": (SIZE[1] - h) / 2, "width": w, "height": h}
+            for case in cases:
+                page.evaluate("([x, z]) => mapKit.look(x, z)", [case["x"], case["z"]])
+                page.wait_for_timeout(300)
+                picture = Image.open(BytesIO(page.screenshot(clip=clip))).convert("RGB")
+                crops.setdefault(case["name"], []).append(tag(picture.resize(CROP, Image.LANCZOS), f"{stop}, {time}"))
+    names = list(crops)
+    for first in range(0, len(names), PER_SHEET):
+        blocks = [headed(name, stack([beside(crops[name][0:2]), beside(crops[name][2:4])])) for name in names[first:first + PER_SHEET]]
+        rows = [beside(blocks[k:k + PER_ROW]) for k in range(0, len(blocks), PER_ROW)]
+        number = first // PER_SHEET + 1
+        headed(f"hard_{number:02d}: hard cases {first + 1} to {first + len(blocks)} of {len(names)} (Mid at full size, Close at half size)",
+               stack(rows)).save(out / f"hard_{number:02d}.webp", quality=quality, method=6)
+    return {"cases": len(names), "sheets": (len(names) + PER_SHEET - 1) // PER_SHEET,
+            "order": names}
 
 
 def main():
@@ -84,6 +117,7 @@ def main():
     parser.add_argument("--gpu", choices=("default", "low-power"), default="low-power",
                         help="low-power selects the integrated adapter, the budget's reference")
     parser.add_argument("--quality", type=int, default=82, help="WebP quality of the sheets")
+    parser.add_argument("--hard", action="store_true", help="the hard-case sheets as well")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     kept = args.out / "report.json"
@@ -118,6 +152,9 @@ def main():
                          + (f" at {', '.join(stops)}" if sheet != "field" else " at the Field stop"))
                 headed(title, stack(rows)).save(args.out / f"{name}.webp", quality=args.quality, method=6)
                 print(name, {stop: (report[name][stop]["triangles"], round(report[name][stop]["frameMs"], 1)) for stop in stops})
+        if args.hard:
+            report["hard"] = hard(page, args.url, args.out, args.quality)
+            print("hard", report["hard"]["cases"], "cases on", report["hard"]["sheets"], "sheets")
         browser.close()
     kept.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     assert not problems, problems

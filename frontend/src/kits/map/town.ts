@@ -87,11 +87,37 @@ export function townSites(land: Land, seed: number) {
   sites.sort((a, b) => b.score - a.score || a.z - b.z || a.x - b.x);
   const chosen: typeof sites = [];
   const wanted = random() < 0.7 ? 2 : 1;
+  // A second town stands where a road from the first can reach it: the kit has no bridge.
+  const reach = lands(land);
   for (const site of sites) {
     if (chosen.length >= wanted) break;
-    if (chosen.every(other => Math.hypot(other.x - site.x, other.z - site.z) > size * 0.3)) chosen.push(site);
+    if (chosen.every(other => Math.hypot(other.x - site.x, other.z - site.z) > size * 0.3
+      && reach[other.z * size + other.x] === reach[site.z * size + site.x])) chosen.push(site);
   }
   return chosen;
+}
+
+/** What a road may cross, at what cost a step: dry land, never snow or water. */
+const STEP: Record<string, number> = { grass: 1, meadow: 1.2, earth: 1, forest: 2.5, sand: 3 };
+/** A label for every tile: tiles a road can join (four ways) share one; -1 where no road runs. */
+function lands({ size, covers, snow }: Land) {
+  const label = new Int32Array(size * size).fill(-1), open = (x: number, z: number) => !snow[z][x] && covers[z][x] in STEP;
+  let next = 0;
+  for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
+    if (label[z * size + x] >= 0 || !open(x, z)) continue;
+    const queue = [z * size + x];
+    label[queue[0]] = next;
+    while (queue.length) {
+      const at = queue.pop()!, i0 = at % size, j0 = (at - i0) / size;
+      for (const [i, j] of [[i0 + 1, j0], [i0 - 1, j0], [i0, j0 + 1], [i0, j0 - 1]]) {
+        if (i < 0 || j < 0 || i >= size || j >= size || label[j * size + i] >= 0 || !open(i, j)) continue;
+        label[j * size + i] = next;
+        queue.push(j * size + i);
+      }
+    }
+    next++;
+  }
+  return label;
 }
 
 /** The houses the kit has assembled, with their footprints. */
@@ -143,10 +169,15 @@ export function makeTowns(land: Land, rows: readonly KitRow[], seed: number): To
       let w: number, d: number;
       if (kind === "shell") [w, d] = pick([[2, 2], [3, 2], [4, 2], [3, 3], [4, 3]]);
       else [w, d] = row("house_" + kind).footprint;
+      // Turned so that its door faces the street (a kit door's way: 0 south, 90 east); a
+      // quarter turn lays the footprint's depth along the street.
+      const way = kind === "shell" ? 0 : row("house_" + kind).doors![0][3];
+      const turn = ((side > 0 ? 0 : 180) + 360 - way) % 360, [along, deep] = turn % 180 ? [d, w] : [w, d];
       const tiles: [number, number][] = [];
-      for (let i = x0; i < x0 + w; i++) for (let k = 0; k < d; k++) tiles.push([i, side > 0 ? front + k : front - 1 - k]);
-      if (!tiles.every(([i, j]) => free(i, j))) return 0;
-      const turn = side > 0 ? 0 : 180, cx = x0 + w / 2, cy = front + side * d / 2;
+      for (let i = x0; i < x0 + along; i++) for (let k = 0; k < deep; k++) tiles.push([i, side > 0 ? front + k : front - 1 - k]);
+      // The whole front stands along the street, so the door opens onto it.
+      if (x0 < -length || x0 + along > length || !tiles.every(([i, j]) => free(i, j))) return 0;
+      const cx = x0 + along / 2, cy = front + side * deep / 2;
       let door: [number, number];
       if (kind === "shell") {
         const wall = pick(["stone", "timber"] as const), roof = pick(["thatch", "tile"] as const);
@@ -167,24 +198,24 @@ export function makeTowns(land: Land, rows: readonly KitRow[], seed: number): To
         door = turned(dx, dy, turn);
       }
       for (const [i, j] of tiles) taken.add(tile(i, j));
-      block(cx, cy, w, d);
+      block(cx, cy, along, deep);
       const at = point(cx + door[0], cy + door[1]);
       houses.push({ kind, ...point(cx, cy), w, d, turn, door: at });
       // A garden behind a north house: earth, fenced, with a gate.
       if (side > 0 && random() < 0.5) {
-        const back = front + d, deep = 2;
+        const back = front + deep, long = 2;
         const garden: [number, number][] = [];
-        for (let i = x0; i < x0 + w; i++) for (let j = back; j < back + deep; j++) garden.push([i, j]);
+        for (let i = x0; i < x0 + along; i++) for (let j = back; j < back + long; j++) garden.push([i, j]);
         if (garden.every(([i, j]) => free(i, j))) {
           for (const [i, j] of garden) { taken.add(tile(i, j)); laid.set(tile(i, j), "earth"); }
-          const gate = x0 + Math.floor(random() * w);
-          for (let i = x0; i < x0 + w; i++) put(i === gate ? "fence_gate" : "fence", i + 0.5, back + deep, 0, 0);
-          for (let j = back; j < back + deep; j++) { put("fence", x0, j + 0.5, 0, 90); put("fence", x0 + w, j + 0.5, 0, 90); }
-          put("fence_post", x0, back + deep, 0, 0);
-          put("fence_post", x0 + w, back + deep, 0, 0);
+          const gate = x0 + Math.floor(random() * along);
+          for (let i = x0; i < x0 + along; i++) put(i === gate ? "fence_gate" : "fence", i + 0.5, back + long, 0, 0);
+          for (let j = back; j < back + long; j++) { put("fence", x0, j + 0.5, 0, 90); put("fence", x0 + along, j + 0.5, 0, 90); }
+          put("fence_post", x0, back + long, 0, 0);
+          put("fence_post", x0 + along, back + long, 0, 0);
         }
       }
-      return w;
+      return along;
     };
     for (const [front, side] of [[1, 1], [-1, -1]] as const) {
       let i = -length + Math.floor(random() * 2);
@@ -203,6 +234,10 @@ export function makeTowns(land: Land, rows: readonly KitRow[], seed: number): To
       for (let i = 0; i < d; i++) for (let j = 0; j < w; j++) tiles.push([turn === 90 ? x0 + 3 - d + i : x0 + i, j0 + j]);
       if (!tiles.every(([i, j]) => free(i, j))) continue;
       const cx = turn === 90 ? lane - d / 2 : lane + 1 + d / 2, cy = j0 + w / 2;
+      // An assembled house turns further by its door's way, so the door faces the lane (the
+      // one house whose door is not in front, the shop, is square).
+      const way = kind === "shell" ? 0 : row("house_" + kind).doors![0][3], piece = (turn + 360 - way) % 360;
+      let door: [number, number];
       if (kind === "shell") {
         const wall = pick(["stone", "timber"] as const), roof = pick(["thatch", "tile"] as const);
         let k = 0;
@@ -211,10 +246,15 @@ export function makeTowns(land: Land, rows: readonly KitRow[], seed: number): To
           const [px, py] = turned(x, y, turn);
           put(name, cx + px, cy + py, z, (mturn + turn) % 360);
         }
-      } else put("house_" + kind, cx, cy, 0, turn);
+        door = turned(-w / 2 + 0.5, -d / 2, turn);
+      } else {
+        put("house_" + kind, cx, cy, 0, piece);
+        const [dx, dy] = row("house_" + kind).doors![0];
+        door = turned(dx, dy, piece);
+      }
       for (const [i, j] of tiles) taken.add(tile(i, j));
       block(cx, cy, d, w);
-      houses.push({ kind, ...point(cx, cy), w, d, turn, door: point(turn === 90 ? cx + d / 2 : cx - d / 2, cy) });
+      houses.push({ kind, ...point(cx, cy), w, d, turn: piece, door: point(cx + door[0], cy + door[1]) });
     }
 
     // The square: the well, two stalls, a bench, lamp posts where it meets the street, and
@@ -293,7 +333,6 @@ function roadPieces(kind: "paved" | "dirt", i: number, j: number, road: (di: num
 /** A road route over dry land (4-connected tiles), or undefined where water parts the two ends. */
 function route(land: Land, from: { x: number; z: number }, to: { x: number; z: number }, blocked: (at: number) => boolean) {
   const { size, covers, snow } = land;
-  const step: Record<string, number> = { grass: 1, meadow: 1.2, earth: 1, forest: 2.5, sand: 3 };
   const cost = new Float64Array(size * size).fill(Infinity), parent = new Int32Array(size * size).fill(-1);
   const heap = new Heap();
   cost[from.z * size + from.x] = 0;
@@ -307,7 +346,7 @@ function route(land: Land, from: { x: number; z: number }, to: { x: number; z: n
     for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, nz = z + dz, next = nz * size + nx;
       if (nx < 0 || nz < 0 || nx >= size || nz >= size || blocked(next) || snow[nz][nx]) continue;
-      const c = step[covers[nz][nx]];
+      const c = STEP[covers[nz][nx]];
       if (c === undefined) continue;
       const total = key + c * (0.6 + 1.6 * fbm(nx, nz, 9, land.seed ^ 0x40ad));
       if (total < cost[next]) { cost[next] = total; parent[next] = at; heap.push(next, total); }
