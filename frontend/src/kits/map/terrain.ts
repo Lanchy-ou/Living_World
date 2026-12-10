@@ -212,23 +212,21 @@ export function makeLand(seed: number, size = SIZE): Land {
     return course;
   });
 
-  // Covers. The sea is shallows; temperate land is grass with forest, meadow and bare earth.
-  // Snow land is snow, with packed snow, frozen ground and frozen ponds; its woods are
-  // conifers standing on snow.
+  // Covers. The sea is shallows; temperate land is grass with forest and meadow. Snow land is
+  // snow, with packed snow and frozen ponds; its woods are conifers standing on snow. Bare
+  // earth and frozen ground come last, in places tied to the water and the snow line.
   for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
     if (sea[z][x]) { covers[z][x] = "shallows"; continue; }
     const woods = 0.72 * fbm(x, z, 26, salt(30)) + 0.28 * fbm(x, z, 6, salt(31)) > 0.555;
     if (!snow[z][x]) {
       if (woods) covers[z][x] = "forest";
       else if (fbm(x, z, 15, salt(32)) > 0.62) covers[z][x] = "meadow";
-      else if (fbm(x, z, 6.5, salt(33)) > 0.7) covers[z][x] = "earth";
       continue;
     }
     covers[z][x] = "snow";
     wooded[z][x] = woods;
     const into = line[x] - z;
     if (!woods && fbm(x, z, 22, salt(34)) > 0.71 && into > 18) covers[z][x] = "ice";
-    else if (fbm(x, z, 8, salt(35)) + (into < 10 ? 0.06 : 0) > 0.69) covers[z][x] = "frozen";
     else if (fbm(x, z, 12, salt(36)) > 0.72) covers[z][x] = "packed";
   }
   // The beach: one to three tiles of sand (of frozen gravel under snow) along the sea.
@@ -254,5 +252,67 @@ export function makeLand(seed: number, size = SIZE): Land {
     if (water[z][x] || sea[z][x] || snow[z][x]) continue;
     if (near(x, z, 1, (i, j) => water[j][i])) covers[z][x] = "bank";
   }
+
+  // Bare earth: gravel flats in long stretches beside the river banks, never a lone patch.
+  const fromWater = steps(size, (x, z) => water[z][x], 3);
+  for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
+    const cover = covers[z][x];
+    if ((cover === "grass" || cover === "meadow") && fromWater[z * size + x] <= 3 && lattice(x, z, 16, salt(60)) > 0.6) {
+      covers[z][x] = "earth";
+    }
+  }
+  // Frozen ground: a thaw band just inside the snow line, broken in long reaches, and the
+  // frozen banks of rivers under snow.
+  const fromThaw = steps(size, (x, z) => !snow[z][x] && !sea[z][x], 4);
+  const fromRiver = steps(size, (x, z) => water[z][x], 1);
+  for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
+    if (covers[z][x] !== "snow" && covers[z][x] !== "packed") continue;
+    const at = z * size + x;
+    const thaw = fromThaw[at] <= 1 + 3 * lattice(x, z, 11, salt(61)) && lattice(x, z, 28, salt(62)) > 0.38;
+    const bank = fromRiver[at] <= 1 && lattice(x, z, 14, salt(63)) > 0.3;
+    if (thaw || bank) { covers[z][x] = "frozen"; wooded[z][x] = false; }
+  }
+  // Too small to read as a place: back to the land around it.
+  tidy(covers, "earth", "grass", 10);
+  tidy(covers, "frozen", "snow", 10);
   return { size, seed, covers, snow, wooded, rivers, coasts };
+}
+
+/** Steps (four ways) from the nearest tile passing `from`, up to `limit`; further is `limit + 1`. */
+function steps(size: number, from: (x: number, z: number) => boolean, limit: number) {
+  const far = new Uint8Array(size * size).fill(limit + 1);
+  let ring: number[] = [];
+  for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) if (from(x, z)) { far[z * size + x] = 0; ring.push(z * size + x); }
+  for (let step = 1; step <= limit && ring.length; step++) {
+    const next: number[] = [];
+    for (const at of ring) {
+      const x = at % size, z = (at - x) / size;
+      for (const [i, j] of [[x + 1, z], [x - 1, z], [x, z + 1], [x, z - 1]]) {
+        if (i < 0 || j < 0 || i >= size || j >= size || far[j * size + i] <= step) continue;
+        far[j * size + i] = step;
+        next.push(j * size + i);
+      }
+    }
+    ring = next;
+  }
+  return far;
+}
+
+/** Areas of `cover` (four ways connected) smaller than `least` tiles become `instead`. */
+function tidy(covers: string[][], cover: string, instead: string, least: number) {
+  const size = covers.length, seen = new Uint8Array(size * size);
+  for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
+    if (seen[z * size + x] || covers[z][x] !== cover) continue;
+    const area = [z * size + x];
+    seen[z * size + x] = 1;
+    for (let k = 0; k < area.length; k++) {
+      const i0 = area[k] % size, j0 = (area[k] - i0) / size;
+      for (const [i, j] of [[i0 + 1, j0], [i0 - 1, j0], [i0, j0 + 1], [i0, j0 - 1]]) {
+        if (i < 0 || j < 0 || i >= size || j >= size || seen[j * size + i] || covers[j][i] !== cover) continue;
+        seen[j * size + i] = 1;
+        area.push(j * size + i);
+      }
+    }
+    if (area.length < least) for (const at of area) covers[Math.floor(at / size)][at % size] = instead;
+  }
 }
