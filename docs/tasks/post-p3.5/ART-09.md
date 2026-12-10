@@ -92,3 +92,29 @@ Verification: `tools/blender/village/build.py` twice into fresh directories with
   coordinator, who shows it to the owner. Stop there until the reply.
 - Never hand-edit generated files; rebuild them. Code, comments and docs in English.
 - When done, append a Handoff with the seven required fields, and tell the coordinator.
+
+## Checkpoint 1 (2026-12-10): bridges, ford and smithy
+
+Sheets: `evidence/ART-09/crossings_s1.webp`, `crossings_s2.webp`, `crossings_s3.webp` and
+`house_smithy.webp` (Close, Mid and Map, by day and at night; Map also enlarged four times).
+Made with `python frontend/tests/kit-village-capture.py --chrome <Chrome> --out
+docs/tasks/post-p3.5/evidence/ART-09 --only crossings_s1 crossings_s2 crossings_s3 house_smithy`
+against `pnpm --dir frontend exec vite --host 127.0.0.1 --port 5231 --strictPort`.
+
+- Crossings: a timber footbridge (plank ramps, handrails, trestles between water tiles) and
+  a stone arch bridge (one segmental arch per water tile, cutwaters between them, parapets,
+  the road rising over each bank tile), at spans 1, 2 and 3, on ART-05's river water and
+  bank covers. A resident stands on each deck.
+- Ford: seven stepping stones over one water tile (catalogue only so far; its sheet comes
+  with the street pieces).
+- Smithy: a 3 x 2 stone, tile-roofed shop with an open bay and a door to the front, and a
+  one-tile forge yard at its right gable: an open forge in the foot of a tall chimney stack,
+  coals painted glowing, bellows, an anvil on a block and a quench trough. Footprint 4 x 2.
+- Budgets hold (Close / Mid / Map triangles): `crossing_timber_s3` 2026 / 606 / 88,
+  `crossing_stone_s3` 5424 / 1627 / 130, `ford` 1024 / 380 / 14, `house_smithy`
+  9594 / 2840 / 158.
+- Assumption to confirm (open question for the Handoff): assembled crossings are held to
+  plan §3's house line (12000 / 3000 / 400) and the ford to the street line
+  (1500 / 400 / 60); each catalogue row names its `budget`.
+- Known to fix after the checkpoint: the anvil reads as a pot at Mid; the roof's verge
+  pokes past the forge stack; the stone bridge's Map form is a plain slab with notches.
