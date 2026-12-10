@@ -338,3 +338,37 @@ python frontend/tests/kit-village-capture.py --chrome <Chrome> --out docs/tasks/
    contract checks are `NOT_RUN`, as backend and contract are untouched.
 7. `open_questions`: the budget line for crossings; buildings on bank tiles; wiring the
    crossings into MAP-01.
+
+## Gate 2 review
+
+Reviewer: Claude Code (coordinator session), which wrote the card and wrote none of the kit.
+Reviewed `c0dbf4f`, merged with `main` at `4d03632` (no conflict) in a separate worktree.
+
+**Verdict: PASS.**
+
+Checks run by the reviewer:
+
+- `python tools/blender/village/build.py --blender <Blender 5.2.5> --out <fresh dir>`, twice:
+  both exit 0, and both `village.glb` files have the committed SHA-256 `a1d1735f…71b5`. The
+  record and catalogue equal the committed files apart from line endings (the build writes
+  CRLF on Windows; the committed files are LF).
+- `pnpm --dir frontend install --frozen-lockfile`, `lint`, `typecheck`, `build`,
+  `run test:schema`, `run test`: all exit 0; 288 tests, 288 pass.
+- `frontend/dist/clay/` holds only the production families; no village or kit file.
+- The diff touches only the card's allowed files, plus the `SPECIMEN_FAMILIES` line in
+  `tools/blender/build.py` that the coordinator added with the card. No town file, no other
+  GLB, no backend or contract file.
+
+Read: the card's acceptance against the Handoff, `village_catalogue.py`, `buildings.py`,
+`build.py`, the kit page modules and `kit-village.test.mjs`; all 19 evidence sheets, with
+`village`, `crossings_s2` and `house_smithy` at full size.
+
+Nits (no change needed for this task):
+
+1. `scene.ts` lines 176 and 178 fall back to the Close geometry when a level copy is missing
+   (`shape(…, name + suffix) ?? shape(…, name)!`). Every row has all three copies, so the
+   fallback cannot be reached. The town and biomes pages carry the same pattern from round 1.
+2. The built JSON files are written with the platform's line endings; writing them with
+   `newline="\n"` would make a Windows rebuild byte-identical.
+3. Open question 1 (a budget line for crossings) needs an owner answer before a later task
+   leans on it; holding bridges to the house line is a reasonable reversible choice.
