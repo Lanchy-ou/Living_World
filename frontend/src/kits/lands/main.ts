@@ -3,7 +3,7 @@
 // files it reads sit outside public/, so the build does not copy them either. kits-lands.html
 // names their folder and files (`data-files`, `data-lands`, `data-first`): no module under
 // src/ names the dev-only files. The kit is a library, not a scene: nothing here is drawn in Watch.
-import { STRESS_SEED, edgePatches, joined, meetSample, pieceSheet, sampleMap, stressField, type Catalogue, type Landform,
+import { SEEDS, STRESS_SEED, edgePatches, joined, meetSample, pieceSheet, sampleMap, stressField, type Catalogue, type Landform,
   type Placement } from "./layout.ts";
 import { openLandsStage, type Stop } from "./stage.ts";
 
@@ -24,7 +24,6 @@ const stops: Stop[] = view === "stress" ? ["Field", "Map", "Mid", "Close"] : ["M
 const stop = stops.find(name => name === query.get("stop")) ?? "Mid";
 const hour = Number(query.get("hour") ?? 14);
 /** Seeds of the sample maps; `?seed=` shows another. */
-const SEEDS = { map: { desert: 3, wetland: 4 }, meet: { desert: 2, wetland: 2 } };
 const seed = Number(query.get("seed") ?? (view === "stress" ? STRESS_SEED : view === "meet" ? SEEDS.meet[landform] : SEEDS.map[landform]));
 document.body.dataset.bare = query.get("bare") ?? "0";
 

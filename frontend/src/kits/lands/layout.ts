@@ -65,7 +65,11 @@ export function drift(x: number, z: number, scale: number, seed: number) {
  */
 class Grid {
   readonly tiles: string[][];
-  constructor(readonly size: number, base: string, private readonly pairs: ReadonlySet<string>) {
+  readonly size: number;
+  private readonly pairs: ReadonlySet<string>;
+  constructor(size: number, base: string, pairs: ReadonlySet<string>) {
+    this.size = size;
+    this.pairs = pairs;
     this.tiles = Array.from({ length: size }, () => new Array<string>(size).fill(base));
   }
   at(x: number, z: number) {
@@ -89,17 +93,6 @@ class Grid {
       if (on.includes(this.tiles[z][x]) && wanted(x, z) && this.fits(x, z, cover)) this.tiles[z][x] = cover;
     }
   }
-  /** Tiles within `reach` (king's moves) of a tile of `cover`. */
-  near(cover: string, reach: number) {
-    const hit = Array.from({ length: this.size }, () => new Array<boolean>(this.size).fill(false));
-    for (let z = 0; z < this.size; z++) for (let x = 0; x < this.size; x++) {
-      if (this.tiles[z][x] !== cover) continue;
-      for (let j = Math.max(0, z - reach); j <= Math.min(this.size - 1, z + reach); j++) {
-        for (let i = Math.max(0, x - reach); i <= Math.min(this.size - 1, x + reach); i++) hit[j][i] = true;
-      }
-    }
-    return hit;
-  }
   /**
    * A patch of `core` ringed by `ring` where `wanted` holds, laid whole or not at all: the
    * core never touches anything but its ring, and the ring only what it may meet.
@@ -111,11 +104,9 @@ class Grid {
     }
     if (!blob.length) return;
     const before = this.tiles.map(row => [...row]);
+    // The ring is laid round this patch only, not round other tiles of the same cover.
+    for (const [x, z] of blob) for (let j = z - 1; j <= z + 1; j++) for (let i = x - 1; i <= x + 1; i++) this.tiles[j][i] = ring;
     for (const [x, z] of blob) this.tiles[z][x] = core;
-    const around = this.near(core, 1);
-    for (let z = 0; z < this.size; z++) for (let x = 0; x < this.size; x++) {
-      if (around[z][x] && this.tiles[z][x] !== core) this.tiles[z][x] = ring;
-    }
     if (!this.drawable()) this.tiles.forEach((row, z) => row.splice(0, row.length, ...before[z]));
   }
   /**
@@ -191,46 +182,56 @@ export function coverMap(landform: Landform, size: number, seed: number, pairs: 
 
 /**
  * Where a landform meets temperate land: temperate grass to the west, the landform to the
- * east, the border between them running from the north edge to the south edge. Each cross
- * pair of the kit shows where a layout without three covers at a corner allows it:
+ * east, the border between them wandering from the north edge to the south edge. Each cross
+ * pair of the kit shows at a place of its own, kept a tile apart from the others so that no
+ * three covers meet at a corner (the places are given for 16 tiles and scale with `size`):
  * - desert: dune against grass along the border; a beach in the south-east corner (dune,
- *   beach sand, sea shallows); a dry pan in the grass (bare earth round hardpan); a spring
- *   in the dunes (oasis water round a deep pool of river water and a bank islet);
+ *   beach sand, sea shallows); a dry pan in the grass (bare earth round hardpan); two springs
+ *   in the dunes, oasis water round a deep pool of river water and round a bank islet;
  * - wetland: marsh against grass along the border; a wooded island in the marsh (forest
- *   floor); a bog pool round open river water with a bank islet; a mud flat round a bank;
- *   a pond in the grass (bank round river water).
+ *   floor); bog pools round open river water and round a bank islet; a mud flat round a
+ *   bank; a pond in the grass (bank round river water).
+ * The seed moves the border, the beach and the patches laid between the places.
  */
 export function meetMap(landform: Landform, size: number, seed: number, pairs: ReadonlySet<string>): string[][] {
-  const own = OPEN[landform];
+  const own = OPEN[landform], unit = size / 16;
   const grid = new Grid(size, "grass", pairs);
-  const border = (z: number) => size * 0.42 + (drift(0, z + 0.5, 5, seed ^ 0x91) - 0.5) * 5;
+  // The border keeps between 4.9 and 7.9 tiles from the west edge (of 16).
+  const border = (z: number) => unit * (6.4 + (drift(0, z + 0.5, 5, seed ^ 0x91) - 0.5) * 3);
   for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) if (x + 0.5 > border(z)) grid.tiles[z][x] = own;
-  const east = (x: number, z: number) => x + 0.5 > border(z) + 2.5;
-  const west = (x: number, z: number) => x + 0.5 < border(z) - 2.5;
-  const spot = (cx: number, cz: number, r: number, salt: number) => (x: number, z: number) =>
-    Math.hypot(x + 0.5 - cx, z + 0.5 - cz) < r + (drift(x + 0.5, z + 0.5, 2.2, seed ^ salt) - 0.5) * 1.2;
+  const east = (x: number, z: number) => x + 0.5 > border(z) + 2 * unit;
+  const west = (x: number, z: number) => x + 0.5 < border(z) - 2 * unit;
+  /** The tiles of a core, from (x0, z0) to (x1, z1) inclusive, in tiles of 16. */
+  const core = (x0: number, z0: number, x1: number, z1: number) => (x: number, z: number) =>
+    x >= Math.round(x0 * unit) && x <= Math.round(x1 * unit) && z >= Math.round(z0 * unit) && z <= Math.round(z1 * unit);
   if (landform === "desert") {
     // The sea fills the south-east corner behind a beach, both running out over the map edges.
     for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
       const reach = Math.hypot(size - x - 0.5, size - z - 0.5) + (drift(x + 0.5, z + 0.5, 3, seed ^ 0x92) - 0.5) * 1.5;
-      if (reach < size * 0.3) grid.tiles[z][x] = "shallows";
-      else if (reach < size * 0.3 + 1.6) grid.tiles[z][x] = "sand";
+      if (reach < unit * 4) grid.tiles[z][x] = "shallows";
+      else if (reach < unit * 4 + 1.6) grid.tiles[z][x] = "sand";
     }
-    grid.nest("earth", "hardpan", ["grass"], (x, z) => west(x, z) && spot(size * 0.2, size * 0.3, 2.3, 0x93)(x, z));
-    grid.nest("oasis", "water", ["dune"], (x, z) => east(x, z) && spot(size * 0.75, size * 0.24, 1.2, 0x94)(x, z));
-    // A bank islet in the spring, clear of its deep pool.
-    const deep = grid.near("water", 1);
-    grid.lay("bank", ["oasis"], (x, z) => !deep[z][x] && noise(x, z, seed ^ 0x96) < 0.25);
+    // The beach stays between the sea and the dunes where the shore wanders.
+    const sea = grid.tiles.map(row => [...row]);
+    for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
+      if (sea[z][x] !== "shallows") continue;
+      for (let j = z - 1; j <= z + 1; j++) for (let i = x - 1; i <= x + 1; i++) {
+        if (grid.at(i, j) !== "shallows" && grid.at(i, j) !== "sand") grid.tiles[z][x] = "sand";
+      }
+    }
+    grid.nest("earth", "hardpan", ["grass"], core(1, 3, 1, 5));
+    grid.nest("oasis", "water", ["dune"], core(12, 2, 13, 3));
+    // A second, shallower spring round a bank islet.
+    grid.nest("oasis", "bank", ["dune"], core(12, 7, 12, 7));
     grid.lay("hardpan", ["dune"], (x, z) => east(x, z) && drift(x + 0.5, z + 0.5, 3.5, seed ^ 0x97) > 0.64);
     grid.lay("gravel", ["dune"], (x, z) => east(x, z) && drift(x + 0.5, z + 0.5, 3.5, seed ^ 0x98) > 0.68);
   } else {
-    grid.nest("marsh", "forest", ["marsh"], (x, z) => east(x, z) && spot(size * 0.78, size * 0.22, 1.5, 0xa1)(x, z));
-    grid.nest("bog", "water", ["marsh"], (x, z) => east(x, z) && spot(size * 0.7, size * 0.68, 1.4, 0xa2)(x, z));
-    const open = grid.near("water", 1);
-    grid.lay("bank", ["bog"], (x, z) => !open[z][x] && noise(x, z, seed ^ 0xa3) < 0.3);
-    grid.nest("mud", "bank", ["marsh"], (x, z) => east(x, z) && spot(size * 0.88, size * 0.47, 0.8, 0xa4)(x, z));
-    grid.nest("bank", "water", ["grass"], (x, z) => west(x, z) && spot(size * 0.18, size * 0.66, 1.3, 0xa5)(x, z));
-    grid.fringe("bog", "reedbed", ["marsh"], () => true);
+    grid.nest("marsh", "forest", ["marsh"], core(12, 1, 13, 2));
+    grid.nest("bog", "bank", ["marsh"], core(12, 6, 12, 6));
+    grid.nest("mud", "bank", ["marsh"], core(13, 10, 13, 10));
+    grid.nest("bog", "water", ["marsh"], core(11, 14, 13, 15));
+    grid.nest("bank", "water", ["grass"], core(1, 7, 1, 9));
+    grid.lay("reedbed", ["marsh"], (x, z) => east(x, z) && drift(x + 0.5, z + 0.5, 3, seed ^ 0xa8) > 0.68);
     grid.lay("peat", ["marsh"], (x, z) => east(x, z) && drift(x + 0.5, z + 0.5, 3.5, seed ^ 0xa6) > 0.66);
     grid.lay("forest", ["grass"], (x, z) => west(x, z) && drift(x + 0.5, z + 0.5, 4, seed ^ 0xa7) > 0.62);
   }
@@ -347,6 +348,9 @@ export function meetSample(landform: Landform, size: number, seed: number, catal
   return { landform, size, seed, covers, ground: ground.pieces, undrawn: ground.undrawn, scatter,
     stand: standOn(covers, scatter, OPEN[landform]) };
 }
+
+/** The seeds of the samples the kit page shows: each holds every cover and scatter kind of its landform. */
+export const SEEDS: Record<"map" | "meet", Record<Landform, number>> = { map: { desert: 4, wetland: 4 }, meet: { desert: 2, wetland: 2 } };
 
 /** Side of the stress field in tiles, and the seed the kit page fills it from. */
 export const STRESS_SIZE = 256;
