@@ -156,7 +156,7 @@ def main():
             report["hard"] = hard(page, args.url, args.out, args.quality)
             print("hard", report["hard"]["cases"], "cases on", report["hard"]["sheets"], "sheets")
         browser.close()
-    kept.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+    kept.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
     assert not problems, problems
 
 
