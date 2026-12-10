@@ -13,8 +13,14 @@ Sheets (Day is tick 36, 12:00; Night is tick 90, 21:00):
   mid     Mid centred on a full fruit tree in the woods, an empty one, the spring and the cave
   close   the same four places at Close
   walk    Close, following a resident through the woods: scatter under a body is faded
-  counts  triangles and draw calls of the drawn frame at each stop (no frame rate: CV-T09's
-          path is capture-showcase.py --only budget)
+  counts  triangles and draw calls of the drawn frame at each stop
+  sweep   Mid (sweepclose: Close) over the whole island on a 5-tile grid, each place playing at 16 ticks per
+          second for 1.5 s (figures move, so shadows are drawn again): the most triangles
+          and draw calls of any frame, and the densest place
+  midfps  CV-T09's sample (capture-showcase.py) at Mid on the densest place of the sweep:
+          16 ticks per second, 6 s, three samples; use --headed for a frame rate
+
+The Island frame rate is CV-T09's own path, capture-showcase.py --only budget.
 """
 import argparse
 import importlib.util
@@ -28,6 +34,10 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("capture_watch", HERE / "capture-watch.py")
 cw = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cw)
+
+spec = importlib.util.spec_from_file_location("capture_showcase", HERE / "capture-showcase.py")
+cs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cs)
 
 EXAMPLES = HERE.parent / "public/examples"
 REPLAY = "showcase-day1"
@@ -71,6 +81,22 @@ def caption(picture, text):
     return picture
 
 
+PLAY = """async ([ms]) => {
+  const el = document.querySelector('.clay-stage canvas');
+  const click = label => document.querySelector(`[aria-label="${label}"]`).click();
+  const frame = () => new Promise(r => requestAnimationFrame(r));
+  click('First tick'); await frame(); await frame();
+  click('Play');
+  let triangles = 0, calls = 0; const start = performance.now();
+  while (performance.now() - start < ms) {
+    await frame();
+    triangles = Math.max(triangles, el.renderStats.triangles); calls = Math.max(calls, el.renderStats.calls);
+  }
+  click('Pause');
+  return { triangles, calls };
+}"""
+
+
 def counts(v):
     stats = v.page.evaluate("(() => { const s = document.querySelector('.clay-stage canvas').renderStats;"
                             " return { triangles: s.triangles, calls: s.calls }; })()")
@@ -85,14 +111,17 @@ def main():
     parser.add_argument("--prefix", default="after")
     parser.add_argument("--only", default="island,mid,close,walk,counts")
     parser.add_argument("--low-power", action="store_true")
+    parser.add_argument("--headed", action="store_true", help="A visible window, paced to the display refresh")
+    parser.add_argument("--at", help="x,z of the midfps place (default: the densest place of the sweep)")
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     only = set(args.only.split(","))
     report = {}
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=args.chrome,
-                                    args=["--force_low_power_gpu"] if args.low_power else [])
+        flags = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding"] if args.headed else []
+        browser = p.chromium.launch(executable_path=args.chrome, headless=not args.headed,
+                                    args=flags + (["--force_low_power_gpu"] if args.low_power else []))
         v = cw.Viewer(browser, args.url, (1600, 1000), EXAMPLES)
         v.open(REPLAY, "en")
         report["adapter"] = v.gpu()
@@ -139,6 +168,33 @@ def main():
                 report[f"walk {tick}"] = {**counts(v), "mia": [round(mia["x"], 2), round(mia["z"], 2)]}
                 shots.append(caption(v.shot(), f"Close, following Mia, tick {tick}: {report[f'walk {tick}']['faded']} scatter pieces faded"))
             cw.save(cw.sheet(shots, 2, 0.5), out / f"{args.prefix}-walk.webp")
+        for section, level, step in (("sweep", 1, 5), ("sweepclose", 2, 3)):
+            if section not in only:
+                continue
+            rows = json.loads((EXAMPLES / (REPLAY + ".json")).read_text("utf8"))["map"]["rows"]
+            v.page.get_by_title("16 ticks per second").click()
+            places = []
+            for z in range(2, len(rows), step):
+                for x in range(2, len(rows[0]), step):
+                    if rows[z][x] == "~":
+                        continue
+                    stop_at(level, (x, z))
+                    cam = v.scene()["camera"]
+                    places.append({"tile": [x, z], "camera": [round(cam["x"], 1), round(cam["z"], 1)],
+                                   **v.page.evaluate(PLAY, [1500])})
+            densest = max(places, key=lambda place: place["triangles"])
+            report[section] = {"places": len(places), "densest": densest,
+                               "most draw calls": max(place["calls"] for place in places), "all": places}
+        if "midfps" in only:
+            at = [int(n) for n in args.at.split(",")] if args.at else report["sweep"]["densest"]["tile"]
+            v.page.get_by_title("16 ticks per second").click()
+            stop_at(1, at)
+            v.page.bring_to_front()
+            runs = [v.page.evaluate(cs.SAMPLE, [cs.SAMPLE_MS]) for _ in range(3)]
+            report["midfps"] = {"tile": at, "headed": args.headed, "runs": runs,
+                                "maxTriangles": max(r["maxTriangles"] for r in runs),
+                                "maxDrawCalls": max(r["maxDrawCalls"] for r in runs),
+                                "lowestFps": min(r["fps"] for r in runs)}
         report["problems"] = v.problems
         browser.close()
     (out / f"{args.prefix}-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")

@@ -1,8 +1,9 @@
 """Sculpt the island scatter inside Blender and export it as one GLB.
 
-Each piece is made exactly as the landform kit makes it: the kit's sculpt for its kind,
-finished with the props clay material, and its Mid and Map copies decimated by the kit's
-own rule. The kit's files are imported read-only."""
+Each piece is made as the landform kit makes it: the kit's sculpt for its kind, finished
+with the props clay material, and its Mid and Map copies decimated by the kit's own rule,
+except that a tree's Mid copy keeps at most `pieces.MID_CAP`. The kit's files are imported
+read-only."""
 
 import importlib.util
 import sys
@@ -33,7 +34,7 @@ def build(path):
         ob = scatter.SCULPTS[kind](node, variant).finish(node, mat, depth=0.9)
         budget = kit.BUDGET[kit.BUDGET_OF.get(kind, "scatter")]
         close = triangles(within(ob, "", budget["close"]))
-        within(ob, "_mid", min(budget["mid"], int(MID * close)))
+        within(ob, "_mid", min(budget["mid"], int(MID * close), pieces.MID_CAP.get(kind, budget["mid"])))
         within(ob, "_map", min(kit.MAP_AIM[kind], int(MAP * close)))
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_attributes=True)
 

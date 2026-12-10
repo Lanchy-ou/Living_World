@@ -35,7 +35,8 @@ def main():
     expected = {node + suffix for node, _ in pieces.pieces() for suffix in pieces.STOPS.values()}
     assert set(nodes) == expected, f"nodes differ from pieces.py: {sorted(set(nodes) ^ expected)}"
     for node, kind in pieces.pieces():
-        budget = kit.BUDGET[kit.BUDGET_OF.get(kind, "scatter")]
+        budget = {**kit.BUDGET[kit.BUDGET_OF.get(kind, "scatter")]}
+        budget["mid"] = pieces.MID_CAP.get(kind, budget["mid"])
         for stop, suffix in pieces.STOPS.items():
             count = nodes[node + suffix]
             assert count <= budget[stop], f"{node}{suffix}: {count} triangles, budget {budget[stop]}"

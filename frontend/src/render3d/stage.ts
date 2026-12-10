@@ -7,7 +7,7 @@ import { describeFrame, lensStrength, motionClock, type FrameClock } from "./des
 import { coverPigments, terrainField } from "./field.ts";
 import { makeLens } from "./lens.ts";
 import { clayMaterial, groundMaterial } from "./material.ts";
-import { disposeLibrary, makeProps, type QuantityLabels } from "./props.ts";
+import { CASTERS, disposeLibrary, makeProps, type QuantityLabels } from "./props.ts";
 import { buildGround, buildWater } from "./surface.ts";
 
 export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement, store: ReplayStore,
@@ -50,6 +50,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   // The rim comes from behind the subject, opposite the fixed camera, and lifts far edges.
   rim.position.set(-0.45, 0.5, -0.74);
   sun.castShadow = true;
+  sun.shadow.camera.layers.enable(CASTERS);
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.012;

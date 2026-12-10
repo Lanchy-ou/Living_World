@@ -133,8 +133,6 @@ export function terrainField(rows: readonly string[]) {
 /** The kit's trees Watch draws. None has the fruit tree's light yellow-green crown. */
 const trees = ["conifer_a", "conifer_b", "conifer_c", "conifer_small_a", "conifer_small_b",
   "broadleaf_a", "broadleaf_c", "broadleaf_small_b"];
-/** The small trees a second tree inside the woods is drawn from. */
-const young = ["conifer_small_a", "conifer_small_b", "broadleaf_small_b"];
 const pick = (kinds: readonly string[], r: number) => kinds[Math.min(kinds.length - 1, Math.floor(r * kinds.length))];
 const variants = (kind: string, letters = "abc") => [...letters].map(letter => kind + "_" + letter);
 /** Nothing stands closer than this to a landmark's centre; no tree closer than `GLADE`. */
@@ -171,18 +169,20 @@ function islandScatter(tile: (x: number, z: number) => Symbol, width: number, he
         scale: size * (0.9 + rand(7 + 20 * slot) * 0.2) });
     };
     if (symbol === "W") {
-      // A tree on nearly every tile, a little larger than the kit's own, and a second small
-      // tree inside the woods, so that the woods read as one canopy from the Island stop.
+      // A tree on nearly every tile, larger than the kit's own, so that the crowns close
+      // into one canopy from the Island stop. Size costs no triangles; a second tree would.
       const tree = rand(1) < 0.97 && !near(x + 0.5 + spots[0][0], z + 0.5 + spots[0][1], GLADE);
-      if (tree) put(0, pick(trees, rand(2)), 1.15);
-      const inner = around(x, z, "W") >= 6;
-      if (tree && inner && rand(3) < 0.45 && !near(x + 0.5 + spots[1][0], z + 0.5 + spots[1][1], GLADE)) {
-        put(1, pick(young, rand(4)), 1);
-      } else if (rand(3) < (tree ? 0.3 : 0.8)) {
+      if (tree) {
+        // Broad crowns grow most; the kit's conifers are already tall.
+        const kind = pick(trees, rand(2));
+        put(0, kind, kind.startsWith("conifer") ? 1.15 : 1.35);
+      }
+      // Undergrowth where no crown covers it: in the glades and the odd treeless tile.
+      if (!tree && rand(3) < 0.8) {
         // Undergrowth: low pieces only. No fallen wood: it could be read as deadwood, a
         // resource (owner, 2026-12-10).
         const r = rand(4);
-        put(tree ? 1 : 0, r < 0.6 ? pick(variants("bush", "ab"), r / 0.6) : pick(variants("tallgrass"), rand(5)), 1);
+        put(0, r < 0.6 ? pick(variants("bush", "ab"), r / 0.6) : pick(variants("tallgrass"), rand(5)), 1);
       }
     } else if (symbol === "M") {
       // Damp moss is long grass, close-set: four clumps a tile.
@@ -196,9 +196,10 @@ function islandScatter(tile: (x: number, z: number) => Symbol, width: number, he
       if (rand(4) < 0.3) put(1, pick(variants("rocks"), rand(5)), 0.9);
     } else if (symbol === ",") {
       if (around(x, z, "W") && rand(1) < 0.14) put(0, pick(variants("bush", "ab"), rand(2)), 0.85);
-      else if (rand(1) < 0.2) {
+      else if (rand(1) < 0.13) {
         const r = rand(2);
-        put(0, r < 0.55 ? pick(variants("tallgrass"), r / 0.55) : pick(variants("flowers"), (r - 0.55) / 0.45), 1);
+        // Flowers are a fifth: the kit's flower patch keeps about 700 triangles at Mid.
+        put(0, r < 0.8 ? pick(variants("tallgrass"), r / 0.8) : pick(variants("flowers"), (r - 0.8) / 0.2), 1);
       }
     } else if (symbol === ".") {
       const sea = around(x, z, "~", [[1, 0], [-1, 0], [0, 1], [0, -1]]);

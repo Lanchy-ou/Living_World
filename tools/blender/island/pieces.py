@@ -25,6 +25,12 @@ KINDS = [
     ("reeds", ("a", "b", "c")),
 ]
 
+#: Triangles a tree's Mid copy may keep on the island, below the kit's 800. Watch's woods
+#: fill the Mid frame with about two hundred trees, and its Mid stop must stay within the
+#: island budget of 400,000 triangles (owner, 2026-12-10); the old Watch trees kept 476 to
+#: 654. The Close and Map copies are the kit's.
+MID_CAP = {"broadleaf": 500, "conifer": 500}
+
 STOPS = {"close": "", "mid": "_mid", "map": "_map"}
 
 

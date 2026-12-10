@@ -16,6 +16,14 @@ export interface ScreenBox { left: number; top: number; right: number; bottom: n
 /** Asset level: the sculpt, its `_mid` copy for Mid, or its `_map` copy for Island. */
 type Level = "" | "_mid" | "_map";
 const levels = { Island: "_map", Mid: "_mid", Close: "" } as const;
+/**
+ * The layer of the scatter's shadow casters: the sun's shadow camera sees it, the map
+ * camera does not. A scatter piece casts its shadow from the copy one level further away
+ * than the one drawn: a shadow is soft, and the shadow pass is drawn again whenever a
+ * figure moves, so it would otherwise cost as much as the scatter itself.
+ */
+export const CASTERS = 1;
+const shadowLevel = { "": "_mid", _mid: "_map", _map: "_map" } as const;
 const cos = Math.cos(YAW), sin = Math.sin(YAW);
 
 export function disposeLibrary(library: THREE.Object3D) {
@@ -99,27 +107,41 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
       return { x: p.x, z: p.z, matrix: obj.matrix, bounds: detail.boundingBox!.clone().applyMatrix4(obj.matrix) };
     });
     const mesh = new THREE.InstancedMesh(scatterShape(kind, level), clay, instances.length);
-    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.receiveShadow = true;
     instances.forEach(({matrix}, i) => mesh.setMatrixAt(i, matrix));
     mesh.computeBoundingSphere();
-    // The sphere covers every instance, so a shorter list never needs a new one.
-    root.add(mesh);
-    return { kind, mesh, instances, hidden: new Set<number>() };
+    // The caster shares the instances; the sphere covers every instance, so a shorter list
+    // never needs a new one.
+    const caster = new THREE.InstancedMesh(scatterShape(kind, shadowLevel[level]), clay, instances.length);
+    caster.instanceMatrix = mesh.instanceMatrix;
+    caster.boundingSphere = mesh.boundingSphere;
+    caster.castShadow = true;
+    caster.layers.set(CASTERS);
+    root.add(mesh, caster);
+    return { kind, mesh, caster, instances, hidden: new Set<number>() };
   });
-  type View = { x: number; z: number; side: number; far: number; near: number };
+  type Box = { side: number; far: number; near: number };
+  /** The frame's centre, the ground a drawn piece can show in, and the wider ground a shadow can fall from. */
+  type View = { x: number; z: number; drawn: Box; cast: Box };
   let view: View | undefined, viewKey = "";
-  /** Draw the instances that no displayed body covers and, with a view, that it can show. */
+  /**
+   * Draw the instances that no displayed body covers and, with a view, that it can show.
+   * The pieces drawn come first in the shared list; the casters go on to the wider ground.
+   */
   function fill(b: typeof batches[number]) {
-    let count = 0;
+    const drawn: THREE.Matrix4[] = [], cast: THREE.Matrix4[] = [];
+    const within = (box: Box, across: number, toward: number) =>
+      Math.abs(across) <= box.side && toward >= -box.far && toward <= box.near;
     b.instances.forEach(({x, z, matrix}, i) => {
       if (b.hidden.has(i)) return;
-      if (view) {
-        const dx = x - view.x, dz = z - view.z, across = cos * dx - sin * dz, toward = sin * dx + cos * dz;
-        if (Math.abs(across) > view.side || toward < -view.far || toward > view.near) return;
-      }
-      b.mesh.setMatrixAt(count++, matrix);
+      if (!view) { drawn.push(matrix); return; }
+      const dx = x - view.x, dz = z - view.z, across = cos * dx - sin * dz, toward = sin * dx + cos * dz;
+      if (within(view.drawn, across, toward)) drawn.push(matrix);
+      else if (within(view.cast, across, toward)) cast.push(matrix);
     });
-    b.mesh.count = count;
+    [...drawn, ...cast].forEach((matrix, i) => b.mesh.setMatrixAt(i, matrix));
+    b.mesh.count = drawn.length;
+    b.caster.count = drawn.length + cast.length;
     b.mesh.instanceMatrix.needsUpdate = true;
   }
   function show(next: Level, nextView: View | undefined) {
@@ -128,6 +150,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     placed.forEach(dress);
     for (const b of batches) {
       b.mesh.geometry = scatterShape(b.kind, level);
+      b.caster.geometry = scatterShape(b.kind, shadowLevel[level]);
       fill(b);
     }
   }
@@ -238,9 +261,13 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
       const key = [rig.level, x, z, rig.height, rig.camera.right].join();
       if (key === viewKey) return false;
       viewKey = key;
+      // A drawn piece shows from under the frame's lower edge as far as the tallest tree
+      // reaches up (2.9 tiles as placed), and from past the other edges by a crown's reach
+      // (0.9); the centre's half-tile step adds a quarter. Shadows fall from further off.
       const depth = rig.height * Math.SQRT2 / 2;
-      show(levels[rig.level], rig.level === "Island" ? undefined
-        : { x, z, side: rig.camera.right + 2.5, far: depth + 2.5, near: depth + 3.5 });
+      show(levels[rig.level], rig.level === "Island" ? undefined : { x, z,
+        drawn: { side: rig.camera.right + 1.2, far: depth + 1.2, near: depth + 3.2 },
+        cast: { side: rig.camera.right + 2.5, far: depth + 2.5, near: depth + 3.5 } });
       return true;
     },
     /** FE-04 passes world-space bounds of the displayed bodies, including lying poses. */
@@ -261,7 +288,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     /** How many scatter pieces are hidden under residents now. */
     faded: () => batches.reduce((sum, b) => sum + b.hidden.size, 0),
     dispose() {
-      batches.forEach(b => b.mesh.dispose());
+      batches.forEach(b => { b.mesh.dispose(); b.caster.dispose(); });
       badges.forEach(b => b.node.remove());
       trees.forEach(t => t.badge.node.remove());
     },

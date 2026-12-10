@@ -89,6 +89,9 @@ test("FE-07 damp moss reads as close-set long grass, and woods as a canopy", () 
   assert.ok(on("M").length >= 3 * moss, `${on("M").length} clumps on ${moss} moss tiles`);
   const showcase = terrainField(maps[0]);
   const woods = maps[0].join("").split("W").length - 1;
-  const trees = showcase.scatter.filter(piece => /^(broadleaf|conifer)/.test(piece.kind)).length;
-  assert.ok(trees > woods, `${trees} trees on ${woods} woods tiles`);
+  const trees = showcase.scatter.filter(piece => /^(broadleaf|conifer)/.test(piece.kind));
+  // A tree on nearly every woods tile outside the glades, larger than the kit draws it.
+  assert.ok(trees.length > 0.9 * woods, `${trees.length} trees on ${woods} woods tiles`);
+  const mean = trees.reduce((sum, tree) => sum + tree.scale, 0) / trees.length;
+  assert.ok(mean > 1.15, `woods trees are scaled up (mean ${mean})`);
 });
