@@ -111,9 +111,13 @@ export function scatterOf(land: Land, towns: Towns, covers: readonly (readonly s
 }
 
 /** Places the page can pan to. */
-export interface Spots { town: { x: number; z: number }; mouth: { x: number; z: number }; snowline: { x: number; z: number } }
+export const SPOTS = ["town", "mouth", "snowline", "edge"] as const;
+export type Spots = Record<typeof SPOTS[number], { x: number; z: number }>;
 
-/** Where a river meets the sea, and where a river crosses the snow line (or the line's middle). */
+/**
+ * The first town's square; where the longest river meets the sea; where a river leaves the
+ * snow (else the snow line's middle); and the town edge with the most forest beyond it.
+ */
 function spotsOf(land: Land, towns: Towns, covers: readonly (readonly string[])[]): Spots {
   const { size, rivers, snow } = land;
   // The longest river that reaches the sea (its last tile is the sea's).
@@ -123,10 +127,50 @@ function spotsOf(land: Land, towns: Towns, covers: readonly (readonly string[])[
   for (let z = 0; z < size; z++) if (snow[z][size / 2]) snowline = { x: size / 2 + 0.5, z: z + 0.5 };
   outer: for (const course of rivers) for (let k = 1; k < course.length; k++) {
     const a = course[k - 1], b = course[k];
-    if (covers[a.z][a.x] === "ice" && covers[b.z][b.x] === "water") { snowline = { x: b.x + 0.5, z: b.z + 0.5 }; break outer; }
+    if (snow[a.z][a.x] && !snow[b.z][b.x]) { snowline = { x: b.x + 0.5, z: b.z + 0.5 }; break outer; }
   }
   const town = towns.towns[0]?.square ?? { x: size / 2, z: size / 2 };
-  return { town, mouth: { x: end.x + 0.5, z: end.z + 0.5 }, snowline };
+  let edge = town, most = -1;
+  const forest = (x: number, z: number) => x >= 0 && z >= 0 && x < size && z < size && covers[z][x] === "forest";
+  for (const { box: [x0, z0, x1, z1] } of towns.towns) {
+    const ring: [number, number][] = [];
+    for (let x = x0; x < x1; x++) ring.push([x, z0], [x, z1 - 1]);
+    for (let z = z0; z < z1; z++) ring.push([x0, z], [x1 - 1, z]);
+    for (const [x, z] of ring) {
+      let count = 0;
+      for (let j = z - 3; j <= z + 3; j++) for (let i = x - 3; i <= x + 3; i++) if (forest(i, j)) count++;
+      if (count > most) { most = count; edge = { x: x + 0.5, z: z + 0.5 }; }
+    }
+  }
+  return { town, mouth: { x: end.x + 0.5, z: end.z + 0.5 }, snowline, edge };
+}
+
+/** Side of a hard case's patch on the board, and the grass between two patches. */
+export const PATCH = 6, GUTTER = 3;
+/** One hard case on the board: its class and the middle of its patch. */
+export interface Case { name: string; x: number; z: number }
+
+/**
+ * A board of hard cases, one patch each, with grass between them. A pair fills a quarter-cut
+ * patch with a diagonal run (straight borders, outer and inner corners, a slant); three covers
+ * meet at the patch's middle (two quarters and a half), and four in four quarters.
+ */
+export function hardBoard(names: readonly string[], columns = 10) {
+  const pitch = PATCH + GUTTER, rows = Math.ceil(names.length / columns);
+  const width = columns * pitch + GUTTER, depth = rows * pitch + GUTTER;
+  const covers = Array.from({ length: depth }, () => Array<string>(width).fill("grass"));
+  const cases: Case[] = names.map((name, k) => {
+    const kinds = name.split(": ")[1].split(" | ");
+    const x0 = GUTTER + (k % columns) * pitch, z0 = GUTTER + Math.floor(k / columns) * pitch, half = PATCH / 2;
+    for (let j = 0; j < PATCH; j++) for (let i = 0; i < PATCH; i++) {
+      const west = i < half, north = j < half;
+      covers[z0 + j][x0 + i] = kinds.length === 2 ? kinds[(north ? i >= half : i >= j) ? 1 : 0]
+        : kinds.length === 3 ? kinds[north ? (west ? 0 : 1) : 2]
+        : kinds[north ? (west ? 0 : 1) : (west ? 3 : 2)];
+    }
+    return { name, x: x0 + half, z: z0 + half };
+  });
+  return { width, depth, covers, cases };
 }
 
 /** FNV-1a over the map's covers and every placed piece: the same seed gives the same hash. */
