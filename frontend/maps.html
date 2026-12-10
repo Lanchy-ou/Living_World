@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Living Island: generated map</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #335a63; font: 14px system-ui, sans-serif; }
+      canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      nav { position: absolute; left: 12px; top: 12px; right: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+        padding: 6px 10px; border-radius: 8px; background: #fff9eb; color: #41382f; border: 1px solid #9c8d74; box-sizing: border-box;
+        width: fit-content; max-width: calc(100% - 24px); }
+      nav select, nav button, nav input { font: inherit; }
+      nav input { width: 6em; }
+      nav button[aria-pressed="true"] { font-weight: 700; }
+      #note { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 4px 10px; border-radius: 8px;
+        background: #fff9eb; color: #41382f; border: 1px solid #9c8d74; white-space: pre-wrap; box-sizing: border-box; }
+      body[data-bare="1"] nav, body[data-bare="1"] #note { display: none; }
+    </style>
+  </head>
+  <!-- A development page: the dev server serves the kits' files from this folder, and the
+       production build never copies them. The page names the files; its modules do not. -->
+  <body data-files="specimens/clay/" data-land="biomes" data-town="town">
+    <canvas id="stage"></canvas>
+    <nav aria-label="Map">
+      <label>Seed <input id="seed" type="number" min="0" step="1" /></label>
+      <button id="go">Generate</button>
+      <span id="stops"></span>
+      <span id="spots"></span>
+      <span id="hours"></span>
+    </nav>
+    <div id="note"></div>
+    <script type="module" src="/src/kits/map/main.ts"></script>
+  </body>
+</html>
