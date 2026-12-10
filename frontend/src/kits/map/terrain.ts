@@ -183,7 +183,7 @@ export function makeLand(seed: number, size = SIZE): Land {
       heading += 0.2 * turn;
       px += 0.5 * Math.cos(heading);
       pz += 0.5 * Math.sin(heading);
-      let x = Math.floor(px), z = Math.floor(pz);
+      const x = Math.floor(px), z = Math.floor(pz);
       // A walker about to leave the map follows the distance field's own path to the sea.
       if (!inside(x, z)) { seaward(last); break; }
       const at = z * size + x;
