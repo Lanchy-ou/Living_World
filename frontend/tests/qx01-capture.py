@@ -7,7 +7,7 @@ comparison sheets and a JSON report:
 
     python tests/qx01-capture.py --chrome <chrome.exe> --dist dist --out <folder> --prefix <name>
         --gpu low|high|default --variants "today=;ratio2=qx-ratio=2;..." [--dsf 1.25]
-        [--only shots,fps] [--stops island,mid,close] [--raw <folder>] [--unpaced]
+        [--only shots,fps] [--stops island,mid,close] [--raw <folder>] [--cost]
 
 A variant is `name=query`, where the query is the `qx-` switches of
 `src/render3d/quality.ts` (`today=` is Watch with no switch). The first variant is the
@@ -19,18 +19,22 @@ Sections:
          a column per variant, each cell a crop of the middle of the frame at the capture's
          own resolution (never scaled). The report holds triangles and draw calls of each
          still frame.
-  fps    Headed, one window per variant, playing at 16 ticks per second for 6 s, three
-         samples, at Island and at the densest Mid and Close places: the most triangles and
+  fps    Headed, playing at 16 ticks per second for 6 s at Island and at the densest Mid and
+         Close places, in `--samples` rounds; each round opens every variant once, so a busy
+         spell on the machine shows as a difference between rounds. The most triangles and
          draw calls of any frame, and the median and 1%-low (mean of the slowest 1 percent)
-         interval between animation frames. With `--unpaced` Chrome is started without
-         vertical sync and without its frame-rate limit, and each frame ends by reading one
-         pixel back, which waits for the GPU: the interval is then the cost of a frame (page
-         script and GPU), not the display's refresh.
+         interval between animation frames, which a display paces to its refresh. With
+         `--cost` each frame ends by reading one pixel back, which waits for the GPU; the
+         time from the frame's start to that point is the work of the frame (page script
+         and GPU, without the browser's own compositing), and its median and 1%-low are
+         reported as `workMs` and `workLow1Ms`. A sample from a covered or background window
+         (under 20 frames a second with little work) is taken again.
   adapter  Only the WebGL adapter each variant gets (for `--gpu default`: what the page's
          own `powerPreference` selects).
 
 `--raw` also keeps every full frame as a PNG. `--compare A B` compares two such folders
-pixel by pixel and prints the differences (used for "no switch draws as on main").
+pixel by pixel, file names alike (used for "no switch draws as on main" and for the
+two GPUs); with `--out` it writes the result to that file.
 """
 import argparse
 import importlib.util
@@ -38,7 +42,7 @@ import json
 from pathlib import Path
 import sys
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageStat
 from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
@@ -72,26 +76,27 @@ SAMPLE = """async ([sampleMs, sync]) => {
   const frame = () => new Promise(r => requestAnimationFrame(r));
   click('First tick');
   await frame(); await frame();
-  const startFrames = el.renderStats.frames, gaps = [], ticks = [];
+  const startFrames = el.renderStats.frames, gaps = [], work = [], ticks = [];
   let triangles = 0, calls = 0;
   click('Play');
   let last = await frame();
-  if (sync) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); last = performance.now(); }
   const start = last;
   while (last - start < sampleMs) {
-    let now = await frame();
-    if (sync) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); now = performance.now(); }
+    // The stage's own frame callback was queued first, so the frame is drawn by now.
+    const now = await frame();
+    if (sync) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); work.push(performance.now() - now); }
     gaps.push(now - last); last = now;
     triangles = Math.max(triangles, el.renderStats.triangles); calls = Math.max(calls, el.renderStats.calls);
     const t = Number(el.dataset.tick); if (ticks[ticks.length - 1] !== t) ticks.push(t);
   }
   const frames = el.renderStats.frames - startFrames;
   click('Pause');
-  gaps.sort((a, b) => a - b);
-  const slow = gaps.slice(-Math.max(1, Math.round(gaps.length / 100)));
   const round = n => Math.round(n * 100) / 100;
-  return { frames, fps: round(frames * 1000 / (last - start)), medianMs: round(gaps[gaps.length >> 1]),
-    low1Ms: round(slow.reduce((a, b) => a + b, 0) / slow.length), worstMs: round(gaps[gaps.length - 1]),
+  const middle = list => round(list.sort((a, b) => a - b)[list.length >> 1]);
+  const low1 = list => { const slow = list.sort((a, b) => a - b).slice(-Math.max(1, Math.round(list.length / 100)));
+    return round(slow.reduce((a, b) => a + b, 0) / slow.length); };
+  return { frames, fps: round(frames * 1000 / (last - start)), medianMs: middle(gaps), low1Ms: low1(gaps),
+    ...sync && { workMs: middle(work), workLow1Ms: low1(work) },
     maxTriangles: triangles, maxDrawCalls: calls, ticksShown: ticks.length,
     everyTickInOrder: ticks.slice(1).every((t, i) => t === ticks[i] + 1) };
 }"""
@@ -153,7 +158,7 @@ def sheet(rows):
     return out
 
 
-def compare(a, b):
+def compare(a, b, out=None):
     a, b = Path(a), Path(b)
     result = {}
     for file in sorted(a.glob("*.png")):
@@ -163,10 +168,20 @@ def compare(a, b):
             continue
         diff = ImageChops.difference(Image.open(file).convert("RGB"), Image.open(other).convert("RGB"))
         histogram = diff.convert("L").histogram()
-        differing = sum(histogram[1:])
-        result[file.name] = {"differing pixels": differing, "largest channel difference": max(hi for _, hi in diff.getextrema())}
-    print(json.dumps(result, indent=2))
-    return 0 if all(isinstance(r, dict) and r["differing pixels"] == 0 for r in result.values()) else 1
+        result[file.name] = {"differing pixels": sum(histogram[1:]), "pixels": sum(histogram),
+                             "pixels differing by more than 8 of 255": sum(histogram[9:]),
+                             "largest channel difference": max(hi for _, hi in diff.getextrema()),
+                             "mean channel difference": round(sum(ImageStat.Stat(diff).mean) / 3, 4)}
+    same = all(isinstance(r, dict) and r["differing pixels"] == 0 for r in result.values())
+    summary = {"files": len(result), "identical": same,
+               "largest mean channel difference": max((r["mean channel difference"] for r in result.values() if isinstance(r, dict)), default=None),
+               "largest share of pixels differing by more than 8": max((round(r["pixels differing by more than 8 of 255"] / r["pixels"], 6)
+                                                                        for r in result.values() if isinstance(r, dict)), default=None)}
+    text = json.dumps({"summary": summary, "files": result}, indent=2)
+    if out:
+        Path(out).write_text(text + "\n", encoding="utf8")
+    print(json.dumps(summary, indent=2))
+    return 0 if same else 1
 
 
 def main():
@@ -189,11 +204,11 @@ def main():
     parser.add_argument("--island-crop", default="1100x700")
     parser.add_argument("--quality", type=int, default=92)
     parser.add_argument("--raw", help="Also keep every full frame as a PNG in this folder")
-    parser.add_argument("--unpaced", action="store_true", help="fps: no vertical sync, no frame-rate limit")
+    parser.add_argument("--cost", action="store_true", help="fps: wait for the GPU in every frame and report the frame's work")
     parser.add_argument("--samples", type=int, default=3)
     args = parser.parse_args()
     if args.compare:
-        return compare(*args.compare)
+        return compare(*args.compare, args.out)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     raw = Path(args.raw) if args.raw else None
@@ -242,30 +257,48 @@ def main():
                     sheet(rows).save(out / f"{args.prefix}-{stop}-{time}.webp", quality=args.quality, method=6)
         if "fps" in only:
             flags = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding"]
-            if args.unpaced:
-                flags += ["--disable-gpu-vsync", "--disable-frame-rate-limit"]
             browser = p.chromium.launch(executable_path=args.chrome, headless=False, args=flags + GPU_FLAGS[args.gpu])
             section = report["fps"] = {"page": f"1600 x 1000 CSS pixels, device pixel ratio {args.fps_dsf}, headed",
-                                       "paced": not args.unpaced, "speed": "16 ticks per second", "sample ms": 6000}
-            for name, query in variants:
-                v = Viewer(browser, args.url, (1600, 1000), EXAMPLES, args.fps_dsf, query)
-                v.open(REPLAY, "en")
-                mine = section[name] = {"adapter": v.gpu(), "drawing buffer": v.page.evaluate(BUFFER)}
-                v.page.get_by_title("16 ticks per second").click()
-                v.page.bring_to_front()
-                mine["refreshHz"] = v.page.evaluate(REFRESH)
-                for stop, level, tile in FPS_PLACES:
+                                       "waits for the GPU each frame": args.cost, "speed": "16 ticks per second", "sample ms": 6000,
+                                       "rounds": args.samples}
+            # One sample of every variant per round, so that a busy spell on the machine
+            # touches every variant alike and shows as a difference between rounds.
+            for round_ in range(args.samples):
+                for name, query in variants:
+                    v = Viewer(browser, args.url, (1600, 1000), EXAMPLES, args.fps_dsf, query)
+                    v.open(REPLAY, "en")
+                    mine = section.setdefault(name, {"adapter": v.gpu(), "drawing buffer": v.page.evaluate(BUFFER),
+                                                     "refreshHz": [], "problems": []})
+                    v.page.get_by_title("16 ticks per second").click()
+                    v.page.bring_to_front()
+                    mine["refreshHz"].append(v.page.evaluate(REFRESH))
+                    for stop, level, tile in FPS_PLACES:
+                        if stop not in stops:
+                            continue
+                        stop_at(v, level, tile)
+                        at = mine.setdefault(stop, {"tile": tile, "retaken": 0, "runs": []})
+                        for _ in range(7):
+                            run = v.page.evaluate(SAMPLE, [6000, args.cost])
+                            if run["fps"] >= 20:
+                                break
+                            # A covered or background window: about one frame a second.
+                            at["retaken"] += 1
+                            v.page.bring_to_front()
+                            v.page.wait_for_timeout(1000)
+                        at["runs"].append(run)
+                    mine["problems"] += v.problems
+                    v.page.close()
+            for name, _ in variants:
+                for stop, _, _ in FPS_PLACES:
                     if stop not in stops:
                         continue
-                    stop_at(v, level, tile)
-                    runs = [v.page.evaluate(SAMPLE, [6000, args.unpaced]) for _ in range(args.samples)]
-                    middle = sorted(runs, key=lambda r: r["medianMs"])[len(runs) // 2]
-                    mine[stop] = {"tile": tile, "maxTriangles": max(r["maxTriangles"] for r in runs),
-                                  "maxDrawCalls": max(r["maxDrawCalls"] for r in runs),
-                                  "medianMs": middle["medianMs"], "low1Ms": max(r["low1Ms"] for r in runs),
-                                  "lowestFps": min(r["fps"] for r in runs), "runs": runs}
-                mine["problems"] = v.problems
-                v.page.close()
+                    at, runs = section[name][stop], section[name][stop]["runs"]
+                    median = lambda key: sorted(r[key] for r in runs)[len(runs) // 2]
+                    at.update(maxTriangles=max(r["maxTriangles"] for r in runs), maxDrawCalls=max(r["maxDrawCalls"] for r in runs),
+                              fps=median("fps"), lowestFps=min(r["fps"] for r in runs), highestFps=max(r["fps"] for r in runs),
+                              medianMs=median("medianMs"), low1Ms=median("low1Ms"))
+                    if args.cost:
+                        at.update(workMs=median("workMs"), leastWorkMs=min(r["workMs"] for r in runs), workLow1Ms=median("workLow1Ms"))
             browser.close()
     if server:
         server.shutdown()
