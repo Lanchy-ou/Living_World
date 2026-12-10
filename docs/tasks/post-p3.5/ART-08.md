@@ -321,3 +321,36 @@ Windows 11, Blender 5.2.5, Node and pnpm as in the README, locked dependencies.
    frontend tests pass. `NOT_RUN`: backend lint, mypy, import-linter, pytest and the
    contract job.
 7. `open_questions`: the three above; none blocks review.
+
+## Gate 2 review
+
+Reviewer: Claude Code (coordinator session), which wrote the card and wrote none of the kit.
+Reviewed `8e5294e`, merged with `main` at `4d03632` (no conflict) in a separate worktree.
+
+**Verdict: PASS.**
+
+Checks run by the reviewer:
+
+- `python tools/blender/lands/build.py --blender <Blender 5.2.5> --out <fresh dir>`, twice:
+  both exit 0; both `lands.glb` files have the committed SHA-256 `366b17ac…c3ca`, and the
+  record and catalogue are byte-identical to the committed files (LF).
+- `biomes.glb` and `tools/blender/biomes/**` are unchanged against `main`.
+- `pnpm --dir frontend install --frozen-lockfile`, `lint`, `typecheck`, `build`,
+  `run test:schema`, `run test`: all exit 0; 290 tests, 290 pass.
+- `frontend/dist/clay/` holds only the production families; no lands or kit file.
+- The diff touches only the card's allowed files: the one-line exemption in
+  `kit-biomes.test.mjs`, and the `SPECIMEN_FAMILIES` line in `tools/blender/build.py` that
+  the coordinator added with the card (the same line as on ART-09's branch).
+
+Read: the Handoff against the card's acceptance, the lands page modules and their fallbacks
+(the remaining `??` defaults cover reachable cases: covers with no scatter, pages with no
+resident, absent query values), the build's budget refusal, and the evidence, with
+`fixes_before_after`, both scatter sheets and both cover sheets at full size. The four
+fixes the owner asked for at the checkpoint are visible in `fixes_before_after.webp`.
+
+Nits (no change needed for this task):
+
+1. The stress timings ran while another session captured on the same GPU; the Handoff says
+   so and reads the numbers as a floor. A later map task that leans on them should re-time.
+2. The willow reads far better; at Close its trailing clumps still look a little like
+   ribbons. The owner may want another pass when the wetland is first used in a scene.
