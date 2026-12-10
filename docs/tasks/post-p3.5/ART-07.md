@@ -177,3 +177,24 @@ The backend and contract are untouched, so their checks were not run (card accep
 6. `verification`: see "Commands and results". `NOT_RUN`: backend and contract checks
    (untouched), a second machine's build, the owner's look (Gate 3).
 7. `open_questions`: the two above; 1 is for the owner.
+
+## Gate 2 review
+
+Reviewer: Claude Code (coordinator), 2026-12-10. The reviewer wrote this card, not the code.
+
+**Verdict: PASS.**
+
+In a separate worktree at `4254725` (main `34e83fa` plus this branch; every changed file is
+inside the card's allowed list):
+
+- Frontend: install 0; lint 0 errors (5 earlier warnings); typecheck 0; build 0;
+  `test:schema` 17 + 3 + 4 passed; `test` 263 passed, 0 failed.
+- Contract: the three generators exit 0 and the tree stays clean.
+- Blender 5.2.5, two builds into fresh folders: `town.glb`
+  `46eb7246…d0c7` in both and in the committed file; `biomes.glb` and the four public
+  families unchanged.
+- Sheets: hipped 3 x 2 and 4 x 2 / 3 x 3 and 4 x 3 close cleanly with the single ridge;
+  two residents stand under the raised lean-to, which still reads lower than a storey and
+  sits under the workshop's eave.
+
+No findings. The lean-to height question (open question 1) goes to the owner at Gate 3.
