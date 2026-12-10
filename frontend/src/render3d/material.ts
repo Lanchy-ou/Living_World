@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import { noise } from "./field.ts";
+import { quality } from "./quality.ts";
 
 const SIZE = 512;
 /** One stamp repeat in tiles for the fine channels, and for the broad channels. */
-const FINE = 4.3, BROAD = 11.5;
+const FINE = 4.3 * quality.grain.scale, BROAD = 11.5 * quality.grain.scale;
 
 /** A smooth field that tiles: a few plane waves with whole-number frequencies. */
 function waves(seed: number, count: number, reach: number) {
@@ -29,6 +30,7 @@ const step = (a: number, b: number, x: number) => {
 // R: print ridges, present only where the clay was handled. G: pores.
 // B: broad dents left by pressing. A: uneven pigment from kneading.
 function makeStamp(): THREE.DataTexture {
+  const SIZE = quality.grain.size;
   const data = new Uint8Array(SIZE * SIZE * 4);
   const bend = waves(41, 6, 4), handled = waves(43, 9, 5), dents = waves(47, 14, 9), knead = waves(53, 12, 7);
   const wrap = (d: number) => d - Math.round(d);
@@ -48,7 +50,7 @@ function makeStamp(): THREE.DataTexture {
   tex.generateMipmaps = true;
   tex.magFilter = THREE.LinearFilter;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
-  tex.anisotropy = 4;
+  tex.anisotropy = quality.grain.anisotropy;
   tex.needsUpdate = true;
   return tex;
 }
@@ -103,7 +105,7 @@ function makeGroundStamp(): THREE.DataTexture {
   tex.generateMipmaps = true;
   tex.magFilter = THREE.LinearFilter;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
-  tex.anisotropy = 4;
+  tex.anisotropy = quality.grain.anisotropy;
   tex.needsUpdate = true;
   return tex;
 }
@@ -191,9 +193,9 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
       .replace("#include <color_fragment>", `#include <color_fragment>
         vec3 clayW = pow(abs(normalize(clayNormal)), vec3(4.));
         clayW /= clayW.x + clayW.y + clayW.z;
-        vec4 fine = clayPress(clayPosition / ${FINE.toFixed(1)}, clayW);
+        vec4 fine = clayPress(clayPosition / ${FINE.toFixed(3)}, clayW);
         // The broad sample is turned so the two repeats never line up.
-        vec4 broad = clayPress(mat3(.8,.6,0., -.6,.8,0., 0.,0.,1.) * clayPosition.xzy / ${BROAD.toFixed(1)}, clayW.xzy);
+        vec4 broad = clayPress(mat3(.8,.6,0., -.6,.8,0., 0.,0.,1.) * clayPosition.xzy / ${BROAD.toFixed(3)}, clayW.xzy);
         float matte = 1. - clayGlaze, marks = 0., wet = 0.;
         #ifdef CLAY_FIRE
           // The flame and coal pigments are the only saturated reds and oranges of a fire.
@@ -255,6 +257,7 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           float relief = matte * (.0018 * clayPrints * fine.r + .0016 * fine.g + .014 * clayDents * broad.b);
           float tone = .16 * mix(.45, 1., clayDents) * (broad.a - .5) + .07 * (fine.g - .5) + .025 * clayPrints * (fine.r - .35);
         #endif
+        ${quality.grain.strength === 1 ? "" : `relief *= ${quality.grain.strength.toFixed(3)}; tone *= ${quality.grain.strength.toFixed(3)};`}
         vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
         vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
         float det = dot(dpx, r1);

@@ -23,8 +23,9 @@ Sections:
          samples, at Island and at the densest Mid and Close places: the most triangles and
          draw calls of any frame, and the median and 1%-low (mean of the slowest 1 percent)
          interval between animation frames. With `--unpaced` Chrome is started without
-         vertical sync and without its frame-rate limit, so the interval is the cost of a
-         frame and not the display's refresh.
+         vertical sync and without its frame-rate limit, and each frame ends by reading one
+         pixel back, which waits for the GPU: the interval is then the cost of a frame (page
+         script and GPU), not the display's refresh.
   adapter  Only the WebGL adapter each variant gets (for `--gpu default`: what the page's
          own `powerPreference` selects).
 
@@ -63,8 +64,10 @@ FPS_PLACES = [("island", 0, None), ("mid", 1, (42, 37)), ("close", 2, (41, 47))]
 STOPS = {"island": 0, "mid": 1, "close": 2}
 GPU_FLAGS = {"low": ["--force_low_power_gpu"], "high": ["--force_high_performance_gpu"], "default": []}
 
-SAMPLE = """async ([sampleMs]) => {
+SAMPLE = """async ([sampleMs, sync]) => {
   const el = document.querySelector('.clay-stage canvas');
+  // Reading one pixel back waits for the GPU to finish everything drawn so far.
+  const gl = el.getContext('webgl2'), pixel = new Uint8Array(4);
   const click = label => document.querySelector(`[aria-label="${label}"]`).click();
   const frame = () => new Promise(r => requestAnimationFrame(r));
   click('First tick');
@@ -72,10 +75,12 @@ SAMPLE = """async ([sampleMs]) => {
   const startFrames = el.renderStats.frames, gaps = [], ticks = [];
   let triangles = 0, calls = 0;
   click('Play');
-  const start = await frame();
-  let last = start;
+  let last = await frame();
+  if (sync) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); last = performance.now(); }
+  const start = last;
   while (last - start < sampleMs) {
-    const now = await frame();
+    let now = await frame();
+    if (sync) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); now = performance.now(); }
     gaps.push(now - last); last = now;
     triangles = Math.max(triangles, el.renderStats.triangles); calls = Math.max(calls, el.renderStats.calls);
     const t = Number(el.dataset.tick); if (ticks[ticks.length - 1] !== t) ticks.push(t);
@@ -253,7 +258,7 @@ def main():
                     if stop not in stops:
                         continue
                     stop_at(v, level, tile)
-                    runs = [v.page.evaluate(SAMPLE, [6000]) for _ in range(args.samples)]
+                    runs = [v.page.evaluate(SAMPLE, [6000, args.unpaced]) for _ in range(args.samples)]
                     middle = sorted(runs, key=lambda r: r["medianMs"])[len(runs) // 2]
                     mine[stop] = {"tile": tile, "maxTriangles": max(r["maxTriangles"] for r in runs),
                                   "maxDrawCalls": max(r["maxDrawCalls"] for r in runs),
