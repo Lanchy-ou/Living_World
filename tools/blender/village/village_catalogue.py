@@ -126,6 +126,8 @@ CROSSINGS = {f"crossing_{material}_s{span}": (material, span) for material in ("
 #: left side from back to front. A kind is "" (a plain wall), "door", "window", "shutters",
 #: "bay" or "upper", "upper_window". `chimneys` are the x of chimneys on the ridge; `extras`
 #: are other modules placed as they stand: (node, x, y, z, turn), in the frame of the walls.
+#: A door or a bay in a stone wall stands off the end tiles, as in round 1: a corner's quoins
+#: reach 0.31 along the wall and would close part of the opening.
 #: `yard` is the number of the footprint's tiles at +X that are open ground beside the walls,
 #: not under them; the walls stand on the rest; with `river` the yard is river water (the
 #: mill's wheel turns in it). A `hall` has no walls: posts on every point
@@ -133,7 +135,7 @@ CROSSINGS = {f"crossing_{material}_s{span}": (material, span) for material in ("
 #: tile of its front is a doorway.
 HOUSES = {
     "smithy": {"footprint": (4, 2), "yard": 1, "walls": ("stone",), "roof": "tile",
-               "sides": [(("window", "bay", "door"), ("", ""), ("", "window", ""), ("", ""))],
+               "sides": [(("window", "door", "window"), ("", ""), ("", "bay", ""), ("", ""))],
                "extras": [("forge", 1.5, 0.0, 0.0, 90), ("anvil", 2.1, -0.66, 0.0, 0),
                           ("quench_trough", 2.1, 0.78, 0.0, 0)]},
     "carpenter": {"footprint": (4, 2), "yard": 1, "walls": ("timber",), "roof": "thatch",
