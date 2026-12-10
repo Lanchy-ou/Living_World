@@ -131,7 +131,7 @@ test("ART-06 the kit holds every module, house and street piece the card lists",
     }
   }
   for (const roof of ["thatch", "tile"]) {
-    for (const part of ["ridge", "ridge_end", ...[2, 3].flatMap(s => [`slope_s${s}`, `gable_s${s}_l`, `gable_s${s}_r`, `corner_s${s}`])]) {
+    for (const part of ["ridge", "ridge_end", "ridge_single", ...[2, 3].flatMap(s => [`slope_s${s}`, `gable_s${s}_l`, `gable_s${s}_r`, `corner_s${s}`])]) {
       want.push(`roof_${roof}_${part}`);
     }
   }
@@ -255,10 +255,10 @@ test("ART-06 walls close round every corner: each turn, each material, and a sto
   }
 });
 
-test("ART-06 roofs close over every listed footprint, in both materials, gabled and hipped", () => {
+test("ART-06 ART-07 roofs close over every listed footprint, in both materials, gabled and hipped", () => {
   for (const roof of ["thatch", "tile"]) {
     for (const [w, d] of footprints) {
-      for (const hip of w - d === 1 ? [false] : [false, true]) {
+      for (const hip of [false, true]) {
         const placements = shellPlan(rows, w, d, "stone", roof, hip);
         const cover = assemble(placements.filter(([node]) => node.startsWith("roof_")));
         // Rays straight down over the footprint and a little beyond its walls, with more of
@@ -299,7 +299,47 @@ test("ART-06 the kit page assembles a roof by the rule the houses are built by",
     // A house is made of catalogue modules and nothing else.
     for (const [node] of house.modules) assert.equal(row(node).group, "module", node);
   }
-  assert.throws(() => roofPlan(rows, 3, 2, "tile", storey, true));
+  // A hipped ridge of one tile is a single ridge, closed at both ends (ART-07).
+  for (const roof of ["thatch", "tile"]) {
+    for (const [w, d] of [[3, 2], [4, 3]]) {
+      const ridges = roofPlan(rows, w, d, roof, storey, true).filter(([node]) => node.includes("_ridge"));
+      assert.deepEqual(ridges.map(([node]) => node), [`roof_${roof}_ridge_single`], `${roof} ${w} x ${d}`);
+    }
+  }
+});
+
+test("ART-07 a resident stands under the whole lean-to, which stays under a storey and under the workshop's roof", () => {
+  const residents = parse(read("public/clay/residents.glb"));
+  const height = Math.max(...[...residents.nodes.keys()].filter(name => name.endsWith("-clay")).map(name => box(residents, name)[1][1]));
+  const lean = assemble([["lean_to", 0, 0, 0, 0]]);
+  // Rays up through the lean-to, from the wall (y = 0) out to its eave, between the braces
+  // at its posts: every one meets the roof, and nothing over a resident's head is lower than it.
+  const [length, depth] = row("lean_to").footprint;
+  for (const x of samples(-length / 2 + 0.4, length / 2 - 0.4, 0.05)) {
+    for (const y of samples(-depth - 0.09, -0.01, 0.02)) {
+      const above = cast(lean, 2, x, y).filter(z => z > 0.4);
+      assert.ok(above.length > 0 && above[0] > height + 0.04, `lean_to at ${x.toFixed(2)}, ${y.toFixed(2)}: ${above[0]}`);
+    }
+  }
+  const [, , top] = box(town, "lean_to").map(([, max]) => max);
+  assert.ok(top < storey - 0.08, `lean_to top ${top}`);
+  // On the workshop the lean-to stays under the edge of the roof over the gable.
+  const house = row("house_workshop");
+  const [, px, py, , turn] = house.modules.find(([node]) => node === "lean_to");
+  const roof = assemble(house.modules.filter(([node]) => node.startsWith("roof_")));
+  const placed = assemble([["lean_to", px, py, 0, turn]]);
+  const cos = Math.cos(turn * Math.PI / 180), sin = Math.sin(turn * Math.PI / 180);
+  let under = 0;
+  for (const lx of samples(-length / 2 - 0.06, length / 2 + 0.06, 0.02)) {
+    for (const ly of samples(-depth - 0.1, 0, 0.02)) {
+      const [x, y] = [px + lx * cos - ly * sin, py + lx * sin + ly * cos];
+      const shed = cast(placed, 2, x, y), over = cast(roof, 2, x, y);
+      if (shed.length === 0 || over.length === 0) continue;
+      under++;
+      assert.ok(over[0] > shed.at(-1) + 0.01, `workshop lean-to at ${lx.toFixed(2)}, ${ly.toFixed(2)}: ${shed.at(-1)} vs ${over[0]}`);
+    }
+  }
+  assert.ok(under > 100);
 });
 
 test("ART-06 each house has its doorway on its footprint's edge, and its Map copy keeps its outline", () => {
