@@ -372,3 +372,11 @@ Nits (no change needed for this task):
    `newline="\n"` would make a Windows rebuild byte-identical.
 3. Open question 1 (a budget line for crossings) needs an owner answer before a later task
    leans on it; holding bridges to the house line is a reasonable reversible choice.
+
+## Gate 3
+
+The owner signed ART-09 on 2026-12-10 after seeing the village, inn, mill, barn and market
+sheets, and accepted the reversible budget choice of open question 1: an assembled bridge is
+held to the assembled-building line (12,000 / 3,000 / 400) and the ford to the street line
+(1,500 / 400 / 60). Open questions 2 (buildings on bank tiles) and 3 (crossings in the map
+generator) stay open for later tasks.
