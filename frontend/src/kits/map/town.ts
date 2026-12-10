@@ -220,15 +220,16 @@ export function makeTowns(land: Land, rows: readonly KitRow[], seed: number): To
     // The square: the well, two stalls, a bench, lamp posts where it meets the street, and
     // goods. A signpost at each end of the street.
     const sx = square + 2.5;
-    put("well", sx, -3, 0, 0);
-    const stalls: Module[] = [["stall", sx - 1.5, -1.6, 0, 0], ["stall", sx + 1.5, -3.5, 0, 180]];
+    put("well", square + 1.5, -2.5, 0, 0);
+    const stalls: Module[] = [["stall", square + 3.5, -1.6, 0, 0], ["stall", square + 3.5, -3.5, 0, 180]];
     for (const [node, x, y, z, turn] of stalls) put(node, x, y, z, turn);
-    put("bench", sx - 2.1, -3.4, 0, 90);
+    put("bench", square + 0.4, -3.4, 0, 90);
     put("lamp_post", square - 0.35, -1.35, 0, 0);
     put("lamp_post", square + 5.35, -1.35, 0, 180);
     put("signpost", -length - 0.4, -1.4, 0, Math.round(random() * 30 - 15));
     put("signpost", length + 0.4, 1.4, 0, 180 + Math.round(random() * 30 - 15));
-    for (const [node, x, y] of [["barrels", square + 4.4, -2.4], ["crates", square + 4.4, -3.6]] as const) put(node, x, y, 0, pick([0, 90, 180, 270]));
+    put("barrels", square + 4.6, -2.55, 0, pick([0, 90, 180, 270]));
+    put("crates", square + 1.5, -3.6, 0, pick([0, 90, 180, 270]));
     put("handcart", -length + 2 + random() * (2 * length - 4), -0.45, 0, pick([0, 180]) + Math.round(random() * 16 - 8));
     for (const [i, j] of [[square - 1, -2], [square + 5, -2], [-length - 1, -2], [length, 1]]) taken.add(tile(i, j));
 
@@ -237,7 +238,7 @@ export function makeTowns(land: Land, rows: readonly KitRow[], seed: number): To
     for (let z = oz - HALF[1]; z < oz + HALF[1]; z++) for (let x = ox - HALF[0]; x < ox + HALF[0]; x++) {
       if (covers[z][x] === "forest" && !laid.has(z * size + x)) laid.set(z * size + x, "grass");
     }
-    towns.push({ ox, oz, box: [ox - HALF[0], oz - HALF[1], ox + HALF[0], oz + HALF[1]], houses, square: point(sx + 0.9, -2.2) });
+    towns.push({ ox, oz, box: [ox - HALF[0], oz - HALF[1], ox + HALF[0], oz + HALF[1]], houses, square: point(sx, -4.6) });
   });
 
   // A dirt road between two towns, from the end of one street to the end of the other, where

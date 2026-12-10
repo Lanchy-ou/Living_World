@@ -27,7 +27,7 @@ export const MAP_HEIGHT = 56;
 /** A view drawn back further than this many tiles tall is the Field stop's. */
 export const FIELD_FROM = 1.6 * MAP_HEIGHT;
 /** At most this many trees stand at the Field stop; the seed thins out the rest. */
-export const FIELD_TREES = 4000;
+export const FIELD_TREES = 3500;
 /** A snow wood seen from the Field stop: its sheet is tinted towards the conifers' green. */
 const SNOW_WOOD = "#4E6B5C";
 /** Side of a chunk of joiners, in tiles: what the camera culls them by. */

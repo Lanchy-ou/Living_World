@@ -76,3 +76,55 @@ Verification: the frontend commands of AGENTS.md; headless Chrome captures as AR
   who shows it to the owner. Stop there until the reply.
 - Code, comments and docs in English.
 - When done, append a Handoff with the seven required fields, and tell the coordinator.
+
+## Checkpoint (2026-12-10, executor)
+
+State at the checkpoint: the first Field overview and one town at Mid. Not a handoff.
+
+Sheets in `evidence/MAP-01/` (by `frontend/tests/kit-map-capture.py`; `report.json` has the numbers):
+`seed1_field.webp`, `seed2_field.webp`, `seed3_field.webp` (the whole map at Field, Day and
+Night) and `seed1_town.webp` (a town at Mid, Day and Night, with Ella for scale).
+
+What the page does now (`/maps.html?seed=N&stop=Field|Map|Mid|Close&spot=town|mouth|snowline&hour=14|23`):
+
+- Generator (`src/kits/map/terrain.ts`, `town.ts`, `layout.ts`), seeded, about 0.25 s for
+  256 x 256 in Chrome and in Node. Sea along one or two sides with bays and a beach; snow in
+  the north behind a wandering snow line with tongues and thawed patches; two or three
+  rivers that walk down a smoothed distance-to-the-sea field with a meander, widen towards
+  the sea and freeze under snow (open in fast reaches); forest, meadow and bare earth; one
+  or two towns on dry ground near water with a wood at the edge.
+- Towns: a paved street with a market square (well, stalls, bench, lamp posts, goods), dirt
+  lanes, houses whose fronts stand on the street: the kit's assembled houses and shells of
+  its modules (`shellPlan`, with a door and windows swapped into the walls), gardens with
+  fences, a signpost at each end, and a dirt road between two towns where it can run on dry
+  land.
+- Ground (open question 3), a mix: a kit swatch or kit edge piece wherever the kit has one
+  (95 percent of the corners), and a **joiner** for every other corner (three or four covers,
+  or a pair the kit does not list). A joiner is built at run time by the kit's own sheet rule
+  (`ground.py`): on its border it shows exactly what a kit piece shows there (the plain clay,
+  or the pair's straight fade), so it meets the kit without a seam; inside, three or four
+  covers are blended pairwise, each pair with its own seam. Seed 1 has 3,493 joiners of 103
+  kinds. At Field the ground is a sheet of cover pigments (one quad a tile), the trees are
+  thinned to 3,500 and small scatter is left out.
+
+Numbers (Intel Iris Xe, headless Chrome, 1600 x 1000):
+
+| Sheet | Stop | Triangles | Draw calls | Median frame |
+| --- | --- | --- | --- | --- |
+| seed 1 | Field | 364,911 | 60 | 6.1 ms |
+| seed 2 | Field | 365,250 | 65 | 6.1 ms |
+| seed 3 | Field | 366,922 | 63 | 6.1 ms |
+| seed 1, town | Mid | 303,050 | 115 | 6.1 ms |
+
+Found on the way: `kit-biomes.test.mjs` and `kit-town.test.mjs` (read-only here) fail if any
+module under `frontend/src/` outside each kit's own folder names that kit (`biomes`,
+`town.glb`, `kits/town`). So `src/kits/map/` imports nothing from `src/kits/biomes/`: the page
+names the files (`maps.html` data attributes), and the kit stage's rig, `turnMask` and the
+scatter densities are repeated in `src/kits/map/`. It imports `shellPlan` and the town
+catalogue's row type from `src/kits/town/`, which the tests allow.
+
+Left: the hard-case sheet (three covers, every unlisted pair, river into sea, river through
+snow, town edge against forest) at Mid and Close, Day and Night; Map, Mid and Close sheets at
+the town, the river mouth and the snow line for three seeds; budgets at every stop; the test
+(`kit-map.test.mjs`: determinism over a layout hash, generation time, joiner borders equal to
+the kit's borders read from the GLB); the Handoff.
