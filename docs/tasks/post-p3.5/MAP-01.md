@@ -255,13 +255,14 @@ except at Field.
   So a joiner meets kit pieces and other joiners without a seam at every stop. The test
   proves it against the GLB, and the hard-case sheets show it.
 - **Why not the other two options.** Keeping to the kit's 12 pairs would forbid most
-  natural meetings the generator makes, for example forest against meadow (711 corners in
+  natural meetings the generator makes, for example forest against meadow (699 corners in
   seed 1), bank against forest, or three covers at a bank. A pigment field at every stop
   would drop the kit's relief, glaze and edge shapes up close. The pigment sheet is used
   only at Field, where a piece is under 4 pixels.
 - **New kit pieces: none are needed.** If the owner wants authored looks in place of
   joiners for the commonest unlisted pairs, the candidates by count in seed 1 are
-  forest|meadow, bank|forest, earth|meadow, bank|meadow and earth|forest. That is a
+  forest|meadow (699), bank|forest (401), bank|earth (174), earth|meadow (173) and
+  frozen|grass (131). That is a
   proposal only; nothing was built.
 
 ### Budgets
