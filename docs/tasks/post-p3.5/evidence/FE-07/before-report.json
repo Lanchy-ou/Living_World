@@ -1,0 +1,130 @@
+{
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "island Day": {
+    "triangles": 222211,
+    "calls": 42,
+    "faded": 11
+  },
+  "island Night": {
+    "triangles": 223082,
+    "calls": 43,
+    "faded": 4
+  },
+  "mid Day 17,13": {
+    "triangles": 177795,
+    "calls": 14,
+    "faded": 11
+  },
+  "mid Day 42,11": {
+    "triangles": 191577,
+    "calls": 21,
+    "faded": 11
+  },
+  "mid Day 38,30": {
+    "triangles": 225135,
+    "calls": 14,
+    "faded": 11
+  },
+  "mid Day 14,32": {
+    "triangles": 180395,
+    "calls": 18,
+    "faded": 11
+  },
+  "mid Night 17,13": {
+    "triangles": 188393,
+    "calls": 21,
+    "faded": 4
+  },
+  "mid Night 42,11": {
+    "triangles": 207557,
+    "calls": 25,
+    "faded": 4
+  },
+  "mid Night 38,30": {
+    "triangles": 241497,
+    "calls": 18,
+    "faded": 4
+  },
+  "mid Night 14,32": {
+    "triangles": 180395,
+    "calls": 18,
+    "faded": 4
+  },
+  "close Day 17,13": {
+    "triangles": 270517,
+    "calls": 12,
+    "faded": 11
+  },
+  "close Day 42,11": {
+    "triangles": 283975,
+    "calls": 17,
+    "faded": 11
+  },
+  "close Day 38,30": {
+    "triangles": 124149,
+    "calls": 12,
+    "faded": 11
+  },
+  "close Day 14,32": {
+    "triangles": 123929,
+    "calls": 10,
+    "faded": 11
+  },
+  "close Night 17,13": {
+    "triangles": 270517,
+    "calls": 12,
+    "faded": 4
+  },
+  "close Night 42,11": {
+    "triangles": 278445,
+    "calls": 10,
+    "faded": 4
+  },
+  "close Night 38,30": {
+    "triangles": 137299,
+    "calls": 16,
+    "faded": 4
+  },
+  "close Night 14,32": {
+    "triangles": 123929,
+    "calls": 10,
+    "faded": 4
+  },
+  "walk 4": {
+    "triangles": 292391,
+    "calls": 23,
+    "faded": 6,
+    "mia": [
+      49.5,
+      27.5
+    ]
+  },
+  "walk 5": {
+    "triangles": 288943,
+    "calls": 24,
+    "faded": 4,
+    "mia": [
+      49.5,
+      29.5
+    ]
+  },
+  "walk 6": {
+    "triangles": 275553,
+    "calls": 21,
+    "faded": 4,
+    "mia": [
+      49.5,
+      31.5
+    ]
+  },
+  "walk 7": {
+    "triangles": 256357,
+    "calls": 22,
+    "faded": 8,
+    "mia": [
+      51.5,
+      31.5
+    ]
+  },
+  "problems": []
+}
