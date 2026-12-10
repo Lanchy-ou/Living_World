@@ -1,0 +1,346 @@
+{
+  "opening_settled_cny": "0",
+  "cap_cny": "20",
+  "runs": {
+    "lr04-provider-check": {
+      "mode": "paid",
+      "date": "2026-12-10",
+      "calls": 6,
+      "settled_cny": "0.03684584",
+      "reserve_cny": "0",
+      "call_outcomes": {
+        "dispatched": 6
+      },
+      "attempt_dispositions": {
+        "invalid_output": 2,
+        "returned": 6
+      },
+      "by_kind": {
+        "consolidation_change_set": {
+          "attempts": 2,
+          "cache_hit": 9088,
+          "cache_miss": 8978,
+          "calls": 1,
+          "input": 18066,
+          "output": 1186,
+          "settled_cny": "0.01390376",
+          "reserve_cny": "0"
+        },
+        "consolidation_selection": {
+          "attempts": 1,
+          "cache_hit": 128,
+          "cache_miss": 2670,
+          "calls": 1,
+          "input": 2798,
+          "output": 29,
+          "settled_cny": "0.00278856",
+          "reserve_cny": "0"
+        },
+        "decision": {
+          "attempts": 1,
+          "cache_hit": 0,
+          "cache_miss": 8317,
+          "calls": 1,
+          "input": 8317,
+          "output": 131,
+          "settled_cny": "0.008841",
+          "reserve_cny": "0"
+        },
+        "decision_after_recall": {
+          "attempts": 2,
+          "cache_hit": 8576,
+          "cache_miss": 8858,
+          "calls": 1,
+          "input": 17434,
+          "output": 284,
+          "settled_cny": "0.01016552",
+          "reserve_cny": "0"
+        },
+        "morning": {
+          "attempts": 1,
+          "cache_hit": 0,
+          "cache_miss": 810,
+          "calls": 1,
+          "input": 810,
+          "output": 39,
+          "settled_cny": "0.000966",
+          "reserve_cny": "0"
+        },
+        "recall": {
+          "attempts": 1,
+          "cache_hit": 0,
+          "cache_miss": 161,
+          "calls": 1,
+          "input": 161,
+          "output": 5,
+          "settled_cny": "0.000181",
+          "reserve_cny": "0"
+        }
+      },
+      "by_resident": {
+        "ella": {
+          "attempts": 1,
+          "cache_hit": 0,
+          "cache_miss": 8317,
+          "calls": 1,
+          "input": 8317,
+          "output": 131,
+          "settled_cny": "0.008841",
+          "reserve_cny": "0"
+        },
+        "iris": {
+          "attempts": 4,
+          "cache_hit": 9216,
+          "cache_miss": 12458,
+          "calls": 3,
+          "input": 21674,
+          "output": 1254,
+          "settled_cny": "0.01765832",
+          "reserve_cny": "0"
+        },
+        "ryan": {
+          "attempts": 3,
+          "cache_hit": 8576,
+          "cache_miss": 9019,
+          "calls": 2,
+          "input": 17595,
+          "output": 289,
+          "settled_cny": "0.01034652",
+          "reserve_cny": "0"
+        }
+      },
+      "by_date": {
+        "2026-12-10": {
+          "attempts": 8,
+          "cache_hit": 17792,
+          "cache_miss": 29794,
+          "input": 47586,
+          "output": 1674,
+          "settled_cny": "0.03684584",
+          "reserve_cny": "0"
+        }
+      }
+    },
+    "lr04-five-on": {
+      "mode": "paid",
+      "date": "2026-12-10",
+      "calls": 1035,
+      "settled_cny": "2.79652676",
+      "reserve_cny": "0",
+      "call_outcomes": {
+        "abandoned": 1,
+        "dispatched": 1034
+      },
+      "attempt_dispositions": {
+        "invalid_output": 156,
+        "returned": 1007
+      },
+      "by_kind": {
+        "consolidation_change_set": {
+          "attempts": 2,
+          "cache_hit": 11008,
+          "cache_miss": 46079,
+          "calls": 2,
+          "input": 57087,
+          "output": 2220,
+          "settled_cny": "0.05517916",
+          "reserve_cny": "0"
+        },
+        "consolidation_selection": {
+          "attempts": 2,
+          "cache_hit": 1024,
+          "cache_miss": 41932,
+          "calls": 3,
+          "input": 42956,
+          "output": 85,
+          "settled_cny": "0.04229248",
+          "reserve_cny": "0"
+        },
+        "decision": {
+          "attempts": 1157,
+          "cache_hit": 27733106,
+          "cache_miss": 1313990,
+          "calls": 1028,
+          "input": 29047096,
+          "output": 206424,
+          "settled_cny": "2.69434812",
+          "reserve_cny": "0"
+        },
+        "morning": {
+          "attempts": 2,
+          "cache_hit": 0,
+          "cache_miss": 4107,
+          "calls": 2,
+          "input": 4107,
+          "output": 150,
+          "settled_cny": "0.004707",
+          "reserve_cny": "0"
+        }
+      },
+      "by_resident": {
+        "ella": {
+          "attempts": 244,
+          "cache_hit": 6279930,
+          "cache_miss": 319674,
+          "calls": 214,
+          "input": 6599604,
+          "output": 43976,
+          "settled_cny": "0.6211766",
+          "reserve_cny": "0"
+        },
+        "iris": {
+          "attempts": 247,
+          "cache_hit": 5484928,
+          "cache_miss": 251075,
+          "calls": 214,
+          "input": 5736003,
+          "output": 36328,
+          "settled_cny": "0.50608556",
+          "reserve_cny": "0"
+        },
+        "mia": {
+          "attempts": 214,
+          "cache_hit": 5880059,
+          "cache_miss": 275735,
+          "calls": 196,
+          "input": 6155794,
+          "output": 42651,
+          "settled_cny": "0.56394018",
+          "reserve_cny": "0"
+        },
+        "noah": {
+          "attempts": 235,
+          "cache_hit": 3644672,
+          "cache_miss": 324931,
+          "calls": 204,
+          "input": 3969603,
+          "output": 38502,
+          "settled_cny": "0.55183244",
+          "reserve_cny": "0"
+        },
+        "ryan": {
+          "attempts": 223,
+          "cache_hit": 6455549,
+          "cache_miss": 234693,
+          "calls": 207,
+          "input": 6690242,
+          "output": 47422,
+          "settled_cny": "0.55349198",
+          "reserve_cny": "0"
+        }
+      },
+      "by_date": {
+        "2026-12-10": {
+          "attempts": 1163,
+          "cache_hit": 27745138,
+          "cache_miss": 1406108,
+          "input": 29151246,
+          "output": 208879,
+          "settled_cny": "2.79652676",
+          "reserve_cny": "0"
+        }
+      }
+    },
+    "lr04-five-off": {
+      "mode": "paid",
+      "date": "2026-12-10",
+      "calls": 821,
+      "settled_cny": "2.00096408",
+      "reserve_cny": "0",
+      "call_outcomes": {
+        "dispatched": 821
+      },
+      "attempt_dispositions": {
+        "invalid_output": 173,
+        "returned": 779
+      },
+      "by_kind": {
+        "decision": {
+          "attempts": 952,
+          "cache_hit": 18950254,
+          "cache_miss": 956091,
+          "calls": 821,
+          "input": 19906345,
+          "output": 166467,
+          "settled_cny": "2.00096408",
+          "reserve_cny": "0"
+        }
+      },
+      "by_resident": {
+        "ella": {
+          "attempts": 167,
+          "cache_hit": 2822781,
+          "cache_miss": 160475,
+          "calls": 144,
+          "input": 2983256,
+          "output": 26223,
+          "settled_cny": "0.32182262",
+          "reserve_cny": "0"
+        },
+        "iris": {
+          "attempts": 192,
+          "cache_hit": 2610422,
+          "cache_miss": 166184,
+          "calls": 157,
+          "input": 2776606,
+          "output": 28643,
+          "settled_cny": "0.33296444",
+          "reserve_cny": "0"
+        },
+        "mia": {
+          "attempts": 212,
+          "cache_hit": 5329536,
+          "cache_miss": 217564,
+          "calls": 186,
+          "input": 5547100,
+          "output": 39982,
+          "settled_cny": "0.48408272",
+          "reserve_cny": "0"
+        },
+        "noah": {
+          "attempts": 182,
+          "cache_hit": 3270651,
+          "cache_miss": 205464,
+          "calls": 153,
+          "input": 3476115,
+          "output": 25132,
+          "settled_cny": "0.37140502",
+          "reserve_cny": "0"
+        },
+        "ryan": {
+          "attempts": 199,
+          "cache_hit": 4916864,
+          "cache_miss": 206404,
+          "calls": 181,
+          "input": 5123268,
+          "output": 46487,
+          "settled_cny": "0.49068928",
+          "reserve_cny": "0"
+        }
+      },
+      "by_date": {
+        "2026-12-10": {
+          "attempts": 952,
+          "cache_hit": 18950254,
+          "cache_miss": 956091,
+          "input": 19906345,
+          "output": 166467,
+          "settled_cny": "2.00096408",
+          "reserve_cny": "0"
+        }
+      }
+    }
+  },
+  "total": {
+    "calls": 1862,
+    "attempts": 2123,
+    "settled_cny": "4.83433668",
+    "outstanding_reserve_cny": "0",
+    "headroom_cny": "15.16566332",
+    "input_tokens": 49105177,
+    "cache_hit_tokens": 46713184,
+    "cache_miss_tokens": 2391993,
+    "output_tokens": 377020,
+    "cache_hit_ratio": 0.9513
+  }
+}
