@@ -1,0 +1,72 @@
+[
+ {
+  "display": "lr02-fake-recheck-display.json",
+  "run_id": "lr02-starter-ella",
+  "last_tick": 432,
+  "urgent_satiety_below": 3000,
+  "residents": {
+   "ella": {
+    "died_tick": null,
+    "min_satiety": 5360,
+    "ticks_satiety_urgent": 0,
+    "alive_at_end": true,
+    "last_satiety": 6540,
+    "eat_settled": 3,
+    "gather_settled": 3
+   },
+   "mia": {
+    "died_tick": null,
+    "min_satiety": 0,
+    "ticks_satiety_urgent": 250,
+    "alive_at_end": true,
+    "last_satiety": 0,
+    "eat_settled": 0,
+    "gather_settled": 6
+   },
+   "ryan": {
+    "died_tick": null,
+    "min_satiety": 0,
+    "ticks_satiety_urgent": 250,
+    "alive_at_end": true,
+    "last_satiety": 0,
+    "eat_settled": 0,
+    "gather_settled": 16
+   }
+  }
+ },
+ {
+  "display": "lr03-fake-display.json",
+  "run_id": "lr03-starter-ella",
+  "last_tick": 720,
+  "urgent_satiety_below": 3000,
+  "residents": {
+   "ella": {
+    "died_tick": null,
+    "min_satiety": 5010,
+    "ticks_satiety_urgent": 0,
+    "alive_at_end": true,
+    "last_satiety": 5910,
+    "eat_settled": 5,
+    "gather_settled": 6
+   },
+   "mia": {
+    "died_tick": null,
+    "min_satiety": 1395,
+    "ticks_satiety_urgent": 76,
+    "alive_at_end": true,
+    "last_satiety": 4510,
+    "eat_settled": 7,
+    "gather_settled": 13
+   },
+   "ryan": {
+    "died_tick": null,
+    "min_satiety": 3070,
+    "ticks_satiety_urgent": 0,
+    "alive_at_end": true,
+    "last_satiety": 4280,
+    "eat_settled": 7,
+    "gather_settled": 23
+   }
+  }
+ }
+]

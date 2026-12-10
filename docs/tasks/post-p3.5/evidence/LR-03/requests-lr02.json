@@ -1,0 +1,3249 @@
+{
+ "summary": {
+  "decisions": 319,
+  "peak_before": {
+   "tick": 199,
+   "period": "p:ella:1",
+   "recorded_tokens": 140175,
+   "before_tokens": 140150,
+   "after_tokens": 109981,
+   "own_response_before": 41911,
+   "own_response_after": 21729,
+   "own_responses": 158
+  },
+  "peak_after": {
+   "tick": 199,
+   "period": "p:ella:1",
+   "recorded_tokens": 140175,
+   "before_tokens": 140150,
+   "after_tokens": 109981,
+   "own_response_before": 41911,
+   "own_response_after": 21729,
+   "own_responses": 158
+  },
+  "mean_before": 73720,
+  "mean_after": 57980
+ },
+ "texts": {
+  "344": {
+   "state_before": "Turn reasons: your action ended\nYou feel strong health, good hydration, low satiety, strong stamina, fully mentally rested.\nYou are at (37,30) at 15:20, awake.\nCarrying: e:046cf0e93acfa63d (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy), quantity 4\ne:272efae15d06c928 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy), quantity 1\ne:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong), quantity 1\ne:6c0f9d78421fbfaf (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong), quantity 3\ne:bd60b662b664e250 (clay_lump, clay, dry damp, hardness soft, long short, sharp blunt, strength weak), quantity 1\nNo action is running. Choose an action.\nCurrent intention m:ella:132: Sleep beside the spring to fully restore stamina, then explore the nearby unexplored grass and woods with my sharp flakes and test what clay and stone can make.\nIn sight: feature clay_bank_01 (deposit, clay, dry damp, hardness soft, long short, sharp blunt, stock_amount plenty, strength weak) at (37,31)\nitem e:a9edbb0889814105 (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong) at (38,31), quantity 3\nitem e:bda5da09102c7e42 (grass_tuft, grass, dry dry, hardness soft, long short, sharp blunt, strength weak) at (38,31), quantity 12\nitem e:d0c4527be30366d0 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy) at (38,31), quantity 4\nresident mia at (38,31)\nresident ryan at (38,31)\nfeature stone_outcrop_01 (deposit, stone, dry damp, hardness hard, long short, sharp blunt, stock_amount plenty, strength strong) at (37,28)\nExplored map from (26,11):\n??????????????????????.~~~????????????\n?????????????????????...~~~~??????????\n????????????????????T....~~~~?????????\n????????????????????TT....~~~~????????\n????????????????????TTT...~~~~~???????\n???????????????????TTTT,...~~~~~??????\n??????????TTTTT?TTTTT,,,...~~~~~~?????\n?????????,,,,,,T,,,,,,,,,...~~~~~~????\n????????,,,,,,,,,,,,,,,,,...~~~~~~~???\n???????,,,,,,,,,,,,,,,,TT...~~~~~~~~??\n??????T,,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n^T????TT,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n?,TTTTT,,,,,,,,,,,,,,TTT?TT...~~~~~~~~\n?^,,T,,,,,,,,,,,,,,,,TT?TTT....~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTT...~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT...~~~~~~\n?^,,,,,,,,^^^^^,,,,,TTTTTTFTTT...~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT?,...~~~?\n^,,,,,,,,,,,,,,,,,,,,TTTTTTT??,....~??\n^,,,,,,,,,,@S,,,,,,,,TTTTTT???,,...???\n^,,,,,,,,,,,,,,,,,,,,TTTTTT???,,,.????\n^,,,,,,,,,,,,,,,,,,,,,TTTTT???,,,?????\n^,,,,,,,,,,,,,,,,,,,,,TTTTTTT?,,??????\n?,,,,,,,,,,,,,,,,,,,,,,TTTTT,,,???????\n?,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,,,,,,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,?,,,,,,,,???????\n???,,,,,,,,,,,,,,,,,,???,,,,,,????????\n????,,,,,,,,,,,,,,????????,,,?????????\n?????,,,,,,,,,,,,??????????,??????????\n??????,,,,,,,,,,??????????????????????\n???????,,,,,,,,???????????????????????\n????????,,,,TT????????????????????????\n?????????,TT??????????????????????????\n@ you, ? unknown, . = beach, F = fruit tree, , = grass, ^ = rock, ~ = sea, S = spring, T = woods\nColumn x coordinates, left to right: 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63\nRow y coordinates, top to bottom: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44\nExplored spring tiles (drink from a tile next to one): (38,30)",
+   "state_after": "Turn reasons: your action ended\nYou feel strong health, good hydration, low satiety, strong stamina, fully mentally rested.\nYou are at (37,30) at 15:20, awake.\nCarrying 10 things:\ne:046cf0e93acfa63d (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy), quantity 4\ne:272efae15d06c928 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy), quantity 1\ne:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong), quantity 1\ne:6c0f9d78421fbfaf (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong), quantity 3\ne:bd60b662b664e250 (clay_lump, clay, dry damp, hardness soft, long short, sharp blunt, strength weak), quantity 1\nNo action is running. Choose an action.\nCurrent intention m:ella:132: Sleep beside the spring to fully restore stamina, then explore the nearby unexplored grass and woods with my sharp flakes and test what clay and stone can make.\nIn sight: clay_bank_01: feature (deposit, clay, dry damp, hardness soft, long short, sharp blunt, stock_amount plenty, strength weak) at (37,31), next to you\ne:a9edbb0889814105: item (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong) at (38,31), 2 steps away, quantity 3\ne:bda5da09102c7e42: item (grass_tuft, grass, dry dry, hardness soft, long short, sharp blunt, strength weak) at (38,31), 2 steps away, quantity 12\ne:d0c4527be30366d0: item (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy) at (38,31), 2 steps away, quantity 4\nmia: resident at (38,31), 2 steps away\nryan: resident at (38,31), 2 steps away\nstone_outcrop_01: feature (deposit, stone, dry damp, hardness hard, long short, sharp blunt, stock_amount plenty, strength strong) at (37,28), 2 steps away\nExplored map from (26,11):\n??????????????????????.~~~????????????\n?????????????????????...~~~~??????????\n????????????????????T....~~~~?????????\n????????????????????TT....~~~~????????\n????????????????????TTT...~~~~~???????\n???????????????????TTTT,...~~~~~??????\n??????????TTTTT?TTTTT,,,...~~~~~~?????\n?????????,,,,,,T,,,,,,,,,...~~~~~~????\n????????,,,,,,,,,,,,,,,,,...~~~~~~~???\n???????,,,,,,,,,,,,,,,,TT...~~~~~~~~??\n??????T,,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n^T????TT,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n?,TTTTT,,,,,,,,,,,,,,TTT?TT...~~~~~~~~\n?^,,T,,,,,,,,,,,,,,,,TT?TTT....~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTT...~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT...~~~~~~\n?^,,,,,,,,^^^^^,,,,,TTTTTTFTTT...~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT?,...~~~?\n^,,,,,,,,,,,,,,,,,,,,TTTTTTT??,....~??\n^,,,,,,,,,,@S,,,,,,,,TTTTTT???,,...???\n^,,,,,,,,,,,,,,,,,,,,TTTTTT???,,,.????\n^,,,,,,,,,,,,,,,,,,,,,TTTTT???,,,?????\n^,,,,,,,,,,,,,,,,,,,,,TTTTTTT?,,??????\n?,,,,,,,,,,,,,,,,,,,,,,TTTTT,,,???????\n?,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,,,,,,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,?,,,,,,,,???????\n???,,,,,,,,,,,,,,,,,,???,,,,,,????????\n????,,,,,,,,,,,,,,????????,,,?????????\n?????,,,,,,,,,,,,??????????,??????????\n??????,,,,,,,,,,??????????????????????\n???????,,,,,,,,???????????????????????\n????????,,,,TT????????????????????????\n?????????,TT??????????????????????????\n@ you, ? unknown, . = beach, F = fruit tree, , = grass, ^ = rock, ~ = sea, S = spring, T = woods\nColumn x coordinates, left to right: 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63\nRow y coordinates, top to bottom: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44\nExplored spring tiles (drink from a tile next to one): (38,30)\nExplored fruit tree tiles: (52,27)",
+   "last_own_response_before": "{\"action\":{\"kind\":\"intent\",\"intent\":{\"action\":\"move_to\",\"verb\":null,\"target\":{\"kind\":\"tile\",\"position\":{\"x\":37,\"y\":30}},\"instruments\":[],\"inputs\":[],\"params\":{},\"reason\":\"Satiety is low and I hold no food; head via the spring toward the fruit tree in the woods to gather and eat fruit, per my belief that woods fruit restores satiety.\"}},\"utterance\":null,\"step\":\"act\",\"intention\":null,\"mute\":[],\"cite\":[\"m:ella:132\",\"m:ella:134\",\"d:p:ella:2:202\"]}",
+   "last_own_response_after": "You chose: move_to (37,30). Reason: Satiety is low and I hold no food; head via the spring toward the fruit tree in the woods to gather and eat fruit, per my belief that woods fruit restores satiety.",
+   "last_results_after": "You feel satiety: low. (you at 36,28)\nYour gather ended: done at stone_outcrop_01 deposit stone damp hard short blunt plenty strong at 37,28. Your hands are full. (you at 36,28)\nYour strike ended: done, using 1 × e:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong) (target), 1 × e:18d5aba881da1f68 (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy) (instrument) at e:60e7e2c7e6e8fe8d stone stone damp hard short blunt strong. It leaves a dent. (you at 36,28)\nYour strike ended: done, using 1 × e:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong) (target), 1 × e:046cf0e93acfa63d (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy) (instrument) at e:60e7e2c7e6e8fe8d stone stone damp hard short blunt strong. It leaves a dent. (you at 36,28)\nYour eat ended: done. Nothing happens. (you at 36,28)\nYour move to ended: done at grass at 37,30. (you at 37,30)"
+  },
+  "372": {
+   "state_before": "Turn reasons: your action ended\nYou feel strong health, moderate hydration, low satiety, good stamina, fully mentally rested.\nYou are at (39,30) at 20:00, awake.\nCarrying: e:046cf0e93acfa63d (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy), quantity 4\ne:272efae15d06c928 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy), quantity 1\ne:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong), quantity 1\ne:6c0f9d78421fbfaf (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong), quantity 3\ne:bd60b662b664e250 (clay_lump, clay, dry damp, hardness soft, long short, sharp blunt, strength weak), quantity 1\nNo action is running. Choose an action.\nCurrent intention m:ella:132: Sleep beside the spring to fully restore stamina, then explore the nearby unexplored grass and woods with my sharp flakes and test what clay and stone can make.\nIn sight: feature clay_bank_01 (deposit, clay, dry damp, hardness soft, long short, sharp blunt, stock_amount plenty, strength weak) at (37,31)\nitem e:a9edbb0889814105 (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong) at (38,31), quantity 3\nitem e:bda5da09102c7e42 (grass_tuft, grass, dry dry, hardness soft, long short, sharp blunt, strength weak) at (38,31), quantity 12\nitem e:d0c4527be30366d0 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy) at (38,31), quantity 4\nresident mia at (38,31)\nresident ryan at (38,31)\nExplored map from (26,11):\n??????????????????????.~~~????????????\n?????????????????????...~~~~??????????\n????????????????????T....~~~~?????????\n????????????????????TT....~~~~????????\n????????????????????TTT...~~~~~???????\n??????????????TTTT?TTTT,...~~~~~??????\n??????????TTTTTTTTTTT,,,...~~~~~~?????\n???????,,,,,,,,T,,,,,,,,,...~~~~~~????\n???????,,,,,,,,,,,,,,,,,,...~~~~~~~???\n???????,,,,,,,,,,,,,,,,TT...~~~~~~~~??\n??????T,,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n^T????TT,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n?,TTTTT,,,,,,,,,,,,,,TTT?TT...~~~~~~~~\n?^,,T,,,,,,,,,,,,,,,,TT?TTT....~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTT...~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT...~~~~~~\n?^,,,,,,,,^^^^^,,,,,TTTTTTFTTT...~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT?,...~~~?\n^,,,,,,,,,,,,,,,,,,,,TTTTTTT??,....~??\n^,,,,,,,,,,,S@,,,,,,,TTTTTT???,,...???\n^,,,,,,,,,,,,,,,,,,,,TTTTTT???,,,.????\n^,,,,,,,,,,,,,,,,,,,,,TTTTT???,,,?????\n^,,,,,,,,,,,,,,,,,,,,,TTTTTTT?,,??????\n?,,,,,,,,,,,,,,,,,,,,,,TTTTT,,,???????\n?,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,,,,,,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,?,,,,,,,,???????\n???,,,,,,,,,,,,,,,,,,???,,,,,,????????\n????,,,,,,,,,,,,,,????????,,,?????????\n?????,,,,,,,,,,,,??????????,??????????\n??????,,,,,,,,,,??????????????????????\n???????,,,,,,,,???????????????????????\n????????,,,,TT????????????????????????\n?????????,TT??????????????????????????\n@ you, ? unknown, . = beach, F = fruit tree, , = grass, ^ = rock, ~ = sea, S = spring, T = woods\nColumn x coordinates, left to right: 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63\nRow y coordinates, top to bottom: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44\nExplored spring tiles (drink from a tile next to one): (38,30)",
+   "state_after": "Turn reasons: your action ended\nYou feel strong health, moderate hydration, low satiety, good stamina, fully mentally rested.\nYou are at (39,30) at 20:00, awake.\nCarrying 10 things:\ne:046cf0e93acfa63d (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy), quantity 4\ne:272efae15d06c928 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy), quantity 1\ne:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong), quantity 1\ne:6c0f9d78421fbfaf (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong), quantity 3\ne:bd60b662b664e250 (clay_lump, clay, dry damp, hardness soft, long short, sharp blunt, strength weak), quantity 1\nNo action is running. Choose an action.\nCurrent intention m:ella:132: Sleep beside the spring to fully restore stamina, then explore the nearby unexplored grass and woods with my sharp flakes and test what clay and stone can make.\nIn sight: clay_bank_01: feature (deposit, clay, dry damp, hardness soft, long short, sharp blunt, stock_amount plenty, strength weak) at (37,31), 3 steps away\ne:a9edbb0889814105: item (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong) at (38,31), 2 steps away, quantity 3\ne:bda5da09102c7e42: item (grass_tuft, grass, dry dry, hardness soft, long short, sharp blunt, strength weak) at (38,31), 2 steps away, quantity 12\ne:d0c4527be30366d0: item (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy) at (38,31), 2 steps away, quantity 4\nmia: resident at (38,31), 2 steps away\nryan: resident at (38,31), 2 steps away\nExplored map from (26,11):\n??????????????????????.~~~????????????\n?????????????????????...~~~~??????????\n????????????????????T....~~~~?????????\n????????????????????TT....~~~~????????\n????????????????????TTT...~~~~~???????\n??????????????TTTT?TTTT,...~~~~~??????\n??????????TTTTTTTTTTT,,,...~~~~~~?????\n???????,,,,,,,,T,,,,,,,,,...~~~~~~????\n???????,,,,,,,,,,,,,,,,,,...~~~~~~~???\n???????,,,,,,,,,,,,,,,,TT...~~~~~~~~??\n??????T,,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n^T????TT,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n?,TTTTT,,,,,,,,,,,,,,TTT?TT...~~~~~~~~\n?^,,T,,,,,,,,,,,,,,,,TT?TTT....~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTT...~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT...~~~~~~\n?^,,,,,,,,^^^^^,,,,,TTTTTTFTTT...~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT?,...~~~?\n^,,,,,,,,,,,,,,,,,,,,TTTTTTT??,....~??\n^,,,,,,,,,,,S@,,,,,,,TTTTTT???,,...???\n^,,,,,,,,,,,,,,,,,,,,TTTTTT???,,,.????\n^,,,,,,,,,,,,,,,,,,,,,TTTTT???,,,?????\n^,,,,,,,,,,,,,,,,,,,,,TTTTTTT?,,??????\n?,,,,,,,,,,,,,,,,,,,,,,TTTTT,,,???????\n?,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,,,,,,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,?,,,,,,,,???????\n???,,,,,,,,,,,,,,,,,,???,,,,,,????????\n????,,,,,,,,,,,,,,????????,,,?????????\n?????,,,,,,,,,,,,??????????,??????????\n??????,,,,,,,,,,??????????????????????\n???????,,,,,,,,???????????????????????\n????????,,,,TT????????????????????????\n?????????,TT??????????????????????????\n@ you, ? unknown, . = beach, F = fruit tree, , = grass, ^ = rock, ~ = sea, S = spring, T = woods\nColumn x coordinates, left to right: 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63\nRow y coordinates, top to bottom: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44\nExplored spring tiles (drink from a tile next to one): (38,30)\nExplored fruit tree tiles: (52,27)",
+   "last_own_response_before": "{\"action\":{\"kind\":\"intent\",\"intent\":{\"action\":\"move_to\",\"verb\":null,\"target\":{\"kind\":\"tile\",\"position\":{\"x\":39,\"y\":30}},\"instruments\":[],\"inputs\":[],\"params\":{},\"reason\":\"Direct southwest to the spring is blocked; step to (39,30), adjacent to the spring, to drink and then try eating grass or vine since satiety is low.\"}},\"utterance\":null,\"step\":\"act\",\"intention\":null,\"mute\":[],\"cite\":[\"m:ella:132\",\"d:p:ella:2:259\",\"d:p:ella:2:257\"]}",
+   "last_own_response_after": "You chose: move_to (39,30). Reason: Direct southwest to the spring is blocked; step to (39,30), adjacent to the spring, to drink and then try eating grass or vine since satiety is low.",
+   "last_results_after": "Your move to ended: failed, path blocked. (you at 40,28)\nYour move to ended: done at grass at 39,29. (you at 39,29)\nYour move to ended: failed, path blocked. (you at 39,29)\nYour move to ended: done at grass at 39,30. (you at 39,30)"
+  },
+  "410": {
+   "state_before": "Turn reasons: your action ended\nYou feel strong health, good hydration, low satiety, moderate stamina, mentally rested.\nYou are at (52,28) at 02:20, awake.\nCarrying: e:046cf0e93acfa63d (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy), quantity 4\ne:272efae15d06c928 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy), quantity 1\ne:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong), quantity 1\ne:6c0f9d78421fbfaf (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong), quantity 3\ne:bd60b662b664e250 (clay_lump, clay, dry damp, hardness soft, long short, sharp blunt, strength weak), quantity 1\nNo action is running. Choose an action.\nCurrent intention m:ella:140: Satiety is low and gathering grass/vine fails as invalid target; find what the grass_tuft stack at my tile actually is by inspecting it, then test eating whatever plant part turns out edible, and return to spring to rest.\nIn sight: feature fruit_04 (fruit_tree, wood, dry damp, fruit_amount few, hardness firm, long short, sharp blunt, strength sturdy) at (52,27)\nExplored map from (26,11):\n??????????????????????.~~~????????????\n?????????????????????...~~~~??????????\n????????????????????T....~~~~?????????\n????????????????????TT....~~~~????????\n???????????????????TTTT...~~~~~???????\n??????????????TTTT?TTTT,...~~~~~??????\n??????????TTTTTTTTTTT,,,...~~~~~~?????\n???????,,,,,,,,T,,,,,,,,,...~~~~~~????\n???????,,,,,,,,,,,,,,,,,,...~~~~~~~???\n???????,,,,,,,,,,,,,,,,TT...~~~~~~~~??\n??????T,,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n^T????TT,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n?,TTTTT,,,,,,,,,,,,,,TTT?TT...~~~~~~~~\n?^,,T,,,,,,,,,,,,,,,,TT?TTT....~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTT...~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT...~~~~~~\n?^,,,,,,,,^^^^^,,,,,TTTTTTFTTT...~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTT@TT?,...~~~?\n^,,,,,,,,,,,,,,,,,,,,TTTTTTT??,....~??\n^,,,,,,,,,,,S,,,,,,,,TTTTTT???,,...???\n^,,,,,,,,,,,,,,,,,,,,TTTTTT???,,,.????\n^,,,,,,,,,,,,,,,,,,,,,TTTTT???,,,?????\n^,,,,,,,,,,,,,,,,,,,,,TTTTTTT?,,??????\n?,,,,,,,,,,,,,,,,,,,,,,TTTTT,,,???????\n?,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,,,,,,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,?,,,,,,,,???????\n???,,,,,,,,,,,,,,,,,,???,,,,,,????????\n????,,,,,,,,,,,,,,????????,,,?????????\n?????,,,,,,,,,,,,??????????,??????????\n??????,,,,,,,,,,??????????????????????\n???????,,,,,,,,???????????????????????\n????????,,,,TT????????????????????????\n?????????,TT??????????????????????????\n@ you, ? unknown, . = beach, F = fruit tree, , = grass, ^ = rock, ~ = sea, S = spring, T = woods\nColumn x coordinates, left to right: 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63\nRow y coordinates, top to bottom: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44\nExplored spring tiles (drink from a tile next to one): (38,30)",
+   "state_after": "Turn reasons: your action ended\nYou feel strong health, good hydration, low satiety, moderate stamina, mentally rested.\nYou are at (52,28) at 02:20, awake.\nCarrying 10 things:\ne:046cf0e93acfa63d (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy), quantity 4\ne:272efae15d06c928 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy), quantity 1\ne:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong), quantity 1\ne:6c0f9d78421fbfaf (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong), quantity 3\ne:bd60b662b664e250 (clay_lump, clay, dry damp, hardness soft, long short, sharp blunt, strength weak), quantity 1\nNo action is running. Choose an action.\nCurrent intention m:ella:140: Satiety is low and gathering grass/vine fails as invalid target; find what the grass_tuft stack at my tile actually is by inspecting it, then test eating whatever plant part turns out edible, and return to spring to rest.\nIn sight: fruit_04: feature (fruit_tree, wood, dry damp, fruit_amount few, hardness firm, long short, sharp blunt, strength sturdy) at (52,27), next to you\nExplored map from (26,11):\n??????????????????????.~~~????????????\n?????????????????????...~~~~??????????\n????????????????????T....~~~~?????????\n????????????????????TT....~~~~????????\n???????????????????TTTT...~~~~~???????\n??????????????TTTT?TTTT,...~~~~~??????\n??????????TTTTTTTTTTT,,,...~~~~~~?????\n???????,,,,,,,,T,,,,,,,,,...~~~~~~????\n???????,,,,,,,,,,,,,,,,,,...~~~~~~~???\n???????,,,,,,,,,,,,,,,,TT...~~~~~~~~??\n??????T,,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n^T????TT,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n?,TTTTT,,,,,,,,,,,,,,TTT?TT...~~~~~~~~\n?^,,T,,,,,,,,,,,,,,,,TT?TTT....~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTT...~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT...~~~~~~\n?^,,,,,,,,^^^^^,,,,,TTTTTTFTTT...~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTT@TT?,...~~~?\n^,,,,,,,,,,,,,,,,,,,,TTTTTTT??,....~??\n^,,,,,,,,,,,S,,,,,,,,TTTTTT???,,...???\n^,,,,,,,,,,,,,,,,,,,,TTTTTT???,,,.????\n^,,,,,,,,,,,,,,,,,,,,,TTTTT???,,,?????\n^,,,,,,,,,,,,,,,,,,,,,TTTTTTT?,,??????\n?,,,,,,,,,,,,,,,,,,,,,,TTTTT,,,???????\n?,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,,,,,,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,?,,,,,,,,???????\n???,,,,,,,,,,,,,,,,,,???,,,,,,????????\n????,,,,,,,,,,,,,,????????,,,?????????\n?????,,,,,,,,,,,,??????????,??????????\n??????,,,,,,,,,,??????????????????????\n???????,,,,,,,,???????????????????????\n????????,,,,TT????????????????????????\n?????????,TT??????????????????????????\n@ you, ? unknown, . = beach, F = fruit tree, , = grass, ^ = rock, ~ = sea, S = spring, T = woods\nColumn x coordinates, left to right: 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63\nRow y coordinates, top to bottom: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44\nExplored spring tiles (drink from a tile next to one): (38,30)\nExplored fruit tree tiles: (52,27)",
+   "last_own_response_before": "{\"action\":{\"kind\":\"intent\",\"intent\":{\"action\":\"act\",\"verb\":\"gather\",\"target\":{\"kind\":\"entity\",\"id\":\"e:a9edbb0889814105\"},\"instruments\":[],\"inputs\":[],\"params\":{},\"reason\":\"Gathering the grass stack keeps failing despite standing on it; the vine stack beside me has been successfully inspected and I already hold vine, so try gathering the vine stack on this tile instead — it may be harvestable where grass is not.\"}},\"utterance\":null,\"step\":\"act\",\"intention\":null,\"mute\":[],\"cite\":[\"m:ella:140\",\"d:p:ella:2:314\",\"d:p:ella:2:2\",\"d:p:ella:2:337\"]}",
+   "last_own_response_after": "You chose: gather e:a9edbb0889814105. Reason: Gathering the grass stack keeps failing despite standing on it; the vine stack beside me has been successfully inspected and I already hold vine, so try gathering the vine stack on this tile instead — it may be harvestable where grass is not.",
+   "last_results_after": "Your gather ended: failed, invalid target. (you at 38,31)\nYour gather ended: failed, invalid target. (you at 38,31)\nYour gather ended: failed, invalid target. (you at 38,31)\nYour gather ended: failed, invalid target. (you at 38,31)\nYour gather ended: failed, invalid target. (you at 38,31)"
+  },
+  "416": {
+   "state_before": "Turn reasons: your action ended\nYou feel strong health, moderate hydration, low satiety, moderate stamina, mentally rested.\nYou are at (52,28) at 03:20, awake.\nCarrying: e:046cf0e93acfa63d (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy), quantity 4\ne:272efae15d06c928 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy), quantity 1\ne:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong), quantity 1\ne:6c0f9d78421fbfaf (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong), quantity 3\ne:bd60b662b664e250 (clay_lump, clay, dry damp, hardness soft, long short, sharp blunt, strength weak), quantity 1\nNo action is running. Choose an action.\nCurrent intention m:ella:140: Satiety is low and gathering grass/vine fails as invalid target; find what the grass_tuft stack at my tile actually is by inspecting it, then test eating whatever plant part turns out edible, and return to spring to rest.\nIn sight: feature fruit_04 (fruit_tree, wood, dry damp, fruit_amount few, hardness firm, long short, sharp blunt, strength sturdy) at (52,27)\nExplored map from (26,11):\n??????????????????????.~~~????????????\n?????????????????????...~~~~??????????\n????????????????????T....~~~~?????????\n????????????????????TT....~~~~????????\n???????????????????TTTT...~~~~~???????\n??????????????TTTT?TTTT,...~~~~~??????\n??????????TTTTTTTTTTT,,,...~~~~~~?????\n???????,,,,,,,,T,,,,,,,,,...~~~~~~????\n???????,,,,,,,,,,,,,,,,,,...~~~~~~~???\n???????,,,,,,,,,,,,,,,,TT...~~~~~~~~??\n??????T,,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n^T????TT,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n?,TTTTT,,,,,,,,,,,,,,TTT?TT...~~~~~~~~\n?^,,T,,,,,,,,,,,,,,,,TT?TTT....~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTT...~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT...~~~~~~\n?^,,,,,,,,^^^^^,,,,,TTTTTTFTTT...~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTT@TT?,...~~~?\n^,,,,,,,,,,,,,,,,,,,,TTTTTTT??,....~??\n^,,,,,,,,,,,S,,,,,,,,TTTTTT???,,...???\n^,,,,,,,,,,,,,,,,,,,,TTTTTT???,,,.????\n^,,,,,,,,,,,,,,,,,,,,,TTTTT???,,,?????\n^,,,,,,,,,,,,,,,,,,,,,TTTTTTT?,,??????\n?,,,,,,,,,,,,,,,,,,,,,,TTTTT,,,???????\n?,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,,,,,,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,?,,,,,,,,???????\n???,,,,,,,,,,,,,,,,,,???,,,,,,????????\n????,,,,,,,,,,,,,,????????,,,?????????\n?????,,,,,,,,,,,,??????????,??????????\n??????,,,,,,,,,,??????????????????????\n???????,,,,,,,,???????????????????????\n????????,,,,TT????????????????????????\n?????????,TT??????????????????????????\n@ you, ? unknown, . = beach, F = fruit tree, , = grass, ^ = rock, ~ = sea, S = spring, T = woods\nColumn x coordinates, left to right: 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63\nRow y coordinates, top to bottom: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44\nExplored spring tiles (drink from a tile next to one): (38,30)",
+   "state_after": "Turn reasons: your action ended\nYou feel strong health, moderate hydration, low satiety, moderate stamina, mentally rested.\nYou are at (52,28) at 03:20, awake.\nCarrying 10 things:\ne:046cf0e93acfa63d (sharp_flake, flint, dry damp, hardness hard, long short, sharp sharp, strength sturdy), quantity 4\ne:272efae15d06c928 (branch, wood, dry damp, hardness firm, long long, sharp blunt, strength sturdy), quantity 1\ne:60e7e2c7e6e8fe8d (stone, stone, dry damp, hardness hard, long short, sharp blunt, strength strong), quantity 1\ne:6c0f9d78421fbfaf (vine, vine, dry damp, hardness soft, long long, sharp blunt, strength strong), quantity 3\ne:bd60b662b664e250 (clay_lump, clay, dry damp, hardness soft, long short, sharp blunt, strength weak), quantity 1\nNo action is running. Choose an action.\nCurrent intention m:ella:140: Satiety is low and gathering grass/vine fails as invalid target; find what the grass_tuft stack at my tile actually is by inspecting it, then test eating whatever plant part turns out edible, and return to spring to rest.\nIn sight: fruit_04: feature (fruit_tree, wood, dry damp, fruit_amount few, hardness firm, long short, sharp blunt, strength sturdy) at (52,27), next to you\nExplored map from (26,11):\n??????????????????????.~~~????????????\n?????????????????????...~~~~??????????\n????????????????????T....~~~~?????????\n????????????????????TT....~~~~????????\n???????????????????TTTT...~~~~~???????\n??????????????TTTT?TTTT,...~~~~~??????\n??????????TTTTTTTTTTT,,,...~~~~~~?????\n???????,,,,,,,,T,,,,,,,,,...~~~~~~????\n???????,,,,,,,,,,,,,,,,,,...~~~~~~~???\n???????,,,,,,,,,,,,,,,,TT...~~~~~~~~??\n??????T,,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n^T????TT,,,,,,,,,,,,,,TT?T...~~~~~~~~?\n?,TTTTT,,,,,,,,,,,,,,TTT?TT...~~~~~~~~\n?^,,T,,,,,,,,,,,,,,,,TT?TTT....~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTT...~~~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTTTTT...~~~~~~\n?^,,,,,,,,^^^^^,,,,,TTTTTTFTTT...~~~~~\n?^,,,,,,,,,,,,,,,,,,,TTTTT@TT?,...~~~?\n^,,,,,,,,,,,,,,,,,,,,TTTTTTT??,....~??\n^,,,,,,,,,,,S,,,,,,,,TTTTTT???,,...???\n^,,,,,,,,,,,,,,,,,,,,TTTTTT???,,,.????\n^,,,,,,,,,,,,,,,,,,,,,TTTTT???,,,?????\n^,,,,,,,,,,,,,,,,,,,,,TTTTTTT?,,??????\n?,,,,,,,,,,,,,,,,,,,,,,TTTTT,,,???????\n?,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,,,,,,,,,,???????\n??,,,,,,,,,,,,,,,,,,,,?,,,,,,,,???????\n???,,,,,,,,,,,,,,,,,,???,,,,,,????????\n????,,,,,,,,,,,,,,????????,,,?????????\n?????,,,,,,,,,,,,??????????,??????????\n??????,,,,,,,,,,??????????????????????\n???????,,,,,,,,???????????????????????\n????????,,,,TT????????????????????????\n?????????,TT??????????????????????????\n@ you, ? unknown, . = beach, F = fruit tree, , = grass, ^ = rock, ~ = sea, S = spring, T = woods\nColumn x coordinates, left to right: 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63\nRow y coordinates, top to bottom: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44\nExplored spring tiles (drink from a tile next to one): (38,30)\nExplored fruit tree tiles: (52,27)",
+   "last_own_response_before": "{\"action\":{\"kind\":\"intent\",\"intent\":{\"action\":\"act\",\"verb\":\"gather\",\"target\":{\"kind\":\"entity\",\"id\":\"e:fruit_04\"},\"instruments\":[],\"inputs\":[],\"params\":{},\"reason\":\"Satiety is low and the fruit tree fruit_04 at (52,27) is adjacent; its displayed entity id is actually e:046cf0e93acfa63d's neighbor — the tree's own id appears to be fruit_04. Try gathering from the tree using its exact displayed id fruit_04.\"}},\"utterance\":null,\"step\":\"act\",\"intention\":null,\"mute\":[],\"cite\":[\"m:ella:134\",\"d:p:ella:2:341\",\"d:p:ella:2:352\"]}",
+   "last_own_response_after": "You chose: gather e:fruit_04. Reason: Satiety is low and the fruit tree fruit_04 at (52,27) is adjacent; its displayed entity id is actually e:046cf0e93acfa63d's neighbor — the tree's own id appears to be fruit_04. Try gathering from the tree using its exact displayed id fruit_04.",
+   "last_results_after": "Your gather ended: failed, invalid target. (you at 52,28)\nYour gather ended: failed, invalid target. (you at 52,28)\nYour gather ended: failed, invalid target. (you at 52,28)\nYou feel hydration: moderate. (you at 52,28)\nYour gather ended: failed, invalid target. (you at 52,28)\nYour gather ended: failed, invalid target. (you at 52,28)\nYour gather ended: failed, invalid target. (you at 52,28)"
+  }
+ },
+ "rows": [
+  {
+   "tick": 0,
+   "period": "p:ella:1",
+   "recorded_tokens": 13971,
+   "before_tokens": 13945,
+   "after_tokens": 14583,
+   "own_response_before": 0,
+   "own_response_after": 0,
+   "own_responses": 0
+  },
+  {
+   "tick": 1,
+   "period": "p:ella:1",
+   "recorded_tokens": 14684,
+   "before_tokens": 14658,
+   "after_tokens": 15128,
+   "own_response_before": 185,
+   "own_response_after": 73,
+   "own_responses": 1
+  },
+  {
+   "tick": 2,
+   "period": "p:ella:1",
+   "recorded_tokens": 14902,
+   "before_tokens": 14876,
+   "after_tokens": 15289,
+   "own_response_before": 245,
+   "own_response_after": 84,
+   "own_responses": 2
+  },
+  {
+   "tick": 3,
+   "period": "p:ella:1",
+   "recorded_tokens": 15449,
+   "before_tokens": 15423,
+   "after_tokens": 15769,
+   "own_response_before": 320,
+   "own_response_after": 95,
+   "own_responses": 3
+  },
+  {
+   "tick": 4,
+   "period": "p:ella:1",
+   "recorded_tokens": 16170,
+   "before_tokens": 16144,
+   "after_tokens": 16230,
+   "own_response_before": 587,
+   "own_response_after": 387,
+   "own_responses": 4
+  },
+  {
+   "tick": 5,
+   "period": "p:ella:1",
+   "recorded_tokens": 16704,
+   "before_tokens": 16678,
+   "after_tokens": 16565,
+   "own_response_before": 780,
+   "own_response_after": 456,
+   "own_responses": 5
+  },
+  {
+   "tick": 6,
+   "period": "p:ella:1",
+   "recorded_tokens": 16941,
+   "before_tokens": 16915,
+   "after_tokens": 16728,
+   "own_response_before": 852,
+   "own_response_after": 467,
+   "own_responses": 6
+  },
+  {
+   "tick": 7,
+   "period": "p:ella:1",
+   "recorded_tokens": 17277,
+   "before_tokens": 17251,
+   "after_tokens": 17006,
+   "own_response_before": 923,
+   "own_response_after": 478,
+   "own_responses": 7
+  },
+  {
+   "tick": 8,
+   "period": "p:ella:1",
+   "recorded_tokens": 18306,
+   "before_tokens": 18280,
+   "after_tokens": 17798,
+   "own_response_before": 1190,
+   "own_response_after": 592,
+   "own_responses": 8
+  },
+  {
+   "tick": 9,
+   "period": "p:ella:1",
+   "recorded_tokens": 18898,
+   "before_tokens": 18872,
+   "after_tokens": 18182,
+   "own_response_before": 1404,
+   "own_response_after": 679,
+   "own_responses": 9
+  },
+  {
+   "tick": 10,
+   "period": "p:ella:1",
+   "recorded_tokens": 19477,
+   "before_tokens": 19451,
+   "after_tokens": 18551,
+   "own_response_before": 1614,
+   "own_response_after": 762,
+   "own_responses": 10
+  },
+  {
+   "tick": 11,
+   "period": "p:ella:1",
+   "recorded_tokens": 20032,
+   "before_tokens": 20006,
+   "after_tokens": 18897,
+   "own_response_before": 1814,
+   "own_response_after": 834,
+   "own_responses": 11
+  },
+  {
+   "tick": 12,
+   "period": "p:ella:1",
+   "recorded_tokens": 20652,
+   "before_tokens": 20626,
+   "after_tokens": 19308,
+   "own_response_before": 2027,
+   "own_response_after": 920,
+   "own_responses": 12
+  },
+  {
+   "tick": 13,
+   "period": "p:ella:1",
+   "recorded_tokens": 21301,
+   "before_tokens": 21275,
+   "after_tokens": 19749,
+   "own_response_before": 2245,
+   "own_response_after": 1011,
+   "own_responses": 13
+  },
+  {
+   "tick": 14,
+   "period": "p:ella:1",
+   "recorded_tokens": 21905,
+   "before_tokens": 21879,
+   "after_tokens": 20144,
+   "own_response_before": 2465,
+   "own_response_after": 1104,
+   "own_responses": 14
+  },
+  {
+   "tick": 15,
+   "period": "p:ella:1",
+   "recorded_tokens": 22567,
+   "before_tokens": 22541,
+   "after_tokens": 20562,
+   "own_response_before": 2704,
+   "own_response_after": 1207,
+   "own_responses": 15
+  },
+  {
+   "tick": 16,
+   "period": "p:ella:1",
+   "recorded_tokens": 23565,
+   "before_tokens": 23539,
+   "after_tokens": 21366,
+   "own_response_before": 2932,
+   "own_response_after": 1308,
+   "own_responses": 16
+  },
+  {
+   "tick": 17,
+   "period": "p:ella:1",
+   "recorded_tokens": 24652,
+   "before_tokens": 24626,
+   "after_tokens": 22274,
+   "own_response_before": 3143,
+   "own_response_after": 1392,
+   "own_responses": 17
+  },
+  {
+   "tick": 18,
+   "period": "p:ella:1",
+   "recorded_tokens": 25323,
+   "before_tokens": 25297,
+   "after_tokens": 22736,
+   "own_response_before": 3364,
+   "own_response_after": 1486,
+   "own_responses": 18
+  },
+  {
+   "tick": 19,
+   "period": "p:ella:1",
+   "recorded_tokens": 26088,
+   "before_tokens": 26062,
+   "after_tokens": 23279,
+   "own_response_before": 3537,
+   "own_response_after": 1530,
+   "own_responses": 19
+  },
+  {
+   "tick": 20,
+   "period": "p:ella:1",
+   "recorded_tokens": 27084,
+   "before_tokens": 27058,
+   "after_tokens": 24066,
+   "own_response_before": 3759,
+   "own_response_after": 1625,
+   "own_responses": 20
+  },
+  {
+   "tick": 21,
+   "period": "p:ella:1",
+   "recorded_tokens": 27742,
+   "before_tokens": 27716,
+   "after_tokens": 24499,
+   "own_response_before": 4003,
+   "own_response_after": 1730,
+   "own_responses": 21
+  },
+  {
+   "tick": 22,
+   "period": "p:ella:1",
+   "recorded_tokens": 28259,
+   "before_tokens": 28233,
+   "after_tokens": 24776,
+   "own_response_before": 4235,
+   "own_response_after": 1822,
+   "own_responses": 22
+  },
+  {
+   "tick": 23,
+   "period": "p:ella:1",
+   "recorded_tokens": 28904,
+   "before_tokens": 28878,
+   "after_tokens": 25212,
+   "own_response_before": 4460,
+   "own_response_after": 1920,
+   "own_responses": 23
+  },
+  {
+   "tick": 24,
+   "period": "p:ella:1",
+   "recorded_tokens": 29590,
+   "before_tokens": 29564,
+   "after_tokens": 25695,
+   "own_response_before": 4682,
+   "own_response_after": 2010,
+   "own_responses": 24
+  },
+  {
+   "tick": 25,
+   "period": "p:ella:1",
+   "recorded_tokens": 30220,
+   "before_tokens": 30194,
+   "after_tokens": 26115,
+   "own_response_before": 4900,
+   "own_response_after": 2101,
+   "own_responses": 25
+  },
+  {
+   "tick": 26,
+   "period": "p:ella:1",
+   "recorded_tokens": 30867,
+   "before_tokens": 30841,
+   "after_tokens": 26546,
+   "own_response_before": 5129,
+   "own_response_after": 2193,
+   "own_responses": 26
+  },
+  {
+   "tick": 27,
+   "period": "p:ella:1",
+   "recorded_tokens": 31106,
+   "before_tokens": 31080,
+   "after_tokens": 26711,
+   "own_response_before": 5203,
+   "own_response_after": 2204,
+   "own_responses": 27
+  },
+  {
+   "tick": 28,
+   "period": "p:ella:1",
+   "recorded_tokens": 31642,
+   "before_tokens": 31616,
+   "after_tokens": 27182,
+   "own_response_before": 5276,
+   "own_response_after": 2215,
+   "own_responses": 28
+  },
+  {
+   "tick": 29,
+   "period": "p:ella:1",
+   "recorded_tokens": 32945,
+   "before_tokens": 32919,
+   "after_tokens": 28278,
+   "own_response_before": 5534,
+   "own_response_after": 2331,
+   "own_responses": 29
+  },
+  {
+   "tick": 30,
+   "period": "p:ella:1",
+   "recorded_tokens": 34125,
+   "before_tokens": 34099,
+   "after_tokens": 29236,
+   "own_response_before": 5800,
+   "own_response_after": 2454,
+   "own_responses": 30
+  },
+  {
+   "tick": 31,
+   "period": "p:ella:1",
+   "recorded_tokens": 35388,
+   "before_tokens": 35362,
+   "after_tokens": 30338,
+   "own_response_before": 5993,
+   "own_response_after": 2539,
+   "own_responses": 31
+  },
+  {
+   "tick": 32,
+   "period": "p:ella:1",
+   "recorded_tokens": 36321,
+   "before_tokens": 36295,
+   "after_tokens": 31077,
+   "own_response_before": 6235,
+   "own_response_after": 2653,
+   "own_responses": 32
+  },
+  {
+   "tick": 33,
+   "period": "p:ella:1",
+   "recorded_tokens": 37169,
+   "before_tokens": 37143,
+   "after_tokens": 31733,
+   "own_response_before": 6457,
+   "own_response_after": 2753,
+   "own_responses": 33
+  },
+  {
+   "tick": 34,
+   "period": "p:ella:1",
+   "recorded_tokens": 38156,
+   "before_tokens": 38130,
+   "after_tokens": 32511,
+   "own_response_before": 6720,
+   "own_response_after": 2875,
+   "own_responses": 34
+  },
+  {
+   "tick": 35,
+   "period": "p:ella:1",
+   "recorded_tokens": 39449,
+   "before_tokens": 39423,
+   "after_tokens": 33638,
+   "own_response_before": 6933,
+   "own_response_after": 2962,
+   "own_responses": 35
+  },
+  {
+   "tick": 36,
+   "period": "p:ella:1",
+   "recorded_tokens": 40442,
+   "before_tokens": 40416,
+   "after_tokens": 34413,
+   "own_response_before": 7174,
+   "own_response_after": 3065,
+   "own_responses": 36
+  },
+  {
+   "tick": 37,
+   "period": "p:ella:1",
+   "recorded_tokens": 41001,
+   "before_tokens": 40975,
+   "after_tokens": 34989,
+   "own_response_before": 7174,
+   "own_response_after": 3065,
+   "own_responses": 36
+  },
+  {
+   "tick": 38,
+   "period": "p:ella:1",
+   "recorded_tokens": 41889,
+   "before_tokens": 41863,
+   "after_tokens": 35645,
+   "own_response_before": 7772,
+   "own_response_after": 3403,
+   "own_responses": 37
+  },
+  {
+   "tick": 39,
+   "period": "p:ella:1",
+   "recorded_tokens": 42852,
+   "before_tokens": 42826,
+   "after_tokens": 36378,
+   "own_response_before": 8020,
+   "own_response_after": 3510,
+   "own_responses": 38
+  },
+  {
+   "tick": 40,
+   "period": "p:ella:1",
+   "recorded_tokens": 43594,
+   "before_tokens": 43568,
+   "after_tokens": 36902,
+   "own_response_before": 8258,
+   "own_response_after": 3610,
+   "own_responses": 39
+  },
+  {
+   "tick": 41,
+   "period": "p:ella:1",
+   "recorded_tokens": 44106,
+   "before_tokens": 44080,
+   "after_tokens": 37432,
+   "own_response_before": 8258,
+   "own_response_after": 3610,
+   "own_responses": 39
+  },
+  {
+   "tick": 42,
+   "period": "p:ella:1",
+   "recorded_tokens": 44284,
+   "before_tokens": 44258,
+   "after_tokens": 37476,
+   "own_response_before": 8335,
+   "own_response_after": 3621,
+   "own_responses": 40
+  },
+  {
+   "tick": 43,
+   "period": "p:ella:1",
+   "recorded_tokens": 45102,
+   "before_tokens": 45076,
+   "after_tokens": 38088,
+   "own_response_before": 8561,
+   "own_response_after": 3723,
+   "own_responses": 41
+  },
+  {
+   "tick": 44,
+   "period": "p:ella:1",
+   "recorded_tokens": 45931,
+   "before_tokens": 45905,
+   "after_tokens": 38705,
+   "own_response_before": 8817,
+   "own_response_after": 3838,
+   "own_responses": 42
+  },
+  {
+   "tick": 45,
+   "period": "p:ella:1",
+   "recorded_tokens": 46732,
+   "before_tokens": 46706,
+   "after_tokens": 39261,
+   "own_response_before": 9068,
+   "own_response_after": 3948,
+   "own_responses": 43
+  },
+  {
+   "tick": 46,
+   "period": "p:ella:1",
+   "recorded_tokens": 47458,
+   "before_tokens": 47432,
+   "after_tokens": 39770,
+   "own_response_before": 9305,
+   "own_response_after": 4048,
+   "own_responses": 44
+  },
+  {
+   "tick": 47,
+   "period": "p:ella:1",
+   "recorded_tokens": 48534,
+   "before_tokens": 48508,
+   "after_tokens": 40633,
+   "own_response_before": 9556,
+   "own_response_after": 4168,
+   "own_responses": 45
+  },
+  {
+   "tick": 48,
+   "period": "p:ella:1",
+   "recorded_tokens": 49516,
+   "before_tokens": 49490,
+   "after_tokens": 41422,
+   "own_response_before": 9771,
+   "own_response_after": 4257,
+   "own_responses": 46
+  },
+  {
+   "tick": 49,
+   "period": "p:ella:1",
+   "recorded_tokens": 50336,
+   "before_tokens": 50311,
+   "after_tokens": 42010,
+   "own_response_before": 10000,
+   "own_response_after": 4357,
+   "own_responses": 47
+  },
+  {
+   "tick": 50,
+   "period": "p:ella:1",
+   "recorded_tokens": 50965,
+   "before_tokens": 50940,
+   "after_tokens": 42420,
+   "own_response_before": 10230,
+   "own_response_after": 4448,
+   "own_responses": 48
+  },
+  {
+   "tick": 51,
+   "period": "p:ella:1",
+   "recorded_tokens": 51468,
+   "before_tokens": 51443,
+   "after_tokens": 42852,
+   "own_response_before": 10294,
+   "own_response_after": 4459,
+   "own_responses": 49
+  },
+  {
+   "tick": 52,
+   "period": "p:ella:1",
+   "recorded_tokens": 52177,
+   "before_tokens": 52152,
+   "after_tokens": 43473,
+   "own_response_before": 10371,
+   "own_response_after": 4470,
+   "own_responses": 50
+  },
+  {
+   "tick": 53,
+   "period": "p:ella:1",
+   "recorded_tokens": 53819,
+   "before_tokens": 53794,
+   "after_tokens": 44805,
+   "own_response_before": 10700,
+   "own_response_after": 4809,
+   "own_responses": 51
+  },
+  {
+   "tick": 54,
+   "period": "p:ella:1",
+   "recorded_tokens": 54759,
+   "before_tokens": 54734,
+   "after_tokens": 45551,
+   "own_response_before": 10931,
+   "own_response_after": 4914,
+   "own_responses": 52
+  },
+  {
+   "tick": 55,
+   "period": "p:ella:1",
+   "recorded_tokens": 55099,
+   "before_tokens": 55074,
+   "after_tokens": 45815,
+   "own_response_before": 11005,
+   "own_response_after": 4925,
+   "own_responses": 53
+  },
+  {
+   "tick": 56,
+   "period": "p:ella:1",
+   "recorded_tokens": 55378,
+   "before_tokens": 55353,
+   "after_tokens": 46014,
+   "own_response_before": 11082,
+   "own_response_after": 4936,
+   "own_responses": 54
+  },
+  {
+   "tick": 57,
+   "period": "p:ella:1",
+   "recorded_tokens": 56568,
+   "before_tokens": 56543,
+   "after_tokens": 46879,
+   "own_response_before": 11420,
+   "own_response_after": 5309,
+   "own_responses": 55
+  },
+  {
+   "tick": 58,
+   "period": "p:ella:1",
+   "recorded_tokens": 58261,
+   "before_tokens": 58236,
+   "after_tokens": 48203,
+   "own_response_before": 11794,
+   "own_response_after": 5702,
+   "own_responses": 56
+  },
+  {
+   "tick": 59,
+   "period": "p:ella:1",
+   "recorded_tokens": 59008,
+   "before_tokens": 58983,
+   "after_tokens": 48710,
+   "own_response_before": 12086,
+   "own_response_after": 5837,
+   "own_responses": 57
+  },
+  {
+   "tick": 60,
+   "period": "p:ella:1",
+   "recorded_tokens": 60001,
+   "before_tokens": 59976,
+   "after_tokens": 49657,
+   "own_response_before": 12160,
+   "own_response_after": 5848,
+   "own_responses": 58
+  },
+  {
+   "tick": 61,
+   "period": "p:ella:1",
+   "recorded_tokens": 60861,
+   "before_tokens": 60836,
+   "after_tokens": 50296,
+   "own_response_before": 12429,
+   "own_response_after": 5966,
+   "own_responses": 59
+  },
+  {
+   "tick": 62,
+   "period": "p:ella:1",
+   "recorded_tokens": 61342,
+   "before_tokens": 61317,
+   "after_tokens": 50700,
+   "own_response_before": 12516,
+   "own_response_after": 5977,
+   "own_responses": 60
+  },
+  {
+   "tick": 63,
+   "period": "p:ella:1",
+   "recorded_tokens": 62377,
+   "before_tokens": 62352,
+   "after_tokens": 51494,
+   "own_response_before": 12794,
+   "own_response_after": 6098,
+   "own_responses": 61
+  },
+  {
+   "tick": 64,
+   "period": "p:ella:1",
+   "recorded_tokens": 63492,
+   "before_tokens": 63467,
+   "after_tokens": 52368,
+   "own_response_before": 13098,
+   "own_response_after": 6247,
+   "own_responses": 62
+  },
+  {
+   "tick": 66,
+   "period": "p:ella:1",
+   "recorded_tokens": 64209,
+   "before_tokens": 64184,
+   "after_tokens": 52908,
+   "own_response_before": 13307,
+   "own_response_after": 6348,
+   "own_responses": 63
+  },
+  {
+   "tick": 67,
+   "period": "p:ella:1",
+   "recorded_tokens": 64526,
+   "before_tokens": 64501,
+   "after_tokens": 53136,
+   "own_response_before": 13382,
+   "own_response_after": 6359,
+   "own_responses": 64
+  },
+  {
+   "tick": 68,
+   "period": "p:ella:1",
+   "recorded_tokens": 64780,
+   "before_tokens": 64755,
+   "after_tokens": 53301,
+   "own_response_before": 13457,
+   "own_response_after": 6370,
+   "own_responses": 65
+  },
+  {
+   "tick": 70,
+   "period": "p:ella:1",
+   "recorded_tokens": 65163,
+   "before_tokens": 65138,
+   "after_tokens": 53623,
+   "own_response_before": 13531,
+   "own_response_after": 6381,
+   "own_responses": 66
+  },
+  {
+   "tick": 71,
+   "period": "p:ella:1",
+   "recorded_tokens": 66542,
+   "before_tokens": 66517,
+   "after_tokens": 54767,
+   "own_response_before": 13819,
+   "own_response_after": 6519,
+   "own_responses": 67
+  },
+  {
+   "tick": 72,
+   "period": "p:ella:1",
+   "recorded_tokens": 67954,
+   "before_tokens": 67929,
+   "after_tokens": 55971,
+   "own_response_before": 14080,
+   "own_response_after": 6857,
+   "own_responses": 68
+  },
+  {
+   "tick": 73,
+   "period": "p:ella:1",
+   "recorded_tokens": 68813,
+   "before_tokens": 68788,
+   "after_tokens": 56615,
+   "own_response_before": 14335,
+   "own_response_after": 7181,
+   "own_responses": 69
+  },
+  {
+   "tick": 74,
+   "period": "p:ella:1",
+   "recorded_tokens": 70013,
+   "before_tokens": 69988,
+   "after_tokens": 57583,
+   "own_response_before": 14611,
+   "own_response_after": 7301,
+   "own_responses": 70
+  },
+  {
+   "tick": 104,
+   "period": "p:ella:1",
+   "recorded_tokens": 71060,
+   "before_tokens": 71035,
+   "after_tokens": 58543,
+   "own_response_before": 14833,
+   "own_response_after": 7415,
+   "own_responses": 71
+  },
+  {
+   "tick": 105,
+   "period": "p:ella:1",
+   "recorded_tokens": 72227,
+   "before_tokens": 72202,
+   "after_tokens": 59464,
+   "own_response_before": 15631,
+   "own_response_after": 7916,
+   "own_responses": 72
+  },
+  {
+   "tick": 106,
+   "period": "p:ella:1",
+   "recorded_tokens": 72763,
+   "before_tokens": 72738,
+   "after_tokens": 59786,
+   "own_response_before": 15815,
+   "own_response_after": 7974,
+   "own_responses": 73
+  },
+  {
+   "tick": 107,
+   "period": "p:ella:1",
+   "recorded_tokens": 73341,
+   "before_tokens": 73316,
+   "after_tokens": 60158,
+   "own_response_before": 16040,
+   "own_response_after": 8075,
+   "own_responses": 74
+  },
+  {
+   "tick": 108,
+   "period": "p:ella:1",
+   "recorded_tokens": 73979,
+   "before_tokens": 73954,
+   "after_tokens": 60619,
+   "own_response_before": 16248,
+   "own_response_after": 8174,
+   "own_responses": 75
+  },
+  {
+   "tick": 109,
+   "period": "p:ella:1",
+   "recorded_tokens": 74943,
+   "before_tokens": 74918,
+   "after_tokens": 61375,
+   "own_response_before": 16500,
+   "own_response_after": 8289,
+   "own_responses": 76
+  },
+  {
+   "tick": 110,
+   "period": "p:ella:1",
+   "recorded_tokens": 75789,
+   "before_tokens": 75764,
+   "after_tokens": 62042,
+   "own_response_before": 16733,
+   "own_response_after": 8399,
+   "own_responses": 77
+  },
+  {
+   "tick": 111,
+   "period": "p:ella:1",
+   "recorded_tokens": 76463,
+   "before_tokens": 76438,
+   "after_tokens": 62493,
+   "own_response_before": 17277,
+   "own_response_after": 8705,
+   "own_responses": 78
+  },
+  {
+   "tick": 112,
+   "period": "p:ella:1",
+   "recorded_tokens": 77141,
+   "before_tokens": 77116,
+   "after_tokens": 62945,
+   "own_response_before": 17515,
+   "own_response_after": 8814,
+   "own_responses": 79
+  },
+  {
+   "tick": 113,
+   "period": "p:ella:1",
+   "recorded_tokens": 77417,
+   "before_tokens": 77392,
+   "after_tokens": 62955,
+   "own_response_before": 18084,
+   "own_response_after": 9162,
+   "own_responses": 80
+  },
+  {
+   "tick": 114,
+   "period": "p:ella:1",
+   "recorded_tokens": 78551,
+   "before_tokens": 78526,
+   "after_tokens": 63842,
+   "own_response_before": 18821,
+   "own_response_after": 9628,
+   "own_responses": 81
+  },
+  {
+   "tick": 115,
+   "period": "p:ella:1",
+   "recorded_tokens": 79590,
+   "before_tokens": 79565,
+   "after_tokens": 64615,
+   "own_response_before": 19529,
+   "own_response_after": 10056,
+   "own_responses": 82
+  },
+  {
+   "tick": 116,
+   "period": "p:ella:1",
+   "recorded_tokens": 80351,
+   "before_tokens": 80326,
+   "after_tokens": 65171,
+   "own_response_before": 19788,
+   "own_response_after": 10181,
+   "own_responses": 83
+  },
+  {
+   "tick": 117,
+   "period": "p:ella:1",
+   "recorded_tokens": 81237,
+   "before_tokens": 81212,
+   "after_tokens": 65828,
+   "own_response_before": 20063,
+   "own_response_after": 10313,
+   "own_responses": 84
+  },
+  {
+   "tick": 118,
+   "period": "p:ella:1",
+   "recorded_tokens": 81973,
+   "before_tokens": 81948,
+   "after_tokens": 66367,
+   "own_response_before": 20314,
+   "own_response_after": 10443,
+   "own_responses": 85
+  },
+  {
+   "tick": 119,
+   "period": "p:ella:1",
+   "recorded_tokens": 82213,
+   "before_tokens": 82188,
+   "after_tokens": 66536,
+   "own_response_before": 20383,
+   "own_response_after": 10454,
+   "own_responses": 86
+  },
+  {
+   "tick": 120,
+   "period": "p:ella:1",
+   "recorded_tokens": 82744,
+   "before_tokens": 82719,
+   "after_tokens": 67005,
+   "own_response_before": 20452,
+   "own_response_after": 10465,
+   "own_responses": 87
+  },
+  {
+   "tick": 121,
+   "period": "p:ella:1",
+   "recorded_tokens": 83836,
+   "before_tokens": 83811,
+   "after_tokens": 67856,
+   "own_response_before": 20743,
+   "own_response_after": 10600,
+   "own_responses": 88
+  },
+  {
+   "tick": 122,
+   "period": "p:ella:1",
+   "recorded_tokens": 84847,
+   "before_tokens": 84822,
+   "after_tokens": 68610,
+   "own_response_before": 21057,
+   "own_response_after": 10751,
+   "own_responses": 89
+  },
+  {
+   "tick": 123,
+   "period": "p:ella:1",
+   "recorded_tokens": 85412,
+   "before_tokens": 85387,
+   "after_tokens": 68955,
+   "own_response_before": 21287,
+   "own_response_after": 10856,
+   "own_responses": 90
+  },
+  {
+   "tick": 124,
+   "period": "p:ella:1",
+   "recorded_tokens": 86088,
+   "before_tokens": 86063,
+   "after_tokens": 69425,
+   "own_response_before": 21534,
+   "own_response_after": 10978,
+   "own_responses": 91
+  },
+  {
+   "tick": 125,
+   "period": "p:ella:1",
+   "recorded_tokens": 87618,
+   "before_tokens": 87593,
+   "after_tokens": 70660,
+   "own_response_before": 22391,
+   "own_response_after": 11525,
+   "own_responses": 92
+  },
+  {
+   "tick": 126,
+   "period": "p:ella:1",
+   "recorded_tokens": 88780,
+   "before_tokens": 88755,
+   "after_tokens": 71598,
+   "own_response_before": 22666,
+   "own_response_after": 11656,
+   "own_responses": 93
+  },
+  {
+   "tick": 127,
+   "period": "p:ella:1",
+   "recorded_tokens": 90247,
+   "before_tokens": 90222,
+   "after_tokens": 72785,
+   "own_response_before": 23037,
+   "own_response_after": 11837,
+   "own_responses": 94
+  },
+  {
+   "tick": 128,
+   "period": "p:ella:1",
+   "recorded_tokens": 91459,
+   "before_tokens": 91434,
+   "after_tokens": 73761,
+   "own_response_before": 23325,
+   "own_response_after": 11974,
+   "own_responses": 95
+  },
+  {
+   "tick": 129,
+   "period": "p:ella:1",
+   "recorded_tokens": 92674,
+   "before_tokens": 92649,
+   "after_tokens": 74694,
+   "own_response_before": 24129,
+   "own_response_after": 12481,
+   "own_responses": 96
+  },
+  {
+   "tick": 130,
+   "period": "p:ella:1",
+   "recorded_tokens": 93730,
+   "before_tokens": 93705,
+   "after_tokens": 75485,
+   "own_response_before": 24444,
+   "own_response_after": 12634,
+   "own_responses": 97
+  },
+  {
+   "tick": 131,
+   "period": "p:ella:1",
+   "recorded_tokens": 94534,
+   "before_tokens": 94509,
+   "after_tokens": 76048,
+   "own_response_before": 24701,
+   "own_response_after": 12757,
+   "own_responses": 98
+  },
+  {
+   "tick": 132,
+   "period": "p:ella:1",
+   "recorded_tokens": 95246,
+   "before_tokens": 95221,
+   "after_tokens": 76554,
+   "own_response_before": 24947,
+   "own_response_after": 12878,
+   "own_responses": 99
+  },
+  {
+   "tick": 133,
+   "period": "p:ella:1",
+   "recorded_tokens": 96412,
+   "before_tokens": 96387,
+   "after_tokens": 77411,
+   "own_response_before": 25296,
+   "own_response_after": 13052,
+   "own_responses": 100
+  },
+  {
+   "tick": 134,
+   "period": "p:ella:1",
+   "recorded_tokens": 97108,
+   "before_tokens": 97083,
+   "after_tokens": 77896,
+   "own_response_before": 25551,
+   "own_response_after": 13178,
+   "own_responses": 101
+  },
+  {
+   "tick": 135,
+   "period": "p:ella:1",
+   "recorded_tokens": 97780,
+   "before_tokens": 97755,
+   "after_tokens": 78362,
+   "own_response_before": 25801,
+   "own_response_after": 13303,
+   "own_responses": 102
+  },
+  {
+   "tick": 136,
+   "period": "p:ella:1",
+   "recorded_tokens": 98842,
+   "before_tokens": 98817,
+   "after_tokens": 79154,
+   "own_response_before": 26535,
+   "own_response_after": 13752,
+   "own_responses": 103
+  },
+  {
+   "tick": 137,
+   "period": "p:ella:1",
+   "recorded_tokens": 99549,
+   "before_tokens": 99524,
+   "after_tokens": 79655,
+   "own_response_before": 26794,
+   "own_response_after": 13886,
+   "own_responses": 104
+  },
+  {
+   "tick": 138,
+   "period": "p:ella:1",
+   "recorded_tokens": 100177,
+   "before_tokens": 100152,
+   "after_tokens": 80077,
+   "own_response_before": 27028,
+   "own_response_after": 13995,
+   "own_responses": 105
+  },
+  {
+   "tick": 139,
+   "period": "p:ella:1",
+   "recorded_tokens": 100852,
+   "before_tokens": 100827,
+   "after_tokens": 80546,
+   "own_response_before": 27270,
+   "own_response_after": 14113,
+   "own_responses": 106
+  },
+  {
+   "tick": 140,
+   "period": "p:ella:1",
+   "recorded_tokens": 101537,
+   "before_tokens": 101512,
+   "after_tokens": 81025,
+   "own_response_before": 27514,
+   "own_response_after": 14232,
+   "own_responses": 107
+  },
+  {
+   "tick": 141,
+   "period": "p:ella:1",
+   "recorded_tokens": 102256,
+   "before_tokens": 102231,
+   "after_tokens": 81538,
+   "own_response_before": 27773,
+   "own_response_after": 14366,
+   "own_responses": 108
+  },
+  {
+   "tick": 142,
+   "period": "p:ella:1",
+   "recorded_tokens": 102929,
+   "before_tokens": 102904,
+   "after_tokens": 82005,
+   "own_response_before": 28016,
+   "own_response_after": 14484,
+   "own_responses": 109
+  },
+  {
+   "tick": 143,
+   "period": "p:ella:1",
+   "recorded_tokens": 104090,
+   "before_tokens": 104065,
+   "after_tokens": 83009,
+   "own_response_before": 28300,
+   "own_response_after": 14643,
+   "own_responses": 110
+  },
+  {
+   "tick": 144,
+   "period": "p:ella:1",
+   "recorded_tokens": 105158,
+   "before_tokens": 105133,
+   "after_tokens": 83821,
+   "own_response_before": 29050,
+   "own_response_after": 15122,
+   "own_responses": 111
+  },
+  {
+   "tick": 145,
+   "period": "p:ella:1",
+   "recorded_tokens": 105846,
+   "before_tokens": 105821,
+   "after_tokens": 84460,
+   "own_response_before": 29127,
+   "own_response_after": 15133,
+   "own_responses": 112
+  },
+  {
+   "tick": 146,
+   "period": "p:ella:1",
+   "recorded_tokens": 106471,
+   "before_tokens": 106446,
+   "after_tokens": 84837,
+   "own_response_before": 29334,
+   "own_response_after": 15285,
+   "own_responses": 113
+  },
+  {
+   "tick": 147,
+   "period": "p:ella:1",
+   "recorded_tokens": 107228,
+   "before_tokens": 107203,
+   "after_tokens": 85395,
+   "own_response_before": 29578,
+   "own_response_after": 15394,
+   "own_responses": 114
+  },
+  {
+   "tick": 148,
+   "period": "p:ella:1",
+   "recorded_tokens": 108005,
+   "before_tokens": 107980,
+   "after_tokens": 86121,
+   "own_response_before": 29652,
+   "own_response_after": 15405,
+   "own_responses": 115
+  },
+  {
+   "tick": 149,
+   "period": "p:ella:1",
+   "recorded_tokens": 109162,
+   "before_tokens": 109137,
+   "after_tokens": 87001,
+   "own_response_before": 30387,
+   "own_response_after": 15834,
+   "own_responses": 116
+  },
+  {
+   "tick": 150,
+   "period": "p:ella:1",
+   "recorded_tokens": 109877,
+   "before_tokens": 109852,
+   "after_tokens": 87493,
+   "own_response_before": 30652,
+   "own_response_after": 15961,
+   "own_responses": 117
+  },
+  {
+   "tick": 151,
+   "period": "p:ella:1",
+   "recorded_tokens": 110698,
+   "before_tokens": 110673,
+   "after_tokens": 88092,
+   "own_response_before": 30935,
+   "own_response_after": 16106,
+   "own_responses": 118
+  },
+  {
+   "tick": 152,
+   "period": "p:ella:1",
+   "recorded_tokens": 111451,
+   "before_tokens": 111426,
+   "after_tokens": 88640,
+   "own_response_before": 31190,
+   "own_response_after": 16227,
+   "own_responses": 119
+  },
+  {
+   "tick": 153,
+   "period": "p:ella:1",
+   "recorded_tokens": 112301,
+   "before_tokens": 112276,
+   "after_tokens": 89267,
+   "own_response_before": 31472,
+   "own_response_after": 16372,
+   "own_responses": 120
+  },
+  {
+   "tick": 154,
+   "period": "p:ella:1",
+   "recorded_tokens": 113530,
+   "before_tokens": 113505,
+   "after_tokens": 90213,
+   "own_response_before": 32310,
+   "own_response_after": 16912,
+   "own_responses": 121
+  },
+  {
+   "tick": 155,
+   "period": "p:ella:1",
+   "recorded_tokens": 114314,
+   "before_tokens": 114289,
+   "after_tokens": 90751,
+   "own_response_before": 32592,
+   "own_response_after": 17056,
+   "own_responses": 122
+  },
+  {
+   "tick": 156,
+   "period": "p:ella:1",
+   "recorded_tokens": 115558,
+   "before_tokens": 115533,
+   "after_tokens": 91693,
+   "own_response_before": 33473,
+   "own_response_after": 17620,
+   "own_responses": 123
+  },
+  {
+   "tick": 157,
+   "period": "p:ella:1",
+   "recorded_tokens": 116357,
+   "before_tokens": 116332,
+   "after_tokens": 92281,
+   "own_response_before": 33762,
+   "own_response_after": 17780,
+   "own_responses": 124
+  },
+  {
+   "tick": 158,
+   "period": "p:ella:1",
+   "recorded_tokens": 117195,
+   "before_tokens": 117170,
+   "after_tokens": 92873,
+   "own_response_before": 34049,
+   "own_response_after": 17929,
+   "own_responses": 125
+  },
+  {
+   "tick": 159,
+   "period": "p:ella:1",
+   "recorded_tokens": 117942,
+   "before_tokens": 117917,
+   "after_tokens": 93413,
+   "own_response_before": 34323,
+   "own_response_after": 18078,
+   "own_responses": 126
+  },
+  {
+   "tick": 160,
+   "period": "p:ella:1",
+   "recorded_tokens": 118755,
+   "before_tokens": 118730,
+   "after_tokens": 94015,
+   "own_response_before": 34604,
+   "own_response_after": 18230,
+   "own_responses": 127
+  },
+  {
+   "tick": 161,
+   "period": "p:ella:1",
+   "recorded_tokens": 119539,
+   "before_tokens": 119514,
+   "after_tokens": 94592,
+   "own_response_before": 34872,
+   "own_response_after": 18373,
+   "own_responses": 128
+  },
+  {
+   "tick": 162,
+   "period": "p:ella:1",
+   "recorded_tokens": 120337,
+   "before_tokens": 120312,
+   "after_tokens": 95183,
+   "own_response_before": 35148,
+   "own_response_after": 18524,
+   "own_responses": 129
+  },
+  {
+   "tick": 163,
+   "period": "p:ella:1",
+   "recorded_tokens": 121171,
+   "before_tokens": 121146,
+   "after_tokens": 95810,
+   "own_response_before": 35413,
+   "own_response_after": 18663,
+   "own_responses": 130
+  },
+  {
+   "tick": 164,
+   "period": "p:ella:1",
+   "recorded_tokens": 121976,
+   "before_tokens": 121951,
+   "after_tokens": 96391,
+   "own_response_before": 35707,
+   "own_response_after": 18818,
+   "own_responses": 131
+  },
+  {
+   "tick": 165,
+   "period": "p:ella:1",
+   "recorded_tokens": 122769,
+   "before_tokens": 122744,
+   "after_tokens": 96975,
+   "own_response_before": 35978,
+   "own_response_after": 18951,
+   "own_responses": 132
+  },
+  {
+   "tick": 166,
+   "period": "p:ella:1",
+   "recorded_tokens": 123530,
+   "before_tokens": 123505,
+   "after_tokens": 97544,
+   "own_response_before": 36223,
+   "own_response_after": 19070,
+   "own_responses": 133
+  },
+  {
+   "tick": 167,
+   "period": "p:ella:1",
+   "recorded_tokens": 124666,
+   "before_tokens": 124641,
+   "after_tokens": 98387,
+   "own_response_before": 36993,
+   "own_response_after": 19532,
+   "own_responses": 134
+  },
+  {
+   "tick": 168,
+   "period": "p:ella:1",
+   "recorded_tokens": 124976,
+   "before_tokens": 124951,
+   "after_tokens": 98636,
+   "own_response_before": 37067,
+   "own_response_after": 19543,
+   "own_responses": 135
+  },
+  {
+   "tick": 170,
+   "period": "p:ella:1",
+   "recorded_tokens": 125214,
+   "before_tokens": 125189,
+   "after_tokens": 98803,
+   "own_response_before": 37131,
+   "own_response_after": 19554,
+   "own_responses": 136
+  },
+  {
+   "tick": 172,
+   "period": "p:ella:1",
+   "recorded_tokens": 125414,
+   "before_tokens": 125389,
+   "after_tokens": 98927,
+   "own_response_before": 37205,
+   "own_response_after": 19565,
+   "own_responses": 137
+  },
+  {
+   "tick": 173,
+   "period": "p:ella:1",
+   "recorded_tokens": 126176,
+   "before_tokens": 126151,
+   "after_tokens": 99465,
+   "own_response_before": 37473,
+   "own_response_after": 19695,
+   "own_responses": 138
+  },
+  {
+   "tick": 174,
+   "period": "p:ella:1",
+   "recorded_tokens": 126924,
+   "before_tokens": 126899,
+   "after_tokens": 100002,
+   "own_response_before": 37733,
+   "own_response_after": 19826,
+   "own_responses": 139
+  },
+  {
+   "tick": 175,
+   "period": "p:ella:1",
+   "recorded_tokens": 127780,
+   "before_tokens": 127755,
+   "after_tokens": 100666,
+   "own_response_before": 37988,
+   "own_response_after": 19956,
+   "own_responses": 140
+  },
+  {
+   "tick": 176,
+   "period": "p:ella:1",
+   "recorded_tokens": 128489,
+   "before_tokens": 128464,
+   "after_tokens": 101183,
+   "own_response_before": 38235,
+   "own_response_after": 20078,
+   "own_responses": 141
+  },
+  {
+   "tick": 177,
+   "period": "p:ella:1",
+   "recorded_tokens": 129087,
+   "before_tokens": 129062,
+   "after_tokens": 101603,
+   "own_response_before": 38457,
+   "own_response_after": 20190,
+   "own_responses": 142
+  },
+  {
+   "tick": 178,
+   "period": "p:ella:1",
+   "recorded_tokens": 130132,
+   "before_tokens": 130107,
+   "after_tokens": 102421,
+   "own_response_before": 38707,
+   "own_response_after": 20306,
+   "own_responses": 143
+  },
+  {
+   "tick": 179,
+   "period": "p:ella:1",
+   "recorded_tokens": 130628,
+   "before_tokens": 130603,
+   "after_tokens": 102678,
+   "own_response_before": 38946,
+   "own_response_after": 20407,
+   "own_responses": 144
+  },
+  {
+   "tick": 180,
+   "period": "p:ella:1",
+   "recorded_tokens": 131517,
+   "before_tokens": 131492,
+   "after_tokens": 103385,
+   "own_response_before": 39173,
+   "own_response_after": 20505,
+   "own_responses": 145
+  },
+  {
+   "tick": 181,
+   "period": "p:ella:1",
+   "recorded_tokens": 132168,
+   "before_tokens": 132143,
+   "after_tokens": 103825,
+   "own_response_before": 39406,
+   "own_response_after": 20609,
+   "own_responses": 146
+  },
+  {
+   "tick": 182,
+   "period": "p:ella:1",
+   "recorded_tokens": 133742,
+   "before_tokens": 133717,
+   "after_tokens": 105204,
+   "own_response_before": 40085,
+   "own_response_after": 21002,
+   "own_responses": 147
+  },
+  {
+   "tick": 183,
+   "period": "p:ella:1",
+   "recorded_tokens": 134651,
+   "before_tokens": 134626,
+   "after_tokens": 105904,
+   "own_response_before": 40327,
+   "own_response_after": 21106,
+   "own_responses": 148
+  },
+  {
+   "tick": 184,
+   "period": "p:ella:1",
+   "recorded_tokens": 135594,
+   "before_tokens": 135569,
+   "after_tokens": 106666,
+   "own_response_before": 40564,
+   "own_response_after": 21214,
+   "own_responses": 149
+  },
+  {
+   "tick": 185,
+   "period": "p:ella:1",
+   "recorded_tokens": 136299,
+   "before_tokens": 136274,
+   "after_tokens": 107147,
+   "own_response_before": 40818,
+   "own_response_after": 21330,
+   "own_responses": 150
+  },
+  {
+   "tick": 186,
+   "period": "p:ella:1",
+   "recorded_tokens": 136782,
+   "before_tokens": 136757,
+   "after_tokens": 107408,
+   "own_response_before": 41041,
+   "own_response_after": 21428,
+   "own_responses": 151
+  },
+  {
+   "tick": 187,
+   "period": "p:ella:1",
+   "recorded_tokens": 137369,
+   "before_tokens": 137344,
+   "after_tokens": 107832,
+   "own_response_before": 41231,
+   "own_response_after": 21508,
+   "own_responses": 152
+  },
+  {
+   "tick": 189,
+   "period": "p:ella:1",
+   "recorded_tokens": 138281,
+   "before_tokens": 138256,
+   "after_tokens": 108566,
+   "own_response_before": 41432,
+   "own_response_after": 21599,
+   "own_responses": 153
+  },
+  {
+   "tick": 191,
+   "period": "p:ella:1",
+   "recorded_tokens": 138533,
+   "before_tokens": 138508,
+   "after_tokens": 108733,
+   "own_response_before": 41505,
+   "own_response_after": 21610,
+   "own_responses": 154
+  },
+  {
+   "tick": 193,
+   "period": "p:ella:1",
+   "recorded_tokens": 138729,
+   "before_tokens": 138704,
+   "after_tokens": 108857,
+   "own_response_before": 41575,
+   "own_response_after": 21621,
+   "own_responses": 155
+  },
+  {
+   "tick": 195,
+   "period": "p:ella:1",
+   "recorded_tokens": 139681,
+   "before_tokens": 139656,
+   "after_tokens": 109631,
+   "own_response_before": 41771,
+   "own_response_after": 21707,
+   "own_responses": 156
+  },
+  {
+   "tick": 197,
+   "period": "p:ella:1",
+   "recorded_tokens": 139979,
+   "before_tokens": 139954,
+   "after_tokens": 109857,
+   "own_response_before": 41841,
+   "own_response_after": 21718,
+   "own_responses": 157
+  },
+  {
+   "tick": 199,
+   "period": "p:ella:1",
+   "recorded_tokens": 140175,
+   "before_tokens": 140150,
+   "after_tokens": 109981,
+   "own_response_before": 41911,
+   "own_response_after": 21729,
+   "own_responses": 158
+  },
+  {
+   "tick": 235,
+   "period": "p:ella:2",
+   "recorded_tokens": 23172,
+   "before_tokens": 23146,
+   "after_tokens": 23934,
+   "own_response_before": 0,
+   "own_response_after": 0,
+   "own_responses": 0
+  },
+  {
+   "tick": 236,
+   "period": "p:ella:2",
+   "recorded_tokens": 23817,
+   "before_tokens": 23791,
+   "after_tokens": 24362,
+   "own_response_before": 176,
+   "own_response_after": 40,
+   "own_responses": 1
+  },
+  {
+   "tick": 237,
+   "period": "p:ella:2",
+   "recorded_tokens": 24343,
+   "before_tokens": 24317,
+   "after_tokens": 24651,
+   "own_response_before": 361,
+   "own_response_after": 93,
+   "own_responses": 2
+  },
+  {
+   "tick": 238,
+   "period": "p:ella:2",
+   "recorded_tokens": 24696,
+   "before_tokens": 24670,
+   "after_tokens": 24933,
+   "own_response_before": 430,
+   "own_response_after": 104,
+   "own_responses": 3
+  },
+  {
+   "tick": 239,
+   "period": "p:ella:2",
+   "recorded_tokens": 25227,
+   "before_tokens": 25201,
+   "after_tokens": 25403,
+   "own_response_before": 499,
+   "own_response_after": 115,
+   "own_responses": 4
+  },
+  {
+   "tick": 240,
+   "period": "p:ella:2",
+   "recorded_tokens": 26080,
+   "before_tokens": 26054,
+   "after_tokens": 25971,
+   "own_response_before": 736,
+   "own_response_after": 303,
+   "own_responses": 5
+  },
+  {
+   "tick": 241,
+   "period": "p:ella:2",
+   "recorded_tokens": 26822,
+   "before_tokens": 26796,
+   "after_tokens": 26525,
+   "own_response_before": 917,
+   "own_response_after": 358,
+   "own_responses": 6
+  },
+  {
+   "tick": 242,
+   "period": "p:ella:2",
+   "recorded_tokens": 27098,
+   "before_tokens": 27072,
+   "after_tokens": 26567,
+   "own_response_before": 1074,
+   "own_response_after": 389,
+   "own_responses": 7
+  },
+  {
+   "tick": 243,
+   "period": "p:ella:2",
+   "recorded_tokens": 27745,
+   "before_tokens": 27719,
+   "after_tokens": 26974,
+   "own_response_before": 1259,
+   "own_response_after": 436,
+   "own_responses": 8
+  },
+  {
+   "tick": 244,
+   "period": "p:ella:2",
+   "recorded_tokens": 28366,
+   "before_tokens": 28340,
+   "after_tokens": 27324,
+   "own_response_before": 1447,
+   "own_response_after": 486,
+   "own_responses": 9
+  },
+  {
+   "tick": 245,
+   "period": "p:ella:2",
+   "recorded_tokens": 28882,
+   "before_tokens": 28856,
+   "after_tokens": 27665,
+   "own_response_before": 1600,
+   "own_response_after": 528,
+   "own_responses": 10
+  },
+  {
+   "tick": 246,
+   "period": "p:ella:2",
+   "recorded_tokens": 29442,
+   "before_tokens": 29416,
+   "after_tokens": 28006,
+   "own_response_before": 1791,
+   "own_response_after": 593,
+   "own_responses": 11
+  },
+  {
+   "tick": 247,
+   "period": "p:ella:2",
+   "recorded_tokens": 30353,
+   "before_tokens": 30327,
+   "after_tokens": 28741,
+   "own_response_before": 1990,
+   "own_response_after": 656,
+   "own_responses": 12
+  },
+  {
+   "tick": 248,
+   "period": "p:ella:2",
+   "recorded_tokens": 29690,
+   "before_tokens": 29664,
+   "after_tokens": 27902,
+   "own_response_before": 2059,
+   "own_response_after": 667,
+   "own_responses": 13
+  },
+  {
+   "tick": 249,
+   "period": "p:ella:2",
+   "recorded_tokens": 30223,
+   "before_tokens": 30197,
+   "after_tokens": 28203,
+   "own_response_before": 2250,
+   "own_response_after": 723,
+   "own_responses": 14
+  },
+  {
+   "tick": 250,
+   "period": "p:ella:2",
+   "recorded_tokens": 30782,
+   "before_tokens": 30756,
+   "after_tokens": 28530,
+   "own_response_before": 2452,
+   "own_response_after": 790,
+   "own_responses": 15
+  },
+  {
+   "tick": 251,
+   "period": "p:ella:2",
+   "recorded_tokens": 31319,
+   "before_tokens": 31293,
+   "after_tokens": 28822,
+   "own_response_before": 2649,
+   "own_response_after": 843,
+   "own_responses": 16
+  },
+  {
+   "tick": 252,
+   "period": "p:ella:2",
+   "recorded_tokens": 31860,
+   "before_tokens": 31834,
+   "after_tokens": 29118,
+   "own_response_before": 2848,
+   "own_response_after": 898,
+   "own_responses": 17
+  },
+  {
+   "tick": 253,
+   "period": "p:ella:2",
+   "recorded_tokens": 32414,
+   "before_tokens": 32388,
+   "after_tokens": 29443,
+   "own_response_before": 3043,
+   "own_response_after": 961,
+   "own_responses": 18
+  },
+  {
+   "tick": 254,
+   "period": "p:ella:2",
+   "recorded_tokens": 32970,
+   "before_tokens": 32944,
+   "after_tokens": 29754,
+   "own_response_before": 3247,
+   "own_response_after": 1021,
+   "own_responses": 19
+  },
+  {
+   "tick": 255,
+   "period": "p:ella:2",
+   "recorded_tokens": 33526,
+   "before_tokens": 33500,
+   "after_tokens": 30065,
+   "own_response_before": 3451,
+   "own_response_after": 1081,
+   "own_responses": 20
+  },
+  {
+   "tick": 256,
+   "period": "p:ella:2",
+   "recorded_tokens": 34057,
+   "before_tokens": 34031,
+   "after_tokens": 30364,
+   "own_response_before": 3639,
+   "own_response_after": 1133,
+   "own_responses": 21
+  },
+  {
+   "tick": 257,
+   "period": "p:ella:2",
+   "recorded_tokens": 34582,
+   "before_tokens": 34556,
+   "after_tokens": 30670,
+   "own_response_before": 3821,
+   "own_response_after": 1188,
+   "own_responses": 22
+  },
+  {
+   "tick": 258,
+   "period": "p:ella:2",
+   "recorded_tokens": 35074,
+   "before_tokens": 35048,
+   "after_tokens": 30959,
+   "own_response_before": 3986,
+   "own_response_after": 1238,
+   "own_responses": 23
+  },
+  {
+   "tick": 259,
+   "period": "p:ella:2",
+   "recorded_tokens": 35661,
+   "before_tokens": 35635,
+   "after_tokens": 31371,
+   "own_response_before": 4161,
+   "own_response_after": 1302,
+   "own_responses": 24
+  },
+  {
+   "tick": 260,
+   "period": "p:ella:2",
+   "recorded_tokens": 36234,
+   "before_tokens": 36208,
+   "after_tokens": 31709,
+   "own_response_before": 4363,
+   "own_response_after": 1366,
+   "own_responses": 25
+  },
+  {
+   "tick": 261,
+   "period": "p:ella:2",
+   "recorded_tokens": 36829,
+   "before_tokens": 36803,
+   "after_tokens": 32084,
+   "own_response_before": 4551,
+   "own_response_after": 1416,
+   "own_responses": 26
+  },
+  {
+   "tick": 262,
+   "period": "p:ella:2",
+   "recorded_tokens": 37353,
+   "before_tokens": 37327,
+   "after_tokens": 32373,
+   "own_response_before": 4738,
+   "own_response_after": 1464,
+   "own_responses": 27
+  },
+  {
+   "tick": 263,
+   "period": "p:ella:2",
+   "recorded_tokens": 38411,
+   "before_tokens": 38385,
+   "after_tokens": 33133,
+   "own_response_before": 4999,
+   "own_response_after": 1679,
+   "own_responses": 28
+  },
+  {
+   "tick": 264,
+   "period": "p:ella:2",
+   "recorded_tokens": 39510,
+   "before_tokens": 39484,
+   "after_tokens": 33927,
+   "own_response_before": 5276,
+   "own_response_after": 1909,
+   "own_responses": 29
+  },
+  {
+   "tick": 265,
+   "period": "p:ella:2",
+   "recorded_tokens": 40091,
+   "before_tokens": 40065,
+   "after_tokens": 34276,
+   "own_response_before": 5483,
+   "own_response_after": 1981,
+   "own_responses": 30
+  },
+  {
+   "tick": 266,
+   "period": "p:ella:2",
+   "recorded_tokens": 40647,
+   "before_tokens": 40621,
+   "after_tokens": 34565,
+   "own_response_before": 5685,
+   "own_response_after": 2039,
+   "own_responses": 31
+  },
+  {
+   "tick": 267,
+   "period": "p:ella:2",
+   "recorded_tokens": 41181,
+   "before_tokens": 41155,
+   "after_tokens": 34854,
+   "own_response_before": 5885,
+   "own_response_after": 2094,
+   "own_responses": 32
+  },
+  {
+   "tick": 268,
+   "period": "p:ella:2",
+   "recorded_tokens": 41708,
+   "before_tokens": 41682,
+   "after_tokens": 35149,
+   "own_response_before": 6077,
+   "own_response_after": 2149,
+   "own_responses": 33
+  },
+  {
+   "tick": 269,
+   "period": "p:ella:2",
+   "recorded_tokens": 42239,
+   "before_tokens": 42213,
+   "after_tokens": 35448,
+   "own_response_before": 6268,
+   "own_response_after": 2205,
+   "own_responses": 34
+  },
+  {
+   "tick": 270,
+   "period": "p:ella:2",
+   "recorded_tokens": 42812,
+   "before_tokens": 42786,
+   "after_tokens": 35776,
+   "own_response_before": 6484,
+   "own_response_after": 2277,
+   "own_responses": 35
+  },
+  {
+   "tick": 271,
+   "period": "p:ella:2",
+   "recorded_tokens": 43712,
+   "before_tokens": 43686,
+   "after_tokens": 36415,
+   "own_response_before": 6723,
+   "own_response_after": 2483,
+   "own_responses": 36
+  },
+  {
+   "tick": 272,
+   "period": "p:ella:2",
+   "recorded_tokens": 44306,
+   "before_tokens": 44280,
+   "after_tokens": 36764,
+   "own_response_before": 6947,
+   "own_response_after": 2562,
+   "own_responses": 37
+  },
+  {
+   "tick": 273,
+   "period": "p:ella:2",
+   "recorded_tokens": 44863,
+   "before_tokens": 44837,
+   "after_tokens": 37092,
+   "own_response_before": 7147,
+   "own_response_after": 2630,
+   "own_responses": 38
+  },
+  {
+   "tick": 274,
+   "period": "p:ella:2",
+   "recorded_tokens": 45406,
+   "before_tokens": 45380,
+   "after_tokens": 37403,
+   "own_response_before": 7348,
+   "own_response_after": 2696,
+   "own_responses": 39
+  },
+  {
+   "tick": 275,
+   "period": "p:ella:2",
+   "recorded_tokens": 45977,
+   "before_tokens": 45951,
+   "after_tokens": 37728,
+   "own_response_before": 7560,
+   "own_response_after": 2764,
+   "own_responses": 40
+  },
+  {
+   "tick": 276,
+   "period": "p:ella:2",
+   "recorded_tokens": 46531,
+   "before_tokens": 46505,
+   "after_tokens": 38049,
+   "own_response_before": 7762,
+   "own_response_after": 2830,
+   "own_responses": 41
+  },
+  {
+   "tick": 277,
+   "period": "p:ella:2",
+   "recorded_tokens": 47071,
+   "before_tokens": 47045,
+   "after_tokens": 38356,
+   "own_response_before": 7957,
+   "own_response_after": 2889,
+   "own_responses": 42
+  },
+  {
+   "tick": 278,
+   "period": "p:ella:2",
+   "recorded_tokens": 47613,
+   "before_tokens": 47587,
+   "after_tokens": 38665,
+   "own_response_before": 8152,
+   "own_response_after": 2948,
+   "own_responses": 43
+  },
+  {
+   "tick": 279,
+   "period": "p:ella:2",
+   "recorded_tokens": 48153,
+   "before_tokens": 48127,
+   "after_tokens": 38972,
+   "own_response_before": 8343,
+   "own_response_after": 3003,
+   "own_responses": 44
+  },
+  {
+   "tick": 280,
+   "period": "p:ella:2",
+   "recorded_tokens": 48707,
+   "before_tokens": 48681,
+   "after_tokens": 39293,
+   "own_response_before": 8538,
+   "own_response_after": 3062,
+   "own_responses": 45
+  },
+  {
+   "tick": 281,
+   "period": "p:ella:2",
+   "recorded_tokens": 49375,
+   "before_tokens": 49349,
+   "after_tokens": 39743,
+   "own_response_before": 8734,
+   "own_response_after": 3122,
+   "own_responses": 46
+  },
+  {
+   "tick": 282,
+   "period": "p:ella:2",
+   "recorded_tokens": 50010,
+   "before_tokens": 49985,
+   "after_tokens": 40161,
+   "own_response_before": 8932,
+   "own_response_after": 3184,
+   "own_responses": 47
+  },
+  {
+   "tick": 283,
+   "period": "p:ella:2",
+   "recorded_tokens": 50560,
+   "before_tokens": 50535,
+   "after_tokens": 40478,
+   "own_response_before": 9129,
+   "own_response_after": 3244,
+   "own_responses": 48
+  },
+  {
+   "tick": 284,
+   "period": "p:ella:2",
+   "recorded_tokens": 51119,
+   "before_tokens": 51094,
+   "after_tokens": 40800,
+   "own_response_before": 9330,
+   "own_response_after": 3305,
+   "own_responses": 49
+  },
+  {
+   "tick": 285,
+   "period": "p:ella:2",
+   "recorded_tokens": 51674,
+   "before_tokens": 51649,
+   "after_tokens": 41118,
+   "own_response_before": 9528,
+   "own_response_after": 3363,
+   "own_responses": 50
+  },
+  {
+   "tick": 286,
+   "period": "p:ella:2",
+   "recorded_tokens": 52261,
+   "before_tokens": 52236,
+   "after_tokens": 41468,
+   "own_response_before": 9739,
+   "own_response_after": 3434,
+   "own_responses": 51
+  },
+  {
+   "tick": 287,
+   "period": "p:ella:2",
+   "recorded_tokens": 52821,
+   "before_tokens": 52796,
+   "after_tokens": 41808,
+   "own_response_before": 9937,
+   "own_response_after": 3505,
+   "own_responses": 52
+  },
+  {
+   "tick": 288,
+   "period": "p:ella:2",
+   "recorded_tokens": 53350,
+   "before_tokens": 53325,
+   "after_tokens": 42117,
+   "own_response_before": 10125,
+   "own_response_after": 3566,
+   "own_responses": 53
+  },
+  {
+   "tick": 289,
+   "period": "p:ella:2",
+   "recorded_tokens": 53890,
+   "before_tokens": 53865,
+   "after_tokens": 42428,
+   "own_response_before": 10316,
+   "own_response_after": 3625,
+   "own_responses": 54
+  },
+  {
+   "tick": 290,
+   "period": "p:ella:2",
+   "recorded_tokens": 54453,
+   "before_tokens": 54428,
+   "after_tokens": 42762,
+   "own_response_before": 10513,
+   "own_response_after": 3690,
+   "own_responses": 55
+  },
+  {
+   "tick": 291,
+   "period": "p:ella:2",
+   "recorded_tokens": 55046,
+   "before_tokens": 55021,
+   "after_tokens": 43087,
+   "own_response_before": 10718,
+   "own_response_after": 3750,
+   "own_responses": 56
+  },
+  {
+   "tick": 292,
+   "period": "p:ella:2",
+   "recorded_tokens": 55563,
+   "before_tokens": 55538,
+   "after_tokens": 43384,
+   "own_response_before": 10902,
+   "own_response_after": 3807,
+   "own_responses": 57
+  },
+  {
+   "tick": 293,
+   "period": "p:ella:2",
+   "recorded_tokens": 56080,
+   "before_tokens": 56055,
+   "after_tokens": 43681,
+   "own_response_before": 11086,
+   "own_response_after": 3864,
+   "own_responses": 58
+  },
+  {
+   "tick": 294,
+   "period": "p:ella:2",
+   "recorded_tokens": 56595,
+   "before_tokens": 56570,
+   "after_tokens": 43976,
+   "own_response_before": 11270,
+   "own_response_after": 3921,
+   "own_responses": 59
+  },
+  {
+   "tick": 295,
+   "period": "p:ella:2",
+   "recorded_tokens": 57139,
+   "before_tokens": 57114,
+   "after_tokens": 44300,
+   "own_response_before": 11461,
+   "own_response_after": 3985,
+   "own_responses": 60
+  },
+  {
+   "tick": 296,
+   "period": "p:ella:2",
+   "recorded_tokens": 58719,
+   "before_tokens": 58694,
+   "after_tokens": 45773,
+   "own_response_before": 11648,
+   "own_response_after": 4045,
+   "own_responses": 61
+  },
+  {
+   "tick": 297,
+   "period": "p:ella:2",
+   "recorded_tokens": 59225,
+   "before_tokens": 59200,
+   "after_tokens": 46048,
+   "own_response_before": 11857,
+   "own_response_after": 4121,
+   "own_responses": 62
+  },
+  {
+   "tick": 298,
+   "period": "p:ella:2",
+   "recorded_tokens": 60005,
+   "before_tokens": 59980,
+   "after_tokens": 46596,
+   "own_response_before": 12068,
+   "own_response_after": 4186,
+   "own_responses": 63
+  },
+  {
+   "tick": 299,
+   "period": "p:ella:2",
+   "recorded_tokens": 60786,
+   "before_tokens": 60761,
+   "after_tokens": 47145,
+   "own_response_before": 12288,
+   "own_response_after": 4260,
+   "own_responses": 64
+  },
+  {
+   "tick": 300,
+   "period": "p:ella:2",
+   "recorded_tokens": 61433,
+   "before_tokens": 61408,
+   "after_tokens": 47581,
+   "own_response_before": 12492,
+   "own_response_after": 4328,
+   "own_responses": 65
+  },
+  {
+   "tick": 301,
+   "period": "p:ella:2",
+   "recorded_tokens": 62131,
+   "before_tokens": 62106,
+   "after_tokens": 48062,
+   "own_response_before": 12703,
+   "own_response_after": 4393,
+   "own_responses": 66
+  },
+  {
+   "tick": 302,
+   "period": "p:ella:2",
+   "recorded_tokens": 62726,
+   "before_tokens": 62701,
+   "after_tokens": 48407,
+   "own_response_before": 12922,
+   "own_response_after": 4463,
+   "own_responses": 67
+  },
+  {
+   "tick": 303,
+   "period": "p:ella:2",
+   "recorded_tokens": 63310,
+   "before_tokens": 63285,
+   "after_tokens": 48754,
+   "own_response_before": 13137,
+   "own_response_after": 4538,
+   "own_responses": 68
+  },
+  {
+   "tick": 304,
+   "period": "p:ella:2",
+   "recorded_tokens": 64005,
+   "before_tokens": 63980,
+   "after_tokens": 49245,
+   "own_response_before": 13299,
+   "own_response_after": 4583,
+   "own_responses": 69
+  },
+  {
+   "tick": 334,
+   "period": "p:ella:2",
+   "recorded_tokens": 65046,
+   "before_tokens": 65021,
+   "after_tokens": 50215,
+   "own_response_before": 13477,
+   "own_response_after": 4650,
+   "own_responses": 70
+  },
+  {
+   "tick": 335,
+   "period": "p:ella:2",
+   "recorded_tokens": 65726,
+   "before_tokens": 65701,
+   "after_tokens": 50576,
+   "own_response_before": 13771,
+   "own_response_after": 4882,
+   "own_responses": 71
+  },
+  {
+   "tick": 336,
+   "period": "p:ella:2",
+   "recorded_tokens": 66659,
+   "before_tokens": 66634,
+   "after_tokens": 51250,
+   "own_response_before": 14017,
+   "own_response_after": 4968,
+   "own_responses": 72
+  },
+  {
+   "tick": 337,
+   "period": "p:ella:2",
+   "recorded_tokens": 67285,
+   "before_tokens": 67260,
+   "after_tokens": 51661,
+   "own_response_before": 14216,
+   "own_response_after": 5034,
+   "own_responses": 73
+  },
+  {
+   "tick": 338,
+   "period": "p:ella:2",
+   "recorded_tokens": 67841,
+   "before_tokens": 67816,
+   "after_tokens": 51985,
+   "own_response_before": 14420,
+   "own_response_after": 5102,
+   "own_responses": 74
+  },
+  {
+   "tick": 339,
+   "period": "p:ella:2",
+   "recorded_tokens": 68474,
+   "before_tokens": 68449,
+   "after_tokens": 52382,
+   "own_response_before": 14636,
+   "own_response_after": 5169,
+   "own_responses": 75
+  },
+  {
+   "tick": 340,
+   "period": "p:ella:2",
+   "recorded_tokens": 69141,
+   "before_tokens": 69116,
+   "after_tokens": 52804,
+   "own_response_before": 14865,
+   "own_response_after": 5244,
+   "own_responses": 76
+  },
+  {
+   "tick": 341,
+   "period": "p:ella:2",
+   "recorded_tokens": 70253,
+   "before_tokens": 70228,
+   "after_tokens": 53640,
+   "own_response_before": 15123,
+   "own_response_after": 5331,
+   "own_responses": 77
+  },
+  {
+   "tick": 342,
+   "period": "p:ella:2",
+   "recorded_tokens": 71222,
+   "before_tokens": 71197,
+   "after_tokens": 54350,
+   "own_response_before": 15377,
+   "own_response_after": 5427,
+   "own_responses": 78
+  },
+  {
+   "tick": 343,
+   "period": "p:ella:2",
+   "recorded_tokens": 71838,
+   "before_tokens": 71813,
+   "after_tokens": 54775,
+   "own_response_before": 15866,
+   "own_response_after": 5710,
+   "own_responses": 79
+  },
+  {
+   "tick": 344,
+   "period": "p:ella:2",
+   "recorded_tokens": 72417,
+   "before_tokens": 72392,
+   "after_tokens": 55121,
+   "own_response_before": 16075,
+   "own_response_after": 5784,
+   "own_responses": 80
+  },
+  {
+   "tick": 345,
+   "period": "p:ella:2",
+   "recorded_tokens": 73007,
+   "before_tokens": 72982,
+   "after_tokens": 55487,
+   "own_response_before": 16534,
+   "own_response_after": 6004,
+   "own_responses": 81
+  },
+  {
+   "tick": 346,
+   "period": "p:ella:2",
+   "recorded_tokens": 73630,
+   "before_tokens": 73605,
+   "after_tokens": 55895,
+   "own_response_before": 16736,
+   "own_response_after": 6073,
+   "own_responses": 82
+  },
+  {
+   "tick": 347,
+   "period": "p:ella:2",
+   "recorded_tokens": 74533,
+   "before_tokens": 74508,
+   "after_tokens": 56512,
+   "own_response_before": 16989,
+   "own_response_after": 6308,
+   "own_responses": 83
+  },
+  {
+   "tick": 349,
+   "period": "p:ella:2",
+   "recorded_tokens": 74423,
+   "before_tokens": 74398,
+   "after_tokens": 56065,
+   "own_response_before": 17205,
+   "own_response_after": 6388,
+   "own_responses": 84
+  },
+  {
+   "tick": 351,
+   "period": "p:ella:2",
+   "recorded_tokens": 74987,
+   "before_tokens": 74962,
+   "after_tokens": 56396,
+   "own_response_before": 17411,
+   "own_response_after": 6458,
+   "own_responses": 85
+  },
+  {
+   "tick": 352,
+   "period": "p:ella:2",
+   "recorded_tokens": 75535,
+   "before_tokens": 75510,
+   "after_tokens": 56720,
+   "own_response_before": 17611,
+   "own_response_after": 6524,
+   "own_responses": 86
+  },
+  {
+   "tick": 353,
+   "period": "p:ella:2",
+   "recorded_tokens": 76227,
+   "before_tokens": 76202,
+   "after_tokens": 57216,
+   "own_response_before": 18096,
+   "own_response_after": 6783,
+   "own_responses": 87
+  },
+  {
+   "tick": 354,
+   "period": "p:ella:2",
+   "recorded_tokens": 76773,
+   "before_tokens": 76748,
+   "after_tokens": 57525,
+   "own_response_before": 18299,
+   "own_response_after": 6845,
+   "own_responses": 88
+  },
+  {
+   "tick": 355,
+   "period": "p:ella:2",
+   "recorded_tokens": 77308,
+   "before_tokens": 77283,
+   "after_tokens": 57827,
+   "own_response_before": 18494,
+   "own_response_after": 6904,
+   "own_responses": 89
+  },
+  {
+   "tick": 356,
+   "period": "p:ella:2",
+   "recorded_tokens": 77874,
+   "before_tokens": 77849,
+   "after_tokens": 58156,
+   "own_response_before": 18704,
+   "own_response_after": 6974,
+   "own_responses": 90
+  },
+  {
+   "tick": 357,
+   "period": "p:ella:2",
+   "recorded_tokens": 78491,
+   "before_tokens": 78466,
+   "after_tokens": 58523,
+   "own_response_before": 18937,
+   "own_response_after": 7058,
+   "own_responses": 91
+  },
+  {
+   "tick": 358,
+   "period": "p:ella:2",
+   "recorded_tokens": 79106,
+   "before_tokens": 79081,
+   "after_tokens": 58933,
+   "own_response_before": 19133,
+   "own_response_after": 7127,
+   "own_responses": 92
+  },
+  {
+   "tick": 359,
+   "period": "p:ella:2",
+   "recorded_tokens": 79679,
+   "before_tokens": 79654,
+   "after_tokens": 59269,
+   "own_response_before": 19345,
+   "own_response_after": 7199,
+   "own_responses": 93
+  },
+  {
+   "tick": 360,
+   "period": "p:ella:2",
+   "recorded_tokens": 80284,
+   "before_tokens": 80259,
+   "after_tokens": 59641,
+   "own_response_before": 19564,
+   "own_response_after": 7282,
+   "own_responses": 94
+  },
+  {
+   "tick": 361,
+   "period": "p:ella:2",
+   "recorded_tokens": 80889,
+   "before_tokens": 80864,
+   "after_tokens": 60013,
+   "own_response_before": 19784,
+   "own_response_after": 7366,
+   "own_responses": 95
+  },
+  {
+   "tick": 362,
+   "period": "p:ella:2",
+   "recorded_tokens": 81476,
+   "before_tokens": 81451,
+   "after_tokens": 60367,
+   "own_response_before": 20001,
+   "own_response_after": 7447,
+   "own_responses": 96
+  },
+  {
+   "tick": 363,
+   "period": "p:ella:2",
+   "recorded_tokens": 82045,
+   "before_tokens": 82020,
+   "after_tokens": 60712,
+   "own_response_before": 20214,
+   "own_response_after": 7527,
+   "own_responses": 97
+  },
+  {
+   "tick": 364,
+   "period": "p:ella:2",
+   "recorded_tokens": 82607,
+   "before_tokens": 82582,
+   "after_tokens": 61041,
+   "own_response_before": 20415,
+   "own_response_after": 7592,
+   "own_responses": 98
+  },
+  {
+   "tick": 365,
+   "period": "p:ella:2",
+   "recorded_tokens": 83154,
+   "before_tokens": 83129,
+   "after_tokens": 61364,
+   "own_response_before": 20614,
+   "own_response_after": 7657,
+   "own_responses": 99
+  },
+  {
+   "tick": 366,
+   "period": "p:ella:2",
+   "recorded_tokens": 83746,
+   "before_tokens": 83721,
+   "after_tokens": 61723,
+   "own_response_before": 20826,
+   "own_response_after": 7733,
+   "own_responses": 100
+  },
+  {
+   "tick": 367,
+   "period": "p:ella:2",
+   "recorded_tokens": 84732,
+   "before_tokens": 84707,
+   "after_tokens": 62446,
+   "own_response_before": 21370,
+   "own_response_after": 7999,
+   "own_responses": 101
+  },
+  {
+   "tick": 368,
+   "period": "p:ella:2",
+   "recorded_tokens": 86488,
+   "before_tokens": 86463,
+   "after_tokens": 64104,
+   "own_response_before": 21575,
+   "own_response_after": 8068,
+   "own_responses": 102
+  },
+  {
+   "tick": 369,
+   "period": "p:ella:2",
+   "recorded_tokens": 86912,
+   "before_tokens": 86887,
+   "after_tokens": 64263,
+   "own_response_before": 21786,
+   "own_response_after": 8130,
+   "own_responses": 103
+  },
+  {
+   "tick": 370,
+   "period": "p:ella:2",
+   "recorded_tokens": 87509,
+   "before_tokens": 87484,
+   "after_tokens": 64610,
+   "own_response_before": 22004,
+   "own_response_after": 8199,
+   "own_responses": 104
+  },
+  {
+   "tick": 371,
+   "period": "p:ella:2",
+   "recorded_tokens": 88234,
+   "before_tokens": 88209,
+   "after_tokens": 65102,
+   "own_response_before": 22208,
+   "own_response_after": 8267,
+   "own_responses": 105
+  },
+  {
+   "tick": 372,
+   "period": "p:ella:2",
+   "recorded_tokens": 88642,
+   "before_tokens": 88617,
+   "after_tokens": 65243,
+   "own_response_before": 22415,
+   "own_response_after": 8334,
+   "own_responses": 106
+  },
+  {
+   "tick": 373,
+   "period": "p:ella:2",
+   "recorded_tokens": 89282,
+   "before_tokens": 89257,
+   "after_tokens": 65670,
+   "own_response_before": 22632,
+   "own_response_after": 8414,
+   "own_responses": 107
+  },
+  {
+   "tick": 374,
+   "period": "p:ella:2",
+   "recorded_tokens": 89956,
+   "before_tokens": 89931,
+   "after_tokens": 66098,
+   "own_response_before": 22841,
+   "own_response_after": 8584,
+   "own_responses": 108
+  },
+  {
+   "tick": 375,
+   "period": "p:ella:2",
+   "recorded_tokens": 90476,
+   "before_tokens": 90451,
+   "after_tokens": 66442,
+   "own_response_before": 22996,
+   "own_response_after": 8627,
+   "own_responses": 109
+  },
+  {
+   "tick": 376,
+   "period": "p:ella:2",
+   "recorded_tokens": 91045,
+   "before_tokens": 91020,
+   "after_tokens": 66783,
+   "own_response_before": 23206,
+   "own_response_after": 8700,
+   "own_responses": 110
+  },
+  {
+   "tick": 377,
+   "period": "p:ella:2",
+   "recorded_tokens": 91810,
+   "before_tokens": 91785,
+   "after_tokens": 67320,
+   "own_response_before": 23437,
+   "own_response_after": 8794,
+   "own_responses": 111
+  },
+  {
+   "tick": 378,
+   "period": "p:ella:2",
+   "recorded_tokens": 92474,
+   "before_tokens": 92449,
+   "after_tokens": 67710,
+   "own_response_before": 23632,
+   "own_response_after": 8853,
+   "own_responses": 112
+  },
+  {
+   "tick": 379,
+   "period": "p:ella:2",
+   "recorded_tokens": 93070,
+   "before_tokens": 93045,
+   "after_tokens": 68093,
+   "own_response_before": 23831,
+   "own_response_after": 8915,
+   "own_responses": 113
+  },
+  {
+   "tick": 380,
+   "period": "p:ella:2",
+   "recorded_tokens": 93646,
+   "before_tokens": 93621,
+   "after_tokens": 68441,
+   "own_response_before": 24046,
+   "own_response_after": 8993,
+   "own_responses": 114
+  },
+  {
+   "tick": 383,
+   "period": "p:ella:2",
+   "recorded_tokens": 93671,
+   "before_tokens": 93646,
+   "after_tokens": 68180,
+   "own_response_before": 24262,
+   "own_response_after": 9069,
+   "own_responses": 115
+  },
+  {
+   "tick": 384,
+   "period": "p:ella:2",
+   "recorded_tokens": 94224,
+   "before_tokens": 94199,
+   "after_tokens": 68500,
+   "own_response_before": 24470,
+   "own_response_after": 9140,
+   "own_responses": 116
+  },
+  {
+   "tick": 385,
+   "period": "p:ella:2",
+   "recorded_tokens": 94815,
+   "before_tokens": 94790,
+   "after_tokens": 68854,
+   "own_response_before": 24689,
+   "own_response_after": 9219,
+   "own_responses": 117
+  },
+  {
+   "tick": 386,
+   "period": "p:ella:2",
+   "recorded_tokens": 95443,
+   "before_tokens": 95418,
+   "after_tokens": 69245,
+   "own_response_before": 24912,
+   "own_response_after": 9302,
+   "own_responses": 118
+  },
+  {
+   "tick": 387,
+   "period": "p:ella:2",
+   "recorded_tokens": 95673,
+   "before_tokens": 95648,
+   "after_tokens": 69390,
+   "own_response_before": 24991,
+   "own_response_after": 9313,
+   "own_responses": 119
+  },
+  {
+   "tick": 388,
+   "period": "p:ella:2",
+   "recorded_tokens": 96202,
+   "before_tokens": 96177,
+   "after_tokens": 69691,
+   "own_response_before": 25191,
+   "own_response_after": 9375,
+   "own_responses": 120
+  },
+  {
+   "tick": 389,
+   "period": "p:ella:2",
+   "recorded_tokens": 96813,
+   "before_tokens": 96788,
+   "after_tokens": 70074,
+   "own_response_before": 25412,
+   "own_response_after": 9458,
+   "own_responses": 121
+  },
+  {
+   "tick": 390,
+   "period": "p:ella:2",
+   "recorded_tokens": 97394,
+   "before_tokens": 97369,
+   "after_tokens": 70422,
+   "own_response_before": 25620,
+   "own_response_after": 9530,
+   "own_responses": 122
+  },
+  {
+   "tick": 391,
+   "period": "p:ella:2",
+   "recorded_tokens": 97994,
+   "before_tokens": 97969,
+   "after_tokens": 70785,
+   "own_response_before": 26088,
+   "own_response_after": 9746,
+   "own_responses": 123
+  },
+  {
+   "tick": 392,
+   "period": "p:ella:2",
+   "recorded_tokens": 98570,
+   "before_tokens": 98545,
+   "after_tokens": 71128,
+   "own_response_before": 26300,
+   "own_response_after": 9822,
+   "own_responses": 124
+  },
+  {
+   "tick": 393,
+   "period": "p:ella:2",
+   "recorded_tokens": 99219,
+   "before_tokens": 99194,
+   "after_tokens": 71559,
+   "own_response_before": 26515,
+   "own_response_after": 9901,
+   "own_responses": 125
+  },
+  {
+   "tick": 394,
+   "period": "p:ella:2",
+   "recorded_tokens": 99948,
+   "before_tokens": 99923,
+   "after_tokens": 72060,
+   "own_response_before": 26790,
+   "own_response_after": 10032,
+   "own_responses": 126
+  },
+  {
+   "tick": 395,
+   "period": "p:ella:2",
+   "recorded_tokens": 100917,
+   "before_tokens": 100892,
+   "after_tokens": 72817,
+   "own_response_before": 27003,
+   "own_response_after": 10109,
+   "own_responses": 127
+  },
+  {
+   "tick": 398,
+   "period": "p:ella:2",
+   "recorded_tokens": 102267,
+   "before_tokens": 102242,
+   "after_tokens": 73996,
+   "own_response_before": 27219,
+   "own_response_after": 10186,
+   "own_responses": 128
+  },
+  {
+   "tick": 399,
+   "period": "p:ella:2",
+   "recorded_tokens": 102655,
+   "before_tokens": 102630,
+   "after_tokens": 74143,
+   "own_response_before": 27427,
+   "own_response_after": 10258,
+   "own_responses": 129
+  },
+  {
+   "tick": 400,
+   "period": "p:ella:2",
+   "recorded_tokens": 103837,
+   "before_tokens": 103812,
+   "after_tokens": 75107,
+   "own_response_before": 28231,
+   "own_response_after": 10814,
+   "own_responses": 130
+  },
+  {
+   "tick": 401,
+   "period": "p:ella:2",
+   "recorded_tokens": 104520,
+   "before_tokens": 104495,
+   "after_tokens": 75564,
+   "own_response_before": 28455,
+   "own_response_after": 10902,
+   "own_responses": 131
+  },
+  {
+   "tick": 402,
+   "period": "p:ella:2",
+   "recorded_tokens": 105247,
+   "before_tokens": 105222,
+   "after_tokens": 76065,
+   "own_response_before": 28675,
+   "own_response_after": 10986,
+   "own_responses": 132
+  },
+  {
+   "tick": 403,
+   "period": "p:ella:2",
+   "recorded_tokens": 105931,
+   "before_tokens": 105906,
+   "after_tokens": 76521,
+   "own_response_before": 28903,
+   "own_response_after": 11077,
+   "own_responses": 133
+  },
+  {
+   "tick": 404,
+   "period": "p:ella:2",
+   "recorded_tokens": 106563,
+   "before_tokens": 106538,
+   "after_tokens": 76929,
+   "own_response_before": 29130,
+   "own_response_after": 11171,
+   "own_responses": 134
+  },
+  {
+   "tick": 405,
+   "period": "p:ella:2",
+   "recorded_tokens": 107165,
+   "before_tokens": 107140,
+   "after_tokens": 77305,
+   "own_response_before": 29349,
+   "own_response_after": 11254,
+   "own_responses": 135
+  },
+  {
+   "tick": 406,
+   "period": "p:ella:2",
+   "recorded_tokens": 107805,
+   "before_tokens": 107780,
+   "after_tokens": 77706,
+   "own_response_before": 29858,
+   "own_response_after": 11509,
+   "own_responses": 136
+  },
+  {
+   "tick": 407,
+   "period": "p:ella:2",
+   "recorded_tokens": 108555,
+   "before_tokens": 108530,
+   "after_tokens": 78213,
+   "own_response_before": 30406,
+   "own_response_after": 11799,
+   "own_responses": 137
+  },
+  {
+   "tick": 410,
+   "period": "p:ella:2",
+   "recorded_tokens": 108266,
+   "before_tokens": 108241,
+   "after_tokens": 77889,
+   "own_response_before": 30406,
+   "own_response_after": 11799,
+   "own_responses": 137
+  },
+  {
+   "tick": 411,
+   "period": "p:ella:2",
+   "recorded_tokens": 108907,
+   "before_tokens": 108882,
+   "after_tokens": 78302,
+   "own_response_before": 30916,
+   "own_response_after": 12066,
+   "own_responses": 138
+  },
+  {
+   "tick": 412,
+   "period": "p:ella:2",
+   "recorded_tokens": 109490,
+   "before_tokens": 109465,
+   "after_tokens": 78657,
+   "own_response_before": 31134,
+   "own_response_after": 12146,
+   "own_responses": 139
+  },
+  {
+   "tick": 413,
+   "period": "p:ella:2",
+   "recorded_tokens": 110150,
+   "before_tokens": 110125,
+   "after_tokens": 79104,
+   "own_response_before": 31360,
+   "own_response_after": 12235,
+   "own_responses": 140
+  },
+  {
+   "tick": 414,
+   "period": "p:ella:2",
+   "recorded_tokens": 110746,
+   "before_tokens": 110721,
+   "after_tokens": 79472,
+   "own_response_before": 31588,
+   "own_response_after": 12326,
+   "own_responses": 141
+  },
+  {
+   "tick": 415,
+   "period": "p:ella:2",
+   "recorded_tokens": 111306,
+   "before_tokens": 111281,
+   "after_tokens": 79804,
+   "own_response_before": 31801,
+   "own_response_after": 12402,
+   "own_responses": 142
+  },
+  {
+   "tick": 416,
+   "period": "p:ella:2",
+   "recorded_tokens": 111963,
+   "before_tokens": 111938,
+   "after_tokens": 80233,
+   "own_response_before": 32327,
+   "own_response_after": 12685,
+   "own_responses": 143
+  },
+  {
+   "tick": 417,
+   "period": "p:ella:2",
+   "recorded_tokens": 112588,
+   "before_tokens": 112563,
+   "after_tokens": 80639,
+   "own_response_before": 32533,
+   "own_response_after": 12754,
+   "own_responses": 144
+  },
+  {
+   "tick": 418,
+   "period": "p:ella:2",
+   "recorded_tokens": 113324,
+   "before_tokens": 113299,
+   "after_tokens": 81186,
+   "own_response_before": 32790,
+   "own_response_after": 12889,
+   "own_responses": 145
+  },
+  {
+   "tick": 419,
+   "period": "p:ella:2",
+   "recorded_tokens": 114122,
+   "before_tokens": 114097,
+   "after_tokens": 81770,
+   "own_response_before": 33025,
+   "own_response_after": 13087,
+   "own_responses": 146
+  },
+  {
+   "tick": 420,
+   "period": "p:ella:2",
+   "recorded_tokens": 114773,
+   "before_tokens": 114748,
+   "after_tokens": 82189,
+   "own_response_before": 33243,
+   "own_response_after": 13159,
+   "own_responses": 147
+  },
+  {
+   "tick": 421,
+   "period": "p:ella:2",
+   "recorded_tokens": 115303,
+   "before_tokens": 115278,
+   "after_tokens": 82490,
+   "own_response_before": 33440,
+   "own_response_after": 13324,
+   "own_responses": 148
+  },
+  {
+   "tick": 422,
+   "period": "p:ella:2",
+   "recorded_tokens": 115943,
+   "before_tokens": 115918,
+   "after_tokens": 82894,
+   "own_response_before": 33885,
+   "own_response_after": 13509,
+   "own_responses": 149
+  },
+  {
+   "tick": 423,
+   "period": "p:ella:2",
+   "recorded_tokens": 116500,
+   "before_tokens": 116475,
+   "after_tokens": 83205,
+   "own_response_before": 34099,
+   "own_response_after": 13684,
+   "own_responses": 150
+  },
+  {
+   "tick": 424,
+   "period": "p:ella:2",
+   "recorded_tokens": 117174,
+   "before_tokens": 117149,
+   "after_tokens": 83660,
+   "own_response_before": 34323,
+   "own_response_after": 13771,
+   "own_responses": 151
+  },
+  {
+   "tick": 425,
+   "period": "p:ella:2",
+   "recorded_tokens": 117880,
+   "before_tokens": 117855,
+   "after_tokens": 84134,
+   "own_response_before": 34558,
+   "own_response_after": 13860,
+   "own_responses": 152
+  },
+  {
+   "tick": 426,
+   "period": "p:ella:2",
+   "recorded_tokens": 118509,
+   "before_tokens": 118484,
+   "after_tokens": 84504,
+   "own_response_before": 34804,
+   "own_response_after": 14094,
+   "own_responses": 153
+  },
+  {
+   "tick": 427,
+   "period": "p:ella:2",
+   "recorded_tokens": 119162,
+   "before_tokens": 119137,
+   "after_tokens": 84938,
+   "own_response_before": 35014,
+   "own_response_after": 14166,
+   "own_responses": 154
+  },
+  {
+   "tick": 428,
+   "period": "p:ella:2",
+   "recorded_tokens": 119698,
+   "before_tokens": 119673,
+   "after_tokens": 85228,
+   "own_response_before": 35220,
+   "own_response_after": 14320,
+   "own_responses": 155
+  },
+  {
+   "tick": 429,
+   "period": "p:ella:2",
+   "recorded_tokens": 120621,
+   "before_tokens": 120596,
+   "after_tokens": 85945,
+   "own_response_before": 35497,
+   "own_response_after": 14462,
+   "own_responses": 156
+  }
+ ]
+}
