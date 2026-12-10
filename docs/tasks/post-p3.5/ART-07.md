@@ -198,3 +198,9 @@ inside the card's allowed list):
   sits under the workshop's eave.
 
 No findings. The lean-to height question (open question 1) goes to the owner at Gate 3.
+
+## Gate 3
+
+The owner looked at the lean-to, workshop and hipped-roof sheets and signed ART-07 on
+2026-12-10 ("签收，合并": signed, merge), keeping the lean-to at 1.36 / 1.16 (open
+question 1 closed).
