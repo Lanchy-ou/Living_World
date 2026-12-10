@@ -81,11 +81,12 @@ class Marks(B.Marks):
         self.net = Net(f"{seed}:net", net)
 
 
-def lines(distance, half, cells):
+def lines(distance, half, cells, fade=0.7):
     """Strength 0..1 of a line `half` tiles either side of its middle. A sheet cannot hold a
-    line much narrower than a cell, so the line widens on a coarse sheet and fades with it."""
+    line much narrower than a cell, so the line widens on a coarse sheet and fades with it,
+    the more so the larger `fade`."""
     wide = max(half, 0.55 / cells)
-    return (half / wide) ** 0.7 * (1 - smooth(0.4 * wide, wide, distance))
+    return (half / wide) ** fade * (1 - smooth(0.4 * wide, wide, distance))
 
 
 # Each look gives (height, pigment, glaze) at a point for the marks of one piece. With the
@@ -107,14 +108,15 @@ def dune(x, y, m):
 
 
 def hardpan(x, y, m):
-    """Pale dried earth broken into plates by dark cracks; each plate a little apart in tone."""
+    """Baked red-brown clay broken into plates by dark cracks; each plate a little apart in
+    tone. Darker and redder than the dune sand."""
     base, level, _ = CLAY["hardpan"]
-    color = two_way(base, "B39A78", "D9C6A5", m.a(x, y))
+    color = two_way(base, "9A5C3A", "C08058", m.a(x, y))
     gap, tag = m.net(x, y)
     edge = rim(x, y, 0.08)
-    crack = edge * lines(gap, 0.016, m.cells)
-    color = shade(color, 1 + edge * 0.1 * (tag - 0.5))
-    color = mix(color, "6E553C", 0.85 * crack)
+    crack = edge * lines(gap, 0.022, m.cells, fade=0.25)
+    color = shade(color, 1 + edge * 0.14 * (tag - 0.5))
+    color = mix(color, "45291B", 0.92 * crack)
     # Plates curl up a little at their rims, as drying clay does.
     curl = edge * smooth(0.12, 0.0, gap)
     return level + 0.003 * m.b(x, y) + 0.002 * curl - 0.004 * crack, color, 0.0
@@ -204,7 +206,7 @@ def reedbed(x, y, m):
 #: Cover looks with their blotches (count, smallest and largest radius in tiles) and the
 #: polygons a side of their net. The first kit's looks join them for the linked covers.
 LOOKS = {
-    "dune": (dune, (0, 0.1, 0.12), 3), "hardpan": (hardpan, (0, 0.1, 0.12), 4),
+    "dune": (dune, (0, 0.1, 0.12), 3), "hardpan": (hardpan, (0, 0.1, 0.12), 3),
     "gravel": (gravel, (5, 0.07, 0.11), 3), "salt": (salt, (0, 0.1, 0.12), 3),
     "oasis": (oasis, (2, 0.11, 0.16), 3),
     "marsh": (marsh, (3, 0.08, 0.13), 3), "mud": (mud, (3, 0.09, 0.15), 3),

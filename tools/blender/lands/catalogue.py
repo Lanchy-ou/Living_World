@@ -43,7 +43,7 @@ COVERS = [
 #: a cover as a pigment instead of a mesh.
 CLAY = {
     # Desert. Dune sand is a deep warm ochre, apart from the pale cream of the beach (E2C99F).
-    "dune": ("D49A5B", 0.006, 0.0), "hardpan": ("BFA580", -0.002, 0.0), "gravel": ("857A6E", 0.002, 0.0),
+    "dune": ("D49A5B", 0.006, 0.0), "hardpan": ("A86B4A", -0.002, 0.0), "gravel": ("857A6E", 0.002, 0.0),
     "salt": ("EEE8DC", -0.006, 0.15), "oasis": ("2C9A86", -0.06, 1.0),
     # Wetland.
     "marsh": ("5F7D44", -0.008, 0.0), "mud": ("54422F", -0.022, 0.3), "bog": ("2D3329", -0.065, 1.0),
@@ -94,7 +94,7 @@ SCATTER = [
 #: asked, and the build checks it against its budget. A plant a few pixels wide needs less.
 MAP_AIM = {
     "palm": 68, "willow": 68, "alder": 68,
-    "dryshrub": 46, "desertboulder": 46, "succulent": 40, "deadbush": 44, "stump": 44,
+    "dryshrub": 44, "desertboulder": 44, "succulent": 40, "deadbush": 44, "stump": 44,
     "stones": 32, "dunegrass": 32, "cattail": 34, "tussock": 36, "lilypads": 32, "branch": 32, "sedge": 44,
 }
 

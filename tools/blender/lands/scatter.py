@@ -120,38 +120,42 @@ def palm(node, variant):
     return b
 
 
-#: Dry shrub clays per variant: (base, deep, light).
-DRYSHRUB = {"a": ("8A9366", "56603F", "B9BD8D"), "b": ("7D8A64", "4F5B3E", "ABB487"), "c": ("929070", "5E5C45", "C2BE94")}
+#: Dry shrub clays per variant: leaf (deep, light) and stem (dark, light).
+DRYSHRUB = {
+    "a": (("6F7A5C", "A9B394"), ("5B4E44", "8A7C6C")),
+    "b": (("67745A", "9EAA8C"), ("54483F", "817262")),
+    "c": (("767C5E", "B0B496"), ("5E5146", "8E7F6E")),
+}
 
 
 def dryshrub(node, variant):
-    """A low, rounded desert shrub: small dusty leaves in one soft mass, a few bare twigs
-    standing out of it. One variant is in bloom, with small yellow flowers."""
+    """A sparse, open desert shrub: thin grey-brown stems forking up from the sand, small
+    grey-green leaf tufts at their tips and along them, the sand showing between. One variant
+    is in bloom, its tufts dotted with yellow."""
     rng = random.Random(node)
-    base, deep, light = DRYSHRUB[variant]
+    (deep, light), (dark, pale) = DRYSHRUB[variant]
+    seed = rng.randrange(1000)
     b = Sculpture()
-    heart = Vector((0, 0, 0.12))
-    lobes = [(rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02), 0.16, 0.15, 0.14, 0.12)]
-    count, start = rng.choice((3, 4)), rng.uniform(0, TAU)
+
+    def stem(p, n):
+        return mix(dark, pale, 0.35 + 0.65 * smooth(-0.5, 0.9, n.z) * (0.6 + 0.4 * knead(p, 9, seed)))
+
+    def tuft(p, n):
+        color = shade(mix(deep, light, 0.25 + 0.75 * smooth(-0.3, 0.9, n.z)), 1 + 0.1 * knead(p, 14, seed + 1))
+        if variant == "c":
+            color = mix(color, "E3C24B", 0.9 * smooth(0.35, 0.6, knead(p, 30, seed + 2)) * smooth(0.0, 0.6, n.z))
+        return color
+    ends = []
+    count, start = rng.choice((5, 6)), rng.uniform(0, TAU)
     for i in range(count):
         a = start + TAU * i / count + rng.uniform(-0.3, 0.3)
-        reach, r = rng.uniform(0.1, 0.14), rng.uniform(0.11, 0.13)
-        lobes.append((reach * math.cos(a), reach * math.sin(a), r * 0.75, r, r * 0.92, r * 0.8))
-    puffs = [(Vector((math.cos(start + TAU * (i + 0.5) / 5), math.sin(start + TAU * (i + 0.5) / 5), rng.uniform(0.2, 0.9))).normalized(),
-              rng.uniform(0.055, 0.07)) for i in range(5)]
-    paint = leaves(base, deep, light, heart, 0.02, 0.28, 0.24, rng.randrange(100))
-    crown(b, heart, lobes, puffs, paint, rng, segments=12, bands=7, lump=0.012)
-    for i in range(5):
-        a = start + TAU * (i + 0.3) / 5
-        foot = Vector((0.08 * math.cos(a), 0.08 * math.sin(a), 0.18))
-        tip = foot + Vector((math.cos(a) * 0.1, math.sin(a) * 0.1, rng.uniform(0.1, 0.16)))
-        b.coil([(tuple(foot), 0.01), (tuple(tip), 0.005)], "7E7060", segments=4)
-    if variant == "c":
-        for i in range(12):
-            x, y, z, w, _, h = lobes[i % len(lobes)]
-            out = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(0.3, 1))).normalized()
-            b.pellet(Vector((x, y, z)) + Vector((out.x * w, out.y * w, out.z * h)), (0.022, 0.022, 0.014), "E3C24B",
-                     segments=5, bands=3, core=0)
+        out = Vector((math.cos(a), math.sin(a), rng.uniform(1.1, 2.0))).normalized()
+        twigs(b, rng, Vector((0.02 * math.cos(a), 0.02 * math.sin(a), -0.01)), out, rng.uniform(0.15, 0.2), 0.013,
+              1, stem, spread=(24, 40), ends=ends)
+    for end in ends:
+        size = rng.uniform(0.042, 0.058)
+        b.pellet(end + UP * size * 0.15, (size, size * rng.uniform(0.8, 1.0), size * 0.72), tuft,
+                 rot=(0, 0, rng.uniform(0, 360)), segments=7, bands=4, lobes=3, pinch=0.08, lump=0.004, core=0)
     return b
 
 
@@ -226,44 +230,55 @@ SANDSTONE = {"a": ("C99A6C", "9C6A48"), "b": ("C08C64", "8E5C40"), "c": ("D0A576
 
 
 def desertboulder(node, variant):
-    """Sandstone worn by the wind: a mass in stacked layers, undercut at the foot, its harder
-    beds standing out as ledges, longest along the wind, with a drift of sand in its lee."""
+    """Sandstone worn by the wind into stacked beds with flat faces: the hard beds stand out as
+    square ledges, the soft ones between are cut back, deepest at the foot where the
+    sand-laden wind scours. Longest along the wind, a drift of sand in its lee. Two variants
+    have a lower block broken off beside the main one; the third stands taller."""
     rng = random.Random(node)
-    b = Sculpture()
     seed = rng.randrange(1000)
     wind = rng.uniform(0, TAU)
     light, dark = SANDSTONE[variant]
     paint = sandstone(seed, light, dark)
-    width = rng.uniform(0.26, 0.32)
-    masses = [(Vector((0, 0, 0)), 1.0, rng.uniform(0.75, 0.95) * (1.35 if variant == "c" else 1))]
-    if variant != "a":
-        a = wind + rng.choice((-1, 1)) * rng.uniform(1.2, 1.7)
-        masses.append((Vector((math.cos(a), math.sin(a), 0)) * width * 1.15, rng.uniform(0.45, 0.6), rng.uniform(0.6, 0.8)))
-    segments = 16
+    b = Sculpture()
     along = Vector((math.cos(wind), math.sin(wind), 0))
     across = UP.cross(along)
-    for place, share, tall in masses:
-        w = width * share
-        height = w * tall * 1.6
-        rows = []
-        steps = 12
-        for j in range(steps + 1):
-            t = j / steps
-            # Undercut below a third of the height, a rounded top, ledges where the beds are hard.
-            undercut = 0.72 + 0.28 * smooth(0.0, 0.35, t)
-            top = math.sqrt(max(0.0, 1 - max(0.0, (t - 0.45) / 0.55) ** 2)) if j < steps else 0.0
-            ledge = 1 + 0.07 * max(0.0, math.sin(TAU * t * 3.2 + seed)) ** 3
-            z = height * t if j < steps else height * 0.99
-            row = []
-            for k in range(segments):
-                a = TAU * k / segments
-                lump = 1 + 0.07 * knead(Vector((math.cos(a), math.sin(a), 3 * t)), 1.6, seed)
-                r = w * undercut * max(top, 0.08) * ledge * lump
-                row.append(place + along * math.cos(a) * r * 1.3 + across * math.sin(a) * r * 0.85 + UP * z)
+    width = rng.uniform(0.25, 0.3)
+    blocks = [(Vector((0, 0, 0)), width, width * rng.uniform(1.25, 1.45) * (1.35 if variant == "c" else 1), rng.choice((3, 4)))]
+    if variant != "c":
+        a = wind + rng.choice((-1, 1)) * rng.uniform(1.3, 1.8)
+        blocks.append((Vector((math.cos(a), math.sin(a), 0)) * width * 1.25, width * 0.55, width * 0.55, 2))
+    for place, w, height, beds in blocks:
+        corners = rng.choice((5, 6))
+        angles = sorted(TAU * (k + rng.uniform(-0.2, 0.2)) / corners for k in range(corners))
+        reach = [rng.uniform(0.85, 1.1) for _ in range(corners)]
+        # Each side straight, three points to a side, so the faces stay flat under smooth shading.
+        outline = []
+        for k in range(corners):
+            p = Vector((math.cos(angles[k]), math.sin(angles[k]), 0)) * reach[k]
+            q = Vector((math.cos(angles[(k + 1) % corners]), math.sin(angles[(k + 1) % corners]), 0)) * reach[(k + 1) % corners]
+            outline += [p.lerp(q, t) for t in (0.0, 0.33, 0.67)]
+        rows, normals = [], []
+
+        def ring(scale, z, shift, lift):
+            row = [place + shift + along * (o.x * w * scale * 1.25) + across * (o.y * w * scale * 0.85) + UP * z for o in outline]
             rows.append(row)
-        b.rings(rows, paint)
-    lee = -along * width * 1.2
-    b.pellet(lee, (width * 0.9, width * 0.55, 0.05), mix(CLAY["dune"][0], "E2B47A", 0.4), rot=(0, 0, math.degrees(wind)),
+            normals.append([(Vector((o.x, o.y, 0)).normalized() + UP * lift).normalized() for o in outline])
+        z = -0.02
+        for i in range(beds):
+            thick = height / beds * rng.uniform(0.85, 1.15)
+            hard = (1.0 - 0.1 * i) * rng.uniform(0.93, 1.04)
+            soft = hard * (0.74 if i == 0 else 0.88)
+            shift = along * rng.uniform(-0.03, 0.03) * w + across * rng.uniform(-0.03, 0.03) * w
+            ring(soft, z, shift, -0.2)
+            ring(hard, z + 0.3 * thick, shift, -0.1)
+            ring(hard, z + 0.88 * thick, shift, 0.0)
+            ring(hard * 0.95, z + thick, shift, 0.8)
+            z += thick
+        ring(hard * 0.7, z + 0.008, shift, 3.0)
+        ring(hard * 0.3, z + 0.012, shift, 6.0)
+        b.rings(rows, paint, normals=normals)
+    lee = -along * width * 1.35
+    b.pellet(lee, (width * 0.95, width * 0.55, 0.05), mix(CLAY["dune"][0], "E2B47A", 0.4), rot=(0, 0, math.degrees(wind)),
              segments=12, bands=5, lobes=0, floor=0.0, core=0.5)
     return b
 
@@ -302,20 +317,24 @@ def stones(node, variant):
     return b
 
 
-def twigs(b, rng, start, direction, length, radius, forks, paint, spread=(28, 44)):
-    """A twig that forks `forks` times into two, each thinner and shorter."""
+def twigs(b, rng, start, direction, length, radius, forks, paint, spread=(28, 44), ends=None):
+    """A twig that forks `forks` times into two, each thinner and shorter. The tips of the
+    last forks are added to `ends` when it is given."""
     bend = Vector((rng.uniform(-0.2, 0.2), rng.uniform(-0.2, 0.2), rng.uniform(-0.05, 0.15)))
     middle = start + direction * length * 0.5
     end = middle + (direction + bend).normalized() * length * 0.5
     b.coil([(tuple(start), radius), (tuple(middle), radius * 0.8), (tuple(end), radius * 0.55)], paint, segments=5)
     if not forks:
+        if ends is not None:
+            ends.append(end)
         return
     tilt = direction.orthogonal().normalized()
     for sign in (-1, 1):
         turned = direction.copy()
         turned.rotate(Quaternion(tilt, sign * math.radians(rng.uniform(*spread))))
         turned.rotate(Quaternion(direction, rng.uniform(0, TAU)))
-        twigs(b, rng, end, turned.normalized(), length * rng.uniform(0.6, 0.78), radius * 0.66, forks - 1, paint, spread)
+        twigs(b, rng, end, turned.normalized(), length * rng.uniform(0.6, 0.78), radius * 0.66, forks - 1, paint, spread,
+              ends)
 
 
 #: Bleached wood clays per variant: (light, dark).
@@ -386,55 +405,65 @@ WILLOW = {
 }
 
 
-def curtain(b, centre, top, radius, drop, lobes, paint, rng):
-    """The hanging boughs of a weeping tree: a scalloped skirt that falls from the edge of the
-    crown, its hem ragged where strands hang longer."""
-    segments = 4 * lobes
-    phase, other = rng.uniform(0, TAU), rng.uniform(0, TAU)
-    rows = []
-    for r, down in ((0.42, -0.2), (0.72, -0.11), (0.92, 0.02), (1.0, 0.3), (1.05, 0.7), (1.0, 1.0), (0.84, 0.93)):
-        row = []
-        for k in range(segments):
-            a = TAU * k / segments
-            ripple = math.cos(lobes * a + phase)
-            hem = drop * (0.86 + 0.1 * ripple + 0.06 * math.cos(3 * a + other))
-            f = radius * r * (1 + 0.07 * ripple * min(1.0, max(0.0, down)))
-            z = top - down * (hem if down > 0 else drop)
-            row.append(centre + Vector((f * math.cos(a), f * math.sin(a), z)))
-        rows.append(row)
-    # From the hem up, so the faces turn outwards.
-    b.rings(rows[::-1], paint(lobes, phase), closed=False)
-
-
 def willow(node, variant):
-    """A weeping willow: a short stout trunk under a low dome, its boughs hanging in a curtain
-    of long strands nearly to the ground."""
+    """A weeping willow: a leaning trunk under an uneven rounded crown, its boughs hanging in
+    clumps of trailing strands of uneven length, with gaps between the clumps where the trunk
+    shows through."""
     rng = random.Random(node)
     small = variant.startswith("small")
     size = 0.64 if small else rng.uniform(0.94, 1.06)
     (base, deep, light), bark = WILLOW[variant]
+    seed = rng.randrange(1000)
     b = Sculpture()
-    lean = rng.uniform(-0.05, 0.05)
-    props.trunk(b, 0.62 * size, 0.12 * size, 0.08 * size, lean, rng.randrange(1000), segments=12, grooves=6, bark=bark)
-    top = 1.08 * size
-    heart = Vector((lean * 0.4, 0, top))
-    seed = rng.randrange(100)
+    lean = rng.uniform(0.28, 0.38) / size
+    height = 0.66 * size
+    props.trunk(b, height, 0.12 * size, 0.075 * size, lean, seed, segments=12, grooves=6, bark=bark)
+    top = 0.98 * size
+    heart = Vector((lean * height * height + 0.04 * size, 0, top))
+    canopy = leaves(base, deep, light, heart, top - 0.25 * size, top + 0.25 * size, 0.5 * size, seed)
 
     def paint(p, n):
-        return mix(mix(deep, base, 0.55 + 0.45 * knead(p, 6, seed)), light, 0.25 * smooth(0.5, 1.0, n.z))
-    # The crown is only a low cap closing the top of the curtain; the boughs make the shape.
-    lobes = [(heart.x, 0, top + 0.16 * size, 0.25 * size, 0.25 * size, 0.09 * size)]
-    crown(b, heart, lobes, [], paint, rng, lump=0.01 * size)
+        # Weeping leaves catch less light than a broadleaf crown: keep the top close to the strands.
+        return mix(canopy(p, n), mix(base, deep, 0.6), 0.75)
+    start = rng.uniform(0, TAU)
+    lobes = [(heart.x, 0, top + 0.02 * size, 0.33 * size, 0.3 * size, 0.2 * size)]
+    for i in range(rng.choice((3, 4))):
+        a = start + TAU * i / 3.5 + rng.uniform(-0.3, 0.3)
+        r = rng.uniform(0.18, 0.26) * size
+        lobes.append((heart.x + r * math.cos(a), r * math.sin(a), top - rng.uniform(0.02, 0.08) * size,
+                      rng.uniform(0.2, 0.26) * size, rng.uniform(0.18, 0.24) * size, rng.uniform(0.13, 0.17) * size))
+    crown(b, heart, lobes, [], paint, rng, segments=12, bands=7, lump=0.012 * size)
 
-    def strands(count, phase):
-        def tone(p, n):
-            a = math.atan2(p.y - heart.y, p.x - heart.x)
-            strand = 0.5 + 0.5 * math.cos(2 * count * a + 2 * phase + 0.8 * knead(p, 6, seed))
-            fall = smooth(top + 0.05, top - 0.85 * size, p.z)
-            color = mix(mix(deep, base, 0.3 + 0.7 * strand), light, 0.3 * (1 - fall) * strand)
-            return mix(color, "A9B866", 0.3 * fall * strand)
-        return tone
-    curtain(b, Vector((heart.x, 0, 0)), top, 0.5 * size, 0.94 * size, rng.choice((12, 13)), strands, rng)
+    def strands(p, n):
+        a = math.atan2(p.y - heart.y, p.x - heart.x)
+        line = 0.5 + 0.5 * math.cos(34 * a + 1.5 * knead(p, 5, seed))
+        fall = smooth(top - 0.05 * size, top - 0.8 * size, p.z)
+        color = mix(mix(deep, base, 0.35 + 0.65 * line), light, 0.25 * line * (1 - fall))
+        return mix(color, "A6B463", 0.35 * fall * line)
+    # Clumps of strands round the crown, gaps between them.
+    clumps = rng.choice((6, 7))
+    reach = 0.47 * size
+    for i in range(clumps):
+        middle = start + TAU * (i + rng.uniform(-0.15, 0.15)) / clumps
+        half = TAU / clumps * rng.uniform(0.3, 0.42)
+        columns = 7
+        drops = [size * rng.uniform(0.5, 0.92) for _ in range(columns)]
+        drops = [0.5 * d + 0.25 * (drops[max(k - 1, 0)] + drops[min(k + 1, columns - 1)]) for k, d in enumerate(drops)]
+        outer, inner = [], []
+        for t in (0.0, 0.2, 0.45, 0.7, 0.88, 1.0):
+            row_out, row_in = [], []
+            for k in range(columns):
+                a = middle - half + 2 * half * k / (columns - 1)
+                strand = 1 - 0.25 * (k % 2) * t
+                r = reach * (0.82 + 0.2 * math.sin(math.pi * min(t, 0.8) / 0.8 * 0.7)) * (1 - 0.06 * t * t)
+                z = top - 0.06 * size - drops[k] * t * strand
+                centre = Vector((heart.x, heart.y, 0))
+                row_out.append(centre + Vector((r * math.cos(a), r * math.sin(a), z)))
+                row_in.append(centre + Vector(((r - 0.025 * size) * math.cos(a), (r - 0.025 * size) * math.sin(a), z)))
+            outer.append(row_out)
+            inner.append(row_in[::-1])
+        b.rings(outer[::-1], strands, closed=False)
+        b.rings(inner[::-1], strands, closed=False)
     return b
 
 

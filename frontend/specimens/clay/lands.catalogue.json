@@ -33,7 +33,7 @@
     {
       "cover": "hardpan",
       "landform": "desert",
-      "pigment": "#BFA580",
+      "pigment": "#A86B4A",
       "level": -0.002,
       "glaze": 0.0
     },
@@ -10960,9 +10960,9 @@
       "stands_on": "hardpan, gravel, dune",
       "budget": "scatter",
       "triangles": {
-        "close": 982,
-        "mid": 529,
-        "map": 41
+        "close": 1260,
+        "mid": 680,
+        "map": 30
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -10980,9 +10980,9 @@
       "stands_on": "hardpan, gravel, dune",
       "budget": "scatter",
       "triangles": {
-        "close": 1210,
-        "mid": 653,
-        "map": 41
+        "close": 1050,
+        "mid": 566,
+        "map": 25
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -11000,9 +11000,9 @@
       "stands_on": "hardpan, gravel, dune",
       "budget": "scatter",
       "triangles": {
-        "close": 1374,
-        "mid": 719,
-        "map": 34
+        "close": 1050,
+        "mid": 566,
+        "map": 25
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -11080,9 +11080,9 @@
       "stands_on": "gravel, hardpan, dune",
       "budget": "scatter",
       "triangles": {
-        "close": 552,
-        "mid": 296,
-        "map": 40
+        "close": 912,
+        "mid": 492,
+        "map": 38
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -11100,9 +11100,9 @@
       "stands_on": "gravel, hardpan, dune",
       "budget": "scatter",
       "triangles": {
-        "close": 964,
-        "mid": 520,
-        "map": 40
+        "close": 996,
+        "mid": 536,
+        "map": 37
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -11120,9 +11120,9 @@
       "stands_on": "gravel, hardpan, dune",
       "budget": "scatter",
       "triangles": {
-        "close": 964,
-        "mid": 520,
-        "map": 39
+        "close": 556,
+        "mid": 298,
+        "map": 38
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -11320,9 +11320,9 @@
       "stands_on": "marsh, peat",
       "budget": "tree",
       "triangles": {
-        "close": 1108,
-        "mid": 596,
-        "map": 61
+        "close": 1658,
+        "mid": 719,
+        "map": 59
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -11340,9 +11340,9 @@
       "stands_on": "marsh, peat",
       "budget": "tree",
       "triangles": {
-        "close": 1108,
-        "mid": 597,
-        "map": 60
+        "close": 1806,
+        "mid": 719,
+        "map": 59
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -11360,9 +11360,9 @@
       "stands_on": "marsh, peat",
       "budget": "tree",
       "triangles": {
-        "close": 1060,
-        "mid": 571,
-        "map": 61
+        "close": 1846,
+        "mid": 720,
+        "map": 60
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -11380,9 +11380,9 @@
       "stands_on": "marsh, peat",
       "budget": "tree",
       "triangles": {
-        "close": 1012,
-        "mid": 546,
-        "map": 60
+        "close": 1768,
+        "mid": 720,
+        "map": 59
       },
       "instancable": true,
       "anchor": "ground contact"
@@ -11400,9 +11400,9 @@
       "stands_on": "marsh, peat",
       "budget": "tree",
       "triangles": {
-        "close": 1060,
-        "mid": 571,
-        "map": 61
+        "close": 1884,
+        "mid": 720,
+        "map": 60
       },
       "instancable": true,
       "anchor": "ground contact"
