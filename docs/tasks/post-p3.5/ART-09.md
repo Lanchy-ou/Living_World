@@ -325,7 +325,7 @@ python frontend/tests/kit-village-capture.py --chrome <Chrome> --out docs/tasks/
 
 ### Required fields
 
-1. `base_commit` / `result_commit`: `2a51266` / RESULT_COMMIT
+1. `base_commit` / `result_commit`: `2a51266` / `f77d864` (this line is filled in by the next commit, which changes only the card)
 2. `status`: `READY_FOR_REVIEW`
 3. `scope_changed`: no
 4. `human_interventions`: 1. At the checkpoint, the owner approved the bridges, the ford and
