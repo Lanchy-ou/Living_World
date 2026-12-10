@@ -354,3 +354,10 @@ Nits (no change needed for this task):
    so and reads the numbers as a floor. A later map task that leans on them should re-time.
 2. The willow reads far better; at Close its trailing clumps still look a little like
    ribbons. The owner may want another pass when the wetland is first used in a scene.
+
+## Gate 3
+
+The owner signed ART-08 on 2026-12-10 after seeing the before-and-after sheet of the four
+checkpoint fixes (hardpan, dry shrub, desert boulder, willow) and the Gate 2 summary. The
+willow may get another pass when the wetland is first used in a scene; no change is asked
+for now.
