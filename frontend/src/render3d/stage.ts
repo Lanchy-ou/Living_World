@@ -8,6 +8,7 @@ import { coverPigments, terrainField } from "./field.ts";
 import { makeLens } from "./lens.ts";
 import { clayMaterial, groundMaterial } from "./material.ts";
 import { CASTERS, disposeLibrary, makeProps, type QuantityLabels } from "./props.ts";
+import { quality } from "./quality.ts";
 import { buildGround, buildWater } from "./surface.ts";
 
 export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement, store: ReplayStore,
@@ -24,11 +25,11 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   const discard = () => { disposeLibrary(library); disposeLibrary(kit); };
   if (signal.aborted) { discard(); return; }
   let renderer: THREE.WebGLRenderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: quality.gpu }); }
   catch (error) { discard(); throw error; }
-  renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio));
+  renderer.setPixelRatio(quality.ratio(window.devicePixelRatio));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.type = quality.shadow.filter;
   renderer.shadowMap.autoUpdate = false;
   renderer.info.autoReset = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -51,31 +52,48 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   rim.position.set(-0.45, 0.5, -0.74);
   sun.castShadow = true;
   sun.shadow.camera.layers.enable(CASTERS);
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(quality.shadow.size, quality.shadow.size);
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.012;
-  sun.shadow.radius = 2.4;
+  sun.shadow.radius = quality.shadow.radius;
   scene.add(ground, water.mesh, props.root, hemi, fill, rim, sun, sun.target);
 
   const towardSun = new THREE.Vector3(), aim = new THREE.Matrix4();
   const axisX = new THREE.Vector3(), axisY = new THREE.Vector3(), centre = new THREE.Vector3();
+  const corner = new THREE.Vector3();
   let shadowKey = "";
   // The shadow map covers what the camera shows, so a close view gets fine contact shadows.
   // Its centre moves by whole texels, which keeps the edges still while panning.
   function fitShadow() {
     const depth = rig.height * Math.SQRT2, width = rig.height * rig.camera.right / rig.camera.top;
-    const reach = Math.hypot(width, depth) / 2 + 2.5, texel = 2 * reach / sun.shadow.mapSize.x;
+    const reach = Math.hypot(width, depth) / 2 + 2.5;
     aim.lookAt(towardSun, centre.set(0, 0, 0), THREE.Object3D.DEFAULT_UP);
     axisX.setFromMatrixColumn(aim, 0); axisY.setFromMatrixColumn(aim, 1);
     centre.copy(rig.target);
-    centre.addScaledVector(axisX, Math.round(centre.dot(axisX) / texel) * texel - centre.dot(axisX));
-    centre.addScaledVector(axisY, Math.round(centre.dot(axisY) / texel) * texel - centre.dot(axisY));
+    let halfX = reach, halfY = reach;
+    if (quality.shadow.tight) {
+      // QX-01: the box, seen from the sun, of everything the frame can show: its rectangle
+      // swept along the view direction from the sea bed (-0.6) to the tallest crown (3.2).
+      const e = rig.camera.matrixWorld.elements, side = rig.camera.right, half = rig.camera.top;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const a of [-side, side]) for (const b of [-half, half]) for (const level of [-0.6, 3.2]) {
+        const along = (level - b * e[5]) / e[9];
+        corner.set(a * e[0] + b * e[4] + along * e[8], level, a * e[2] + b * e[6] + along * e[10]);
+        const x = corner.dot(axisX), y = corner.dot(axisY);
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      }
+      halfX = (maxX - minX) / 2; halfY = (maxY - minY) / 2;
+      centre.addScaledVector(axisX, (minX + maxX) / 2).addScaledVector(axisY, (minY + maxY) / 2);
+    }
+    const texelX = 2 * halfX / sun.shadow.mapSize.x, texelY = 2 * halfY / sun.shadow.mapSize.y;
+    centre.addScaledVector(axisX, Math.round(centre.dot(axisX) / texelX) * texelX - centre.dot(axisX));
+    centre.addScaledVector(axisY, Math.round(centre.dot(axisY) / texelY) * texelY - centre.dot(axisY));
     const key = [centre.x, centre.y, centre.z, reach, towardSun.y].join();
     if (key === shadowKey) return;
     shadowKey = key;
     sun.target.position.copy(centre);
     sun.position.copy(centre).addScaledVector(towardSun, reach + 8);
-    Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach,
+    Object.assign(sun.shadow.camera, { left: -halfX, right: halfX, top: halfY, bottom: -halfY,
       near: 0.1, far: 2 * reach + 16 });
     sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
