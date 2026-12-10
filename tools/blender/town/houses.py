@@ -13,13 +13,13 @@ from catalogue import CHIMNEY_SINK, ROOF, STEPS, STOREY
 
 def roof(w, d, material, top, hip=False):
     """Placements (node, x, y, z, turn in degrees) of the roof over a `w` x `d` footprint
-    whose wall plate is at `top`. A gabled roof suits every footprint; a hipped one needs a
-    ridge of no tiles (a pyramid) or of two or more, because a ridge end closes one end only."""
+    whose wall plate is at `top`. A gabled roof suits every footprint, and so does a hipped
+    one: its ridge has no tile over a square (a pyramid), a single ridge closed at both ends
+    over one tile, and a ridge end at each end over two or more."""
     dims, span, out = ROOF[material], d, []
     z, ridge = top - dims["eave"], top + d / 2 + dims["thick"] + dims["ridge"]
     if hip:
         length = w - d
-        assert length != 1, "a hipped roof needs a ridge of 0 or of 2 and more tiles"
         for x, y, turn in ((-w / 2, -d / 2, 0), (w / 2, -d / 2, 90), (w / 2, d / 2, 180), (-w / 2, d / 2, 270)):
             out.append((f"roof_{material}_corner_s{span}", x, y, z, turn))
     else:
@@ -34,7 +34,9 @@ def roof(w, d, material, top, hip=False):
             front, back = (f"gable_s{span}_l", f"gable_s{span}_r") if first else (f"gable_s{span}_r", f"gable_s{span}_l")
         out.append((f"roof_{material}_{front}", x, -d / 2, z, 0))
         out.append((f"roof_{material}_{back}", x, d / 2, z, 180))
-        if first or last:
+        if first and last:
+            out.append((f"roof_{material}_ridge_single", x, 0.0, ridge, 0))
+        elif first or last:
             out.append((f"roof_{material}_ridge_end", x, 0.0, ridge, 180 if first else 0))
         else:
             out.append((f"roof_{material}_ridge", x, 0.0, ridge, 0))

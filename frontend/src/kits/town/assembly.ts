@@ -14,8 +14,9 @@ const find = (rows: readonly KitRow[], node: string) => {
 
 /**
  * The roof over a `w` x `d` footprint whose wall plate is at `top`: the rule of
- * tools/blender/town/houses.py. A gabled roof suits every footprint; a hipped one needs a
- * ridge of no tiles (a pyramid) or of two and more, because a ridge end closes one end only.
+ * tools/blender/town/houses.py. A gabled roof suits every footprint, and so does a hipped
+ * one: its ridge has no tile over a square (a pyramid), a single ridge closed at both ends
+ * over one tile, and a ridge end at each end over two or more.
  */
 export function roofPlan(rows: readonly KitRow[], w: number, d: number, roof: string, top: number, hip: boolean): Placement[] {
   const name = (part: string) => `roof_${roof}_${part}`;
@@ -23,7 +24,6 @@ export function roofPlan(rows: readonly KitRow[], w: number, d: number, roof: st
   const out: Placement[] = [];
   const length = hip ? w - d : w;
   if (hip) {
-    if (length === 1) throw new Error("a hipped roof needs a ridge of 0 or of 2 and more tiles");
     const corners = [[-w / 2, -d / 2, 0], [w / 2, -d / 2, 90], [w / 2, d / 2, 180], [-w / 2, d / 2, 270]];
     for (const [x, y, turn] of corners) out.push([name(`corner_s${d}`), x, y, z, turn]);
   }
@@ -33,7 +33,8 @@ export function roofPlan(rows: readonly KitRow[], w: number, d: number, roof: st
     // A slope turned to the back has its +X end at the building's left.
     if (!hip && (first || last)) [front, back] = first ? [`gable_s${d}_l`, `gable_s${d}_r`] : [`gable_s${d}_r`, `gable_s${d}_l`];
     out.push([name(front), x, -d / 2, z, 0], [name(back), x, d / 2, z, 180]);
-    out.push(first || last ? [name("ridge_end"), x, 0, ridge, first ? 180 : 0] : [name("ridge"), x, 0, ridge, 0]);
+    if (first && last) out.push([name("ridge_single"), x, 0, ridge, 0]);
+    else out.push(first || last ? [name("ridge_end"), x, 0, ridge, first ? 180 : 0] : [name("ridge"), x, 0, ridge, 0]);
   }
   return out;
 }

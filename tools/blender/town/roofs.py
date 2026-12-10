@@ -4,6 +4,8 @@ one tile long (X) and covers one side of the roof from the eave to the ridge; a 
 module is a slope module whose edge hangs over the gable wall (`_r` at +X, `_l` at -X); a
 ridge module caps the joint of the two slopes; a corner module is the hip where two slopes
 meet over a footprint's corner (the building lies towards +X and +Y, as for a wall corner).
+A ridge end closes the ridge at +X; a single ridge is one tile closed at both ends, for a
+hipped roof whose ridge is one tile long.
 
 Each sculpt rests on the ground for the kit sheet. A slope or a corner is mounted with its
 lowest point `eave` below the wall plate; a ridge with its lowest point `ridge` below the top
@@ -199,20 +201,27 @@ RIDGE_END = {"thatch": ((0.7, 0.96, 1.0), (1.12, 0.7, 1.0), (1.2, 0.55, 0.0)),
              "tile": ((0.6, 1.0, 1.0), (1.0, 0.92, 1.0), (1.2, 0.6, 0.0))}
 
 
-def ridge(material, end=False):
-    """One tile of ridge. The end piece runs on over the verge at +X and is closed there."""
+def ridge(material, ends=0):
+    """One tile of ridge. With one end it runs on over the verge at +X and is closed there;
+    with two it is closed the same way at -X too. A section at -0.5 equals the one at 0.5,
+    so both ends are the same shape."""
     b = Sculpture()
     xs = COLUMNS if material == "thatch" else sorted({-0.5, 0.5, *(lip + d for lip in (-1 / 3, 0.0, 1 / 3)
                                                                    for d in (-0.105, -0.035, 0.0, 0.105))})
     loops = [(x, ridge_loop(material, x)) for x in xs]
-    if end:
-        for reach, keep, flat in RIDGE_END[material]:
-            x = 0.5 + reach * ROOF[material]["verge"]
-            # The roll is pinched smaller towards its end and pressed flat onto the verge.
-            loops.append((x, [(y * keep, -abs(y * keep) + (z + abs(y)) * keep * flat - 0.12 * (1 - keep), color)
-                              for y, z, color in ridge_loop(material, 0.5)]))
+
+    def closed(reach, keep, flat, side):
+        # The roll is pinched smaller towards its end and pressed flat onto the verge.
+        return (side * (0.5 + reach * ROOF[material]["verge"]),
+                [(y * keep, -abs(y * keep) + (z + abs(y)) * keep * flat - 0.12 * (1 - keep), color)
+                 for y, z, color in ridge_loop(material, side * 0.5)])
+
+    if ends:
+        loops += [closed(*section, 1) for section in RIDGE_END[material]]
+    if ends == 2:
+        loops = [closed(*section, -1) for section in reversed(RIDGE_END[material])] + loops
     _skin(b, loops)
-    assert abs(floor_of(b) - ROOF[material]["ridge"]) < 1e-6 or end, (material, floor_of(b))
+    assert abs(floor_of(b) - ROOF[material]["ridge"]) < 1e-6 or ends, (material, floor_of(b))
     lift(b, -ROOF[material]["ridge"])
     return b
 
@@ -256,11 +265,11 @@ def far_corner(material, span):
     return b
 
 
-def far_ridge(material, end=False):
+def far_ridge(material, ends=0):
     b = Sculpture()
-    x1 = 0.5 + (ROOF[material]["verge"] if end else 0.0)
+    x0, x1 = -0.5 - (ROOF[material]["verge"] if ends == 2 else 0.0), 0.5 + (ROOF[material]["verge"] if ends else 0.0)
     a = SCALLOP[0] + 0.5 * SCALLOP[1] if material == "thatch" else 0.11
     tint = mix(STRAW["ridge"], STRAW["old"], 0.4) if material == "thatch" else shade(TILE["ridge"], 0.9)
-    grid(b, (-0.5, x1), (-a, 0.0, a), lambda u, v: (u, v, 0.07 - abs(v)), lambda p, u, v: tint)
+    grid(b, (x0, x1), (-a, 0.0, a), lambda u, v: (u, v, 0.07 - abs(v)), lambda p, u, v: tint)
     lift(b, -ROOF[material]["ridge"])
     return b

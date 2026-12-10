@@ -564,6 +564,24 @@
     "mount": -0.015
   },
   {
+    "node": "roof_thatch_ridge_single",
+    "group": "module",
+    "part": "roof ridge, single tile",
+    "material": "thatch",
+    "stands": "roof",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 280,
+      "mid": 168,
+      "map": 4
+    },
+    "instancable": true,
+    "mount": -0.015
+  },
+  {
     "node": "roof_tile_slope_s2",
     "group": "module",
     "part": "roof slope",
@@ -738,6 +756,24 @@
     "triangles": {
       "close": 256,
       "mid": 152,
+      "map": 4
+    },
+    "instancable": true,
+    "mount": -0.03
+  },
+  {
+    "node": "roof_tile_ridge_single",
+    "group": "module",
+    "part": "roof ridge, single tile",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 304,
+      "mid": 182,
       "map": 4
     },
     "instancable": true,

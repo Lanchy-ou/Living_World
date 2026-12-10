@@ -80,10 +80,10 @@ export function kitSets(rows: readonly KitRow[], seed = STREET_SEED): KitSet[] {
       resident("hana"),
     ] });
   }
-  // Roofs over every listed footprint, on bare walls: gabled over all five, hipped where the
-  // ridge has no tile or two and more.
+  // Roofs over every listed footprint, on bare walls: gabled and hipped over all five.
   const shells: [number, number, boolean][][] = [
-    [[2, 2, false], [3, 2, false]], [[4, 2, false], [3, 3, false]], [[4, 3, false], [2, 2, true]], [[4, 2, true], [3, 3, true]]];
+    [[2, 2, false], [3, 2, false]], [[4, 2, false], [3, 3, false]], [[4, 3, false], [2, 2, true]], [[3, 2, true], [4, 2, true]],
+    [[3, 3, true], [4, 3, true]]];
   for (const [roof, wall] of [["thatch", "stone"], ["tile", "timber"]] as const) {
     shells.forEach((line, i) => sets.push({
       id: `footprints_${roof}_${i + 1}`, title: `${roof} roofs over ${wall} walls`,

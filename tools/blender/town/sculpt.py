@@ -48,8 +48,10 @@ def sculpts():
                                                       lambda material=material, span=span: roofs.far_corner(material, span))
         out[f"roof_{material}_ridge"] = (lambda material=material: roofs.ridge(material),
                                          lambda material=material: roofs.far_ridge(material))
-        out[f"roof_{material}_ridge_end"] = (lambda material=material: roofs.ridge(material, True),
-                                             lambda material=material: roofs.far_ridge(material, True))
+        out[f"roof_{material}_ridge_end"] = (lambda material=material: roofs.ridge(material, 1),
+                                             lambda material=material: roofs.far_ridge(material, 1))
+        out[f"roof_{material}_ridge_single"] = (lambda material=material: roofs.ridge(material, 2),
+                                                lambda material=material: roofs.far_ridge(material, 2))
     out.update({
         "well": (street.well, street.far_well), "stall": (street.stall, street.far_stall),
         "handcart": (street.handcart, street.far_handcart), "barrels": (street.barrels, street.far_barrels),
