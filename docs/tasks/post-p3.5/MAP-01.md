@@ -405,3 +405,13 @@ fallback (AGENTS.md, validate once). Remove it in a later touch of the file.
 For the owner at Gate 3: the look, and open questions 1 (Mid at up to 405,677 triangles in
 2 of 12 views) and 3 (hard-case patches with grass merge into the grass between patches).
 Open question 2 (no bridge piece) is a proposal for a later town-kit round.
+
+## Gate 3
+
+Signed by the owner on 2026-12-10: "签收，合并" (signed, merge).
+
+- Open question 1: accepted as it is. Mid may reach about 405,700 triangles over the
+  thickest woods on this dev page; density rules for real large worlds are decided when
+  that work starts.
+- Open question 3: the hard-case sheets stay as they are.
+- Open question 2: a bridge or ford piece waits for a later town-kit round.
