@@ -13,8 +13,9 @@ from walls import DOOR, DRESSED, MORTAR, STONE, oak
 #: inside the roof to its cap.
 CHIMNEY = (0.38, 0.3, 1.05)
 #: A lean-to: its length along the wall, its depth, and its roof's height at the wall and at
-#: its foot. It is lower than a storey, so it clears the roof's edge over a gable.
-LEAN_TO = (2.0, 1.0, 1.28, 0.98)
+#: its foot. A resident (1.0 tall) stands under the whole roof, its front beam and rafters
+#: included; it stays lower than a storey, so its top clears the edge of a roof over a gable.
+LEAN_TO = (2.0, 1.0, 1.36, 1.16)
 
 
 def floor(cells=2):
@@ -120,12 +121,12 @@ def lean_to():
 
 def far_lean_to():
     b = Sculpture()
-    length, depth, high, low = LEAN_TO
+    length, depth, *_ = LEAN_TO
     edge = -depth - 0.1
     quad(b, [(-length / 2 - 0.06, edge, _lean_roof(edge)), (length / 2 + 0.06, edge, _lean_roof(edge)),
              (length / 2 + 0.06, 0.0, _lean_roof(0.0)), (-length / 2 - 0.06, 0.0, _lean_roof(0.0))],
          lambda p, u, v: mix("7D6A55", "9A846A", 0.5))
     for x in (-length / 2 + 0.08, length / 2 - 0.08):
-        box(b, (x - 0.045, -depth + 0.02, 0), (0.09, 0, 0), (0, 0.09, 0), (0, 0, low - 0.05),
+        box(b, (x - 0.045, -depth + 0.02, 0), (0.09, 0, 0), (0, 0.09, 0), (0, 0, _lean_roof(-depth + 0.02)),
             lambda p: mix("5B4433", "745743", 0.5), skip="zZY")
     return b

@@ -74,6 +74,7 @@ for _roof in ROOFS:
     MODULES += [
         (f"roof_{_roof}_ridge", "roof ridge", _roof, "roof", (1, 0)),
         (f"roof_{_roof}_ridge_end", "roof ridge end", _roof, "roof", (1, 0)),
+        (f"roof_{_roof}_ridge_single", "roof ridge, single tile", _roof, "roof", (1, 0)),
     ]
 MODULES += [
     ("floor_earth", "floor", "earth", "tile", (1, 1)),
