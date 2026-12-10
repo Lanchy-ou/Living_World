@@ -7,16 +7,25 @@ import { describeFrame, lensStrength, motionClock, type FrameClock } from "./des
 import { coverPigments, terrainField } from "./field.ts";
 import { makeLens } from "./lens.ts";
 import { clayMaterial, groundMaterial } from "./material.ts";
-import { disposeLibrary, makeProps, type QuantityLabels } from "./props.ts";
+import { CASTERS, disposeLibrary, makeProps, type QuantityLabels } from "./props.ts";
 import { buildGround, buildWater } from "./surface.ts";
 
 export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement, store: ReplayStore,
   bundle: ReplayBundle, signal: AbortSignal, wording: QuantityLabels) {
-  const library = (await new GLTFLoader().loadAsync(import.meta.env.BASE_URL + "clay/props.glb")).scene;
-  if (signal.aborted) { disposeLibrary(library); return; }
+  // Landmarks and ground items come from the props; the scatter is the island's kit pieces.
+  const files = ["clay/props.glb", "clay/island.glb"].map(path => new GLTFLoader().loadAsync(import.meta.env.BASE_URL + path));
+  let library: THREE.Group, kit: THREE.Group;
+  try { [library, kit] = (await Promise.all(files)).map(file => file.scene); }
+  catch (error) {
+    // One file failed: free whichever scene still arrives.
+    for (const file of files) void file.then(loaded => disposeLibrary(loaded.scene), () => {});
+    throw error;
+  }
+  const discard = () => { disposeLibrary(library); disposeLibrary(kit); };
+  if (signal.aborted) { discard(); return; }
   let renderer: THREE.WebGLRenderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" }); }
-  catch (error) { disposeLibrary(library); throw error; }
+  catch (error) { discard(); throw error; }
   renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -33,7 +42,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments);
   const look = clay.userData.look;
   const ground = buildGround(field, sheet), water = buildWater(field, look);
-  const props = makeProps(library, field, bundle.frames[0], clay, overlay, wording);
+  const props = makeProps(library, kit, field, bundle.frames[0], clay, overlay, wording);
   const lens = makeLens();
   const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight();
   const rim = new THREE.DirectionalLight(), sun = new THREE.DirectionalLight();
@@ -41,6 +50,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   // The rim comes from behind the subject, opposite the fixed camera, and lifts far edges.
   rim.position.set(-0.45, 0.5, -0.74);
   sun.castShadow = true;
+  sun.shadow.camera.layers.enable(CASTERS);
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.012;
@@ -167,7 +177,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     unsubscribe();
     observer.disconnect();
     props.dispose();
-    disposeLibrary(library);
+    discard();
     ground.geometry.dispose();
     sheet.dispose();
     clay.dispose();

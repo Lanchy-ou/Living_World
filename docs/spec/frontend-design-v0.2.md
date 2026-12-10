@@ -104,6 +104,11 @@ layered above the canvas so they are never blurred or scaled. See ADR 0015.
 - Colours come from runtime palettes or baked vertex pigments where possible.
 - An asset record lists each GLB with its script, SHA-256, triangle count and licence
   (project original); a test checks the committed GLB hashes against the record.
+- The island's scatter is drawn from `island.glb`, a production file built by its own
+  Blender family (`tools/blender/island/`) from the temperate sculpts of the landform kit
+  (ART-05), which it imports read-only. It holds only the pieces Watch places. A tree's
+  Mid copy keeps at most 500 triangles there (the kit's keep up to 800); every other
+  copy is the kit's. Watch never loads a dev-only kit file (`biomes.glb`, `town.glb`).
 
 ### 3.3 Budgets
 
@@ -116,6 +121,12 @@ layered above the canvas so they are never blurred or scaled. See ADR 0015.
   re-measure in production.
 - Each resident: at most 15,000 triangles (CH-01: 11–14k).
 - Distance detail: simplified scatter at island distance, full detail at Mid and Close.
+- The 400,000-triangle budget holds at every camera stop, not only at Island (owner,
+  2026-12-10, FE-07 Gate 3). It is measured as the most triangles of any frame while
+  playing at 16 ticks per second, so it includes frames in which the sun's shadow map is
+  drawn again. FE-07 checks Mid and Close over a grid of places on the showcase map.
+- Scatter casts its shadow from its `_map` copy at every stop. Drawn scatter is limited to
+  the ground the frame can show; shadow casters to the wider ground a shadow can fall from.
 
 ## 4. From recorded data to the scene
 
@@ -132,9 +143,25 @@ is an optional Debug input (§5.5).
 - The island picture is a deterministic function of `map.rows`. At every tile centre the drawn
   class equals the recorded class; between centres colours blend along smooth contours
   (ENV-01 rework).
-- Scatter (trees in woods, stones in rock fields, tufts on grass, moss mounds) is placed by a
-  seeded hash of the map only, never from a run's paths, so the same map always looks the
-  same. Scatter is decoration: when a resident's displayed pose (upright, walking or lying)
+- Scatter is placed by a seeded hash of the map only, never from a run's paths, so the same
+  map always looks the same. It uses the landform kit's temperate pieces (§3.2):
+  - Woods: a conifer or broadleaf tree on nearly every tile, drawn larger than the kit
+    draws it so that the crowns close into one canopy; low undergrowth (bushes, tall
+    grass) only where no crown stands.
+  - Rock: boulders and small rocks. Grass: tall grass and flowers, and bushes on grass
+    beside woods. Damp moss: close-set tall grass, so that it reads as a damp patch of long
+    grass. Beach: a few small rocks, and reeds only on beach that touches the sea.
+  - Nothing on a landmark tile or within 0.8 tiles of a landmark's centre, and no tree
+    within 1.6 tiles of one: a glade keeps every fruit tree, the spring and the cave in view.
+  - No decorative tree may be taken for a fruit tree: the kit's pieces with a light
+    yellow-green crown (`broadleaf_b`, `broadleaf_small_a`, `bush_c`) are not used.
+  - No fallen wood: a fallen log could be read as deadwood, which is a resource (§2.1;
+    owner, 2026-12-10).
+- Ground: beach, grass and woods take the kit's clays of sand (`#E2C99F`), grass
+  (`#8FA575`) and forest floor (`#64633F`); sea bed, rock, spring ground and damp moss keep
+  their own, because the kit has no matching cover. The island is still drawn by the field
+  renderer (pigments, smooth contours, rolled bank), not by cover meshes.
+- Scatter is decoration: when a resident's displayed pose (upright, walking or lying)
   intersects a scatter mesh, that mesh is faded out for that frame and restored afterwards.
   Terrain colours and landmarks never move or fade.
 - Landmarks (fruit trees, spring, cave) stay on their recorded tiles. A resident on a
@@ -468,6 +495,9 @@ D1–D9: decided by the owner on 2026-11-30, all as proposed. D9 arose from SPEC
 | D7 | Residents without a CH design | Neutral clay figure with colour and letter |
 | D8 | Lens default | On at Mid and Close, off at Island |
 | D9 | Seek-bar marks in Watch: only events up to the current tick, or the whole run's marks as a navigation index (shape and time only, no content) | Watch shows marks up to the current tick only; Debug shows the whole run's index |
+
+FE-07 amendment signed by the owner on 2026-12-10 (§3.2 island file, §3.3 budget at every
+stop and scatter shadows, §4.1 scatter list and ground clays).
 
 ## 15. Known limits
 

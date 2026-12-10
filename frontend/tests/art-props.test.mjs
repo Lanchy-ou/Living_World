@@ -22,7 +22,7 @@ test("ART-02 props follow the camera: one level per stop, and only the scatter i
     library.add(source);
   }
   const shape = name => library.getObjectByName(name).geometry;
-  const props = makeProps(library, field, { fruit_trees: [] }, material, {}, labels);
+  const props = makeProps(library, library, field, { fruit_trees: [] }, material, {}, labels);
   const batches = kinds.map(kind => props.root.children.find(mesh => mesh.geometry === shape(kind + "_map")));
   const total = batches.map(batch => batch.count);
   assert.equal(total.reduce((sum, n) => sum + n), field.scatter.length);
@@ -42,9 +42,12 @@ test("ART-02 props follow the camera: one level per stop, and only the scatter i
   assert.equal(props.setView(rig), true);
   batches.forEach((batch, i) => {
     assert.equal(batch.geometry, shape(kinds[i] + (i ? "_mid" : "")));
-    assert.ok(batch.count > 0 && batch.count < total[i]);
+    assert.ok(batch.count <= total[i]);
   });
   const mid = batches.map(batch => batch.count);
+  // The woods mix many kinds (FE-07); a rare one may have no piece in this frame.
+  const sum = counts => counts.reduce((a, b) => a + b);
+  assert.ok(sum(mid) > 0 && sum(mid) < sum(total));
   // Every instance the frame shows is drawn: project each scatter point and compare.
   const drawn = new Set();
   const matrix = new THREE.Matrix4(), at = new THREE.Vector3();
@@ -62,8 +65,9 @@ test("ART-02 props follow the camera: one level per stop, and only the scatter i
   assert.equal(props.setView(rig), true);
   batches.forEach((batch, i) => {
     assert.equal(batch.geometry, shape(kinds[i]));
-    assert.ok(batch.count < mid[i]);
+    assert.ok(batch.count <= mid[i]);
   });
+  assert.ok(sum(batches.map(batch => batch.count)) < sum(mid));
   // A displayed body still hides the scatter it covers, inside the view.
   batches[0].getMatrixAt(0, matrix);
   at.setFromMatrixPosition(matrix);
