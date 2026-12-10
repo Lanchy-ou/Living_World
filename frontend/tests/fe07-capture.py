@@ -4,7 +4,7 @@ Requires Playwright, Pillow and a Chrome executable, like capture-watch.py, whos
 helpers it reuses. It drives the running viewer (a dev server, `--url`) in Watch with the
 bundled showcase replay and writes webp sheets and a JSON report:
 
-    python tests/fe07-capture.py --chrome <chrome.exe> --url http://127.0.0.1:5219/
+    python tests/fe07-capture.py --chrome <chrome.exe> (--url http://127.0.0.1:5219/ | --dist dist)
         --out <folder> [--prefix before|after] [--only island,mid,close,walk,counts]
         [--low-power]
 
@@ -106,17 +106,22 @@ def counts(v):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--chrome", required=True)
-    parser.add_argument("--url", required=True)
+    parser.add_argument("--url", help="A running viewer (a dev server)")
+    parser.add_argument("--dist", help="Serve this production build instead of --url")
     parser.add_argument("--out", required=True)
     parser.add_argument("--prefix", default="after")
     parser.add_argument("--only", default="island,mid,close,walk,counts")
     parser.add_argument("--low-power", action="store_true")
     parser.add_argument("--headed", action="store_true", help="A visible window, paced to the display refresh")
-    parser.add_argument("--at", help="x,z of the midfps place (default: the densest place of the sweep)")
+    parser.add_argument("--at", help="x,z;x,z... of the midfps places (default: the densest place of the sweep)")
+    parser.add_argument("--fps-stop", type=int, default=1, help="Camera stop of midfps: 1 Mid, 2 Close")
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     only = set(args.only.split(","))
+    server = None
+    if args.dist:
+        server, args.url = cw.serve(Path(args.dist))
     report = {}
     with sync_playwright() as p:
         flags = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding"] if args.headed else []
@@ -186,17 +191,24 @@ def main():
             report[section] = {"places": len(places), "densest": densest,
                                "most draw calls": max(place["calls"] for place in places), "all": places}
         if "midfps" in only:
-            at = [int(n) for n in args.at.split(",")] if args.at else report["sweep"]["densest"]["tile"]
+            places = ([[int(n) for n in at.split(",")] for at in args.at.split(";")] if args.at
+                      else [report["sweep"]["densest"]["tile"]])
             v.page.get_by_title("16 ticks per second").click()
-            stop_at(1, at)
-            v.page.bring_to_front()
-            runs = [v.page.evaluate(cs.SAMPLE, [cs.SAMPLE_MS]) for _ in range(3)]
-            report["midfps"] = {"tile": at, "headed": args.headed, "runs": runs,
-                                "maxTriangles": max(r["maxTriangles"] for r in runs),
-                                "maxDrawCalls": max(r["maxDrawCalls"] for r in runs),
-                                "lowestFps": min(r["fps"] for r in runs)}
+            report["midfps"] = []
+            for at in places:
+                stop_at(args.fps_stop, at)
+                v.page.bring_to_front()
+                runs = [v.page.evaluate(cs.SAMPLE, [cs.SAMPLE_MS]) for _ in range(3)]
+                report["midfps"].append({"tile": at, "stop": ["Island", "Mid", "Close"][args.fps_stop],
+                                         "headed": args.headed, "runs": runs,
+                                         "maxTriangles": max(r["maxTriangles"] for r in runs),
+                                         "maxDrawCalls": max(r["maxDrawCalls"] for r in runs),
+                                         "lowestFps": min(r["fps"] for r in runs),
+                                         "refreshHz": [r["displayRefreshHz"] for r in runs]})
         report["problems"] = v.problems
         browser.close()
+    if server:
+        server.shutdown()
     (out / f"{args.prefix}-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     print(json.dumps(report, indent=2))
 
