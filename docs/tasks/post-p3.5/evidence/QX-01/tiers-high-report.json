@@ -1,0 +1,488 @@
+{
+  "gpu flag": "high",
+  "variants": {
+    "today": "",
+    "standard": "qx-shadow-fit=tight&qx-shore=16&qx-msaa=4",
+    "high": "qx-ratio=1.5&qx-shadow-fit=tight&qx-shadow-size=4096&qx-casters=drawn&qx-msaa=4&qx-detail=finer&qx-shore=16",
+    "high + occlusion": "qx-ratio=1.5&qx-shadow-fit=tight&qx-shadow-size=4096&qx-casters=drawn&qx-msaa=4&qx-detail=finer&qx-shore=16&qx-ao=0.8&qx-ao-radius=0.45&qx-ao-res=0.5"
+  },
+  "shots": {
+    "page": "1600 x 1000 CSS pixels, device pixel ratio 1.25",
+    "today": {
+      "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "standard": {
+      "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 213066,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 201448,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 214277,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 251000,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 191461,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 291879,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 267583,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 162571,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 198189,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 213735,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 212087,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 230104,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 265708,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 191461,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 293886,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 262411,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 174433,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 191769,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "high": {
+      "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2400,
+        "height": 1386,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 587149,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 342187,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 357541,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 440167,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 282237,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 550763,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 267583,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 162571,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 198189,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 591295,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 349275,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 377809,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 459685,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 282237,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 558525,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 262411,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 174433,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 191769,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "high + occlusion": {
+      "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2400,
+        "height": 1386,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 1173115,
+        "calls": 110,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 684377,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 714689,
+        "calls": 64,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 880337,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 564477,
+        "calls": 57,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 1101133,
+        "calls": 64,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 511957,
+        "calls": 39,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 534773,
+        "calls": 52,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 325145,
+        "calls": 29,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 300029,
+        "calls": 27,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 396381,
+        "calls": 41,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 1181407,
+        "calls": 112,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 698157,
+        "calls": 68,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 754829,
+        "calls": 71,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 918977,
+        "calls": 62,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 564477,
+        "calls": 57,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 1116657,
+        "calls": 64,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 511957,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 524825,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 348473,
+        "calls": 36,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 300029,
+        "calls": 27,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 383541,
+        "calls": 37,
+        "faded": 6
+      },
+      "problems": []
+    }
+  }
+}

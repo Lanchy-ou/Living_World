@@ -1,0 +1,65 @@
+{
+  "what": "nvidia-smi, one sample a second, while a headed Chrome window on the RTX 3070 played each tier at 16 ticks per second through Island, Mid (42,37) and Close (41,47), two rounds; the samples include loading the page",
+  "tiers": {
+    "today": {
+      "samples": 52,
+      "utilisation percent": {
+        "median": 38.0,
+        "90th percentile": 41.0,
+        "highest": 47.0
+      },
+      "power watts median": 49.6,
+      "temperature C highest": 81,
+      "fps": {
+        "island": 165.17,
+        "mid": 165.17,
+        "close": 165.18
+      }
+    },
+    "standard": {
+      "samples": 52,
+      "utilisation percent": {
+        "median": 37.0,
+        "90th percentile": 40.0,
+        "highest": 42.0
+      },
+      "power watts median": 52.1,
+      "temperature C highest": 83,
+      "fps": {
+        "island": 165.17,
+        "mid": 165.17,
+        "close": 165.17
+      }
+    },
+    "high": {
+      "samples": 52,
+      "utilisation percent": {
+        "median": 37.0,
+        "90th percentile": 43.0,
+        "highest": 62.0
+      },
+      "power watts median": 69.2,
+      "temperature C highest": 87,
+      "fps": {
+        "island": 165.17,
+        "mid": 165.18,
+        "close": 165.17
+      }
+    },
+    "high + occlusion": {
+      "samples": 53,
+      "utilisation percent": {
+        "median": 67.0,
+        "90th percentile": 100.0,
+        "highest": 100.0
+      },
+      "power watts median": 74.6,
+      "temperature C highest": 89,
+      "fps": {
+        "island": 163.68,
+        "mid": 165.16,
+        "close": 146.53
+      }
+    }
+  }
+}
