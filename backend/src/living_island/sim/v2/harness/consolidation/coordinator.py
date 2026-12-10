@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import Any, Literal, Self, cast
 
-from living_island.agents.v2.calls.contracts import Selection, json_bytes
+from living_island.agents.v2.calls.contracts import P35_WORDING, Selection, Wording, json_bytes
 from living_island.agents.v2.calls.guard import Part
 from living_island.agents.v2.calls.journal import Fact, Journal
 from living_island.agents.v2.context.delivery import FilteredDelivery
@@ -119,13 +119,15 @@ class PeriodCoordinator:
         *,
         memory_on: bool = True,
         phenomena: Mapping[str, str] = MappingProxyType({}),
+        wording: Wording = P35_WORDING,
     ) -> None:
         self.store = store
         self.journal = journal
         self.memory_on = memory_on
         self.phenomena = phenomena
+        self.wording = wording
         self.number = 1
-        self.log = PeriodLog(prefix.period_id, journal, phenomena=phenomena)
+        self.log = PeriodLog(prefix.period_id, journal, phenomena=phenomena, wording=wording)
         self.context: WorkingContext | None = WorkingContext(prefix, self.log)
         self.writer = MechanicalWriter(store)
         self.pending = PendingPeriods[FrozenPeriod](store.snapshot.owner_id)
@@ -177,6 +179,7 @@ class PeriodCoordinator:
                 period_id=self.period_id,
                 tick=tick,
                 journal=self.journal,
+                phenomena=tuple(self.phenomena),
             )
             if self.memory_on
             else None
@@ -332,6 +335,7 @@ class PeriodCoordinator:
             self.journal,
             phenomena=self.phenomena,
             prior_awareness=self.log.awareness,
+            wording=self.wording,
         )
         self.context = None
         self._changed = cycle.later_ids.copy()
@@ -450,14 +454,16 @@ class PeriodCoordinator:
         *,
         registry: KindRegistry | None = None,
         phenomena: Mapping[str, str] = MappingProxyType({}),
+        wording: Wording = P35_WORDING,
     ) -> Self:
         registry = registry or KindRegistry()
         store = MemoryStore.from_snapshot(checkpoint.store.restore(registry), registry)
         result = cls.__new__(cls)
         result.store, result.journal = store, journal
         result.phenomena, result.memory_on = phenomena, checkpoint.memory_on
+        result.wording = wording
         result.number = checkpoint.number
-        result.log = PeriodLog.restore(checkpoint.log, journal, phenomena)
+        result.log = PeriodLog.restore(checkpoint.log, journal, phenomena, wording)
         result.context = checkpoint.working_context(result.log)
         result.writer = MechanicalWriter(store, restored=checkpoint.writer)
         result.pending = PendingPeriods(store.snapshot.owner_id)
@@ -480,7 +486,11 @@ class PeriodCoordinator:
                 base.version,
                 frozenset(attempt.mechanical_ids),
             )
-            flow = Workflow.resume(fixed, attempt.workflow, journal) if attempt.workflow else None
+            flow = (
+                Workflow.resume(fixed, attempt.workflow, journal, tuple(phenomena))
+                if attempt.workflow
+                else None
+            )
             result._cycle = _Cycle(
                 attempt.s_tick,
                 attempt.started_tick,

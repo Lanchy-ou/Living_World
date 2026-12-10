@@ -6,7 +6,15 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 
-from living_island.agents.v2.calls.contracts import Contract, MorningIDs, digest, json_bytes
+from living_island.agents.v2.calls.contracts import (
+    P35_WORDING,
+    Contract,
+    MorningIDs,
+    Wording,
+    digest,
+    json_bytes,
+    wording_of_prefix,
+)
 from living_island.agents.v2.calls.guard import Assembly, Call, Part, Prepared, Ref, prepare
 from living_island.agents.v2.calls.journal import Fact, Journal
 from living_island.memory.v2.profiles import SelectedProfile, TraitValues
@@ -79,12 +87,42 @@ class FrozenPrefix:
         return self.fixed + tuple(memory.part for memory in self.memories)
 
     @property
+    def wording(self) -> Wording:
+        """The case's version set, pinned by the version of the verbs part."""
+        verbs = next((p for p in self.fixed if p.source.id == "verbs"), None)
+        return wording_of_prefix(verbs.source.version if verbs else None)
+
+    @property
     def memory_positions(self) -> tuple[int, ...]:
         return tuple(range(len(self.fixed), len(self.fixed) + len(self.memories)))
 
 
 def _fixed_part(key: str, text: str, version: str = "prefix/0.1") -> Part:
     return Part("prefix", Ref(kind="template", id=key, version=version), text)
+
+
+# prefix/0.2 (LR-03, owner, 2026-12-10): neutral words for the kernel actions of
+# WAP §3.2, ahead of the pack verbs. Reach is the kernel's (one step or the same tile).
+KERNEL_ACTIONS = (
+    "Actions (set action to the name and verb to null):",
+    "move_to: Walk to a tile.",
+    "pick_up: Take an item lying on your tile or next to you, by its id, or take items of "
+    "one kind from the ground of such a tile.",
+    "drop: Put held items down on your tile or next to you, or into a container or process there.",
+    "give: Hand held items to a resident next to you.",
+    "inspect: Look closely at a thing on your tile or next to you.",
+    "contribute: Add work to a process on your tile or next to you each tick until it "
+    "completes or you stop.",
+    "wait: Let a short time pass.",
+    "Verbs (set action to act and verb to the name):",
+)
+
+
+def _verb_part(verbs: tuple[VerbDescription, ...], wording: Wording) -> Part:
+    lines = [f"{v.verb.id}: {v.description}" for v in verbs]
+    if wording.prefix == "prefix/0.2":
+        lines[:0] = KERNEL_ACTIONS
+    return _fixed_part("verbs", "\n".join(lines), wording.prefix)
 
 
 def _trait_words(traits: TraitValues) -> str:
@@ -113,6 +151,7 @@ def open_prefix(
     journal: Journal,
     select: Callable[[Prepared], MorningIDs | None],
     previous: FrozenPrefix | None = None,
+    wording: Wording = P35_WORDING,
 ) -> FrozenPrefix | MorningStop:
     """Sim supplies the period ID and a retrying caller. None means its retries failed."""
     if previous is not None and previous.period_id == call.period_id:
@@ -125,7 +164,7 @@ def open_prefix(
         profile.sha256,
     )
     fixed = (
-        _fixed_part("verbs", "\n".join(f"{v.verb.id}: {v.description}" for v in verbs)),
+        _verb_part(verbs, wording),
         identity_part,
         _fixed_part("traits", _trait_words(traits if memory_on else profile.document.traits)),
     )
@@ -144,7 +183,7 @@ def open_prefix(
     )
     parts = (identity_part, *waking.parts, index_head, *index)
     assembly = Assembly(parts, (), frozenset(range(len(parts))), 1 + waking.pressure_at)
-    prepared = prepare(call, Contract("morning"), assembly, journal)
+    prepared = prepare(call, Contract("morning", wording=wording), assembly, journal)
     outcome: Literal["adopted", "failed", "stopped_unfit"]
     chosen: dict[str, MemoryFragment] = {}
     ignored: list[str] = []

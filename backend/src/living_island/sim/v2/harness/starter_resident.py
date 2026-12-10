@@ -14,15 +14,17 @@ import json
 import re
 import sys
 from collections import Counter, deque
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 from functools import cache
 from pathlib import Path
+from typing import Self
 
 from living_island.agents.llm import provider as p3
-from living_island.agents.types import OwnProfile
+from living_island.agents.types import OwnProfile, PolicyConfig
 from living_island.agents.v2.calls.contracts import (
     INSTRUCTIONS,
+    P35_WORDING,
     CallKind,
     Contract,
     digest,
@@ -119,6 +121,8 @@ class StarterCase:
     horizon = HORIZON
     live_directory = LIVE_DIRECTORY
     task = "LR-02"
+    # LR-02 keeps the P3.5 prompt and template versions (LR-03 pins new ones per case).
+    wording = P35_WORDING
 
     base: BoundCompatPack
     pack: Pack
@@ -129,7 +133,7 @@ class StarterCase:
     manifest: RunManifest
 
     @classmethod
-    def load(cls) -> "StarterCase":
+    def load(cls) -> Self:
         vocabulary = load_vocabulary(VOCABULARY)
         base = load_compat_pack(
             ROOT / "content/worlds/default.toml",
@@ -144,7 +148,7 @@ class StarterCase:
         residents = tuple(
             ResidentSetup(id=actor, position=wap.Coord(x=x, y=y)) for actor, (x, y) in START.items()
         )
-        setup = setup.model_copy(update={"residents": residents, "run_id": RUN_ID})
+        setup = setup.model_copy(update={"residents": residents, "run_id": cls.run_id})
         profiles = {
             row.id: OwnProfile(profile_id=row.profile_id, initial_goal=row.initial_goal)
             for row in config.residents
@@ -152,7 +156,18 @@ class StarterCase:
         selected = SelectedProfile.load(
             ROOT / f"content/characters/v2/{profiles[ACTOR].profile_id}.json"
         )
-        return cls(base, pack, config, setup, profiles, selected, RunManifest.capture(RUN_ID, pack))
+        return cls(
+            base, pack, config, setup, profiles, selected, RunManifest.capture(cls.run_id, pack)
+        )
+
+    def companion_host(
+        self,
+        config: PolicyConfig,
+        profile: OwnProfile,
+        sleep_ticks: int,
+        state: PolicyCheckpoint | None,
+    ) -> PolicyHost:
+        return ScriptedCompanion(config, profile, sleep_ticks, restored=state)
 
     def session(
         self,
@@ -165,10 +180,8 @@ class StarterCase:
         policy = script_policy_config(self.config)
         sleep_ticks = self.config.actions.sleep_ticks
 
-        def companion(
-            _key: str, profile: OwnProfile, state: PolicyCheckpoint | None
-        ) -> ScriptedCompanion:
-            return ScriptedCompanion(policy, profile, sleep_ticks, restored=state)
+        def companion(_key: str, profile: OwnProfile, state: PolicyCheckpoint | None) -> PolicyHost:
+            return self.companion_host(policy, profile, sleep_ticks, state)
 
         return compose(
             world,
@@ -183,6 +196,7 @@ class StarterCase:
             memory_on=True,
             restored=runtime.continuation if runtime else None,
             companion=companion,
+            wording=self.wording,
         )
 
     def preflight(self, implementation: str) -> bytes:
@@ -190,9 +204,10 @@ class StarterCase:
         verbs = tuple(spec.shape for spec in world.pack.verbs.values())
         setup = self.setup.model_dump(mode="json")
         setup["terrain"]["opaque_terrains"] = sorted(self.setup.terrain.opaque_terrains)
+        phenomena = tuple(world.pack.source.vocabulary.phenomena)
         wires = {}
         for kind in INSTRUCTIONS:
-            contract = Contract(kind, verbs)
+            contract = Contract(kind, verbs, self.wording, phenomena)
             wires[kind] = Settings(
                 prompt_version=contract.prompt_version,
                 prompt_sha256=digest(contract.instructions.encode()),
@@ -202,9 +217,9 @@ class StarterCase:
             {
                 "task": self.task,
                 "implementation_commit": implementation,
-                "live_directory": LIVE_DIRECTORY.resolve().as_posix(),
+                "live_directory": self.live_directory.resolve().as_posix(),
                 "manifest": self.manifest.model_dump(mode="json"),
-                "through": HORIZON,
+                "through": self.horizon,
                 "seed": SEED,
                 "compat": asdict(self.base.manifest),
                 "setup_sha256": digest(json_bytes(setup)),
@@ -498,18 +513,21 @@ class PilotFake:
         )
 
 
-def provider_check(directory: Path) -> dict[str, object]:
+def provider_check(
+    directory: Path, load: Callable[[], StarterCase] = StarterCase.load
+) -> dict[str, object]:
     """M14's DL-06 offline check on starter-v1 wires, sampled from a fake pilot capture.
 
     One prepared request of each call kind is rebuilt from the capture, checked for the
     single-copy stateless wire form, and sent again on the fake transport with a reasoning
     item. Nothing is dispatched to a provider.
     """
-    case = StarterCase.load()
+    case = load()
     capture = m14.checked_capture(directory, case)
     audit = capture.audit
     history = History(audit, audit.cursor())
     verbs = tuple(spec.shape for spec in EnginePack.from_pack(case.pack).verbs.values())
+    phenomena = tuple(case.pack.vocabulary.phenomena)
     samples: dict[CallKind, Sample] = {}
     for key in audit.keys(0, audit.cursor()):
         if not key.endswith(".prepared.json"):
@@ -517,7 +535,7 @@ def provider_check(directory: Path) -> dict[str, object]:
         kind = PreparedRecord.model_validate_json(audit.read(key)).candidates[0].manifest.call_kind
         if kind in samples:
             continue
-        prepared = history.request(key, verbs)
+        prepared = history.request(key, verbs, phenomena)
         admitted = prepared.admitted
         attempts = list(history.attempts(prepared))
         if admitted is None or len(attempts) != 1:

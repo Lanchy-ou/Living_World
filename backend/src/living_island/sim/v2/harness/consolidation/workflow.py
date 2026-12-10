@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from threading import Lock
 from typing import Any, Literal, Self, cast
@@ -36,6 +37,7 @@ from living_island.agents.v2.calls.wire import Wire
 from living_island.memory.v2.changes import StagedChangeSet, stage_change_set
 from living_island.memory.v2.store import MemoryStore
 from living_island.memory.v2.validation import decode_change_set
+from living_island.world.v2.protocol import EnabledVerb
 
 from .inputs import FixedInput
 
@@ -148,8 +150,15 @@ def _retry_seconds(call: LogicalCall, terminal: Terminal) -> int | None:
 class Workflow:
     """The world thread may checkpoint or seal while a worker is in transport.exchange."""
 
-    def __init__(self, fixed: FixedInput, state: WorkflowState, journal: Journal) -> None:
+    def __init__(
+        self,
+        fixed: FixedInput,
+        state: WorkflowState,
+        journal: Journal,
+        phenomena: tuple[str, ...] = (),
+    ) -> None:
         self.fixed = fixed
+        self.phenomena = phenomena
         self._state = state
         self._journal = journal
         self._lock = Lock()
@@ -164,6 +173,7 @@ class Workflow:
         period_id: str,
         tick: int,
         journal: Journal,
+        phenomena: tuple[str, ...] = (),
     ) -> Self:
         call = Call(
             call_id=f"{period_id}:{tick}:selection",
@@ -173,11 +183,25 @@ class Workflow:
             consolidation_period=period_id,
         )
         selection = _authorize(call, "consolidation_selection", fixed.assembly(), journal)
-        return cls(fixed, WorkflowState(calls=[selection]), journal)
+        return cls(fixed, WorkflowState(calls=[selection]), journal, phenomena)
 
     @classmethod
-    def resume(cls, fixed: FixedInput, state: WorkflowState, journal: Journal) -> Self:
-        return cls(fixed, state.model_copy(deep=True), journal)
+    def resume(
+        cls,
+        fixed: FixedInput,
+        state: WorkflowState,
+        journal: Journal,
+        phenomena: tuple[str, ...] = (),
+    ) -> Self:
+        return cls(fixed, state.model_copy(deep=True), journal, phenomena)
+
+    @property
+    def verbs(self) -> tuple[EnabledVerb, ...]:
+        return self.fixed.period.prefix.enabled_verbs
+
+    def contract(self, kind: Kind) -> Contract:
+        """The period's pinned wording. Change set 0.6 also reads the verbs and phenomena."""
+        return Contract(kind, self.verbs, self.fixed.period.prefix.wording, self.phenomena)
 
     def checkpoint(self) -> WorkflowState:
         with self._lock:
@@ -199,16 +223,26 @@ class Workflow:
         state = self._state
         call = state.calls[-1]
         output = cast(ChangeSetOutput, state.change_set)
-        proposal = decode_change_set(
-            output.model_dump_json(by_alias=True, exclude_unset=True), self.fixed.base_version
-        )
+        raw = output.model_dump_json(by_alias=True, exclude_unset=True)
+        proposal = decode_change_set(raw, self.fixed.base_version)
+        contract = self.contract("consolidation_change_set")
+        if contract.checks_vocabulary:
+            proposal = replace(
+                proposal,
+                ops=tuple(
+                    replace(op, problem="format")
+                    if op.problem is None and contract.off_vocabulary(wire)
+                    else op
+                    for op, wire in zip(proposal.ops, json.loads(raw)["ops"], strict=True)
+                ),
+            )
         sent = self.fixed.sent(call.call, cast(Candidate, call.sent).manifest)
         return stage_change_set(base_store, proposal, sent, tick)
 
     def _prepare(self, logical: LogicalCall) -> None:
         authorized = logical.authorized
         prepared = prepare(
-            authorized.call, Contract(authorized.kind), authorized.assembly, self._journal
+            authorized.call, self.contract(authorized.kind), authorized.assembly, self._journal
         )
         logical.prepared = prepared.record
         logical.prepared_cursor = prepared.cursor
@@ -257,7 +291,7 @@ class Workflow:
                 prepared = Prepared(
                     record,
                     cast(str, logical.prepared_cursor),
-                    Contract(logical.authorized.kind),
+                    self.contract(logical.authorized.kind),
                     Admitted(candidate, wire),
                 )
             try:
@@ -362,7 +396,7 @@ class Workflow:
                 ):
                     raise ValueError("parsed output differs from the journal terminal")
                 if parsed_bytes is not None:
-                    parsed = Contract(logical.authorized.kind).parse(
+                    parsed = self.contract(logical.authorized.kind).parse(
                         parsed_bytes.decode(), has_running_action=False
                     )
             if open_slot is None:

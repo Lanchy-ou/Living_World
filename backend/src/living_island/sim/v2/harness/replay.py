@@ -5,7 +5,13 @@ from dataclasses import dataclass
 from typing import cast
 
 from living_island.agents.llm import provider as p3
-from living_island.agents.v2.calls.contracts import Contract, digest, json_bytes, read_json
+from living_island.agents.v2.calls.contracts import (
+    Contract,
+    digest,
+    json_bytes,
+    read_json,
+    wording_for,
+)
 from living_island.agents.v2.calls.fake import FakeClock
 from living_island.agents.v2.calls.guard import (
     Assembly,
@@ -57,10 +63,14 @@ class History:
     def journal(self) -> Journal:
         return Journal(self.compare, self.compare)
 
-    def request(self, key: str, verbs: tuple[EnabledVerb, ...]) -> Prepared:
+    def request(
+        self, key: str, verbs: tuple[EnabledVerb, ...], phenomena: tuple[str, ...] = ()
+    ) -> Prepared:
         record = PreparedRecord.model_validate_json(self.read(key))
         full = record.candidates[0].manifest
-        contract = Contract(full.call_kind, verbs)
+        kind = full.call_kind
+        wording = wording_for(kind, record.settings.prompt_version)
+        contract = Contract(kind, verbs, wording, phenomena)
         pins = Settings(
             prompt_version=contract.prompt_version,
             prompt_sha256=digest(contract.instructions.encode()),
@@ -122,7 +132,9 @@ class History:
             yield dispatch, restore(dispatch, terminal)
             n += 1
 
-    def verify_calls(self, after: int, verbs: tuple[EnabledVerb, ...]) -> None:
+    def verify_calls(
+        self, after: int, verbs: tuple[EnabledVerb, ...], phenomena: tuple[str, ...] = ()
+    ) -> None:
         """A terminal or dispatch can land many boundaries after its preparation."""
         touched: dict[str, set[str]] = {}
         for key in self.audit.keys(after, self.through):
@@ -130,7 +142,7 @@ class History:
                 prepared_key = key.split(".", 1)[0] + ".prepared.json"
                 touched.setdefault(prepared_key, set()).add(key)
         for key, facts in touched.items():
-            prepared = self.request(key, verbs)
+            prepared = self.request(key, verbs, phenomena)
             facts.discard(key)
             for claim, result in self.attempts(prepared):
                 facts.discard(Journal.cursor(claim.call.call_id, f"{claim.n}.dispatch"))
@@ -148,7 +160,7 @@ class History:
                 self.read(key)
             except KeyError:
                 return
-            prepared = self.request(key, ())
+            prepared = self.request(key, flow.verbs, flow.phenomena)
             if logical.prepared is None:
                 flow.advance(_Disconnected(), FakeClock())  # prepare only
             try:
@@ -341,7 +353,7 @@ def replay_resident(
         key = Journal.cursor(world.run_id, f"{tick}.boundary")
         boundary = Boundary.model_validate_json(audit.read(key))
         history = History(audit, boundary.through)
-        history.verify_calls(cursor, verbs)
+        history.verify_calls(cursor, verbs, tuple(world.pack.source.vocabulary.phenomena))
         revisions = tuple(replay_revisions(history, cursor, store))
         decision = (
             DecisionRecord.model_validate_json(history.read(boundary.decision))

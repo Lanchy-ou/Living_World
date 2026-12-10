@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from typing import Any, Literal
 
+from living_island.agents.v2.calls.contracts import P35_WORDING, Wording
 from living_island.agents.v2.calls.guard import Part
 from living_island.agents.v2.calls.journal import Fact, Journal
 from living_island.agents.v2.context.day_log import Awareness, DayLog, LookSignature
@@ -83,9 +84,19 @@ class PeriodLog(DayLog):
 
     @classmethod
     def restore(
-        cls, state: LogState, journal: Journal, phenomena: Mapping[str, str]
+        cls,
+        state: LogState,
+        journal: Journal,
+        phenomena: Mapping[str, str],
+        wording: Wording = P35_WORDING,
     ) -> "PeriodLog":
-        log = cls(state.period_id, journal, phenomena=phenomena, prior_awareness=state.awareness)
+        log = cls(
+            state.period_id,
+            journal,
+            phenomena=phenomena,
+            prior_awareness=state.awareness,
+            wording=wording,
+        )
         log._entries.extend(state.entries)
         log._looks.update(state.looks)
         return log

@@ -8,6 +8,7 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 
 from living_island.agents.types import OwnProfile, PolicyConfig
+from living_island.agents.v2.calls.contracts import P35_WORDING, Wording
 from living_island.agents.v2.calls.journal import Journal
 from living_island.agents.v2.context.dialogue import DialogueState
 from living_island.agents.v2.context.prefix import ResidentIdentity, VerbDescription
@@ -44,6 +45,7 @@ def compose(
     stop_file: Path | None = None,
     restored: tuple[Mapping[str, PolicyCheckpoint], ResidentContinuation] | None = None,
     companion: CompanionFactory | None = None,
+    wording: Wording = P35_WORDING,
 ) -> ResidentSession:
     pack = world.pack
     fatigue = pack.physiology.mental_fatigue
@@ -87,15 +89,23 @@ def compose(
             gap_ticks=gap,
             phenomena=phenomena,
             caller=caller,
+            wording=wording,
         )
         return ResidentSession(
             world, companions, packets, resident, model_host, stop_file=stop_file
         )
     state = restored[1]
-    period = PeriodCoordinator.restore(state.period, journal, phenomena=phenomena)
+    period = PeriodCoordinator.restore(state.period, journal, phenomena=phenomena, wording=wording)
     dialogue = DialogueState.restore(actor, gap, state.dialogue)
     resident = ResidentLoop(
-        identity, verbs, period, dialogue, caller, muted=state.muted, awake_ticks=state.awake_ticks
+        identity,
+        verbs,
+        period,
+        dialogue,
+        caller,
+        muted=state.muted,
+        awake_ticks=state.awake_ticks,
+        wording=wording,
     )
     session = ResidentSession(world, companions, packets, resident, model_host, stop_file=stop_file)
     session.intents, session.spoken, session.agreements = (

@@ -1,0 +1,177 @@
+[
+ {
+  "capture": "lr02-starter-ella",
+  "consolidations": [
+   {
+    "period": "p:ella:1",
+    "boundary_tick": 235,
+    "outcome": "committed",
+    "verdicts_by_reason": {
+     "committed": 6,
+     "provenance": 6
+    },
+    "provenance_drops": [
+     {
+      "op_id": "remember_knapping",
+      "kind": "episodic",
+      "gist": "Striking flint with stone split nodules into sharp flakes — my knapping method works.",
+      "observed_bind_before": false,
+      "observed_bind_after": true,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_flakes_dull",
+      "kind": "episodic",
+      "gist": "Sharp flakes only dented vine, grass and branches — they won't cut soft plants or wood.",
+      "observed_bind_before": false,
+      "observed_bind_after": false,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_fruit",
+      "kind": "episodic",
+      "gist": "A fruit tree in the northeast woods gave sweet edible fruit; the tree is picked empty now.",
+      "observed_bind_before": false,
+      "observed_bind_after": false,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_fire_smoke",
+      "kind": "episodic",
+      "gist": "Striking a sharp flake on a damp branch only made it smoke three times; no fire caught.",
+      "observed_bind_before": false,
+      "observed_bind_after": true,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_beach_empty",
+      "kind": "episodic",
+      "gist": "The northern beach was only sand and sea — nothing worth gathering on the walk.",
+      "observed_bind_before": false,
+      "observed_bind_after": false,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_thirsty_return",
+      "kind": "episodic",
+      "gist": "After the long beach trek I hurried back along grass row 30 to the spring and drank to fix urgent thirst.",
+      "observed_bind_before": false,
+      "observed_bind_after": false,
+      "other_sources": []
+     }
+    ]
+   }
+  ],
+  "provenance_drops_checked": 6,
+  "bind_before": 0,
+  "bind_after": 2
+ },
+ {
+  "capture": "m14-ev06-ella",
+  "consolidations": [
+   {
+    "period": "p:ella:1",
+    "boundary_tick": 303,
+    "outcome": "committed",
+    "verdicts_by_reason": {
+     "committed": 2,
+     "provenance": 11,
+     "source_kind": 1
+    },
+    "provenance_drops": [
+     {
+      "op_id": "remember_wood_scan",
+      "kind": "episodic",
+      "gist": "Swept the woods edges and grass around the spring; bare terrain gave nothing to gather, only the fruit tree yielded fruit.",
+      "observed_bind_before": false,
+      "observed_bind_after": false,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_spring_drink",
+      "kind": "episodic",
+      "gist": "Standing orthogonally beside the spring tile at (38,30) let me drink again and again; the tile itself must not be stood on.",
+      "observed_bind_before": false,
+      "observed_bind_after": true,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_no_water",
+      "kind": "episodic",
+      "gist": "Drinking from (37,29) and from the beach by the sea both returned 'no water'; only the known spring quenched me.",
+      "observed_bind_before": false,
+      "observed_bind_after": false,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_fruit_harvest",
+      "kind": "episodic",
+      "gist": "Picked a fruit from fruit_04 at (52,27) while beside it at (52,28), ate it, and it tasted good and restored satiety.",
+      "observed_bind_before": false,
+      "observed_bind_after": false,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_fruit_regrew",
+      "kind": "episodic",
+      "gist": "fruit_04 at (52,27) was empty, then later showed fruit few and yielded another fruit — it regrows fruit over time.",
+      "observed_bind_before": false,
+      "observed_bind_after": true,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_sleep_spring",
+      "kind": "episodic",
+      "gist": "Slept 24 ticks beside the spring at (38,29) and woke with strong stamina and hydration.",
+      "observed_bind_before": false,
+      "observed_bind_after": true,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_rock_blocked",
+      "kind": "episodic",
+      "gist": "Repeated attempts to reach the rock column near x=25-26 were blocked paths or invalid tiles; probing its face returned no gatherable target.",
+      "observed_bind_before": false,
+      "observed_bind_after": false,
+      "other_sources": []
+     },
+     {
+      "op_id": "remember_southern_grass",
+      "kind": "episodic",
+      "gist": "Walked far south through empty grass to about (38,39); nothing in sight, satiety moderate, stamina fading — slept there in the dark.",
+      "observed_bind_before": false,
+      "observed_bind_after": true,
+      "other_sources": []
+     },
+     {
+      "op_id": "belief_spring_reliable",
+      "kind": "belief",
+      "gist": "The spring at (38,30) is a reliable water source if I stand on a tile directly beside it.",
+      "observed_bind_before": false,
+      "observed_bind_after": false,
+      "other_sources": []
+     },
+     {
+      "op_id": "belief_fruit_tree",
+      "kind": "belief",
+      "gist": "fruit_04 at (52,27) is a renewable food source: it regrows a few fruit after being picked, so it is worth revisiting.",
+      "observed_bind_before": false,
+      "observed_bind_after": true,
+      "other_sources": []
+     },
+     {
+      "op_id": "belief_sea_undrinkable",
+      "kind": "belief",
+      "gist": "The sea beside the beach was not drinkable when I tried from (54,31); treat sea water as not a drinking source.",
+      "observed_bind_before": false,
+      "observed_bind_after": true,
+      "other_sources": []
+     }
+    ]
+   }
+  ],
+  "provenance_drops_checked": 11,
+  "bind_before": 0,
+  "bind_after": 6
+ }
+]
