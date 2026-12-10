@@ -1,0 +1,82 @@
+{
+  "desert_covers": {
+    "Mid day": {
+      "triangles": 1473,
+      "calls": 17
+    },
+    "Mid night": {
+      "triangles": 1473,
+      "calls": 17
+    }
+  },
+  "desert_covers_unlabelled": {
+    "Mid day": {
+      "triangles": 1473,
+      "calls": 17
+    },
+    "Mid night": {
+      "triangles": 1473,
+      "calls": 17
+    }
+  },
+  "desert_scatter": {
+    "Mid day": {
+      "triangles": 12744,
+      "calls": 25
+    },
+    "Mid night": {
+      "triangles": 12744,
+      "calls": 25
+    }
+  },
+  "desert_scatter_unlabelled": {
+    "Mid day": {
+      "triangles": 12744,
+      "calls": 25
+    },
+    "Mid night": {
+      "triangles": 12744,
+      "calls": 25
+    }
+  },
+  "wetland_covers": {
+    "Mid day": {
+      "triangles": 1473,
+      "calls": 17
+    },
+    "Mid night": {
+      "triangles": 1473,
+      "calls": 17
+    }
+  },
+  "wetland_covers_unlabelled": {
+    "Mid day": {
+      "triangles": 1473,
+      "calls": 17
+    },
+    "Mid night": {
+      "triangles": 1473,
+      "calls": 17
+    }
+  },
+  "wetland_scatter": {
+    "Mid day": {
+      "triangles": 14666,
+      "calls": 31
+    },
+    "Mid night": {
+      "triangles": 14666,
+      "calls": 31
+    }
+  },
+  "wetland_scatter_unlabelled": {
+    "Mid day": {
+      "triangles": 14666,
+      "calls": 31
+    },
+    "Mid night": {
+      "triangles": 14666,
+      "calls": 31
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "file": "lands.glb",
+    "script": "tools/blender/lands/build.py",
+    "sha256": "dfd531cfd5b275adb6158a899a471849f6d397a4c8c5c56f5ddaccb5ae414447",
+    "triangles": 298572,
+    "licence": "project original"
+  }
+]
