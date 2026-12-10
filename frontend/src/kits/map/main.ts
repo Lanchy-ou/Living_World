@@ -48,8 +48,9 @@ buttons("#spots", [["Town", "town"], ["River mouth", "mouth"], ["Snow line", "sn
 buttons("#hours", [["Day", "14"], ["Night", "23"]], String(hour), "hour");
 
 const canvas = document.querySelector<HTMLCanvasElement>("#stage")!;
-const stage = await openMapStage(canvas, { land: files + land + ".glb", town: files + town + ".glb", map, clays: kit.covers,
-  stop, hour, focus });
+const stage = await openMapStage(canvas, { files, town, clays: kit.covers, stop, hour, focus,
+  scene: { width: map.size, depth: map.size, ground: map.ground, joints: map.joints, scatter: map.scatter, town: map.town,
+    field: { seed, covers: map.covers, wooded: map.land.wooded } } });
 // A resident for scale, on open ground near the spot.
 const stand = standing(focus);
 await stage.resident("ella", stand.x, stand.z);

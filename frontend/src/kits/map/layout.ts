@@ -3,36 +3,19 @@
 // drawing: the map page and the tests share it. A dev-only demo (MAP-01), not a world rule.
 import { noise } from "../../render3d/field.ts";
 import type { KitRow } from "../town/sets.ts";
+import { DENSITY, TREES, turnMask, type Catalogue as KitCatalogue, type CatalogueRow, type Placement } from "../biomes/layout.ts";
 import { meeting, type CoverClay } from "./joiner.ts";
 import { SIZE, makeLand, type Land } from "./terrain.ts";
 import { makeTowns, type Piece, type Towns } from "./town.ts";
 
-/** One row of the landform kit's catalogue (its kit page's `CatalogueRow`). */
-export interface CatalogueRow {
-  node: string;
-  group: "cover" | "edge" | "scatter";
-  kind: string;
-  landform: "temperate" | "snow";
-  covers?: [string, string];
-  mask?: number;
-  slant?: number;
-  triangles: { close: number; mid: number; map: number };
-}
-/** The landform kit's catalogue: its pieces and the plain clay of every cover. */
-export interface Catalogue { pieces: CatalogueRow[]; covers: CoverClay[] }
+/** The landform kit's catalogue, with the plain clay of every cover. */
+export type Catalogue = KitCatalogue & { covers: CoverClay[] };
 
-/**
- * Corner bits of a ground piece: NW = 1, NE = 2, SE = 4, SW = 8; border bits (N, E, S, W)
- * turn the same way. As the landform kit's page: a clockwise quarter turn moves every bit up.
- */
-export const turnMask = (mask: number, quarters: number) => ((mask << quarters) | (mask >> (4 - quarters))) & 15;
-
-/** A kit piece on the ground: the node, its corner or place in tiles, its turn in quarters and its size. */
-export interface Placement { node: string; x: number; z: number; turn: number; scale: number }
+export type { Placement };
 /** A tile corner no kit piece draws: its four covers (NW, NE, SE, SW) and the slant of its seam. */
 export interface Joint { x: number; z: number; corners: string[]; slant: number; key: string }
 
-/** The two tiles beyond border k of the piece at tile corner (0, 0), as (x, z) steps (the landform kit page's `groundOf`). */
+/** The two tiles beyond border k of the piece at tile corner (0, 0), as (x, z) steps (kits/biomes/layout.ts). */
 const BEYOND = [[[-1, -2], [0, -2]], [[1, -1], [1, 0]], [[0, 1], [-1, 1]], [[-2, 0], [-2, -1]]];
 /** The corner whose cover differs from the other three, if a piece has one. */
 function oddCorner(corners: readonly string[]) {
@@ -96,38 +79,11 @@ export function groundPieces(covers: readonly (readonly string[])[], seed: numbe
   return { pieces, joints };
 }
 
-/**
- * Scatter per tile of each cover: the first kind whose chance comes up stands there. These
- * are the densities of the landform kit's page (its `DENSITY`), repeated here.
- */
-export const DENSITY: Record<"temperate" | "snow", Record<string, { kind: string; perTile: number }[]>> = {
-  temperate: {
-    forest: [{ kind: "broadleaf", perTile: 0.46 }, { kind: "conifer", perTile: 0.34 }, { kind: "bush", perTile: 0.06 },
-      { kind: "log", perTile: 0.04 }, { kind: "boulder", perTile: 0.02 }],
-    grass: [{ kind: "broadleaf", perTile: 0.03 }, { kind: "conifer", perTile: 0.02 }, { kind: "bush", perTile: 0.04 },
-      { kind: "tallgrass", perTile: 0.08 }, { kind: "flowers", perTile: 0.05 }, { kind: "boulder", perTile: 0.02 },
-      { kind: "rocks", perTile: 0.03 }, { kind: "log", perTile: 0.01 }],
-    meadow: [{ kind: "flowers", perTile: 0.6 }, { kind: "tallgrass", perTile: 0.12 }, { kind: "bush", perTile: 0.03 },
-      { kind: "broadleaf", perTile: 0.02 }],
-    earth: [{ kind: "rocks", perTile: 0.14 }, { kind: "boulder", perTile: 0.08 }, { kind: "log", perTile: 0.03 }],
-    bank: [{ kind: "reeds", perTile: 0.3 }, { kind: "rocks", perTile: 0.06 }],
-    sand: [{ kind: "rocks", perTile: 0.05 }],
-  },
-  snow: {
-    snow: [{ kind: "snowconifer", perTile: 0.14 }, { kind: "wintertree", perTile: 0.05 }, { kind: "snowboulder", perTile: 0.03 },
-      { kind: "drygrass", perTile: 0.07 }, { kind: "icerocks", perTile: 0.01 }],
-    ice: [{ kind: "icerocks", perTile: 0.12 }],
-    frozen: [{ kind: "drygrass", perTile: 0.3 }, { kind: "snowboulder", perTile: 0.08 }, { kind: "wintertree", perTile: 0.05 }],
-    grass: [{ kind: "drygrass", perTile: 0.25 }, { kind: "wintertree", perTile: 0.06 }],
-  },
-};
 /** Conifers standing thick in a wood under snow (this map's own table). */
 export const SNOW_WOOD = [{ kind: "snowconifer", perTile: 0.62 }, { kind: "wintertree", perTile: 0.06 },
   { kind: "snowboulder", perTile: 0.02 }];
 /** In a town only small plants grow between the houses. */
 const TOWN = new Set(["flowers", "tallgrass", "bush"]);
-/** Scatter kinds counted as trees (as the landform kit page counts them). */
-export const TREES = ["broadleaf", "conifer", "snowconifer", "wintertree"];
 
 export function scatterOf(land: Land, towns: Towns, covers: readonly (readonly string[])[], seed: number, catalogue: Catalogue) {
   const variants = new Map<string, string[]>();
