@@ -81,11 +81,38 @@ MODULES = [
     ("bridge_stone_end", "stone bridge abutment on a bank", "stone", "tile", (1, 1)),
     ("bridge_stone_arch", "stone bridge arch over water", "stone", "tile", (1, 1)),
     ("bridge_stone_pier", "stone bridge cutwaters", "stone", "boundary", (0, 1)),
-    ("wall_stone_bay", "wall with open bay", "stone", "edge", (1, 0)),
+    ("wall_stone_bay", "stone wall with open bay", "stone", "edge", (1, 0)),
     ("forge", "open forge with chimney stack", "stone", "outside", (1, 1)),
     ("anvil", "anvil on a block", "iron", "outside", (1, 1)),
     ("quench_trough", "quench trough", "stone", "outside", (1, 1)),
+    ("wall_timber_bay", "timber wall with open bay", "timber", "edge", (1, 0)),
+    ("sawhorse", "sawhorse with a log", "timber", "tile", (1, 1)),
+    ("timber_stack", "stack of seasoning planks", "timber", "tile", (1, 1)),
+    ("mill_wheel", "undershot mill wheel", "timber", "outside", (1, 1)),
+    ("wall_board", "wall of boards", "board", "edge", (1, 0)),
+    ("wall_board_upper", "wall of boards, upper storey", "board", "edge", (1, 0)),
+    ("wall_board_door", "wall of boards with door", "board", "edge", (1, 0)),
+    ("wall_board_cart", "wall of boards with cart door", "board", "edge", (1, 0)),
+    ("wall_board_corner", "corner post of boarded walls", "board", "corner", (0, 0)),
+    ("wall_board_gable_s3", "gable of boards", "board", "plate", (3, 0)),
+    ("inn_sign", "hanging sign", "timber", "outside", (1, 0)),
+    ("hall_post", "market hall post", "timber", "corner", (0, 0)),
+    ("hall_plate", "market hall wall plate", "timber", "edge", (1, 0)),
+    ("floor_flags", "flagstone floor", "stone", "tile", (1, 1)),
 ]
+
+#: Street pieces: (node, part, material, where it stands, footprint), held to the street line.
+STREET = [
+    ("stall_produce", "produce stall", "timber", "tile", (2, 1)),
+    ("trough", "water trough", "stone", "tile", (1, 1)),
+    ("notice_board", "notice board", "timber", "tile", (1, 1)),
+    ("market_cross", "market cross", "stone", "tile", (1, 1)),
+]
+
+#: The clear openings (x0, x1, z0, z1) of this kit's wall modules that open, in the wall's frame.
+OPENINGS = {"wall_stone_bay": (-BAY_WIDTH / 2, BAY_WIDTH / 2, 0.0, 1.3125),
+            "wall_timber_bay": (-BAY_WIDTH / 2, BAY_WIDTH / 2, 0.0, 1.3125),
+            "wall_board_door": (-0.31, 0.31, 0.0, 1.3125), "wall_board_cart": (-0.43, 0.43, 0.0, 1.38)}
 
 #: Crossings: name -> (bridge material, span in water tiles). A bridge is assembled from its
 #: material's modules: an end on each bank, an arch or a deck over each water tile, and a
@@ -100,12 +127,33 @@ CROSSINGS = {f"crossing_{material}_s{span}": (material, span) for material in ("
 #: "bay" or "upper", "upper_window". `chimneys` are the x of chimneys on the ridge; `extras`
 #: are other modules placed as they stand: (node, x, y, z, turn), in the frame of the walls.
 #: `yard` is the number of the footprint's tiles at +X that are open ground beside the walls,
-#: not under them; the walls stand on the rest.
+#: not under them; the walls stand on the rest; with `river` the yard is river water (the
+#: mill's wheel turns in it). A `hall` has no walls: posts on every point
+#: of its footprint's edge carry plates under its roof, over a flagstone floor, and each
+#: tile of its front is a doorway.
 HOUSES = {
     "smithy": {"footprint": (4, 2), "yard": 1, "walls": ("stone",), "roof": "tile",
                "sides": [(("window", "bay", "door"), ("", ""), ("", "window", ""), ("", ""))],
-               "extras": [("forge", 1.5, 0.0, 0.0, 90), ("anvil", 2.12, -0.72, 0.0, 90),
+               "extras": [("forge", 1.5, 0.0, 0.0, 90), ("anvil", 2.1, -0.66, 0.0, 0),
                           ("quench_trough", 2.1, 0.78, 0.0, 0)]},
+    "carpenter": {"footprint": (4, 2), "yard": 1, "walls": ("timber",), "roof": "thatch",
+                  "sides": [(("window", "bay", "door"), ("", ""), ("", "window", ""), ("", ""))],
+                  "extras": [("sawhorse", 2.05, -0.48, 0.0, 90), ("timber_stack", 2.0, 0.55, 0.0, 90)]},
+    "mill": {"footprint": (4, 2), "yard": 1, "walls": ("stone", "timber"), "roof": "tile",
+             "sides": [(("window", "door", ""), ("", ""), ("", "window", ""), ("", "")),
+                       (("upper_window", "upper", "upper_window"), ("upper", "upper"), ("upper", "upper_window", "upper"),
+                        ("upper", "upper"))],
+             "river": True, "extras": [("mill_wheel", 1.5, 0.0, 0.0, 90)]},
+    "barn": {"footprint": (4, 3), "walls": ("board", "board"), "roof": "thatch",
+             "sides": [(("", "cart", "", "door"), ("", "", ""), ("", "", "", ""), ("", "", "")),
+                       (("upper",) * 4, ("upper",) * 3, ("upper",) * 4, ("upper",) * 3)]},
+    "inn": {"footprint": (4, 2), "walls": ("timber", "timber"), "roof": "tile", "steps": True, "chimneys": (1.05,),
+            "sides": [(("window", "door", "window", "shutters"), ("window", ""), ("", "window", "door", ""), ("", "")),
+                      (("upper_window", "upper_window", "upper_window", "upper_window"), ("upper", "upper_window"),
+                       ("upper", "upper_window", "upper", "upper_window"), ("upper_window", "upper"))],
+            "extras": [("inn_sign", 0.0, -1.0, 0.0, 0), ("bench", -1.5, -1.2, 0.0, 0), ("bench", 1.5, -1.2, 0.0, 0)]},
+    "market_hall": {"footprint": (3, 2), "hall": True, "walls": ("timber",), "roof": "tile", "hip": True,
+                    "extras": [("crates", -0.8, 0.35, 0.05, 10), ("barrels", 0.85, 0.4, 0.05, 0)]},
 }
 
 
@@ -134,13 +182,15 @@ def rows(triangles, plans, crossings, measures):
     for row in out:
         if row["part"].startswith("wall"):
             row["height"] = measures["storey"]
-        if row["node"] == "wall_stone_bay":
-            row["opening"] = list(measures["bay"])
+        if row["node"] in OPENINGS:
+            row["opening"] = [round(v, 6) for v in OPENINGS[row["node"]]]
     for name, spec in HOUSES.items():
         row = piece("house", "house", house_node(name), name, "+".join((*spec["walls"], spec["roof"])), "tile",
                     spec["footprint"])
         row.update(storeys=len(spec["walls"]), roof="hip" if spec.get("hip") else "gable",
                    modules=placements(plans[name][0]), doors=[[round(v, 6) for v in door] for door in plans[name][1]])
+        if spec.get("yard"):
+            row.update(yard=spec["yard"], river=spec.get("river", False))
         out.append(row)
     for name, (material, span) in CROSSINGS.items():
         row = piece("crossing", "house", name, f"{'footbridge' if material == 'timber' else 'stone bridge'}, span {span}",
@@ -149,6 +199,7 @@ def rows(triangles, plans, crossings, measures):
                    deck=[[round(x, 6), round(z, 6)] for x, z in crossings[name][1]],
                    width=round(crossings[name][2], 6))
         out.append(row)
+    out += [piece("street", "street", *street) for street in STREET]
     row = piece("crossing", "street", "ford", "ford, stepping stones", "stone", "river", (3, 1))
     row.update(span=1, modules=[], deck=[[-1.5, 0.0], *([round(x, 6), round(top, 6)] for x, _, top, _ in FORD), [1.5, 0.0]],
                width=round(2 * min(radii[1] for *_, radii in FORD), 6))

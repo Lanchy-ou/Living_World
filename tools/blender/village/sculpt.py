@@ -20,7 +20,9 @@ town = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(town)
 
 import crossings  # noqa: E402
+import market  # noqa: E402
 import trades  # noqa: E402
+import works  # noqa: E402
 from shapes import Sculpture, merge, placed  # noqa: E402
 from clay import clay_material  # noqa: E402
 
@@ -39,6 +41,24 @@ def sculpts():
         "forge": (trades.forge, trades.far_forge),
         "anvil": (trades.anvil, trades.far_anvil),
         "quench_trough": (trades.quench_trough, trades.far_quench_trough),
+        "wall_timber_bay": (works.timber_bay, works.far_timber_bay),
+        "sawhorse": (works.sawhorse, works.far_sawhorse),
+        "timber_stack": (works.timber_stack, works.far_timber_stack),
+        "mill_wheel": (works.mill_wheel, works.far_mill_wheel),
+        "wall_board": (works.board_wall, works.far_board),
+        "wall_board_upper": (lambda: works.board_wall("upper"), works.far_board),
+        "wall_board_door": (lambda: works.board_wall("door"), lambda: works.far_board("door")),
+        "wall_board_cart": (lambda: works.board_wall("cart"), lambda: works.far_board("cart")),
+        "wall_board_corner": (works.board_corner, works.far_board_corner),
+        "wall_board_gable_s3": (lambda: works.board_gable(3), lambda: works.far_board_gable(3)),
+        "inn_sign": (market.inn_sign, market.far_inn_sign),
+        "hall_post": (market.hall_post, market.far_hall_post),
+        "hall_plate": (market.hall_plate, market.far_hall_plate),
+        "floor_flags": (market.floor_flags, market.far_floor_flags),
+        "stall_produce": (market.stall_produce, market.far_stall_produce),
+        "trough": (market.trough, market.far_trough),
+        "notice_board": (market.notice_board, market.far_notice_board),
+        "market_cross": (market.market_cross, market.far_market_cross),
     }
 
 
@@ -86,6 +106,8 @@ def build(path):
     for name, (material, span) in kit.CROSSINGS.items():
         assembled(name, buildings.crossing(material, span)[0])
     single("ford", "street")
+    for node, *_ in kit.STREET:
+        single(node, "street")
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_attributes=True)
 
 

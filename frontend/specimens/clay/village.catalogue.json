@@ -110,7 +110,7 @@
   {
     "node": "wall_stone_bay",
     "group": "module",
-    "part": "wall with open bay",
+    "part": "stone wall with open bay",
     "material": "stone",
     "stands": "edge",
     "footprint": [
@@ -124,9 +124,10 @@
     },
     "budget": "module",
     "instancable": true,
-    "height": 1.5,
     "opening": [
-      0.76,
+      -0.38,
+      0.38,
+      0.0,
       1.3125
     ]
   },
@@ -180,6 +181,280 @@
       "close": 98,
       "mid": 56,
       "map": 8
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "wall_timber_bay",
+    "group": "module",
+    "part": "timber wall with open bay",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 126,
+      "mid": 75,
+      "map": 10
+    },
+    "budget": "module",
+    "instancable": true,
+    "opening": [
+      -0.38,
+      0.38,
+      0.0,
+      1.3125
+    ]
+  },
+  {
+    "node": "sawhorse",
+    "group": "module",
+    "part": "sawhorse with a log",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 300,
+      "mid": 180,
+      "map": 36
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "timber_stack",
+    "group": "module",
+    "part": "stack of seasoning planks",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 836,
+      "mid": 379,
+      "map": 20
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "mill_wheel",
+    "group": "module",
+    "part": "undershot mill wheel",
+    "material": "timber",
+    "stands": "outside",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 736,
+      "mid": 380,
+      "map": 26
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "wall_board",
+    "group": "module",
+    "part": "wall of boards",
+    "material": "board",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 62,
+      "mid": 37,
+      "map": 2
+    },
+    "budget": "module",
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "wall_board_upper",
+    "group": "module",
+    "part": "wall of boards, upper storey",
+    "material": "board",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 40,
+      "mid": 24,
+      "map": 2
+    },
+    "budget": "module",
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "wall_board_door",
+    "group": "module",
+    "part": "wall of boards with door",
+    "material": "board",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 294,
+      "mid": 176,
+      "map": 4
+    },
+    "budget": "module",
+    "instancable": true,
+    "height": 1.5,
+    "opening": [
+      -0.31,
+      0.31,
+      0.0,
+      1.3125
+    ]
+  },
+  {
+    "node": "wall_board_cart",
+    "group": "module",
+    "part": "wall of boards with cart door",
+    "material": "board",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 224,
+      "mid": 134,
+      "map": 4
+    },
+    "budget": "module",
+    "instancable": true,
+    "height": 1.5,
+    "opening": [
+      -0.43,
+      0.43,
+      0.0,
+      1.38
+    ]
+  },
+  {
+    "node": "wall_board_corner",
+    "group": "module",
+    "part": "corner post of boarded walls",
+    "material": "board",
+    "stands": "corner",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 22,
+      "mid": 13,
+      "map": 4
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "wall_board_gable_s3",
+    "group": "module",
+    "part": "gable of boards",
+    "material": "board",
+    "stands": "plate",
+    "footprint": [
+      3,
+      0
+    ],
+    "triangles": {
+      "close": 90,
+      "mid": 53,
+      "map": 3
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "inn_sign",
+    "group": "module",
+    "part": "hanging sign",
+    "material": "timber",
+    "stands": "outside",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 590,
+      "mid": 353,
+      "map": 6
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "hall_post",
+    "group": "module",
+    "part": "market hall post",
+    "material": "timber",
+    "stands": "corner",
+    "footprint": [
+      0,
+      0
+    ],
+    "triangles": {
+      "close": 50,
+      "mid": 29,
+      "map": 8
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "hall_plate",
+    "group": "module",
+    "part": "market hall wall plate",
+    "material": "timber",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 80,
+      "mid": 48,
+      "map": 8
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "floor_flags",
+    "group": "module",
+    "part": "flagstone floor",
+    "material": "stone",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 112,
+      "mid": 67,
+      "map": 2
     },
     "budget": "module",
     "instancable": true
@@ -430,10 +705,10 @@
       ],
       [
         "anvil",
-        1.62,
-        -0.72,
+        1.6,
+        -0.66,
         0.0,
-        90
+        0
       ],
       [
         "quench_trough",
@@ -446,6 +721,1838 @@
     "doors": [
       [
         0.5,
+        -1.0,
+        0.0,
+        0
+      ]
+    ],
+    "yard": 1,
+    "river": false
+  },
+  {
+    "node": "house_carpenter",
+    "group": "house",
+    "part": "carpenter",
+    "material": "timber+thatch",
+    "stands": "tile",
+    "footprint": [
+      4,
+      2
+    ],
+    "triangles": {
+      "close": 7144,
+      "mid": 2135,
+      "map": 234
+    },
+    "budget": "house",
+    "instancable": true,
+    "storeys": 1,
+    "roof": "gable",
+    "modules": [
+      [
+        "wall_timber_corner",
+        -2.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_window",
+        -1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_bay",
+        -0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_door",
+        0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_corner",
+        1.0,
+        -1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber",
+        1.0,
+        -0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber",
+        1.0,
+        0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber_corner",
+        1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber",
+        0.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_window",
+        -0.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber",
+        -1.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_corner",
+        -2.0,
+        1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber",
+        -2.0,
+        0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber",
+        -2.0,
+        -0.5,
+        0.0,
+        270
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_gable_s2",
+        1.0,
+        0.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_gable_s2",
+        -2.0,
+        0.0,
+        1.5,
+        270
+      ],
+      [
+        "roof_thatch_gable_s2_l",
+        -1.5,
+        -1.0,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_gable_s2_r",
+        -1.5,
+        1.0,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge_end",
+        -1.5,
+        0.0,
+        2.485,
+        180
+      ],
+      [
+        "roof_thatch_slope_s2",
+        -0.5,
+        -1.0,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_slope_s2",
+        -0.5,
+        1.0,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge",
+        -0.5,
+        0.0,
+        2.485,
+        0
+      ],
+      [
+        "roof_thatch_gable_s2_r",
+        0.5,
+        -1.0,
+        1.25,
+        0
+      ],
+      [
+        "roof_thatch_gable_s2_l",
+        0.5,
+        1.0,
+        1.25,
+        180
+      ],
+      [
+        "roof_thatch_ridge_end",
+        0.5,
+        0.0,
+        2.485,
+        0
+      ],
+      [
+        "sawhorse",
+        1.55,
+        -0.48,
+        0.0,
+        90
+      ],
+      [
+        "timber_stack",
+        1.5,
+        0.55,
+        0.0,
+        90
+      ]
+    ],
+    "doors": [
+      [
+        0.5,
+        -1.0,
+        0.0,
+        0
+      ]
+    ],
+    "yard": 1,
+    "river": false
+  },
+  {
+    "node": "house_mill",
+    "group": "house",
+    "part": "mill",
+    "material": "stone+timber+tile",
+    "stands": "tile",
+    "footprint": [
+      4,
+      2
+    ],
+    "triangles": {
+      "close": 10764,
+      "mid": 2846,
+      "map": 244
+    },
+    "budget": "house",
+    "instancable": true,
+    "storeys": 2,
+    "roof": "gable",
+    "modules": [
+      [
+        "wall_stone_corner",
+        -2.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_window",
+        -1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_door",
+        -0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone",
+        0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_stone_corner",
+        1.0,
+        -1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_stone",
+        1.0,
+        -0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_stone",
+        1.0,
+        0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_stone_corner",
+        1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone",
+        0.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_window",
+        -0.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone",
+        -1.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_stone_corner",
+        -2.0,
+        1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_stone",
+        -2.0,
+        0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_stone",
+        -2.0,
+        -0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber_corner",
+        -2.0,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper_window",
+        -1.5,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper",
+        -0.5,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper_window",
+        0.5,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_corner",
+        1.0,
+        -1.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_upper",
+        1.0,
+        -0.5,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_upper",
+        1.0,
+        0.5,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_corner",
+        1.0,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper",
+        0.5,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper_window",
+        -0.5,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper",
+        -1.5,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_corner",
+        -2.0,
+        1.0,
+        1.5,
+        270
+      ],
+      [
+        "wall_timber_upper",
+        -2.0,
+        0.5,
+        1.5,
+        270
+      ],
+      [
+        "wall_timber_upper",
+        -2.0,
+        -0.5,
+        1.5,
+        270
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_gable_s2",
+        1.0,
+        0.0,
+        3.0,
+        90
+      ],
+      [
+        "wall_timber_gable_s2",
+        -2.0,
+        0.0,
+        3.0,
+        270
+      ],
+      [
+        "roof_tile_gable_s2_l",
+        -1.5,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_gable_s2_r",
+        -1.5,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge_end",
+        -1.5,
+        0.0,
+        3.97,
+        180
+      ],
+      [
+        "roof_tile_slope_s2",
+        -0.5,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_slope_s2",
+        -0.5,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge",
+        -0.5,
+        0.0,
+        3.97,
+        0
+      ],
+      [
+        "roof_tile_gable_s2_r",
+        0.5,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_gable_s2_l",
+        0.5,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge_end",
+        0.5,
+        0.0,
+        3.97,
+        0
+      ],
+      [
+        "mill_wheel",
+        1.0,
+        0.0,
+        0.0,
+        90
+      ]
+    ],
+    "doors": [
+      [
+        -0.5,
+        -1.0,
+        0.0,
+        0
+      ]
+    ],
+    "yard": 1,
+    "river": true
+  },
+  {
+    "node": "house_barn",
+    "group": "house",
+    "part": "barn",
+    "material": "board+board+thatch",
+    "stands": "tile",
+    "footprint": [
+      4,
+      3
+    ],
+    "triangles": {
+      "close": 7734,
+      "mid": 2316,
+      "map": 194
+    },
+    "budget": "house",
+    "instancable": true,
+    "storeys": 2,
+    "roof": "gable",
+    "modules": [
+      [
+        "wall_board_corner",
+        -2.0,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_board",
+        -1.5,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_board_cart",
+        -0.5,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_board",
+        0.5,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_board_door",
+        1.5,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_board_corner",
+        2.0,
+        -1.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_board",
+        2.0,
+        -1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_board",
+        2.0,
+        0.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_board",
+        2.0,
+        1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_board_corner",
+        2.0,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_board",
+        1.5,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_board",
+        0.5,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_board",
+        -0.5,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_board",
+        -1.5,
+        1.5,
+        0.0,
+        180
+      ],
+      [
+        "wall_board_corner",
+        -2.0,
+        1.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_board",
+        -2.0,
+        1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_board",
+        -2.0,
+        0.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_board",
+        -2.0,
+        -1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_board_corner",
+        -2.0,
+        -1.5,
+        1.5,
+        0
+      ],
+      [
+        "wall_board_upper",
+        -1.5,
+        -1.5,
+        1.5,
+        0
+      ],
+      [
+        "wall_board_upper",
+        -0.5,
+        -1.5,
+        1.5,
+        0
+      ],
+      [
+        "wall_board_upper",
+        0.5,
+        -1.5,
+        1.5,
+        0
+      ],
+      [
+        "wall_board_upper",
+        1.5,
+        -1.5,
+        1.5,
+        0
+      ],
+      [
+        "wall_board_corner",
+        2.0,
+        -1.5,
+        1.5,
+        90
+      ],
+      [
+        "wall_board_upper",
+        2.0,
+        -1.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_board_upper",
+        2.0,
+        0.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_board_upper",
+        2.0,
+        1.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_board_corner",
+        2.0,
+        1.5,
+        1.5,
+        180
+      ],
+      [
+        "wall_board_upper",
+        1.5,
+        1.5,
+        1.5,
+        180
+      ],
+      [
+        "wall_board_upper",
+        0.5,
+        1.5,
+        1.5,
+        180
+      ],
+      [
+        "wall_board_upper",
+        -0.5,
+        1.5,
+        1.5,
+        180
+      ],
+      [
+        "wall_board_upper",
+        -1.5,
+        1.5,
+        1.5,
+        180
+      ],
+      [
+        "wall_board_corner",
+        -2.0,
+        1.5,
+        1.5,
+        270
+      ],
+      [
+        "wall_board_upper",
+        -2.0,
+        1.0,
+        1.5,
+        270
+      ],
+      [
+        "wall_board_upper",
+        -2.0,
+        0.0,
+        1.5,
+        270
+      ],
+      [
+        "wall_board_upper",
+        -2.0,
+        -1.0,
+        1.5,
+        270
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_board_gable_s3",
+        2.0,
+        0.0,
+        3.0,
+        90
+      ],
+      [
+        "wall_board_gable_s3",
+        -2.0,
+        0.0,
+        3.0,
+        270
+      ],
+      [
+        "roof_thatch_gable_s3_l",
+        -1.5,
+        -1.5,
+        2.75,
+        0
+      ],
+      [
+        "roof_thatch_gable_s3_r",
+        -1.5,
+        1.5,
+        2.75,
+        180
+      ],
+      [
+        "roof_thatch_ridge_end",
+        -1.5,
+        0.0,
+        4.485,
+        180
+      ],
+      [
+        "roof_thatch_slope_s3",
+        -0.5,
+        -1.5,
+        2.75,
+        0
+      ],
+      [
+        "roof_thatch_slope_s3",
+        -0.5,
+        1.5,
+        2.75,
+        180
+      ],
+      [
+        "roof_thatch_ridge",
+        -0.5,
+        0.0,
+        4.485,
+        0
+      ],
+      [
+        "roof_thatch_slope_s3",
+        0.5,
+        -1.5,
+        2.75,
+        0
+      ],
+      [
+        "roof_thatch_slope_s3",
+        0.5,
+        1.5,
+        2.75,
+        180
+      ],
+      [
+        "roof_thatch_ridge",
+        0.5,
+        0.0,
+        4.485,
+        0
+      ],
+      [
+        "roof_thatch_gable_s3_r",
+        1.5,
+        -1.5,
+        2.75,
+        0
+      ],
+      [
+        "roof_thatch_gable_s3_l",
+        1.5,
+        1.5,
+        2.75,
+        180
+      ],
+      [
+        "roof_thatch_ridge_end",
+        1.5,
+        0.0,
+        4.485,
+        0
+      ]
+    ],
+    "doors": [
+      [
+        -0.5,
+        -1.5,
+        0.0,
+        0
+      ],
+      [
+        1.5,
+        -1.5,
+        0.0,
+        0
+      ]
+    ]
+  },
+  {
+    "node": "house_inn",
+    "group": "house",
+    "part": "inn",
+    "material": "timber+timber+tile",
+    "stands": "tile",
+    "footprint": [
+      4,
+      2
+    ],
+    "triangles": {
+      "close": 10630,
+      "mid": 2827,
+      "map": 394
+    },
+    "budget": "house",
+    "instancable": true,
+    "storeys": 2,
+    "roof": "gable",
+    "modules": [
+      [
+        "wall_timber_corner",
+        -2.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_window",
+        -1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_door",
+        -0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "steps_stone",
+        -0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_window",
+        0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_shutters",
+        1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_corner",
+        2.0,
+        -1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber_window",
+        2.0,
+        -0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber",
+        2.0,
+        0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_timber_corner",
+        2.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber",
+        1.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_window",
+        0.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_door",
+        -0.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "steps_stone",
+        -0.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber",
+        -1.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_timber_corner",
+        -2.0,
+        1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber",
+        -2.0,
+        0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber",
+        -2.0,
+        -0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_timber_corner",
+        -2.0,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper_window",
+        -1.5,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper_window",
+        -0.5,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper_window",
+        0.5,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_upper_window",
+        1.5,
+        -1.0,
+        1.5,
+        0
+      ],
+      [
+        "wall_timber_corner",
+        2.0,
+        -1.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_upper",
+        2.0,
+        -0.5,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_upper_window",
+        2.0,
+        0.5,
+        1.5,
+        90
+      ],
+      [
+        "wall_timber_corner",
+        2.0,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper",
+        1.5,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper_window",
+        0.5,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper",
+        -0.5,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_upper_window",
+        -1.5,
+        1.0,
+        1.5,
+        180
+      ],
+      [
+        "wall_timber_corner",
+        -2.0,
+        1.0,
+        1.5,
+        270
+      ],
+      [
+        "wall_timber_upper_window",
+        -2.0,
+        0.5,
+        1.5,
+        270
+      ],
+      [
+        "wall_timber_upper",
+        -2.0,
+        -0.5,
+        1.5,
+        270
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -0.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.5,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.5,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_timber_gable_s2",
+        2.0,
+        0.0,
+        3.0,
+        90
+      ],
+      [
+        "wall_timber_gable_s2",
+        -2.0,
+        0.0,
+        3.0,
+        270
+      ],
+      [
+        "roof_tile_gable_s2_l",
+        -1.5,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_gable_s2_r",
+        -1.5,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge_end",
+        -1.5,
+        0.0,
+        3.97,
+        180
+      ],
+      [
+        "roof_tile_slope_s2",
+        -0.5,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_slope_s2",
+        -0.5,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge",
+        -0.5,
+        0.0,
+        3.97,
+        0
+      ],
+      [
+        "roof_tile_slope_s2",
+        0.5,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_slope_s2",
+        0.5,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge",
+        0.5,
+        0.0,
+        3.97,
+        0
+      ],
+      [
+        "roof_tile_gable_s2_r",
+        1.5,
+        -1.0,
+        2.82,
+        0
+      ],
+      [
+        "roof_tile_gable_s2_l",
+        1.5,
+        1.0,
+        2.82,
+        180
+      ],
+      [
+        "roof_tile_ridge_end",
+        1.5,
+        0.0,
+        3.97,
+        0
+      ],
+      [
+        "chimney_stone",
+        1.05,
+        0.0,
+        3.75,
+        0
+      ],
+      [
+        "inn_sign",
+        0.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "bench",
+        -1.5,
+        -1.2,
+        0.0,
+        0
+      ],
+      [
+        "bench",
+        1.5,
+        -1.2,
+        0.0,
+        0
+      ]
+    ],
+    "doors": [
+      [
+        -0.5,
+        -1.0,
+        0.06,
+        0
+      ],
+      [
+        -0.5,
+        1.0,
+        0.06,
+        180
+      ]
+    ]
+  },
+  {
+    "node": "house_market_hall",
+    "group": "house",
+    "part": "market_hall",
+    "material": "timber+tile",
+    "stands": "tile",
+    "footprint": [
+      3,
+      2
+    ],
+    "triangles": {
+      "close": 6026,
+      "mid": 1803,
+      "map": 272
+    },
+    "budget": "house",
+    "instancable": true,
+    "storeys": 1,
+    "roof": "hip",
+    "modules": [
+      [
+        "hall_post",
+        -1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        -1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_post",
+        -0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        0.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_post",
+        0.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_post",
+        1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        1.5,
+        -0.5,
+        0.0,
+        90
+      ],
+      [
+        "hall_post",
+        1.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        1.5,
+        0.5,
+        0.0,
+        90
+      ],
+      [
+        "hall_post",
+        1.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "hall_post",
+        0.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        0.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "hall_post",
+        -0.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        -1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "hall_post",
+        -1.5,
+        1.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        -1.5,
+        0.5,
+        0.0,
+        270
+      ],
+      [
+        "hall_post",
+        -1.5,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "hall_plate",
+        -1.5,
+        -0.5,
+        0.0,
+        270
+      ],
+      [
+        "floor_flags",
+        -1.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_flags",
+        -1.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_flags",
+        0.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_flags",
+        0.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_flags",
+        1.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_flags",
+        1.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "roof_tile_corner_s2",
+        -1.5,
+        -1.0,
+        1.32,
+        0
+      ],
+      [
+        "roof_tile_corner_s2",
+        1.5,
+        -1.0,
+        1.32,
+        90
+      ],
+      [
+        "roof_tile_corner_s2",
+        1.5,
+        1.0,
+        1.32,
+        180
+      ],
+      [
+        "roof_tile_corner_s2",
+        -1.5,
+        1.0,
+        1.32,
+        270
+      ],
+      [
+        "roof_tile_slope_s2",
+        0.0,
+        -1.0,
+        1.32,
+        0
+      ],
+      [
+        "roof_tile_slope_s2",
+        0.0,
+        1.0,
+        1.32,
+        180
+      ],
+      [
+        "roof_tile_ridge_single",
+        0.0,
+        0.0,
+        2.47,
+        0
+      ],
+      [
+        "crates",
+        -0.8,
+        0.35,
+        0.05,
+        10
+      ],
+      [
+        "barrels",
+        0.85,
+        0.4,
+        0.05,
+        0
+      ]
+    ],
+    "doors": [
+      [
+        -1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        1.0,
         -1.0,
         0.0,
         0
@@ -925,6 +3032,78 @@
       ]
     ],
     "width": 0.78
+  },
+  {
+    "node": "stall_produce",
+    "group": "street",
+    "part": "produce stall",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      2,
+      1
+    ],
+    "triangles": {
+      "close": 736,
+      "mid": 380,
+      "map": 20
+    },
+    "budget": "street",
+    "instancable": true
+  },
+  {
+    "node": "trough",
+    "group": "street",
+    "part": "water trough",
+    "material": "stone",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 184,
+      "mid": 110,
+      "map": 20
+    },
+    "budget": "street",
+    "instancable": true
+  },
+  {
+    "node": "notice_board",
+    "group": "street",
+    "part": "notice board",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 152,
+      "mid": 90,
+      "map": 20
+    },
+    "budget": "street",
+    "instancable": true
+  },
+  {
+    "node": "market_cross",
+    "group": "street",
+    "part": "market cross",
+    "material": "stone",
+    "stands": "tile",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 154,
+      "mid": 92,
+      "map": 48
+    },
+    "budget": "street",
+    "instancable": true
   },
   {
     "node": "ford",

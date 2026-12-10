@@ -21,12 +21,17 @@ export interface VillageRow {
   budget: "module" | "house" | "street";
   instancable: boolean;
   height?: number;
-  opening?: [number, number];
+  /** A wall module's clear opening: [x0, x1, z0, z1] in the wall's frame. */
+  opening?: [number, number, number, number];
   storeys?: number;
   roof?: "gable" | "hip";
   /** Modules of either kit, as placed. */
   modules?: Placement[];
   doors?: Door[];
+  /** A building's tiles at +x that are open ground beside its walls, and whether that ground is
+   * river water (a mill's wheel turns in it). */
+  yard?: number;
+  river?: boolean;
   /** A crossing: the water tiles it spans, the line [x, z] along the middle of its deck from
    * one end to the other, and the deck's clear width. */
   span?: number;

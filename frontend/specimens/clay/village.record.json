@@ -2,8 +2,8 @@
   {
     "file": "village.glb",
     "script": "tools/blender/village/build.py",
-    "sha256": "c06d646f72555c0f7d5848f93e027a98dd29133572b3c318a292a1e87eb8817b",
-    "triangles": 45260,
+    "sha256": "3adb7c0811cc83e36e1b9679b00eb1876bfd589f1ee5e91da6c747af3ae2840b",
+    "triangles": 108474,
     "licence": "project original"
   }
 ]

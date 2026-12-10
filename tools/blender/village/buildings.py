@@ -19,7 +19,7 @@ import village_catalogue as kit  # noqa: E402
 
 #: The modules a kind of wall tile names, per wall material.
 KINDS = {"": "", "door": "_door", "window": "_window", "shutters": "_shutters", "bay": "_bay",
-         "upper": "_upper", "upper_window": "_upper_window"}
+         "upper": "_upper", "upper_window": "_upper_window", "cart": "_cart"}
 
 
 def sides(w, d):
@@ -29,8 +29,29 @@ def sides(w, d):
             ((w / 2, d / 2), (-1, 0), 180, w), ((-w / 2, d / 2), (0, -1), 270, d)]
 
 
+def hall(spec):
+    """A market hall's placements and doorways: a post on every point of the footprint's
+    edge, a plate along every edge tile, a flagstone floor and a roof on the plates."""
+    w, d = spec["footprint"]
+    out, doors = [], []
+    for (sx, sy), (dx, dy), turn, length in sides(w, d):
+        for i in range(length):
+            out.append(("hall_post", sx + dx * i, sy + dy * i, 0.0, 0))
+            out.append(("hall_plate", sx + dx * (i + 0.5), sy + dy * (i + 0.5), 0.0, turn))
+            if turn == 0:
+                doors.append((sx + dx * (i + 0.5), sy, 0.0, 0))
+    for i in range(w):
+        for j in range(d):
+            out.append(("floor_flags", -w / 2 + i + 0.5, -d / 2 + j + 0.5, 0.0, 0))
+    out += roof(w, d, spec["roof"], STOREY, spec.get("hip", False))
+    out += spec.get("extras", [])
+    return out, doors
+
+
 def plan(spec):
     """Placements (node, x, y, z, turn in degrees) and the doorways (x, y, z, turn)."""
+    if spec.get("hall"):
+        return hall(spec)
     yard = spec.get("yard", 0)
     w, d = spec["footprint"]
     w -= yard
@@ -43,7 +64,7 @@ def plan(spec):
             for i, kind in enumerate(kinds[side]):
                 x, y = sx + dx * (i + 0.5), sy + dy * (i + 0.5)
                 out.append((f"wall_{material}{KINDS[kind]}", x, y, z, turn))
-                if kind == "door":
+                if kind in ("door", "cart"):
                     doors.append((x, y, STEPS if spec.get("steps") else 0.0, turn))
                     if spec.get("steps"):
                         out.append(("steps_stone", x, y, 0.0, turn))

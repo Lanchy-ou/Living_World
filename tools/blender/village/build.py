@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import buildings  # noqa: E402  (puts the town kit on the path)
 import village_catalogue as kit  # noqa: E402
-from catalogue import DOOR, STOREY  # noqa: E402  (the town kit's measures)
+from catalogue import STOREY  # noqa: E402  (the town kit's measures)
 
 
 def main():
@@ -36,7 +36,7 @@ def main():
     nodes = {node["name"]: meshes[node["mesh"]] for node in gltf["nodes"] if "mesh" in node}
     plans = {name: buildings.plan(spec) for name, spec in kit.HOUSES.items()}
     crossings = {name: buildings.crossing(*entry) for name, entry in kit.CROSSINGS.items()}
-    rows = kit.rows(nodes.__getitem__, plans, crossings, {"storey": STOREY, "bay": (kit.BAY_WIDTH, DOOR[1])})
+    rows = kit.rows(nodes.__getitem__, plans, crossings, {"storey": STOREY})
     for row in rows:
         for stop, budget in zip(("close", "mid", "map"), kit.BUDGET[row["budget"]]):
             count = row["triangles"][stop]

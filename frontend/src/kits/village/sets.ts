@@ -67,6 +67,23 @@ function moduleBoard(nodes: readonly string[]): Board {
   };
 }
 
+/** Where a resident stands outside a doorway, facing out of the building. */
+export function atDoor(asset: string, [x, y, z, turn]: readonly number[], origin = { x: 0, y: 0 }): Standing {
+  const a = turn * Math.PI / 180;
+  return { asset, x: origin.x + x + 0.3 * Math.sin(a), y: origin.y + y - 0.3 * Math.cos(a), z, turn };
+}
+
+/** A building whose yard is river water, on a river two tiles wide that runs past its yard. */
+function riverBoard(row: VillageRow): Board {
+  const [w, d] = row.footprint, at = { x: w % 2 ? 0.5 : 0, y: d % 2 ? 0.5 : 0 };
+  const x0 = at.x + w / 2 - row.yard!;
+  return {
+    pieces: [{ kit: "village", node: row.node, ...at, z: 0, turn: 0 }],
+    residents: row.doors!.map((door, i) => atDoor(NAMES[i % NAMES.length], door, at)),
+    water: [[x0, at.y - d / 2 - 3, x0 + 2, at.y + d / 2 + 3]],
+  };
+}
+
 /**
  * The kit's sheets: every module and street piece alone beside a resident, the bridge
  * modules on a river, each building with a resident at its door, and the crossings of each
@@ -95,11 +112,10 @@ export function kitSets(kits: Kits): KitSet[] {
       pieces: [{ kind: "board", board: moduleBoard(nodes.map(row => row.node)), label: nodes.map(row => row.part).join(", ") }] });
   }
   for (const row of rows.filter(row => row.group === "house")) {
-    sets.push({ id: row.node, title: `${row.part} (${row.material}, ${row.footprint.join(" x ")} tiles, ${row.roof} roof)`, pieces: [
-      resident("leo"),
-      { kind: "house", node: row.node, atDoor: row.doors!.map((_, i) => NAMES[i % NAMES.length]), label: row.part },
-      resident("hana"),
-    ] });
+    const building: Piece = row.river ? { kind: "board", board: riverBoard(row), label: row.part }
+      : { kind: "house", node: row.node, atDoor: row.doors!.map((_, i) => NAMES[i % NAMES.length]), label: row.part };
+    sets.push({ id: row.node, title: `${row.part} (${row.material}, ${row.footprint.join(" x ")} tiles, ${row.roof} roof)`,
+      pieces: [resident("leo"), building, resident("hana")] });
   }
   const crossings = rows.filter(row => row.group === "crossing");
   for (const span of [...new Set(crossings.map(row => row.span!))].sort()) {

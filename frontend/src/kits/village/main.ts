@@ -4,6 +4,7 @@
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Distance } from "../../render3d/description.ts";
 import type { Kits, LandCatalogue, TownRow, VillageRow } from "./rows.ts";
+import { sceneSet } from "./layout.ts";
 import { openVillage } from "./scene.ts";
 import { kitSets } from "./sets.ts";
 
@@ -15,7 +16,9 @@ const load = async (path: string) => (await new GLTFLoader().loadAsync(path)).sc
 const [villageRows, townRows, landCatalogue] = await Promise.all([json<VillageRow[]>(village), json<TownRow[]>(town),
   json<LandCatalogue>(land)]);
 const kits: Kits = { village: villageRows, town: townRows, land: landCatalogue };
-const sets = kitSets(kits);
+/** The seed the village scene is laid out by. */
+const seed = Number(query.get("seed") ?? 9);
+const sets = [sceneSet(kits, seed), ...kitSets(kits)];
 const set = sets.find(candidate => candidate.id === query.get("set")) ?? sets[0];
 // The far stop is the stage's `Island` stop; a large map calls it Map.
 const levels: [string, Distance][] = [["Map", "Island"], ["Mid", "Mid"], ["Close", "Close"]];
