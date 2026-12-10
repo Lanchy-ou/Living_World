@@ -105,6 +105,14 @@ layered above the canvas so they are never blurred or scaled. See ADR 0015.
 - An asset record lists each GLB with its script, SHA-256, triangle count and licence
   (project original); a test checks the committed GLB hashes against the record.
 
+> **Draft, for the owner's signature (FE-07, 2026-12-10).** Add to §3.2:
+>
+> - The island's scatter is drawn from `island.glb`, a production file built by its own
+>   Blender family (`tools/blender/island/`) from the temperate sculpts of the landform kit
+>   (ART-05), which it imports read-only. It holds only the pieces Watch places. A tree's
+>   Mid copy keeps at most 500 triangles there (the kit's keep up to 800); every other
+>   copy is the kit's. Watch never loads a dev-only kit file (`biomes.glb`, `town.glb`).
+
 ### 3.3 Budgets
 
 - Island view at 1600 × 1000, DPR 1: at most 400,000 triangles and at least 60 fps on an
@@ -116,6 +124,16 @@ layered above the canvas so they are never blurred or scaled. See ADR 0015.
   re-measure in production.
 - Each resident: at most 15,000 triangles (CH-01: 11–14k).
 - Distance detail: simplified scatter at island distance, full detail at Mid and Close.
+
+> **Draft, for the owner's signature (FE-07, 2026-12-10).** Add to §3.3:
+>
+> - The 400,000-triangle budget holds at every camera stop, not only at Island (owner,
+>   2026-12-10). It is measured as the most triangles of any frame while playing at 16
+>   ticks per second, so it includes frames in which the sun's shadow map is drawn again.
+>   FE-07 checks Mid and Close over a grid of places on the showcase map.
+> - Scatter casts its shadow from the copy one stop further away than the one drawn (the
+>   `_map` copy at Mid and Island, the `_mid` copy at Close). Drawn scatter is limited to
+>   the ground the frame can show; shadow casters to the wider ground a shadow can fall from.
 
 ## 4. From recorded data to the scene
 
@@ -134,7 +152,28 @@ is an optional Debug input (§5.5).
   (ENV-01 rework).
 - Scatter (trees in woods, stones in rock fields, tufts on grass, moss mounds) is placed by a
   seeded hash of the map only, never from a run's paths, so the same map always looks the
-  same. Scatter is decoration: when a resident's displayed pose (upright, walking or lying)
+  same.
+
+> **Draft, for the owner's signature (FE-07, 2026-12-10).** Replace the scatter list above
+> with the landform kit's temperate pieces (§3.2), the placement rule unchanged:
+>
+> - Woods: a conifer or broadleaf tree on nearly every tile, drawn larger than the kit
+>   draws it so that the crowns close into one canopy; low undergrowth (bushes, tall
+>   grass) only where no crown stands.
+> - Rock: boulders and small rocks. Grass: tall grass and flowers, and bushes on grass
+>   beside woods. Damp moss: close-set tall grass, so that it reads as a damp patch of long
+>   grass. Beach: a few small rocks, and reeds only on beach that touches the sea.
+> - Nothing on a landmark tile or within 0.8 tiles of a landmark's centre, and no tree
+>   within 1.6 tiles of one: a glade keeps every fruit tree, the spring and the cave in view.
+> - No decorative tree may be taken for a fruit tree: the kit's pieces with a light
+>   yellow-green crown (`broadleaf_b`, `broadleaf_small_a`, `bush_c`) are not used.
+> - No fallen wood: a fallen log could be read as deadwood, which is a resource (§2.1;
+>   owner, 2026-12-10).
+> - Ground: beach, grass and woods take the kit's clays of sand (`#E2C99F`), grass
+>   (`#8FA575`) and forest floor (`#64633F`); sea bed, rock, spring ground and damp moss
+>   keep their own, because the kit has no matching cover. The island is still drawn by
+>   the field renderer (pigments, smooth contours, rolled bank), not by cover meshes.
+ Scatter is decoration: when a resident's displayed pose (upright, walking or lying)
   intersects a scatter mesh, that mesh is faded out for that frame and restored afterwards.
   Terrain colours and landmarks never move or fade.
 - Landmarks (fruit trees, spring, cave) stay on their recorded tiles. A resident on a

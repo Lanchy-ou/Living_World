@@ -35,6 +35,17 @@ existing game. Everything stays in the project's own clay style (ART-02).
    gallery is. Nothing here adds terrain symbols to the map legend, changes the map, or
    draws a kit in Watch. Using a kit in a world is a later world and spec change that needs
    the owner.
+   > **Draft, for the owner's signature (FE-07, 2026-12-10).** Replace the last two
+   > sentences with: "Nothing here adds terrain symbols to the map legend or changes the
+   > map. Watch draws a kit's piece only through a production file built from the kit's
+   > sculpts for that purpose, after the owner agrees. The first such use is FE-07: the
+   > temperate scatter of the landform kit, built into `frontend/public/clay/island.glb`
+   > by `tools/blender/island/`, with the kit's clays of sand, grass and forest floor in
+   > the island's ground. Fallen logs are not used, because on the island they could be
+   > read as deadwood, a resource. The town kit and the snow landform stay off Watch:
+   > the world has no buildings and no snow, and Watch must not show facts that do not
+   > exist. The kit pages and their files stay dev-only. Any other use of a kit in a world
+   > is a later world and spec change that needs the owner."
 6. **Flat first.** The world is a flat tile grid. Height (hills, cliffs, terraces) is a
    world and frontend-design change; this round makes no relief.
 

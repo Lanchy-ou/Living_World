@@ -1,6 +1,6 @@
 // FE-07: the island in Watch drawn with the landform kit's temperate scatter (island.glb).
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { terrainField } from "../src/render3d/field.ts";
 
@@ -94,4 +94,13 @@ test("FE-07 damp moss reads as close-set long grass, and woods as a canopy", () 
   assert.ok(trees.length > 0.9 * woods, `${trees.length} trees on ${woods} woods tiles`);
   const mean = trees.reduce((sum, tree) => sum + tree.scale, 0) / trees.length;
   assert.ok(mean > 1.15, `woods trees are scaled up (mean ${mean})`);
+});
+
+test("FE-07 a production build holds island.glb and nothing of the dev-only kits", () => {
+  // `vite build` copies public/; the ART-05 and ART-06 tests check the kits' absence too.
+  const dist = new URL("dist/", frontend);
+  if (!existsSync(dist)) return;
+  const built = readdirSync(dist, { recursive: true }).map(name => String(name).replaceAll("\\", "/"));
+  assert.ok(built.includes("clay/island.glb") && built.includes("clay/island.record.json"));
+  assert.deepEqual(built.filter(name => /biomes|town|kits/.test(name)), []);
 });
