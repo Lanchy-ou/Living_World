@@ -22,7 +22,7 @@ test("ART-02 props follow the camera: one level per stop, and only the scatter i
     library.add(source);
   }
   const shape = name => library.getObjectByName(name).geometry;
-  const props = makeProps(library, field, { fruit_trees: [] }, material, {}, labels);
+  const props = makeProps(library, library, field, { fruit_trees: [] }, material, {}, labels);
   const batches = kinds.map(kind => props.root.children.find(mesh => mesh.geometry === shape(kind + "_map")));
   const total = batches.map(batch => batch.count);
   assert.equal(total.reduce((sum, n) => sum + n), field.scatter.length);

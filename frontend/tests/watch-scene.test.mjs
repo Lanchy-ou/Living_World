@@ -263,7 +263,7 @@ test("quantity badges lift clear of heads and of each other, and are not shown u
   globalThis.document = { createElement: () => ({ style: {}, setAttribute() {}, remove() {}, offsetWidth: 64, offsetHeight: 22 }) };
   try {
     const { groundFruit, groundCanteen, treeStock } = messages.zh;
-    const props = makeProps(parts, field, bundle.frames[0], new THREE.MeshBasicMaterial(), { append: node => nodes.push(node) },
+    const props = makeProps(parts, parts, field, bundle.frames[0], new THREE.MeshBasicMaterial(), { append: node => nodes.push(node) },
       { fruit: groundFruit, canteen: groundCanteen, stock: treeStock });
     // Tick 6: the tree's stock, and a dropped pile and a dropped canteen on one tile.
     props.update(describeFrame(bundle.frames[6], bundle.clock));

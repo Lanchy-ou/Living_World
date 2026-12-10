@@ -1,0 +1,54 @@
+{
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "island Day": {
+    "triangles": 181733,
+    "calls": 56,
+    "faded": 9
+  },
+  "island Night": {
+    "triangles": 182137,
+    "calls": 57,
+    "faded": 4
+  },
+  "mid Day 17,13": {
+    "triangles": 228915,
+    "calls": 26,
+    "faded": 9
+  },
+  "mid Day 42,11": {
+    "triangles": 249022,
+    "calls": 35,
+    "faded": 9
+  },
+  "mid Day 38,30": {
+    "triangles": 315242,
+    "calls": 27,
+    "faded": 9
+  },
+  "mid Day 14,32": {
+    "triangles": 234277,
+    "calls": 30,
+    "faded": 9
+  },
+  "mid Night 17,13": {
+    "triangles": 239142,
+    "calls": 33,
+    "faded": 4
+  },
+  "mid Night 42,11": {
+    "triangles": 264278,
+    "calls": 39,
+    "faded": 4
+  },
+  "mid Night 38,30": {
+    "triangles": 332337,
+    "calls": 31,
+    "faded": 4
+  },
+  "mid Night 14,32": {
+    "triangles": 234277,
+    "calls": 30,
+    "faded": 4
+  },
+  "problems": []
+}

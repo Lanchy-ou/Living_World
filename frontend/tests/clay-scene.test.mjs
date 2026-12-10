@@ -74,7 +74,7 @@ test("CV-T03 rendered stock, piles and empty canteen use exact quantities; tree 
   globalThis.document = {createElement: () => ({ style: {}, setAttribute() {},
     remove() { labelNodes.delete(this); } })};
   try {
-    const props = makeProps(library, terrainField(["F"]), frame, new THREE.MeshBasicMaterial(), overlay, labels);
+    const props = makeProps(library, library, terrainField(["F"]), frame, new THREE.MeshBasicMaterial(), overlay, labels);
     const model = props.root.getObjectByName("tree_fruit");
     for (const stock of [0, 8, 9, 0]) {
       frame.fruit_trees[0].stock = stock;
@@ -129,7 +129,7 @@ test("scatter uses both asset levels, fades on a displayed pose, then restores i
       library.add(source);
     }
   }
-  const props = makeProps(library, field, {fruit_trees: []}, material, {}, labels);
+  const props = makeProps(library, library, field, {fruit_trees: []}, material, {}, labels);
   const item = field.scatter[0];
   const batch = props.root.children.find(mesh => mesh.geometry === library.getObjectByName(item.kind + "_map").geometry);
   const count = batch.count, original = batch.instanceMatrix.array.slice();

@@ -34,13 +34,19 @@ export function disposeLibrary(library: THREE.Object3D) {
   });
 }
 
-export function makeProps(library: THREE.Group, field: TerrainField, first: DisplayFrame,
+/**
+ * The island's props: landmarks, fruit trees and ground items from `library` (props.glb)
+ * and the scatter from `kit` (island.glb, pieces of the landform kit).
+ */
+export function makeProps(library: THREE.Group, kit: THREE.Group, field: TerrainField, first: DisplayFrame,
   clay: THREE.Material, overlay: HTMLElement, wording: QuantityLabels) {
   const root = new THREE.Group();
   const specimen = (name: string) => library.getObjectByName(name) as THREE.Mesh;
+  const piece = (name: string) => kit.getObjectByName(name) as THREE.Mesh;
   let level: Level = "_map";
   // A piece without a copy at a level (the canteen, a landmark at Mid) is drawn in full.
   const shape = (name: string, at: Level) => (specimen(name + at) ?? specimen(name)).geometry;
+  const scatterShape = (name: string, at: Level) => (piece(name + at) ?? piece(name)).geometry;
   // The apples on a tree are numbered nodes that share the apple's levels.
   const dress = (model: THREE.Object3D) => model.traverse(node => {
     if (node instanceof THREE.Mesh) node.geometry = shape(node.name.replace(/_\d$/, ""), level);
@@ -82,7 +88,7 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
   }
 
   const batches = [...new Set(field.scatter.map(p => p.kind))].map(kind => {
-    const detail = specimen(kind).geometry;
+    const detail = piece(kind).geometry;
     detail.computeBoundingBox();
     const instances = field.scatter.filter(p => p.kind === kind).map(p => {
       const obj = new THREE.Object3D();
@@ -92,7 +98,7 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
       obj.updateMatrix();
       return { x: p.x, z: p.z, matrix: obj.matrix, bounds: detail.boundingBox!.clone().applyMatrix4(obj.matrix) };
     });
-    const mesh = new THREE.InstancedMesh(shape(kind, level), clay, instances.length);
+    const mesh = new THREE.InstancedMesh(scatterShape(kind, level), clay, instances.length);
     mesh.castShadow = mesh.receiveShadow = true;
     instances.forEach(({matrix}, i) => mesh.setMatrixAt(i, matrix));
     mesh.computeBoundingSphere();
@@ -121,7 +127,7 @@ export function makeProps(library: THREE.Group, field: TerrainField, first: Disp
     view = nextView;
     placed.forEach(dress);
     for (const b of batches) {
-      b.mesh.geometry = shape(b.kind, level);
+      b.mesh.geometry = scatterShape(b.kind, level);
       fill(b);
     }
   }
