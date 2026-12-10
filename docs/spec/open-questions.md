@@ -1656,3 +1656,71 @@ otherwise. None changes world rules, the WAP or IA protocols, or `display/0.2`.
    shelter sleep. Otherwise it draws the stance with empty hands (spec §6).
 7. **`contribute` has no stance** in the poses catalogue. For FE-06: the `build` stance
    or the standing figure.
+
+## OQ-LR03-1: Resident findings before the multi-resident pilot
+
+**Entered at the LR-03 checkpoint (2026-12-10). Awaiting the owner.** The
+[LR-03 checkpoint report](../tasks/post-p3.5/LR-03.md#checkpoint-report) diagnoses six
+findings from the M14 and LR-02 captures. Most fixes are new prompt or rendering versions
+inside the existing specs. The three requests below would change frozen text and need the
+owner's signature. None changes world rules, the packs, the WAP or the frozen memory
+model.
+
+### CR-LR03-A: Compact own responses in the day log
+
+Status: drafted, awaiting the owner.
+
+- Current rule. Decision-loop §4.3 writes an `own_response` entry as "The response exactly
+  as returned".
+- Requested rule. Write it with a pinned template:
+  - the action and its target, with the reason;
+  - the intention change;
+  - any spoken words, with the addressee.
+  Leave out empty fields, `mute` and `cite`. The exact adopted output stays in the call
+  record and the decision record (decision-loop §10), so replay and inspection keep it.
+- Impact. In M14 and LR-02, own responses were 71% and 53% of the largest decision
+  request (about 290 counted tokens each). The template is expected to cut the largest
+  request by about 30%, and the cache-miss tokens per turn as well. The M14 and LR-02
+  cases keep the verbatim template, so their captures replay unchanged.
+- Options. (1) Adopt the compact template for new cases. (2) Keep the verbatim entry and
+  measure growth in LR-04.
+- Recommendation. Option 1.
+
+### CR-LR03-B: Own entries show where they happened
+
+Status: drafted, awaiting the owner.
+
+- Current rule.
+  - Decision-loop §4.3 templates for `action_result`, `body_change`, `sleep`, `progress`
+    and `inspection` show no position, except a tile target.
+  - The witness keys take `place:x,y` only from tile positions an entry shows.
+  - An own "I did X at Y" episode or place belief therefore fails `provenance` (memory
+    formation §3.5) unless every source is a sighting of that tile. That happened to 11
+    of 14 ops in M14's consolidation and 6 of 12 in LR-02's.
+- Requested rule.
+  - These entries add "(you at x,y)" from the same packet's `own_position`.
+  - An action result on an entity also shows that entity's position when the same packet
+    shows the entity in sight.
+  - The existing key rule then adds the `place:` keys. Everything shown comes from the
+    resident's own packet.
+- Impact.
+  - In the two captures, 9 of the 17 provenance drops would have passed, including both
+    fruit-tree records. The other 8 name places the resident was not at.
+  - Adds about six counted tokens per entry.
+  - The M14 and LR-02 cases keep the current templates.
+- Options. (1) Adopt for new cases. (2) Keep dropping, and report drop counts by reason.
+- Recommendation. Option 1.
+
+### CR-LR03-C: Prune non-binding observed sources (optional)
+
+Status: drafted, optional, awaiting the owner.
+
+- Current rule. Memory formation §3.5: every `observed` source of an op must witness the
+  record's subject, or the op is dropped for `provenance`.
+- Requested rule. Drop only the sources that do not bind. Keep the op if at least one
+  observed source binds, or if it has another eligible source. The verdict records the
+  pruned source IDs.
+- Impact. On top of CR-LR03-B, about 13 of the 17 drops would have passed. A kept record
+  then rests on fewer sources than the model cited.
+- Options. (1) Adopt with CR-LR03-B. (2) Decide after LR-04 measures CR-LR03-B alone.
+- Recommendation. Option 2.
