@@ -1,0 +1,458 @@
+{
+  "arms": [
+    {
+      "run_id": "lr04-five-on",
+      "result": {
+        "reason": null,
+        "refusal": null,
+        "status": "completed",
+        "tick": 144
+      },
+      "frames": 145,
+      "controls": {
+        "ella": "model",
+        "iris": "model",
+        "mia": "model",
+        "noah": "model",
+        "ryan": "model"
+      },
+      "attempts_by_kind": {
+        "consolidation_change_set": 10,
+        "consolidation_selection": 10,
+        "decision": 121,
+        "decision_after_recall": 8,
+        "morning": 10,
+        "recall": 8
+      },
+      "attempts_by_resident": {
+        "ella": 43,
+        "iris": 30,
+        "mia": 30,
+        "noah": 36,
+        "ryan": 28
+      },
+      "attempts_total": 167,
+      "error_classes": {},
+      "decision_origins": {
+        "model": 121
+      },
+      "fallback_turns_by_resident": {},
+      "decision_counted_input": {
+        "ella": {
+          "attempts": 35,
+          "mean": 19027,
+          "min": 14609,
+          "max": 22833,
+          "max_at_tick": 142
+        },
+        "iris": {
+          "attempts": 23,
+          "mean": 17815,
+          "min": 14631,
+          "max": 22081,
+          "max_at_tick": 119
+        },
+        "mia": {
+          "attempts": 23,
+          "mean": 17906,
+          "min": 14668,
+          "max": 22061,
+          "max_at_tick": 119
+        },
+        "noah": {
+          "attempts": 28,
+          "mean": 17773,
+          "min": 15527,
+          "max": 20921,
+          "max_at_tick": 120
+        },
+        "ryan": {
+          "attempts": 20,
+          "mean": 17488,
+          "min": 15070,
+          "max": 19537,
+          "max_at_tick": 8
+        }
+      },
+      "reported_tokens": {},
+      "consolidations": [
+        {
+          "resident": "iris",
+          "arm": "on",
+          "boundary_tick": 39,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "noah",
+          "arm": "on",
+          "boundary_tick": 39,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "ella",
+          "arm": "on",
+          "boundary_tick": 40,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "mia",
+          "arm": "on",
+          "boundary_tick": 40,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "ryan",
+          "arm": "on",
+          "boundary_tick": 44,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "iris",
+          "arm": "on",
+          "boundary_tick": 88,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "noah",
+          "arm": "on",
+          "boundary_tick": 88,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "ella",
+          "arm": "on",
+          "boundary_tick": 89,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "mia",
+          "arm": "on",
+          "boundary_tick": 89,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "ryan",
+          "arm": "on",
+          "boundary_tick": 93,
+          "outcome": "committed",
+          "reason": null,
+          "verdicts": {}
+        }
+      ],
+      "spoken_lines_by_resident": {
+        "ella": 1,
+        "iris": 1,
+        "mia": 1,
+        "noah": 1,
+        "ryan": 1
+      },
+      "self_reports_by_resident": {
+        "ella": 9,
+        "iris": 6,
+        "mia": 6,
+        "noah": 6,
+        "ryan": 6
+      },
+      "final_residents": {
+        "ella": {
+          "alive": true,
+          "position": [
+            27,
+            34
+          ],
+          "satiety": 4860,
+          "hydration": 8300,
+          "stamina": 6120,
+          "health": 10000
+        },
+        "iris": {
+          "alive": true,
+          "position": [
+            38,
+            31
+          ],
+          "satiety": 7110,
+          "hydration": 6600,
+          "stamina": 10000,
+          "health": 10000
+        },
+        "mia": {
+          "alive": true,
+          "position": [
+            38,
+            31
+          ],
+          "satiety": 7110,
+          "hydration": 6700,
+          "stamina": 10000,
+          "health": 10000
+        },
+        "noah": {
+          "alive": true,
+          "position": [
+            38,
+            31
+          ],
+          "satiety": 7100,
+          "hydration": 6560,
+          "stamina": 10000,
+          "health": 10000
+        },
+        "ryan": {
+          "alive": true,
+          "position": [
+            38,
+            31
+          ],
+          "satiety": 7130,
+          "hydration": 7180,
+          "stamina": 10000,
+          "health": 10000
+        }
+      }
+    },
+    {
+      "run_id": "lr04-five-off",
+      "result": {
+        "reason": null,
+        "refusal": null,
+        "status": "completed",
+        "tick": 144
+      },
+      "frames": 145,
+      "controls": {
+        "ella": "model",
+        "iris": "model",
+        "mia": "model",
+        "noah": "model",
+        "ryan": "model"
+      },
+      "attempts_by_kind": {
+        "decision": 121,
+        "decision_after_recall": 8
+      },
+      "attempts_by_resident": {
+        "ella": 35,
+        "iris": 23,
+        "mia": 23,
+        "noah": 28,
+        "ryan": 20
+      },
+      "attempts_total": 129,
+      "error_classes": {},
+      "decision_origins": {
+        "model": 121
+      },
+      "fallback_turns_by_resident": {},
+      "decision_counted_input": {
+        "ella": {
+          "attempts": 35,
+          "mean": 19013,
+          "min": 14609,
+          "max": 22883,
+          "max_at_tick": 142
+        },
+        "iris": {
+          "attempts": 23,
+          "mean": 17830,
+          "min": 14631,
+          "max": 22131,
+          "max_at_tick": 119
+        },
+        "mia": {
+          "attempts": 23,
+          "mean": 17932,
+          "min": 14668,
+          "max": 22111,
+          "max_at_tick": 119
+        },
+        "noah": {
+          "attempts": 28,
+          "mean": 17791,
+          "min": 15500,
+          "max": 21048,
+          "max_at_tick": 120
+        },
+        "ryan": {
+          "attempts": 20,
+          "mean": 17512,
+          "min": 15070,
+          "max": 19613,
+          "max_at_tick": 8
+        }
+      },
+      "reported_tokens": {},
+      "consolidations": [
+        {
+          "resident": "iris",
+          "arm": "off",
+          "boundary_tick": 39,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "noah",
+          "arm": "off",
+          "boundary_tick": 39,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "ella",
+          "arm": "off",
+          "boundary_tick": 40,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "mia",
+          "arm": "off",
+          "boundary_tick": 40,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "ryan",
+          "arm": "off",
+          "boundary_tick": 44,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "iris",
+          "arm": "off",
+          "boundary_tick": 88,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "noah",
+          "arm": "off",
+          "boundary_tick": 88,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "ella",
+          "arm": "off",
+          "boundary_tick": 89,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "mia",
+          "arm": "off",
+          "boundary_tick": 89,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        },
+        {
+          "resident": "ryan",
+          "arm": "off",
+          "boundary_tick": 93,
+          "outcome": "off_arm",
+          "reason": null,
+          "verdicts": {}
+        }
+      ],
+      "spoken_lines_by_resident": {
+        "ella": 1,
+        "iris": 1,
+        "mia": 1,
+        "noah": 1,
+        "ryan": 1
+      },
+      "self_reports_by_resident": {
+        "ella": 9,
+        "iris": 6,
+        "mia": 6,
+        "noah": 6,
+        "ryan": 6
+      },
+      "final_residents": {
+        "ella": {
+          "alive": true,
+          "position": [
+            27,
+            34
+          ],
+          "satiety": 4860,
+          "hydration": 8300,
+          "stamina": 6120,
+          "health": 10000
+        },
+        "iris": {
+          "alive": true,
+          "position": [
+            38,
+            31
+          ],
+          "satiety": 7110,
+          "hydration": 6600,
+          "stamina": 10000,
+          "health": 10000
+        },
+        "mia": {
+          "alive": true,
+          "position": [
+            38,
+            31
+          ],
+          "satiety": 7110,
+          "hydration": 6700,
+          "stamina": 10000,
+          "health": 10000
+        },
+        "noah": {
+          "alive": true,
+          "position": [
+            38,
+            31
+          ],
+          "satiety": 7100,
+          "hydration": 6560,
+          "stamina": 10000,
+          "health": 10000
+        },
+        "ryan": {
+          "alive": true,
+          "position": [
+            38,
+            31
+          ],
+          "satiety": 7130,
+          "hydration": 7180,
+          "stamina": 10000,
+          "health": 10000
+        }
+      }
+    }
+  ]
+}
