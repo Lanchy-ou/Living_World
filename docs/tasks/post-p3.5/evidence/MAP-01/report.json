@@ -1,0 +1,1857 @@
+{
+  "seed1_field": {
+    "Field": {
+      "triangles": 363790,
+      "calls": 154,
+      "frameMs": 12.199999999999818,
+      "fps": 81.96721311475532,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": true,
+      "level": "Island",
+      "height": 276.88436225247995,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 613.8999999985099,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    }
+  },
+  "seed1_town": {
+    "Map": {
+      "triangles": 276731,
+      "calls": 170,
+      "frameMs": 18.199999999999818,
+      "fps": 54.945054945055496,
+      "drawMs": 1.300000000745058,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 475.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Mid": {
+      "triangles": 292822,
+      "calls": 133,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.2000000029802322,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 519.9000000022352,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Close": {
+      "triangles": 280391,
+      "calls": 63,
+      "frameMs": 17.799999999999272,
+      "fps": 56.179775280901175,
+      "drawMs": 0.8000000007450581,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 424,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    }
+  },
+  "seed1_mouth": {
+    "Map": {
+      "triangles": 259661,
+      "calls": 229,
+      "frameMs": 18.099999999999454,
+      "fps": 55.248618784532056,
+      "drawMs": 1.300000000745058,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 439.80000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Mid": {
+      "triangles": 202477,
+      "calls": 82,
+      "frameMs": 17.600000000000364,
+      "fps": 56.81818181818064,
+      "drawMs": 0.9000000022351742,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 428.19999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Close": {
+      "triangles": 225885,
+      "calls": 49,
+      "frameMs": 17.300000000000182,
+      "fps": 57.80346820809188,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 417.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    }
+  },
+  "seed1_snowline": {
+    "Map": {
+      "triangles": 344298,
+      "calls": 215,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 429.9000000022352,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Mid": {
+      "triangles": 400756,
+      "calls": 108,
+      "frameMs": 18,
+      "fps": 55.55555555555556,
+      "drawMs": 1.300000000745058,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 434.70000000298023,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Close": {
+      "triangles": 341759,
+      "calls": 71,
+      "frameMs": 13.099999999999454,
+      "fps": 76.3358778625986,
+      "drawMs": 0.8999999985098839,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 489.19999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    }
+  },
+  "seed1_edge": {
+    "Map": {
+      "triangles": 280579,
+      "calls": 176,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 547.8999999985099,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Mid": {
+      "triangles": 367488,
+      "calls": 118,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 0.9000000022351742,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 423.80000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Close": {
+      "triangles": 328273,
+      "calls": 49,
+      "frameMs": 18,
+      "fps": 55.55555555555556,
+      "drawMs": 0.9000000022351742,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 409.8999999985099,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    }
+  },
+  "seed2_field": {
+    "Field": {
+      "triangles": 364115,
+      "calls": 136,
+      "frameMs": 11.900000000000091,
+      "fps": 84.03361344537751,
+      "drawMs": 0.8000000007450581,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": true,
+      "level": "Island",
+      "height": 276.88436225247995,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 412.19999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    }
+  },
+  "seed2_town": {
+    "Map": {
+      "triangles": 284689,
+      "calls": 164,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 408.20000000298023,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Mid": {
+      "triangles": 265271,
+      "calls": 132,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.0999999977648258,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 450,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Close": {
+      "triangles": 288671,
+      "calls": 68,
+      "frameMs": 12.5,
+      "fps": 80,
+      "drawMs": 0.8999999985098839,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 409.8999999985099,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    }
+  },
+  "seed2_mouth": {
+    "Map": {
+      "triangles": 261458,
+      "calls": 132,
+      "frameMs": 17.900000000000546,
+      "fps": 55.86592178770779,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 469.4000000022352,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Mid": {
+      "triangles": 258717,
+      "calls": 94,
+      "frameMs": 17.900000000000546,
+      "fps": 55.86592178770779,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 410.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Close": {
+      "triangles": 198345,
+      "calls": 65,
+      "frameMs": 12.199999999999818,
+      "fps": 81.96721311475532,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 445.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    }
+  },
+  "seed2_snowline": {
+    "Map": {
+      "triangles": 248965,
+      "calls": 267,
+      "frameMs": 12.400000000000546,
+      "fps": 80.64516129031904,
+      "drawMs": 1.2000000029802322,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 407.69999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Mid": {
+      "triangles": 263452,
+      "calls": 111,
+      "frameMs": 12.400000000000546,
+      "fps": 80.64516129031904,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 434.6000000014901,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Close": {
+      "triangles": 196851,
+      "calls": 62,
+      "frameMs": 12.299999999999272,
+      "fps": 81.3008130081349,
+      "drawMs": 0.8999999985098839,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 491.5999999977648,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    }
+  },
+  "seed2_edge": {
+    "Map": {
+      "triangles": 280800,
+      "calls": 176,
+      "frameMs": 12.599999999999454,
+      "fps": 79.3650793650828,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 427.20000000298023,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Mid": {
+      "triangles": 389560,
+      "calls": 106,
+      "frameMs": 18.099999999999454,
+      "fps": 55.248618784532056,
+      "drawMs": 0.8999999985098839,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 455,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Close": {
+      "triangles": 330905,
+      "calls": 43,
+      "frameMs": 17.799999999999272,
+      "fps": 56.179775280901175,
+      "drawMs": 0.8000000007450581,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 438.69999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    }
+  },
+  "seed3_field": {
+    "Field": {
+      "triangles": 365859,
+      "calls": 115,
+      "frameMs": 11.600000000000364,
+      "fps": 86.20689655172143,
+      "drawMs": 0.8000000007450581,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": true,
+      "level": "Island",
+      "height": 276.88436225247995,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 431.5,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    }
+  },
+  "seed3_town": {
+    "Map": {
+      "triangles": 291047,
+      "calls": 161,
+      "frameMs": 12.300000000000182,
+      "fps": 81.30081300812888,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 439.19999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Mid": {
+      "triangles": 222193,
+      "calls": 109,
+      "frameMs": 17.700000000000728,
+      "fps": 56.49717514124062,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 512.0999999977648,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Close": {
+      "triangles": 210213,
+      "calls": 48,
+      "frameMs": 12.399999999999636,
+      "fps": 80.64516129032495,
+      "drawMs": 0.9000000022351742,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 469.79999999701977,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    }
+  },
+  "seed3_mouth": {
+    "Map": {
+      "triangles": 146713,
+      "calls": 80,
+      "frameMs": 6.199999999999818,
+      "fps": 161.2903225806499,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 488.70000000298023,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Mid": {
+      "triangles": 108143,
+      "calls": 51,
+      "frameMs": 12.100000000000364,
+      "fps": 82.64462809917107,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 474.5,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Close": {
+      "triangles": 118901,
+      "calls": 36,
+      "frameMs": 12.199999999999818,
+      "fps": 81.96721311475532,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 455.19999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    }
+  },
+  "seed3_snowline": {
+    "Map": {
+      "triangles": 310799,
+      "calls": 152,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.0999999977648258,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 482.8999999985099,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Mid": {
+      "triangles": 223918,
+      "calls": 90,
+      "frameMs": 12.299999999999727,
+      "fps": 81.30081300813188,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 432.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Close": {
+      "triangles": 184217,
+      "calls": 54,
+      "frameMs": 12.299999999999272,
+      "fps": 81.3008130081349,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 499.79999999701977,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    }
+  },
+  "seed3_edge": {
+    "Map": {
+      "triangles": 294861,
+      "calls": 167,
+      "frameMs": 17.699999999999818,
+      "fps": 56.49717514124352,
+      "drawMs": 1.300000000745058,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 454,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Mid": {
+      "triangles": 405677,
+      "calls": 108,
+      "frameMs": 18.199999999999818,
+      "fps": 54.945054945055496,
+      "drawMs": 1.0999999977648258,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 492.80000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Close": {
+      "triangles": 303949,
+      "calls": 55,
+      "frameMs": 17.600000000000364,
+      "fps": 56.81818181818064,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 504.4000000022352,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    }
+  },
+  "hard": {
+    "cases": 142,
+    "sheets": 12,
+    "order": [
+      "pair: bank | earth",
+      "pair: bank | forest",
+      "pair: bank | frozen",
+      "pair: bank | ice",
+      "pair: bank | meadow",
+      "pair: bank | packed",
+      "pair: bank | sand",
+      "pair: bank | shallows",
+      "pair: bank | snow",
+      "pair: earth | forest",
+      "pair: earth | frozen",
+      "pair: earth | ice",
+      "pair: earth | meadow",
+      "pair: earth | packed",
+      "pair: earth | sand",
+      "pair: earth | shallows",
+      "pair: earth | snow",
+      "pair: earth | water",
+      "pair: forest | frozen",
+      "pair: forest | ice",
+      "pair: forest | meadow",
+      "pair: forest | packed",
+      "pair: forest | sand",
+      "pair: forest | shallows",
+      "pair: forest | snow",
+      "pair: forest | water",
+      "pair: frozen | grass",
+      "pair: frozen | ice",
+      "pair: frozen | meadow",
+      "pair: frozen | packed",
+      "pair: frozen | sand",
+      "pair: frozen | shallows",
+      "pair: frozen | water",
+      "pair: grass | ice",
+      "pair: grass | packed",
+      "pair: grass | shallows",
+      "pair: grass | water",
+      "pair: ice | meadow",
+      "pair: ice | packed",
+      "pair: ice | sand",
+      "pair: ice | shallows",
+      "pair: ice | water",
+      "pair: meadow | packed",
+      "pair: meadow | sand",
+      "pair: meadow | shallows",
+      "pair: meadow | snow",
+      "pair: meadow | water",
+      "pair: packed | sand",
+      "pair: packed | shallows",
+      "pair: packed | water",
+      "pair: sand | snow",
+      "pair: sand | water",
+      "pair: shallows | snow",
+      "pair: shallows | water",
+      "four: bank | earth | forest | grass",
+      "four: bank | earth | grass | meadow",
+      "four: bank | forest | grass | meadow",
+      "four: bank | frozen | ice | snow",
+      "four: bank | grass | meadow | snow",
+      "four: bank | grass | packed | snow",
+      "four: bank | ice | snow | water",
+      "four: forest | frozen | grass | meadow",
+      "four: forest | frozen | grass | packed",
+      "four: forest | frozen | meadow | packed",
+      "four: forest | frozen | packed | snow",
+      "four: forest | grass | meadow | sand",
+      "four: forest | grass | meadow | snow",
+      "four: forest | meadow | packed | snow",
+      "four: frozen | grass | meadow | snow",
+      "four: frozen | ice | packed | snow",
+      "four: frozen | sand | shallows | snow",
+      "four: grass | meadow | packed | snow",
+      "four: grass | meadow | sand | snow",
+      "four: ice | packed | snow | water",
+      "three: bank | earth | forest",
+      "three: bank | earth | frozen",
+      "three: bank | earth | grass",
+      "three: bank | earth | meadow",
+      "three: bank | earth | sand",
+      "three: bank | earth | snow",
+      "three: bank | forest | frozen",
+      "three: bank | forest | grass",
+      "three: bank | forest | meadow",
+      "three: bank | forest | sand",
+      "three: bank | forest | snow",
+      "three: bank | frozen | grass",
+      "three: bank | frozen | ice",
+      "three: bank | grass | meadow",
+      "three: bank | grass | sand",
+      "three: bank | grass | snow",
+      "three: bank | ice | snow",
+      "three: bank | ice | water",
+      "three: bank | meadow | sand",
+      "three: bank | meadow | snow",
+      "three: bank | sand | shallows",
+      "three: bank | shallows | water",
+      "three: bank | snow | water",
+      "three: earth | forest | grass",
+      "three: earth | forest | meadow",
+      "three: earth | frozen | grass",
+      "three: earth | grass | meadow",
+      "three: earth | grass | sand",
+      "three: earth | grass | snow",
+      "three: earth | meadow | snow",
+      "three: forest | frozen | grass",
+      "three: forest | frozen | meadow",
+      "three: forest | frozen | sand",
+      "three: forest | frozen | snow",
+      "three: forest | grass | meadow",
+      "three: forest | grass | packed",
+      "three: forest | grass | sand",
+      "three: forest | grass | snow",
+      "three: forest | meadow | packed",
+      "three: forest | meadow | sand",
+      "three: forest | meadow | snow",
+      "three: forest | packed | snow",
+      "three: forest | sand | snow",
+      "three: frozen | grass | meadow",
+      "three: frozen | grass | sand",
+      "three: frozen | grass | snow",
+      "three: frozen | ice | shallows",
+      "three: frozen | ice | snow",
+      "three: frozen | ice | water",
+      "three: frozen | meadow | snow",
+      "three: frozen | packed | snow",
+      "three: frozen | sand | shallows",
+      "three: frozen | sand | snow",
+      "three: frozen | shallows | water",
+      "three: frozen | snow | water",
+      "three: grass | meadow | packed",
+      "three: grass | meadow | sand",
+      "three: grass | meadow | snow",
+      "three: grass | packed | snow",
+      "three: grass | sand | snow",
+      "three: ice | packed | snow",
+      "three: ice | packed | water",
+      "three: ice | shallows | snow",
+      "three: ice | snow | water",
+      "three: meadow | packed | snow",
+      "three: meadow | sand | snow",
+      "three: packed | snow | water",
+      "three: sand | shallows | snow"
+    ]
+  }
+}
