@@ -1,11 +1,11 @@
 {
   "seed1_field": {
     "Field": {
-      "triangles": 364911,
-      "calls": 60,
-      "frameMs": 6.099999999999454,
-      "fps": 163.93442622952287,
-      "drawMs": 0.5,
+      "triangles": 363790,
+      "calls": 154,
+      "frameMs": 12.199999999999818,
+      "fps": 81.96721311475532,
+      "drawMs": 1.1000000014901161,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "field": true,
@@ -13,8 +13,8 @@
       "height": 276.88436225247995,
       "map": {
         "seed": 1,
-        "hash": "13d80079",
-        "ms": 278.69999999925494,
+        "hash": "55ab9248",
+        "ms": 613.8999999985099,
         "size": 256,
         "spots": {
           "town": {
@@ -26,543 +26,74 @@
             "z": 53.5
           },
           "snowline": {
-            "x": 30.5,
-            "z": 19.5
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
           }
         },
-        "joints": 3493,
-        "ground": 62556,
-        "scatter": 27744,
-        "trees": 14393,
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
         "towns": 2,
-        "houses": 15,
-        "hard": {
-          "pair: frozen | packed": {
-            "count": 78,
-            "x": 154,
-            "z": 0
-          },
-          "pair: frozen | shallows": {
-            "count": 119,
-            "x": 235,
-            "z": 0
-          },
-          "three: frozen | packed | snow": {
-            "count": 54,
-            "x": 151,
-            "z": 1
-          },
-          "three: frozen | ice | snow": {
-            "count": 43,
-            "x": 192,
-            "z": 3
-          },
-          "pair: frozen | ice": {
-            "count": 74,
-            "x": 192,
-            "z": 4
-          },
-          "three: ice | snow | water": {
-            "count": 32,
-            "x": 47,
-            "z": 6
-          },
-          "three: ice | packed | snow": {
-            "count": 11,
-            "x": 38,
-            "z": 12
-          },
-          "pair: ice | packed": {
-            "count": 15,
-            "x": 40,
-            "z": 12
-          },
-          "three: packed | snow | water": {
-            "count": 3,
-            "x": 37,
-            "z": 13
-          },
-          "three: ice | packed | water": {
-            "count": 2,
-            "x": 38,
-            "z": 13
-          },
-          "three: frozen | snow | water": {
-            "count": 9,
-            "x": 36,
-            "z": 14
-          },
-          "pair: frozen | water": {
-            "count": 18,
-            "x": 34,
-            "z": 15
-          },
-          "three: frozen | ice | water": {
-            "count": 4,
-            "x": 34,
-            "z": 16
-          },
-          "three: grass | meadow | snow": {
-            "count": 11,
-            "x": 11,
-            "z": 36
-          },
-          "pair: meadow | snow": {
-            "count": 81,
-            "x": 12,
-            "z": 36
-          },
-          "three: frozen | ice | packed": {
-            "count": 3,
-            "x": 69,
-            "z": 37
-          },
-          "pair: ice | water": {
-            "count": 16,
-            "x": 123,
-            "z": 37
-          },
-          "three: earth | frozen | snow": {
-            "count": 2,
-            "x": 2,
-            "z": 40
-          },
-          "three: earth | grass | snow": {
-            "count": 16,
-            "x": 3,
-            "z": 40
-          },
-          "pair: forest | frozen": {
-            "count": 23,
-            "x": 0,
-            "z": 41
-          },
-          "three: earth | forest | frozen": {
-            "count": 1,
-            "x": 2,
-            "z": 41
-          },
-          "three: earth | forest | grass": {
-            "count": 146,
-            "x": 3,
-            "z": 41
-          },
-          "three: forest | grass | meadow": {
-            "count": 181,
-            "x": 5,
-            "z": 42
-          },
-          "pair: forest | meadow": {
-            "count": 711,
-            "x": 5,
-            "z": 43
-          },
-          "four: frozen | ice | snow | water": {
-            "count": 2,
-            "x": 205,
-            "z": 44
-          },
-          "three: meadow | packed | snow": {
-            "count": 2,
-            "x": 17,
-            "z": 45
-          },
-          "three: forest | frozen | grass": {
-            "count": 10,
-            "x": 2,
-            "z": 46
-          },
-          "three: forest | meadow | packed": {
-            "count": 3,
-            "x": 17,
-            "z": 46
-          },
-          "pair: forest | packed": {
-            "count": 5,
-            "x": 17,
-            "z": 47
-          },
-          "four: forest | meadow | packed | snow": {
-            "count": 1,
-            "x": 18,
-            "z": 50
-          },
-          "four: frozen | ice | packed | snow": {
-            "count": 1,
-            "x": 134,
-            "z": 50
-          },
-          "pair: packed | water": {
-            "count": 1,
-            "x": 138,
-            "z": 51
-          },
-          "three: frozen | shallows | water": {
-            "count": 2,
-            "x": 219,
-            "z": 52
-          },
-          "pair: shallows | water": {
-            "count": 10,
-            "x": 218,
-            "z": 53
-          },
-          "pair: bank | ice": {
-            "count": 2,
-            "x": 186,
-            "z": 54
-          },
-          "three: bank | frozen | ice": {
-            "count": 2,
-            "x": 187,
-            "z": 54
-          },
-          "pair: bank | frozen": {
-            "count": 3,
-            "x": 187,
-            "z": 55
-          },
-          "three: bank | frozen | water": {
-            "count": 1,
-            "x": 185,
-            "z": 56
-          },
-          "pair: frozen | grass": {
-            "count": 43,
-            "x": 190,
-            "z": 56
-          },
-          "pair: bank | forest": {
-            "count": 401,
-            "x": 185,
-            "z": 57
-          },
-          "three: bank | forest | frozen": {
-            "count": 1,
-            "x": 186,
-            "z": 57
-          },
-          "pair: earth | frozen": {
-            "count": 1,
-            "x": 189,
-            "z": 57
-          },
-          "three: earth | frozen | grass": {
-            "count": 2,
-            "x": 190,
-            "z": 57
-          },
-          "three: bank | snow | water": {
-            "count": 1,
-            "x": 182,
-            "z": 58
-          },
-          "three: bank | ice | packed": {
-            "count": 1,
-            "x": 179,
-            "z": 59
-          },
-          "three: bank | ice | snow": {
-            "count": 1,
-            "x": 181,
-            "z": 59
-          },
-          "three: bank | forest | snow": {
-            "count": 1,
-            "x": 182,
-            "z": 59
-          },
-          "three: frozen | grass | snow": {
-            "count": 21,
-            "x": 193,
-            "z": 59
-          },
-          "three: forest | packed | snow": {
-            "count": 2,
-            "x": 178,
-            "z": 60
-          },
-          "three: bank | forest | packed": {
-            "count": 1,
-            "x": 179,
-            "z": 60
-          },
-          "pair: forest | snow": {
-            "count": 106,
-            "x": 177,
-            "z": 61
-          },
-          "three: forest | grass | snow": {
-            "count": 17,
-            "x": 195,
-            "z": 63
-          },
-          "pair: grass | packed": {
-            "count": 12,
-            "x": 207,
-            "z": 64
-          },
-          "three: grass | packed | snow": {
-            "count": 7,
-            "x": 209,
-            "z": 64
-          },
-          "three: forest | meadow | snow": {
-            "count": 6,
-            "x": 24,
-            "z": 65
-          },
-          "pair: frozen | sand": {
-            "count": 6,
-            "x": 227,
-            "z": 67
-          },
-          "three: grass | meadow | packed": {
-            "count": 3,
-            "x": 213,
-            "z": 68
-          },
-          "four: frozen | grass | sand | snow": {
-            "count": 1,
-            "x": 227,
-            "z": 68
-          },
-          "three: frozen | sand | snow": {
-            "count": 2,
-            "x": 228,
-            "z": 68
-          },
-          "three: earth | grass | meadow": {
-            "count": 186,
-            "x": 2,
-            "z": 69
-          },
-          "pair: meadow | packed": {
-            "count": 3,
-            "x": 213,
-            "z": 69
-          },
-          "three: frozen | grass | sand": {
-            "count": 1,
-            "x": 229,
-            "z": 69
-          },
-          "three: frozen | sand | shallows": {
-            "count": 3,
-            "x": 231,
-            "z": 69
-          },
-          "pair: earth | meadow": {
-            "count": 320,
-            "x": 2,
-            "z": 70
-          },
-          "four: earth | grass | meadow | snow": {
-            "count": 1,
-            "x": 27,
-            "z": 70
-          },
-          "three: frozen | grass | packed": {
-            "count": 1,
-            "x": 214,
-            "z": 70
-          },
-          "three: earth | meadow | snow": {
-            "count": 4,
-            "x": 29,
-            "z": 71
-          },
-          "three: frozen | grass | meadow": {
-            "count": 3,
-            "x": 211,
-            "z": 71
-          },
-          "pair: frozen | meadow": {
-            "count": 3,
-            "x": 212,
-            "z": 71
-          },
-          "three: grass | sand | snow": {
-            "count": 1,
-            "x": 229,
-            "z": 71
-          },
-          "three: earth | forest | meadow": {
-            "count": 17,
-            "x": 7,
-            "z": 72
-          },
-          "pair: earth | forest": {
-            "count": 155,
-            "x": 8,
-            "z": 72
-          },
-          "four: forest | frozen | sand | snow": {
-            "count": 1,
-            "x": 230,
-            "z": 72
-          },
-          "three: forest | frozen | snow": {
-            "count": 9,
-            "x": 119,
-            "z": 73
-          },
-          "four: forest | frozen | grass | snow": {
-            "count": 1,
-            "x": 120,
-            "z": 73
-          },
-          "pair: earth | snow": {
-            "count": 27,
-            "x": 123,
-            "z": 73
-          },
-          "pair: forest | sand": {
-            "count": 73,
-            "x": 230,
-            "z": 73
-          },
-          "three: earth | forest | snow": {
-            "count": 1,
-            "x": 46,
-            "z": 82
-          },
-          "three: frozen | meadow | snow": {
-            "count": 2,
-            "x": 142,
-            "z": 82
-          },
-          "four: earth | frozen | grass | snow": {
-            "count": 1,
-            "x": 76,
-            "z": 90
-          },
-          "three: forest | grass | sand": {
-            "count": 10,
-            "x": 245,
-            "z": 92
-          },
-          "three: bank | forest | grass": {
-            "count": 52,
-            "x": 11,
-            "z": 95
-          },
-          "three: earth | forest | sand": {
-            "count": 1,
-            "x": 246,
-            "z": 99
-          },
-          "three: earth | grass | sand": {
-            "count": 5,
-            "x": 245,
-            "z": 100
-          },
-          "pair: earth | sand": {
-            "count": 3,
-            "x": 246,
-            "z": 100
-          },
-          "three: forest | grass | packed": {
-            "count": 1,
-            "x": 145,
-            "z": 103
-          },
-          "three: bank | earth | grass": {
-            "count": 23,
-            "x": 59,
-            "z": 116
-          },
-          "pair: bank | earth": {
-            "count": 24,
-            "x": 60,
-            "z": 116
-          },
-          "three: bank | grass | meadow": {
-            "count": 37,
-            "x": 82,
-            "z": 116
-          },
-          "pair: bank | meadow": {
-            "count": 133,
-            "x": 83,
-            "z": 116
-          },
-          "three: bank | earth | forest": {
-            "count": 2,
-            "x": 120,
-            "z": 129
-          },
-          "three: bank | forest | meadow": {
-            "count": 16,
-            "x": 137,
-            "z": 136
-          },
-          "three: bank | earth | meadow": {
-            "count": 2,
-            "x": 160,
-            "z": 137
-          },
-          "three: grass | meadow | sand": {
-            "count": 5,
-            "x": 223,
-            "z": 143
-          },
-          "pair: meadow | sand": {
-            "count": 7,
-            "x": 223,
-            "z": 144
-          },
-          "three: bank | grass | sand": {
-            "count": 3,
-            "x": 226,
-            "z": 170
-          },
-          "pair: bank | sand": {
-            "count": 9,
-            "x": 227,
-            "z": 170
-          },
-          "three: bank | sand | shallows": {
-            "count": 4,
-            "x": 227,
-            "z": 171
-          },
-          "three: bank | shallows | water": {
-            "count": 4,
-            "x": 227,
-            "z": 172
-          },
-          "four: earth | forest | grass | meadow": {
-            "count": 1,
-            "x": 62,
-            "z": 189
-          },
-          "four: bank | earth | grass | meadow": {
-            "count": 1,
-            "x": 143,
-            "z": 232
-          },
-          "three: bank | meadow | sand": {
-            "count": 1,
-            "x": 230,
-            "z": 239
-          },
-          "pair: bank | shallows": {
-            "count": 2,
-            "x": 234,
-            "z": 241
-          }
-        }
+        "houses": 14,
+        "hard": 88
       }
     }
   },
   "seed1_town": {
+    "Map": {
+      "triangles": 276731,
+      "calls": 170,
+      "frameMs": 18.199999999999818,
+      "fps": 54.945054945055496,
+      "drawMs": 1.300000000745058,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 475.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
     "Mid": {
-      "triangles": 303050,
-      "calls": 115,
-      "frameMs": 6.100000000000364,
-      "fps": 163.93442622949843,
-      "drawMs": 1,
+      "triangles": 292822,
+      "calls": 133,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.2000000029802322,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "field": false,
@@ -570,8 +101,8 @@
       "height": 15,
       "map": {
         "seed": 1,
-        "hash": "13d80079",
-        "ms": 258.30000000074506,
+        "hash": "55ab9248",
+        "ms": 519.9000000022352,
         "size": 256,
         "spots": {
           "town": {
@@ -583,543 +114,467 @@
             "z": 53.5
           },
           "snowline": {
-            "x": 30.5,
-            "z": 19.5
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
           }
         },
-        "joints": 3493,
-        "ground": 62556,
-        "scatter": 27744,
-        "trees": 14393,
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
         "towns": 2,
-        "houses": 15,
-        "hard": {
-          "pair: frozen | packed": {
-            "count": 78,
-            "x": 154,
-            "z": 0
-          },
-          "pair: frozen | shallows": {
-            "count": 119,
-            "x": 235,
-            "z": 0
-          },
-          "three: frozen | packed | snow": {
-            "count": 54,
-            "x": 151,
-            "z": 1
-          },
-          "three: frozen | ice | snow": {
-            "count": 43,
-            "x": 192,
-            "z": 3
-          },
-          "pair: frozen | ice": {
-            "count": 74,
-            "x": 192,
-            "z": 4
-          },
-          "three: ice | snow | water": {
-            "count": 32,
-            "x": 47,
-            "z": 6
-          },
-          "three: ice | packed | snow": {
-            "count": 11,
-            "x": 38,
-            "z": 12
-          },
-          "pair: ice | packed": {
-            "count": 15,
-            "x": 40,
-            "z": 12
-          },
-          "three: packed | snow | water": {
-            "count": 3,
-            "x": 37,
-            "z": 13
-          },
-          "three: ice | packed | water": {
-            "count": 2,
-            "x": 38,
-            "z": 13
-          },
-          "three: frozen | snow | water": {
-            "count": 9,
-            "x": 36,
-            "z": 14
-          },
-          "pair: frozen | water": {
-            "count": 18,
-            "x": 34,
-            "z": 15
-          },
-          "three: frozen | ice | water": {
-            "count": 4,
-            "x": 34,
-            "z": 16
-          },
-          "three: grass | meadow | snow": {
-            "count": 11,
-            "x": 11,
-            "z": 36
-          },
-          "pair: meadow | snow": {
-            "count": 81,
-            "x": 12,
-            "z": 36
-          },
-          "three: frozen | ice | packed": {
-            "count": 3,
-            "x": 69,
-            "z": 37
-          },
-          "pair: ice | water": {
-            "count": 16,
-            "x": 123,
-            "z": 37
-          },
-          "three: earth | frozen | snow": {
-            "count": 2,
-            "x": 2,
-            "z": 40
-          },
-          "three: earth | grass | snow": {
-            "count": 16,
-            "x": 3,
-            "z": 40
-          },
-          "pair: forest | frozen": {
-            "count": 23,
-            "x": 0,
-            "z": 41
-          },
-          "three: earth | forest | frozen": {
-            "count": 1,
-            "x": 2,
-            "z": 41
-          },
-          "three: earth | forest | grass": {
-            "count": 146,
-            "x": 3,
-            "z": 41
-          },
-          "three: forest | grass | meadow": {
-            "count": 181,
-            "x": 5,
-            "z": 42
-          },
-          "pair: forest | meadow": {
-            "count": 711,
-            "x": 5,
-            "z": 43
-          },
-          "four: frozen | ice | snow | water": {
-            "count": 2,
-            "x": 205,
-            "z": 44
-          },
-          "three: meadow | packed | snow": {
-            "count": 2,
-            "x": 17,
-            "z": 45
-          },
-          "three: forest | frozen | grass": {
-            "count": 10,
-            "x": 2,
-            "z": 46
-          },
-          "three: forest | meadow | packed": {
-            "count": 3,
-            "x": 17,
-            "z": 46
-          },
-          "pair: forest | packed": {
-            "count": 5,
-            "x": 17,
-            "z": 47
-          },
-          "four: forest | meadow | packed | snow": {
-            "count": 1,
-            "x": 18,
-            "z": 50
-          },
-          "four: frozen | ice | packed | snow": {
-            "count": 1,
-            "x": 134,
-            "z": 50
-          },
-          "pair: packed | water": {
-            "count": 1,
-            "x": 138,
-            "z": 51
-          },
-          "three: frozen | shallows | water": {
-            "count": 2,
-            "x": 219,
-            "z": 52
-          },
-          "pair: shallows | water": {
-            "count": 10,
-            "x": 218,
-            "z": 53
-          },
-          "pair: bank | ice": {
-            "count": 2,
-            "x": 186,
-            "z": 54
-          },
-          "three: bank | frozen | ice": {
-            "count": 2,
-            "x": 187,
-            "z": 54
-          },
-          "pair: bank | frozen": {
-            "count": 3,
-            "x": 187,
-            "z": 55
-          },
-          "three: bank | frozen | water": {
-            "count": 1,
-            "x": 185,
-            "z": 56
-          },
-          "pair: frozen | grass": {
-            "count": 43,
-            "x": 190,
-            "z": 56
-          },
-          "pair: bank | forest": {
-            "count": 401,
-            "x": 185,
-            "z": 57
-          },
-          "three: bank | forest | frozen": {
-            "count": 1,
-            "x": 186,
-            "z": 57
-          },
-          "pair: earth | frozen": {
-            "count": 1,
-            "x": 189,
-            "z": 57
-          },
-          "three: earth | frozen | grass": {
-            "count": 2,
-            "x": 190,
-            "z": 57
-          },
-          "three: bank | snow | water": {
-            "count": 1,
-            "x": 182,
-            "z": 58
-          },
-          "three: bank | ice | packed": {
-            "count": 1,
-            "x": 179,
-            "z": 59
-          },
-          "three: bank | ice | snow": {
-            "count": 1,
-            "x": 181,
-            "z": 59
-          },
-          "three: bank | forest | snow": {
-            "count": 1,
-            "x": 182,
-            "z": 59
-          },
-          "three: frozen | grass | snow": {
-            "count": 21,
-            "x": 193,
-            "z": 59
-          },
-          "three: forest | packed | snow": {
-            "count": 2,
-            "x": 178,
-            "z": 60
-          },
-          "three: bank | forest | packed": {
-            "count": 1,
-            "x": 179,
-            "z": 60
-          },
-          "pair: forest | snow": {
-            "count": 106,
-            "x": 177,
-            "z": 61
-          },
-          "three: forest | grass | snow": {
-            "count": 17,
-            "x": 195,
-            "z": 63
-          },
-          "pair: grass | packed": {
-            "count": 12,
-            "x": 207,
-            "z": 64
-          },
-          "three: grass | packed | snow": {
-            "count": 7,
-            "x": 209,
-            "z": 64
-          },
-          "three: forest | meadow | snow": {
-            "count": 6,
-            "x": 24,
-            "z": 65
-          },
-          "pair: frozen | sand": {
-            "count": 6,
-            "x": 227,
-            "z": 67
-          },
-          "three: grass | meadow | packed": {
-            "count": 3,
-            "x": 213,
-            "z": 68
-          },
-          "four: frozen | grass | sand | snow": {
-            "count": 1,
-            "x": 227,
-            "z": 68
-          },
-          "three: frozen | sand | snow": {
-            "count": 2,
-            "x": 228,
-            "z": 68
-          },
-          "three: earth | grass | meadow": {
-            "count": 186,
-            "x": 2,
-            "z": 69
-          },
-          "pair: meadow | packed": {
-            "count": 3,
-            "x": 213,
-            "z": 69
-          },
-          "three: frozen | grass | sand": {
-            "count": 1,
-            "x": 229,
-            "z": 69
-          },
-          "three: frozen | sand | shallows": {
-            "count": 3,
-            "x": 231,
-            "z": 69
-          },
-          "pair: earth | meadow": {
-            "count": 320,
-            "x": 2,
-            "z": 70
-          },
-          "four: earth | grass | meadow | snow": {
-            "count": 1,
-            "x": 27,
-            "z": 70
-          },
-          "three: frozen | grass | packed": {
-            "count": 1,
-            "x": 214,
-            "z": 70
-          },
-          "three: earth | meadow | snow": {
-            "count": 4,
-            "x": 29,
-            "z": 71
-          },
-          "three: frozen | grass | meadow": {
-            "count": 3,
-            "x": 211,
-            "z": 71
-          },
-          "pair: frozen | meadow": {
-            "count": 3,
-            "x": 212,
-            "z": 71
-          },
-          "three: grass | sand | snow": {
-            "count": 1,
-            "x": 229,
-            "z": 71
-          },
-          "three: earth | forest | meadow": {
-            "count": 17,
-            "x": 7,
-            "z": 72
-          },
-          "pair: earth | forest": {
-            "count": 155,
-            "x": 8,
-            "z": 72
-          },
-          "four: forest | frozen | sand | snow": {
-            "count": 1,
-            "x": 230,
-            "z": 72
-          },
-          "three: forest | frozen | snow": {
-            "count": 9,
-            "x": 119,
-            "z": 73
-          },
-          "four: forest | frozen | grass | snow": {
-            "count": 1,
-            "x": 120,
-            "z": 73
-          },
-          "pair: earth | snow": {
-            "count": 27,
-            "x": 123,
-            "z": 73
-          },
-          "pair: forest | sand": {
-            "count": 73,
-            "x": 230,
-            "z": 73
-          },
-          "three: earth | forest | snow": {
-            "count": 1,
-            "x": 46,
-            "z": 82
-          },
-          "three: frozen | meadow | snow": {
-            "count": 2,
-            "x": 142,
-            "z": 82
-          },
-          "four: earth | frozen | grass | snow": {
-            "count": 1,
-            "x": 76,
-            "z": 90
-          },
-          "three: forest | grass | sand": {
-            "count": 10,
-            "x": 245,
-            "z": 92
-          },
-          "three: bank | forest | grass": {
-            "count": 52,
-            "x": 11,
-            "z": 95
-          },
-          "three: earth | forest | sand": {
-            "count": 1,
-            "x": 246,
-            "z": 99
-          },
-          "three: earth | grass | sand": {
-            "count": 5,
-            "x": 245,
-            "z": 100
-          },
-          "pair: earth | sand": {
-            "count": 3,
-            "x": 246,
-            "z": 100
-          },
-          "three: forest | grass | packed": {
-            "count": 1,
-            "x": 145,
-            "z": 103
-          },
-          "three: bank | earth | grass": {
-            "count": 23,
-            "x": 59,
-            "z": 116
-          },
-          "pair: bank | earth": {
-            "count": 24,
-            "x": 60,
-            "z": 116
-          },
-          "three: bank | grass | meadow": {
-            "count": 37,
-            "x": 82,
-            "z": 116
-          },
-          "pair: bank | meadow": {
-            "count": 133,
-            "x": 83,
-            "z": 116
-          },
-          "three: bank | earth | forest": {
-            "count": 2,
-            "x": 120,
-            "z": 129
-          },
-          "three: bank | forest | meadow": {
-            "count": 16,
-            "x": 137,
-            "z": 136
-          },
-          "three: bank | earth | meadow": {
-            "count": 2,
-            "x": 160,
-            "z": 137
-          },
-          "three: grass | meadow | sand": {
-            "count": 5,
-            "x": 223,
-            "z": 143
-          },
-          "pair: meadow | sand": {
-            "count": 7,
-            "x": 223,
-            "z": 144
-          },
-          "three: bank | grass | sand": {
-            "count": 3,
-            "x": 226,
-            "z": 170
-          },
-          "pair: bank | sand": {
-            "count": 9,
-            "x": 227,
-            "z": 170
-          },
-          "three: bank | sand | shallows": {
-            "count": 4,
-            "x": 227,
-            "z": 171
-          },
-          "three: bank | shallows | water": {
-            "count": 4,
-            "x": 227,
-            "z": 172
-          },
-          "four: earth | forest | grass | meadow": {
-            "count": 1,
-            "x": 62,
-            "z": 189
-          },
-          "four: bank | earth | grass | meadow": {
-            "count": 1,
-            "x": 143,
-            "z": 232
-          },
-          "three: bank | meadow | sand": {
-            "count": 1,
-            "x": 230,
-            "z": 239
-          },
-          "pair: bank | shallows": {
-            "count": 2,
-            "x": 234,
-            "z": 241
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Close": {
+      "triangles": 280391,
+      "calls": 63,
+      "frameMs": 17.799999999999272,
+      "fps": 56.179775280901175,
+      "drawMs": 0.8000000007450581,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 424,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
           }
-        }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    }
+  },
+  "seed1_mouth": {
+    "Map": {
+      "triangles": 259661,
+      "calls": 229,
+      "frameMs": 18.099999999999454,
+      "fps": 55.248618784532056,
+      "drawMs": 1.300000000745058,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 439.80000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Mid": {
+      "triangles": 202477,
+      "calls": 82,
+      "frameMs": 17.600000000000364,
+      "fps": 56.81818181818064,
+      "drawMs": 0.9000000022351742,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 428.19999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Close": {
+      "triangles": 225885,
+      "calls": 49,
+      "frameMs": 17.300000000000182,
+      "fps": 57.80346820809188,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 417.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    }
+  },
+  "seed1_snowline": {
+    "Map": {
+      "triangles": 344298,
+      "calls": 215,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 429.9000000022352,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Mid": {
+      "triangles": 400756,
+      "calls": 108,
+      "frameMs": 18,
+      "fps": 55.55555555555556,
+      "drawMs": 1.300000000745058,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 434.70000000298023,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Close": {
+      "triangles": 341759,
+      "calls": 71,
+      "frameMs": 13.099999999999454,
+      "fps": 76.3358778625986,
+      "drawMs": 0.8999999985098839,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 489.19999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    }
+  },
+  "seed1_edge": {
+    "Map": {
+      "triangles": 280579,
+      "calls": 176,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 547.8999999985099,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Mid": {
+      "triangles": 367488,
+      "calls": 118,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 0.9000000022351742,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 423.80000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
+      }
+    },
+    "Close": {
+      "triangles": 328273,
+      "calls": 49,
+      "frameMs": 18,
+      "fps": 55.55555555555556,
+      "drawMs": 0.9000000022351742,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 1,
+        "hash": "55ab9248",
+        "ms": 409.8999999985099,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 57.5,
+            "z": 205.6
+          },
+          "mouth": {
+            "x": 217.5,
+            "z": 53.5
+          },
+          "snowline": {
+            "x": 181.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 72.5,
+            "z": 210.5
+          }
+        },
+        "joints": 2789,
+        "ground": 63260,
+        "scatter": 27547,
+        "trees": 14449,
+        "towns": 2,
+        "houses": 14,
+        "hard": 88
       }
     }
   },
   "seed2_field": {
     "Field": {
-      "triangles": 365250,
-      "calls": 65,
-      "frameMs": 6.099999999999454,
-      "fps": 163.93442622952287,
-      "drawMs": 0.5,
+      "triangles": 364115,
+      "calls": 136,
+      "frameMs": 11.900000000000091,
+      "fps": 84.03361344537751,
+      "drawMs": 0.8000000007450581,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "field": true,
@@ -1127,8 +582,8 @@
       "height": 276.88436225247995,
       "map": {
         "seed": 2,
-        "hash": "b55c82f3",
-        "ms": 282.69999999925494,
+        "hash": "36d6155e",
+        "ms": 412.19999999925494,
         "size": 256,
         "spots": {
           "town": {
@@ -1140,463 +595,555 @@
             "z": 226.5
           },
           "snowline": {
-            "x": 225.5,
-            "z": 47.5
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
           }
         },
-        "joints": 2653,
-        "ground": 63396,
-        "scatter": 30023,
-        "trees": 17301,
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
         "towns": 2,
-        "houses": 16,
-        "hard": {
-          "pair: frozen | packed": {
-            "count": 50,
-            "x": 149,
-            "z": 0
-          },
-          "three: frozen | ice | snow": {
-            "count": 20,
-            "x": 35,
-            "z": 1
-          },
-          "three: frozen | packed | snow": {
-            "count": 47,
-            "x": 86,
-            "z": 1
-          },
-          "three: frozen | snow | water": {
-            "count": 4,
-            "x": 106,
-            "z": 13
-          },
-          "pair: frozen | water": {
-            "count": 6,
-            "x": 106,
-            "z": 14
-          },
-          "three: ice | snow | water": {
-            "count": 26,
-            "x": 110,
-            "z": 16
-          },
-          "pair: frozen | ice": {
-            "count": 47,
-            "x": 176,
-            "z": 17
-          },
-          "three: ice | packed | snow": {
-            "count": 8,
-            "x": 229,
-            "z": 20
-          },
-          "pair: ice | packed": {
-            "count": 16,
-            "x": 228,
-            "z": 21
-          },
-          "three: ice | packed | water": {
-            "count": 2,
-            "x": 117,
-            "z": 23
-          },
-          "four: frozen | ice | snow | water": {
-            "count": 1,
-            "x": 119,
-            "z": 23
-          },
-          "three: frozen | ice | water": {
-            "count": 8,
-            "x": 120,
-            "z": 24
-          },
-          "four: frozen | ice | packed | snow": {
-            "count": 1,
-            "x": 119,
-            "z": 25
-          },
-          "three: frozen | ice | packed": {
-            "count": 1,
-            "x": 125,
-            "z": 27
-          },
-          "three: frozen | grass | snow": {
-            "count": 16,
-            "x": 2,
-            "z": 46
-          },
-          "three: earth | grass | snow": {
-            "count": 14,
-            "x": 2,
-            "z": 47
-          },
-          "pair: earth | snow": {
-            "count": 25,
-            "x": 3,
-            "z": 47
-          },
-          "pair: forest | packed": {
-            "count": 7,
-            "x": 184,
-            "z": 48
-          },
-          "three: forest | packed | snow": {
-            "count": 6,
-            "x": 185,
-            "z": 48
-          },
-          "three: forest | frozen | snow": {
-            "count": 11,
-            "x": 157,
-            "z": 49
-          },
-          "pair: forest | snow": {
-            "count": 116,
-            "x": 158,
-            "z": 49
-          },
-          "pair: forest | frozen": {
-            "count": 10,
-            "x": 157,
-            "z": 50
-          },
-          "pair: meadow | snow": {
-            "count": 65,
-            "x": 155,
-            "z": 54
-          },
-          "three: grass | meadow | snow": {
-            "count": 14,
-            "x": 12,
-            "z": 55
-          },
-          "three: forest | meadow | snow": {
-            "count": 8,
-            "x": 156,
-            "z": 55
-          },
-          "three: forest | grass | snow": {
-            "count": 9,
-            "x": 172,
-            "z": 55
-          },
-          "pair: forest | meadow": {
-            "count": 637,
-            "x": 156,
-            "z": 56
-          },
-          "three: earth | forest | meadow": {
-            "count": 20,
-            "x": 144,
-            "z": 57
-          },
-          "three: earth | meadow | snow": {
-            "count": 1,
-            "x": 145,
-            "z": 57
-          },
-          "three: forest | grass | meadow": {
-            "count": 182,
-            "x": 156,
-            "z": 57
-          },
-          "pair: frozen | grass": {
-            "count": 23,
-            "x": 209,
-            "z": 57
-          },
-          "three: frozen | meadow | snow": {
-            "count": 2,
-            "x": 16,
-            "z": 58
-          },
-          "four: earth | forest | meadow | snow": {
-            "count": 1,
-            "x": 144,
-            "z": 58
-          },
-          "pair: bank | frozen": {
-            "count": 1,
-            "x": 230,
-            "z": 58
-          },
-          "three: bank | frozen | water": {
-            "count": 1,
-            "x": 231,
-            "z": 58
-          },
-          "three: bank | ice | water": {
-            "count": 3,
-            "x": 232,
-            "z": 58
-          },
-          "pair: frozen | meadow": {
-            "count": 5,
-            "x": 16,
-            "z": 59
-          },
-          "three: earth | forest | grass": {
-            "count": 140,
-            "x": 157,
-            "z": 59
-          },
-          "four: frozen | grass | meadow | snow": {
-            "count": 1,
-            "x": 228,
-            "z": 59
-          },
-          "three: bank | frozen | grass": {
-            "count": 1,
-            "x": 230,
-            "z": 59
-          },
-          "pair: bank | ice": {
-            "count": 4,
-            "x": 232,
-            "z": 59
-          },
-          "three: earth | grass | meadow": {
-            "count": 121,
-            "x": 155,
-            "z": 62
-          },
-          "pair: earth | meadow": {
-            "count": 212,
-            "x": 156,
-            "z": 62
-          },
-          "four: bank | frozen | ice | water": {
-            "count": 1,
-            "x": 235,
-            "z": 62
-          },
-          "four: bank | frozen | grass | snow": {
-            "count": 1,
-            "x": 236,
-            "z": 62
-          },
-          "pair: earth | forest": {
-            "count": 128,
-            "x": 155,
-            "z": 64
-          },
-          "three: bank | grass | snow": {
-            "count": 5,
-            "x": 237,
-            "z": 65
-          },
-          "three: bank | snow | water": {
-            "count": 2,
-            "x": 237,
-            "z": 66
-          },
-          "three: grass | packed | snow": {
-            "count": 11,
-            "x": 28,
-            "z": 71
-          },
-          "three: earth | forest | snow": {
-            "count": 1,
-            "x": 137,
-            "z": 71
-          },
-          "three: bank | forest | grass": {
-            "count": 27,
-            "x": 236,
-            "z": 71
-          },
-          "pair: grass | packed": {
-            "count": 31,
-            "x": 28,
-            "z": 72
-          },
-          "three: forest | frozen | grass": {
-            "count": 3,
-            "x": 30,
-            "z": 73
-          },
-          "three: bank | earth | snow": {
-            "count": 1,
-            "x": 124,
-            "z": 75
-          },
-          "three: bank | ice | snow": {
-            "count": 2,
-            "x": 125,
-            "z": 75
-          },
-          "three: bank | earth | grass": {
-            "count": 10,
-            "x": 124,
-            "z": 76
-          },
-          "pair: bank | earth": {
-            "count": 15,
-            "x": 241,
-            "z": 77
-          },
-          "four: bank | ice | snow | water": {
-            "count": 1,
-            "x": 125,
-            "z": 79
-          },
-          "pair: bank | forest": {
-            "count": 124,
-            "x": 124,
-            "z": 82
-          },
-          "three: grass | meadow | packed": {
-            "count": 2,
-            "x": 36,
-            "z": 85
-          },
-          "pair: meadow | packed": {
-            "count": 2,
-            "x": 36,
-            "z": 86
-          },
-          "four: earth | frozen | packed | snow": {
-            "count": 1,
-            "x": 45,
-            "z": 91
-          },
-          "three: earth | forest | frozen": {
-            "count": 1,
-            "x": 46,
-            "z": 91
-          },
-          "three: earth | grass | packed": {
-            "count": 1,
-            "x": 45,
-            "z": 92
-          },
-          "three: forest | grass | packed": {
-            "count": 1,
-            "x": 44,
-            "z": 93
-          },
-          "three: bank | forest | meadow": {
-            "count": 10,
-            "x": 124,
-            "z": 103
-          },
-          "pair: bank | meadow": {
-            "count": 70,
-            "x": 124,
-            "z": 104
-          },
-          "three: bank | earth | meadow": {
-            "count": 1,
-            "x": 124,
-            "z": 107
-          },
-          "three: bank | grass | meadow": {
-            "count": 12,
-            "x": 128,
-            "z": 109
-          },
-          "four: bank | forest | grass | meadow": {
-            "count": 1,
-            "x": 118,
-            "z": 122
-          },
-          "four: earth | forest | grass | meadow": {
-            "count": 3,
-            "x": 249,
-            "z": 177
-          },
-          "pair: meadow | sand": {
-            "count": 55,
-            "x": 0,
-            "z": 217
-          },
-          "three: grass | meadow | sand": {
-            "count": 8,
-            "x": 8,
-            "z": 217
-          },
-          "three: forest | grass | sand": {
-            "count": 27,
-            "x": 12,
-            "z": 218
-          },
-          "pair: forest | sand": {
-            "count": 166,
-            "x": 13,
-            "z": 218
-          },
-          "three: forest | meadow | sand": {
-            "count": 12,
-            "x": 175,
-            "z": 221
-          },
-          "three: bank | forest | sand": {
-            "count": 1,
-            "x": 117,
-            "z": 223
-          },
-          "pair: bank | sand": {
-            "count": 2,
-            "x": 117,
-            "z": 224
-          },
-          "three: bank | sand | shallows": {
-            "count": 2,
-            "x": 118,
-            "z": 225
-          },
-          "three: bank | shallows | water": {
-            "count": 2,
-            "x": 117,
-            "z": 226
-          },
-          "pair: bank | shallows": {
-            "count": 2,
-            "x": 118,
-            "z": 226
-          },
-          "pair: shallows | water": {
-            "count": 2,
-            "x": 116,
-            "z": 227
-          },
-          "three: earth | grass | sand": {
-            "count": 6,
-            "x": 189,
-            "z": 227
-          },
-          "pair: earth | sand": {
-            "count": 4,
-            "x": 189,
-            "z": 228
-          },
-          "three: bank | grass | sand": {
-            "count": 1,
-            "x": 114,
-            "z": 229
-          },
-          "three: earth | forest | sand": {
-            "count": 1,
-            "x": 193,
-            "z": 230
-          },
-          "four: forest | grass | meadow | sand": {
-            "count": 1,
-            "x": 225,
-            "z": 247
+        "houses": 13,
+        "hard": 71
+      }
+    }
+  },
+  "seed2_town": {
+    "Map": {
+      "triangles": 284689,
+      "calls": 164,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 408.20000000298023,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
           }
-        }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Mid": {
+      "triangles": 265271,
+      "calls": 132,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.0999999977648258,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 450,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Close": {
+      "triangles": 288671,
+      "calls": 68,
+      "frameMs": 12.5,
+      "fps": 80,
+      "drawMs": 0.8999999985098839,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 409.8999999985099,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    }
+  },
+  "seed2_mouth": {
+    "Map": {
+      "triangles": 261458,
+      "calls": 132,
+      "frameMs": 17.900000000000546,
+      "fps": 55.86592178770779,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 469.4000000022352,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Mid": {
+      "triangles": 258717,
+      "calls": 94,
+      "frameMs": 17.900000000000546,
+      "fps": 55.86592178770779,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 410.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Close": {
+      "triangles": 198345,
+      "calls": 65,
+      "frameMs": 12.199999999999818,
+      "fps": 81.96721311475532,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 445.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    }
+  },
+  "seed2_snowline": {
+    "Map": {
+      "triangles": 248965,
+      "calls": 267,
+      "frameMs": 12.400000000000546,
+      "fps": 80.64516129031904,
+      "drawMs": 1.2000000029802322,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 407.69999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Mid": {
+      "triangles": 263452,
+      "calls": 111,
+      "frameMs": 12.400000000000546,
+      "fps": 80.64516129031904,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 434.6000000014901,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Close": {
+      "triangles": 196851,
+      "calls": 62,
+      "frameMs": 12.299999999999272,
+      "fps": 81.3008130081349,
+      "drawMs": 0.8999999985098839,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 491.5999999977648,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    }
+  },
+  "seed2_edge": {
+    "Map": {
+      "triangles": 280800,
+      "calls": 176,
+      "frameMs": 12.599999999999454,
+      "fps": 79.3650793650828,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 427.20000000298023,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Mid": {
+      "triangles": 389560,
+      "calls": 106,
+      "frameMs": 18.099999999999454,
+      "fps": 55.248618784532056,
+      "drawMs": 0.8999999985098839,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 455,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
+      }
+    },
+    "Close": {
+      "triangles": 330905,
+      "calls": 43,
+      "frameMs": 17.799999999999272,
+      "fps": 56.179775280901175,
+      "drawMs": 0.8000000007450581,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 2,
+        "hash": "36d6155e",
+        "ms": 438.69999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 181.5,
+            "z": 211.6
+          },
+          "mouth": {
+            "x": 116.5,
+            "z": 226.5
+          },
+          "snowline": {
+            "x": 231.5,
+            "z": 57.5
+          },
+          "edge": {
+            "x": 167.5,
+            "z": 216.5
+          }
+        },
+        "joints": 2149,
+        "ground": 63900,
+        "scatter": 29669,
+        "trees": 17166,
+        "towns": 2,
+        "houses": 13,
+        "hard": 71
       }
     }
   },
   "seed3_field": {
     "Field": {
-      "triangles": 366922,
-      "calls": 63,
-      "frameMs": 6.099999999999909,
-      "fps": 163.93442622951065,
-      "drawMs": 0.6999999992549419,
+      "triangles": 365859,
+      "calls": 115,
+      "frameMs": 11.600000000000364,
+      "fps": 86.20689655172143,
+      "drawMs": 0.8000000007450581,
       "frames": 240,
       "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "field": true,
@@ -1604,8 +1151,8 @@
       "height": 276.88436225247995,
       "map": {
         "seed": 3,
-        "hash": "6850ea66",
-        "ms": 323.19999999925494,
+        "hash": "53795087",
+        "ms": 431.5,
         "size": 256,
         "spots": {
           "town": {
@@ -1613,368 +1160,698 @@
             "z": 220.6
           },
           "mouth": {
-            "x": 128.5,
-            "z": 128.5
+            "x": 215.5,
+            "z": 0.5
           },
           "snowline": {
-            "x": 27.5,
-            "z": 46.5
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
           }
         },
-        "joints": 2568,
-        "ground": 63481,
-        "scatter": 27012,
-        "trees": 14912,
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
         "towns": 2,
-        "houses": 16,
-        "hard": {
-          "pair: frozen | ice": {
-            "count": 61,
-            "x": 114,
-            "z": 0
-          },
-          "pair: frozen | shallows": {
-            "count": 167,
-            "x": 216,
-            "z": 0
-          },
-          "three: frozen | ice | snow": {
-            "count": 43,
-            "x": 112,
-            "z": 1
-          },
-          "three: ice | packed | snow": {
-            "count": 20,
-            "x": 194,
-            "z": 3
-          },
-          "pair: ice | packed": {
-            "count": 18,
-            "x": 194,
-            "z": 4
-          },
-          "three: ice | snow | water": {
-            "count": 9,
-            "x": 143,
-            "z": 6
-          },
-          "pair: ice | water": {
-            "count": 29,
-            "x": 143,
-            "z": 7
-          },
-          "three: frozen | packed | snow": {
-            "count": 41,
-            "x": 90,
-            "z": 9
-          },
-          "pair: frozen | packed": {
-            "count": 50,
-            "x": 90,
-            "z": 10
-          },
-          "three: frozen | ice | packed": {
-            "count": 1,
-            "x": 68,
-            "z": 21
-          },
-          "three: frozen | ice | water": {
-            "count": 4,
-            "x": 67,
-            "z": 23
-          },
-          "pair: frozen | water": {
-            "count": 2,
-            "x": 64,
-            "z": 24
-          },
-          "three: frozen | snow | water": {
-            "count": 3,
-            "x": 65,
-            "z": 24
-          },
-          "four: frozen | ice | snow | water": {
-            "count": 1,
-            "x": 67,
-            "z": 24
-          },
-          "three: grass | packed | snow": {
-            "count": 3,
-            "x": 39,
-            "z": 59
-          },
-          "pair: forest | snow": {
-            "count": 149,
-            "x": 39,
-            "z": 62
-          },
-          "three: forest | grass | snow": {
-            "count": 13,
-            "x": 39,
-            "z": 63
-          },
-          "three: earth | packed | snow": {
-            "count": 1,
-            "x": 33,
-            "z": 67
-          },
-          "pair: earth | packed": {
-            "count": 1,
-            "x": 34,
-            "z": 67
-          },
-          "three: earth | grass | packed": {
-            "count": 1,
-            "x": 35,
-            "z": 67
-          },
-          "pair: earth | snow": {
-            "count": 19,
-            "x": 32,
-            "z": 68
-          },
-          "three: earth | forest | snow": {
-            "count": 2,
-            "x": 32,
-            "z": 69
-          },
-          "pair: earth | forest": {
-            "count": 113,
-            "x": 33,
-            "z": 69
-          },
-          "three: forest | grass | meadow": {
-            "count": 139,
-            "x": 44,
-            "z": 70
-          },
-          "three: grass | meadow | snow": {
-            "count": 6,
-            "x": 46,
-            "z": 70
-          },
-          "three: earth | forest | grass": {
-            "count": 128,
-            "x": 34,
-            "z": 71
-          },
-          "pair: meadow | snow": {
-            "count": 27,
-            "x": 46,
-            "z": 71
-          },
-          "three: frozen | meadow | snow": {
-            "count": 4,
-            "x": 47,
-            "z": 71
-          },
-          "pair: frozen | meadow": {
-            "count": 18,
-            "x": 48,
-            "z": 71
-          },
-          "pair: forest | meadow": {
-            "count": 666,
-            "x": 43,
-            "z": 72
-          },
-          "pair: forest | packed": {
-            "count": 10,
-            "x": 190,
-            "z": 73
-          },
-          "pair: meadow | packed": {
-            "count": 7,
-            "x": 193,
-            "z": 73
-          },
-          "three: meadow | packed | snow": {
-            "count": 1,
-            "x": 194,
-            "z": 73
-          },
-          "three: forest | meadow | packed": {
-            "count": 2,
-            "x": 193,
-            "z": 74
-          },
-          "three: forest | packed | snow": {
-            "count": 2,
-            "x": 195,
-            "z": 74
-          },
-          "three: earth | grass | meadow": {
-            "count": 159,
-            "x": 42,
-            "z": 76
-          },
-          "pair: earth | meadow": {
-            "count": 189,
-            "x": 43,
-            "z": 76
-          },
-          "three: earth | meadow | snow": {
-            "count": 1,
-            "x": 49,
-            "z": 76
-          },
-          "three: earth | grass | snow": {
-            "count": 17,
-            "x": 168,
-            "z": 76
-          },
-          "three: forest | frozen | packed": {
-            "count": 1,
-            "x": 189,
-            "z": 76
-          },
-          "pair: forest | frozen": {
-            "count": 41,
-            "x": 183,
-            "z": 77
-          },
-          "three: forest | frozen | snow": {
-            "count": 5,
-            "x": 184,
-            "z": 77
-          },
-          "three: frozen | grass | snow": {
-            "count": 6,
-            "x": 159,
-            "z": 78
-          },
-          "pair: frozen | grass": {
-            "count": 26,
-            "x": 159,
-            "z": 79
-          },
-          "three: frozen | grass | meadow": {
-            "count": 4,
-            "x": 158,
-            "z": 83
-          },
-          "three: frozen | meadow | packed": {
-            "count": 1,
-            "x": 157,
-            "z": 84
-          },
-          "three: forest | frozen | grass": {
-            "count": 2,
-            "x": 173,
-            "z": 85
-          },
-          "four: frozen | meadow | packed | snow": {
-            "count": 1,
-            "x": 152,
-            "z": 86
-          },
-          "pair: frozen | sand": {
-            "count": 12,
-            "x": 220,
-            "z": 90
-          },
-          "three: frozen | sand | shallows": {
-            "count": 2,
-            "x": 224,
-            "z": 90
-          },
-          "four: forest | frozen | sand | snow": {
-            "count": 1,
-            "x": 220,
-            "z": 92
-          },
-          "pair: forest | sand": {
-            "count": 80,
-            "x": 221,
-            "z": 92
-          },
-          "four: forest | grass | meadow | sand": {
-            "count": 2,
-            "x": 222,
-            "z": 94
-          },
-          "pair: meadow | sand": {
-            "count": 64,
-            "x": 223,
-            "z": 94
-          },
-          "three: forest | meadow | sand": {
-            "count": 13,
-            "x": 224,
-            "z": 97
-          },
-          "four: earth | forest | grass | meadow": {
-            "count": 1,
-            "x": 213,
-            "z": 110
-          },
-          "three: forest | grass | sand": {
-            "count": 4,
-            "x": 215,
-            "z": 116
-          },
-          "three: grass | meadow | sand": {
-            "count": 10,
-            "x": 220,
-            "z": 132
-          },
-          "three: earth | grass | sand": {
-            "count": 6,
-            "x": 217,
-            "z": 142
-          },
-          "three: earth | forest | meadow": {
-            "count": 8,
-            "x": 23,
-            "z": 149
-          },
-          "pair: earth | sand": {
-            "count": 3,
-            "x": 216,
-            "z": 213
-          },
-          "pair: bank | forest": {
-            "count": 91,
-            "x": 50,
-            "z": 228
-          },
-          "three: bank | forest | grass": {
-            "count": 13,
-            "x": 59,
-            "z": 228
-          },
-          "three: bank | earth | grass": {
-            "count": 14,
-            "x": 44,
-            "z": 229
-          },
-          "pair: bank | earth": {
-            "count": 8,
-            "x": 45,
-            "z": 229
-          },
-          "three: bank | earth | forest": {
-            "count": 2,
-            "x": 48,
-            "z": 229
-          },
-          "pair: bank | meadow": {
-            "count": 10,
-            "x": 30,
-            "z": 234
-          },
-          "three: bank | grass | meadow": {
-            "count": 7,
-            "x": 31,
-            "z": 234
-          },
-          "three: bank | forest | meadow": {
-            "count": 3,
-            "x": 119,
-            "z": 238
-          }
-        }
+        "houses": 15,
+        "hard": 62
       }
     }
+  },
+  "seed3_town": {
+    "Map": {
+      "triangles": 291047,
+      "calls": 161,
+      "frameMs": 12.300000000000182,
+      "fps": 81.30081300812888,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 439.19999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Mid": {
+      "triangles": 222193,
+      "calls": 109,
+      "frameMs": 17.700000000000728,
+      "fps": 56.49717514124062,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 512.0999999977648,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Close": {
+      "triangles": 210213,
+      "calls": 48,
+      "frameMs": 12.399999999999636,
+      "fps": 80.64516129032495,
+      "drawMs": 0.9000000022351742,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 469.79999999701977,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    }
+  },
+  "seed3_mouth": {
+    "Map": {
+      "triangles": 146713,
+      "calls": 80,
+      "frameMs": 6.199999999999818,
+      "fps": 161.2903225806499,
+      "drawMs": 1.199999999254942,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 488.70000000298023,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Mid": {
+      "triangles": 108143,
+      "calls": 51,
+      "frameMs": 12.100000000000364,
+      "fps": 82.64462809917107,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 474.5,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Close": {
+      "triangles": 118901,
+      "calls": 36,
+      "frameMs": 12.199999999999818,
+      "fps": 81.96721311475532,
+      "drawMs": 1.1000000014901161,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 455.19999999925494,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    }
+  },
+  "seed3_snowline": {
+    "Map": {
+      "triangles": 310799,
+      "calls": 152,
+      "frameMs": 18.100000000000364,
+      "fps": 55.24861878452928,
+      "drawMs": 1.0999999977648258,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 482.8999999985099,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Mid": {
+      "triangles": 223918,
+      "calls": 90,
+      "frameMs": 12.299999999999727,
+      "fps": 81.30081300813188,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 432.30000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Close": {
+      "triangles": 184217,
+      "calls": 54,
+      "frameMs": 12.299999999999272,
+      "fps": 81.3008130081349,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 499.79999999701977,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    }
+  },
+  "seed3_edge": {
+    "Map": {
+      "triangles": 294861,
+      "calls": 167,
+      "frameMs": 17.699999999999818,
+      "fps": 56.49717514124352,
+      "drawMs": 1.300000000745058,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Island",
+      "height": 56,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 454,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Mid": {
+      "triangles": 405677,
+      "calls": 108,
+      "frameMs": 18.199999999999818,
+      "fps": 54.945054945055496,
+      "drawMs": 1.0999999977648258,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Mid",
+      "height": 15,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 492.80000000074506,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    },
+    "Close": {
+      "triangles": 303949,
+      "calls": 55,
+      "frameMs": 17.600000000000364,
+      "fps": 56.81818181818064,
+      "drawMs": 1,
+      "frames": 240,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "field": false,
+      "level": "Close",
+      "height": 6.5,
+      "map": {
+        "seed": 3,
+        "hash": "53795087",
+        "ms": 504.4000000022352,
+        "size": 256,
+        "spots": {
+          "town": {
+            "x": 84.5,
+            "z": 220.6
+          },
+          "mouth": {
+            "x": 215.5,
+            "z": 0.5
+          },
+          "snowline": {
+            "x": 128.5,
+            "z": 83.5
+          },
+          "edge": {
+            "x": 99.5,
+            "z": 206.5
+          }
+        },
+        "joints": 1996,
+        "ground": 64053,
+        "scatter": 26754,
+        "trees": 14860,
+        "towns": 2,
+        "houses": 15,
+        "hard": 62
+      }
+    }
+  },
+  "hard": {
+    "cases": 142,
+    "sheets": 12,
+    "order": [
+      "pair: bank | earth",
+      "pair: bank | forest",
+      "pair: bank | frozen",
+      "pair: bank | ice",
+      "pair: bank | meadow",
+      "pair: bank | packed",
+      "pair: bank | sand",
+      "pair: bank | shallows",
+      "pair: bank | snow",
+      "pair: earth | forest",
+      "pair: earth | frozen",
+      "pair: earth | ice",
+      "pair: earth | meadow",
+      "pair: earth | packed",
+      "pair: earth | sand",
+      "pair: earth | shallows",
+      "pair: earth | snow",
+      "pair: earth | water",
+      "pair: forest | frozen",
+      "pair: forest | ice",
+      "pair: forest | meadow",
+      "pair: forest | packed",
+      "pair: forest | sand",
+      "pair: forest | shallows",
+      "pair: forest | snow",
+      "pair: forest | water",
+      "pair: frozen | grass",
+      "pair: frozen | ice",
+      "pair: frozen | meadow",
+      "pair: frozen | packed",
+      "pair: frozen | sand",
+      "pair: frozen | shallows",
+      "pair: frozen | water",
+      "pair: grass | ice",
+      "pair: grass | packed",
+      "pair: grass | shallows",
+      "pair: grass | water",
+      "pair: ice | meadow",
+      "pair: ice | packed",
+      "pair: ice | sand",
+      "pair: ice | shallows",
+      "pair: ice | water",
+      "pair: meadow | packed",
+      "pair: meadow | sand",
+      "pair: meadow | shallows",
+      "pair: meadow | snow",
+      "pair: meadow | water",
+      "pair: packed | sand",
+      "pair: packed | shallows",
+      "pair: packed | water",
+      "pair: sand | snow",
+      "pair: sand | water",
+      "pair: shallows | snow",
+      "pair: shallows | water",
+      "four: bank | earth | forest | grass",
+      "four: bank | earth | grass | meadow",
+      "four: bank | forest | grass | meadow",
+      "four: bank | frozen | ice | snow",
+      "four: bank | grass | meadow | snow",
+      "four: bank | grass | packed | snow",
+      "four: bank | ice | snow | water",
+      "four: forest | frozen | grass | meadow",
+      "four: forest | frozen | grass | packed",
+      "four: forest | frozen | meadow | packed",
+      "four: forest | frozen | packed | snow",
+      "four: forest | grass | meadow | sand",
+      "four: forest | grass | meadow | snow",
+      "four: forest | meadow | packed | snow",
+      "four: frozen | grass | meadow | snow",
+      "four: frozen | ice | packed | snow",
+      "four: frozen | sand | shallows | snow",
+      "four: grass | meadow | packed | snow",
+      "four: grass | meadow | sand | snow",
+      "four: ice | packed | snow | water",
+      "three: bank | earth | forest",
+      "three: bank | earth | frozen",
+      "three: bank | earth | grass",
+      "three: bank | earth | meadow",
+      "three: bank | earth | sand",
+      "three: bank | earth | snow",
+      "three: bank | forest | frozen",
+      "three: bank | forest | grass",
+      "three: bank | forest | meadow",
+      "three: bank | forest | sand",
+      "three: bank | forest | snow",
+      "three: bank | frozen | grass",
+      "three: bank | frozen | ice",
+      "three: bank | grass | meadow",
+      "three: bank | grass | sand",
+      "three: bank | grass | snow",
+      "three: bank | ice | snow",
+      "three: bank | ice | water",
+      "three: bank | meadow | sand",
+      "three: bank | meadow | snow",
+      "three: bank | sand | shallows",
+      "three: bank | shallows | water",
+      "three: bank | snow | water",
+      "three: earth | forest | grass",
+      "three: earth | forest | meadow",
+      "three: earth | frozen | grass",
+      "three: earth | grass | meadow",
+      "three: earth | grass | sand",
+      "three: earth | grass | snow",
+      "three: earth | meadow | snow",
+      "three: forest | frozen | grass",
+      "three: forest | frozen | meadow",
+      "three: forest | frozen | sand",
+      "three: forest | frozen | snow",
+      "three: forest | grass | meadow",
+      "three: forest | grass | packed",
+      "three: forest | grass | sand",
+      "three: forest | grass | snow",
+      "three: forest | meadow | packed",
+      "three: forest | meadow | sand",
+      "three: forest | meadow | snow",
+      "three: forest | packed | snow",
+      "three: forest | sand | snow",
+      "three: frozen | grass | meadow",
+      "three: frozen | grass | sand",
+      "three: frozen | grass | snow",
+      "three: frozen | ice | shallows",
+      "three: frozen | ice | snow",
+      "three: frozen | ice | water",
+      "three: frozen | meadow | snow",
+      "three: frozen | packed | snow",
+      "three: frozen | sand | shallows",
+      "three: frozen | sand | snow",
+      "three: frozen | shallows | water",
+      "three: frozen | snow | water",
+      "three: grass | meadow | packed",
+      "three: grass | meadow | sand",
+      "three: grass | meadow | snow",
+      "three: grass | packed | snow",
+      "three: grass | sand | snow",
+      "three: ice | packed | snow",
+      "three: ice | packed | water",
+      "three: ice | shallows | snow",
+      "three: ice | snow | water",
+      "three: meadow | packed | snow",
+      "three: meadow | sand | snow",
+      "three: packed | snow | water",
+      "three: sand | shallows | snow"
+    ]
   }
 }
