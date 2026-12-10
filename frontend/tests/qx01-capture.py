@@ -11,7 +11,8 @@ comparison sheets and a JSON report:
 
 A variant is `name=query`, where the query is the `qx-` switches of
 `src/render3d/quality.ts` (`today=` is Watch with no switch). The first variant is the
-"before" column of every sheet.
+"before" column of every sheet. `--groups "ratio=today,ratio 2;shadow=today,tight fit"`
+captures every variant once and writes one set of sheets per group, named after the group.
 
 Sections:
   shots  Day (tick 36) and Night (tick 90) at Island, and at Mid and Close on the FE-07
@@ -28,7 +29,7 @@ Sections:
          time from the frame's start to that point is the work of the frame (page script
          and GPU, without the browser's own compositing), and its median and 1%-low are
          reported as `workMs` and `workLow1Ms`. A sample from a covered or background window
-         (under 20 frames a second with little work) is taken again.
+         (under 5 frames a second) is taken again.
   adapter  Only the WebGL adapter each variant gets (for `--gpu default`: what the page's
          own `powerPreference` selects).
 
@@ -194,15 +195,16 @@ def main():
     parser.add_argument("--prefix", default="qx01")
     parser.add_argument("--gpu", choices=sorted(GPU_FLAGS), default="low")
     parser.add_argument("--variants", default="today=")
+    parser.add_argument("--groups", help="name=variant,variant;... : a set of sheets per group (default: one set of all variants)")
     parser.add_argument("--only", default="shots")
     parser.add_argument("--stops", default="island,mid,close")
     parser.add_argument("--times", default="day,night")
     parser.add_argument("--dsf", type=float, default=1.25,
                         help="Device pixels per CSS pixel of the captured page (shots); 1.25 is the owner's display")
     parser.add_argument("--fps-dsf", type=float, default=1, help="The same for the fps windows (CV-T09 uses 1)")
-    parser.add_argument("--crop", default="720x520", help="Cell size in captured pixels at Mid and Close")
-    parser.add_argument("--island-crop", default="1100x700")
-    parser.add_argument("--quality", type=int, default=92)
+    parser.add_argument("--crop", default="600x440", help="Cell size in captured pixels at Mid and Close")
+    parser.add_argument("--island-crop", default="900x560")
+    parser.add_argument("--quality", type=int, default=86)
     parser.add_argument("--raw", help="Also keep every full frame as a PNG in this folder")
     parser.add_argument("--cost", action="store_true", help="fps: wait for the GPU in every frame and report the frame's work")
     parser.add_argument("--samples", type=int, default=3)
@@ -246,15 +248,19 @@ def main():
                 mine["problems"] = v.problems
                 v.page.close()
             browser.close()
-            for stop in stops if "shots" in only else []:
-                cell = size(args.island_crop if stop == "island" else args.crop)
-                for time, tick in TIMES:
-                    if time not in times:
-                        continue
-                    keys = [key for (name, key) in frames if name == variants[0][0] and key.startswith(f"{stop}-{time}-")]
-                    rows = [[label(crop(frames[name, key][0], cell), f"{name} | {stop.title()}, {time}, tick {tick}: {frames[name, key][1]}")
-                             for name, _ in variants] for key in keys]
-                    sheet(rows).save(out / f"{args.prefix}-{stop}-{time}.webp", quality=args.quality, method=6)
+            groups = ([(group.split("=", 1)[0], group.split("=", 1)[1].split(",")) for group in args.groups.split(";")]
+                      if args.groups else [("", [name for name, _ in variants])])
+            for group, columns in groups if "shots" in only else []:
+                for stop in stops:
+                    cell = size(args.island_crop if stop == "island" else args.crop)
+                    for time, tick in TIMES:
+                        if time not in times:
+                            continue
+                        keys = [key for (name, key) in frames if name == columns[0] and key.startswith(f"{stop}-{time}-")]
+                        rows = [[label(crop(frames[name, key][0].copy(), cell), f"{name} | {stop.title()}, {time}, tick {tick}: {frames[name, key][1]}")
+                                 for name in columns] for key in keys]
+                        file = "-".join(part for part in (group, args.prefix, stop, time) if part) + ".webp"
+                        sheet(rows).save(out / file, quality=args.quality, method=6)
         if "fps" in only:
             flags = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding"]
             browser = p.chromium.launch(executable_path=args.chrome, headless=False, args=flags + GPU_FLAGS[args.gpu])
@@ -279,7 +285,7 @@ def main():
                         at = mine.setdefault(stop, {"tile": tile, "retaken": 0, "runs": []})
                         for _ in range(7):
                             run = v.page.evaluate(SAMPLE, [6000, args.cost])
-                            if run["fps"] >= 20:
+                            if run["fps"] >= 5:
                                 break
                             # A covered or background window: about one frame a second.
                             at["retaken"] += 1
