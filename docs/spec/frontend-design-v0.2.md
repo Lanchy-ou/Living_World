@@ -131,8 +131,7 @@ layered above the canvas so they are never blurred or scaled. See ADR 0015.
 >   2026-12-10). It is measured as the most triangles of any frame while playing at 16
 >   ticks per second, so it includes frames in which the sun's shadow map is drawn again.
 >   FE-07 checks Mid and Close over a grid of places on the showcase map.
-> - Scatter casts its shadow from the copy one stop further away than the one drawn (the
->   `_map` copy at Mid and Island, the `_mid` copy at Close). Drawn scatter is limited to
+> - Scatter casts its shadow from its `_map` copy at every stop. Drawn scatter is limited to
 >   the ground the frame can show; shadow casters to the wider ground a shadow can fall from.
 
 ## 4. From recorded data to the scene

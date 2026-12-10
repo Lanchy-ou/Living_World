@@ -18,12 +18,11 @@ type Level = "" | "_mid" | "_map";
 const levels = { Island: "_map", Mid: "_mid", Close: "" } as const;
 /**
  * The layer of the scatter's shadow casters: the sun's shadow camera sees it, the map
- * camera does not. A scatter piece casts its shadow from the copy one level further away
- * than the one drawn: a shadow is soft, and the shadow pass is drawn again whenever a
- * figure moves, so it would otherwise cost as much as the scatter itself.
+ * camera does not. A scatter piece casts its shadow from its `_map` copy at every stop: a
+ * shadow is soft, and the shadow pass is drawn again whenever a figure moves, so it would
+ * otherwise cost as much as the scatter itself.
  */
 export const CASTERS = 1;
-const shadowLevel = { "": "_mid", _mid: "_map", _map: "_map" } as const;
 const cos = Math.cos(YAW), sin = Math.sin(YAW);
 
 export function disposeLibrary(library: THREE.Object3D) {
@@ -112,7 +111,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     mesh.computeBoundingSphere();
     // The caster shares the instances; the sphere covers every instance, so a shorter list
     // never needs a new one.
-    const caster = new THREE.InstancedMesh(scatterShape(kind, shadowLevel[level]), clay, instances.length);
+    const caster = new THREE.InstancedMesh(scatterShape(kind, "_map"), clay, instances.length);
     caster.instanceMatrix = mesh.instanceMatrix;
     caster.boundingSphere = mesh.boundingSphere;
     caster.castShadow = true;
@@ -150,7 +149,6 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     placed.forEach(dress);
     for (const b of batches) {
       b.mesh.geometry = scatterShape(b.kind, level);
-      b.caster.geometry = scatterShape(b.kind, shadowLevel[level]);
       fill(b);
     }
   }

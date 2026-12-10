@@ -1,0 +1,66 @@
+{
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "midfps": [
+    {
+      "tile": [
+        44,
+        47
+      ],
+      "stop": "Close",
+      "headed": true,
+      "runs": [
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6001,
+          "renderedFrames": 743,
+          "fps": 123.8,
+          "animationFrames": 743,
+          "maxTriangles": 346640,
+          "maxDrawCalls": 45,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6004,
+          "renderedFrames": 785,
+          "fps": 130.8,
+          "animationFrames": 785,
+          "maxTriangles": 345982,
+          "maxDrawCalls": 45,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6001,
+          "renderedFrames": 782,
+          "fps": 130.3,
+          "animationFrames": 782,
+          "maxTriangles": 345982,
+          "maxDrawCalls": 45,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        }
+      ],
+      "maxTriangles": 346640,
+      "maxDrawCalls": 45,
+      "lowestFps": 123.8,
+      "refreshHz": [
+        163.9,
+        163.9,
+        163.9
+      ]
+    }
+  ],
+  "problems": []
+}
