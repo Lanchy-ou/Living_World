@@ -114,7 +114,8 @@ def hardpan(x, y, m):
     color = two_way(base, "9A5C3A", "C08058", m.a(x, y))
     gap, tag = m.net(x, y)
     edge = rim(x, y, 0.08)
-    crack = edge * lines(gap, 0.022, m.cells, fade=0.25)
+    # Cracks keep their weight at Mid; on the coarse Map sheet they would only print as dots.
+    crack = edge * lines(gap, 0.022, m.cells, fade=0.25 if m.cells > 3 else 0.7)
     color = shade(color, 1 + edge * 0.14 * (tag - 0.5))
     color = mix(color, "45291B", 0.92 * crack)
     # Plates curl up a little at their rims, as drying clay does.
