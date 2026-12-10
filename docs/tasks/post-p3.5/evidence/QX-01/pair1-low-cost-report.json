@@ -1,0 +1,992 @@
+{
+  "gpu flag": "low",
+  "variants": {
+    "today": "",
+    "ratio 1": "qx-ratio=1",
+    "ratio 1.5": "qx-ratio=1.5",
+    "ratio 2": "qx-ratio=2",
+    "tight fit": "qx-shadow-fit=tight",
+    "tight fit, 4096": "qx-shadow-fit=tight&qx-shadow-size=4096",
+    "ratio 2, tight fit, 4096": "qx-ratio=2&qx-shadow-fit=tight&qx-shadow-size=4096"
+  },
+  "fps": {
+    "page": "1600 x 1000 CSS pixels, device pixel ratio 1.25, headed",
+    "waits for the GPU each frame": true,
+    "speed": "16 ticks per second",
+    "sample ms": 6000,
+    "rounds": 2,
+    "today": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "refreshHz": [
+        163.9,
+        163.9
+      ],
+      "problems": [],
+      "island": {
+        "tile": null,
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 495,
+            "fps": 82.41,
+            "medianMs": 12.1,
+            "low1Ms": 50.96,
+            "workMs": 14.5,
+            "workLow1Ms": 52.92,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 96,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 500,
+            "fps": 83.33,
+            "medianMs": 12.1,
+            "low1Ms": 27.94,
+            "workMs": 14,
+            "workLow1Ms": 31.52,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 264346,
+        "maxDrawCalls": 101,
+        "fps": 83.33,
+        "lowestFps": 82.41,
+        "highestFps": 83.33,
+        "medianMs": 12.1,
+        "low1Ms": 50.96,
+        "workMs": 14.5,
+        "leastWorkMs": 14,
+        "workLow1Ms": 52.92
+      },
+      "mid": {
+        "tile": [
+          42,
+          37
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 478,
+            "fps": 79.59,
+            "medianMs": 12.1,
+            "low1Ms": 24.34,
+            "workMs": 15.9,
+            "workLow1Ms": 27.2,
+            "maxTriangles": 351382,
+            "maxDrawCalls": 77,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 453,
+            "fps": 75.43,
+            "medianMs": 12.2,
+            "low1Ms": 24.44,
+            "workMs": 16.1,
+            "workLow1Ms": 28.22,
+            "maxTriangles": 351382,
+            "maxDrawCalls": 77,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 351382,
+        "maxDrawCalls": 77,
+        "fps": 79.59,
+        "lowestFps": 75.43,
+        "highestFps": 79.59,
+        "medianMs": 12.2,
+        "low1Ms": 24.44,
+        "workMs": 16.1,
+        "leastWorkMs": 15.9,
+        "workLow1Ms": 28.22
+      },
+      "close": {
+        "tile": [
+          41,
+          47
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 453,
+            "fps": 75.35,
+            "medianMs": 12.2,
+            "low1Ms": 25.54,
+            "workMs": 15.9,
+            "workLow1Ms": 29.08,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 447,
+            "fps": 74.43,
+            "medianMs": 12.2,
+            "low1Ms": 27.38,
+            "workMs": 16.3,
+            "workLow1Ms": 30.38,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 346579,
+        "maxDrawCalls": 42,
+        "fps": 75.35,
+        "lowestFps": 74.43,
+        "highestFps": 75.35,
+        "medianMs": 12.2,
+        "low1Ms": 27.38,
+        "workMs": 16.3,
+        "leastWorkMs": 15.9,
+        "workLow1Ms": 30.38
+      }
+    },
+    "ratio 1": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 1600,
+        "height": 924,
+        "devicePixelRatio": 1.25
+      },
+      "refreshHz": [
+        163.9,
+        163.9
+      ],
+      "problems": [],
+      "island": {
+        "tile": null,
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 619,
+            "fps": 103.07,
+            "medianMs": 12,
+            "low1Ms": 19.33,
+            "workMs": 12,
+            "workLow1Ms": 20.63,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 520,
+            "fps": 86.58,
+            "medianMs": 12.1,
+            "low1Ms": 30.28,
+            "workMs": 13.3,
+            "workLow1Ms": 32.7,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 264346,
+        "maxDrawCalls": 101,
+        "fps": 103.07,
+        "lowestFps": 86.58,
+        "highestFps": 103.07,
+        "medianMs": 12.1,
+        "low1Ms": 30.28,
+        "workMs": 13.3,
+        "leastWorkMs": 12,
+        "workLow1Ms": 32.7
+      },
+      "mid": {
+        "tile": [
+          42,
+          37
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 617,
+            "fps": 102.63,
+            "medianMs": 12,
+            "low1Ms": 19.33,
+            "workMs": 12.3,
+            "workLow1Ms": 20.88,
+            "maxTriangles": 351382,
+            "maxDrawCalls": 77,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 526,
+            "fps": 87.49,
+            "medianMs": 12.1,
+            "low1Ms": 22.02,
+            "workMs": 14,
+            "workLow1Ms": 25.44,
+            "maxTriangles": 351382,
+            "maxDrawCalls": 77,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 351382,
+        "maxDrawCalls": 77,
+        "fps": 102.63,
+        "lowestFps": 87.49,
+        "highestFps": 102.63,
+        "medianMs": 12.1,
+        "low1Ms": 22.02,
+        "workMs": 14,
+        "leastWorkMs": 12.3,
+        "workLow1Ms": 25.44
+      },
+      "close": {
+        "tile": [
+          41,
+          47
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 609,
+            "fps": 101.5,
+            "medianMs": 12,
+            "low1Ms": 22.35,
+            "workMs": 12.5,
+            "workLow1Ms": 22.78,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 584,
+            "fps": 97.24,
+            "medianMs": 12.1,
+            "low1Ms": 21.37,
+            "workMs": 12.9,
+            "workLow1Ms": 22.93,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 346579,
+        "maxDrawCalls": 42,
+        "fps": 101.5,
+        "lowestFps": 97.24,
+        "highestFps": 101.5,
+        "medianMs": 12.1,
+        "low1Ms": 22.35,
+        "workMs": 12.9,
+        "leastWorkMs": 12.5,
+        "workLow1Ms": 22.93
+      }
+    },
+    "ratio 1.5": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2400,
+        "height": 1386,
+        "devicePixelRatio": 1.25
+      },
+      "refreshHz": [
+        163.9,
+        158.7
+      ],
+      "problems": [],
+      "island": {
+        "tile": null,
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 504,
+            "fps": 83.91,
+            "medianMs": 12.1,
+            "low1Ms": 21.98,
+            "workMs": 14.4,
+            "workLow1Ms": 24.26,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 420,
+            "fps": 69.93,
+            "medianMs": 12.2,
+            "low1Ms": 30.38,
+            "workMs": 16.5,
+            "workLow1Ms": 32.58,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 264346,
+        "maxDrawCalls": 101,
+        "fps": 83.91,
+        "lowestFps": 69.93,
+        "highestFps": 83.91,
+        "medianMs": 12.2,
+        "low1Ms": 30.38,
+        "workMs": 16.5,
+        "leastWorkMs": 14.4,
+        "workLow1Ms": 32.58
+      },
+      "mid": {
+        "tile": [
+          42,
+          37
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 376,
+            "fps": 62.61,
+            "medianMs": 18,
+            "low1Ms": 33.38,
+            "workMs": 18.5,
+            "workLow1Ms": 34.67,
+            "maxTriangles": 351382,
+            "maxDrawCalls": 77,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 360,
+            "fps": 60,
+            "medianMs": 18.1,
+            "low1Ms": 36.45,
+            "workMs": 18.8,
+            "workLow1Ms": 37.88,
+            "maxTriangles": 351382,
+            "maxDrawCalls": 77,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 351382,
+        "maxDrawCalls": 77,
+        "fps": 62.61,
+        "lowestFps": 60,
+        "highestFps": 62.61,
+        "medianMs": 18.1,
+        "low1Ms": 36.45,
+        "workMs": 18.8,
+        "leastWorkMs": 18.5,
+        "workLow1Ms": 37.88
+      },
+      "close": {
+        "tile": [
+          41,
+          47
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 359,
+            "fps": 59.65,
+            "medianMs": 18.1,
+            "low1Ms": 33.43,
+            "workMs": 19.4,
+            "workLow1Ms": 36.07,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 352,
+            "fps": 58.55,
+            "medianMs": 18.1,
+            "low1Ms": 36.38,
+            "workMs": 19.7,
+            "workLow1Ms": 39.08,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 346579,
+        "maxDrawCalls": 42,
+        "fps": 59.65,
+        "lowestFps": 58.55,
+        "highestFps": 59.65,
+        "medianMs": 18.1,
+        "low1Ms": 36.38,
+        "workMs": 19.7,
+        "leastWorkMs": 19.4,
+        "workLow1Ms": 39.08
+      }
+    },
+    "ratio 2": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 3200,
+        "height": 1848,
+        "devicePixelRatio": 1.25
+      },
+      "refreshHz": [
+        82.6,
+        82
+      ],
+      "problems": [],
+      "island": {
+        "tile": null,
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 367,
+            "fps": 61.05,
+            "medianMs": 18.1,
+            "low1Ms": 33.5,
+            "workMs": 18.6,
+            "workLow1Ms": 34.12,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 351,
+            "fps": 58.32,
+            "medianMs": 18.1,
+            "low1Ms": 37.97,
+            "workMs": 19.5,
+            "workLow1Ms": 39.85,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 264346,
+        "maxDrawCalls": 101,
+        "fps": 61.05,
+        "lowestFps": 58.32,
+        "highestFps": 61.05,
+        "medianMs": 18.1,
+        "low1Ms": 37.97,
+        "workMs": 19.5,
+        "leastWorkMs": 18.6,
+        "workLow1Ms": 39.85
+      },
+      "mid": {
+        "tile": [
+          42,
+          37
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 244,
+            "fps": 40.5,
+            "medianMs": 24.2,
+            "low1Ms": 66.75,
+            "workMs": 27.3,
+            "workLow1Ms": 71.2,
+            "maxTriangles": 351382,
+            "maxDrawCalls": 77,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 236,
+            "fps": 39.26,
+            "medianMs": 24.3,
+            "low1Ms": 69.8,
+            "workMs": 27.9,
+            "workLow1Ms": 72.05,
+            "maxTriangles": 351382,
+            "maxDrawCalls": 77,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 351382,
+        "maxDrawCalls": 77,
+        "fps": 40.5,
+        "lowestFps": 39.26,
+        "highestFps": 40.5,
+        "medianMs": 24.3,
+        "low1Ms": 69.8,
+        "workMs": 27.9,
+        "leastWorkMs": 27.3,
+        "workLow1Ms": 72.05
+      },
+      "close": {
+        "tile": [
+          41,
+          47
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 226,
+            "fps": 37.59,
+            "medianMs": 24.3,
+            "low1Ms": 72.65,
+            "workMs": 29.2,
+            "workLow1Ms": 73.8,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 223,
+            "fps": 37.09,
+            "medianMs": 24.4,
+            "low1Ms": 75.7,
+            "workMs": 29.5,
+            "workLow1Ms": 75.6,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 346579,
+        "maxDrawCalls": 42,
+        "fps": 37.59,
+        "lowestFps": 37.09,
+        "highestFps": 37.59,
+        "medianMs": 24.4,
+        "low1Ms": 75.7,
+        "workMs": 29.5,
+        "leastWorkMs": 29.2,
+        "workLow1Ms": 75.6
+      }
+    },
+    "tight fit": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "refreshHz": [
+        163.9,
+        163.9
+      ],
+      "problems": [],
+      "island": {
+        "tile": null,
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 558,
+            "fps": 93,
+            "medianMs": 12.1,
+            "low1Ms": 21.37,
+            "workMs": 13,
+            "workLow1Ms": 23.62,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 506,
+            "fps": 84.16,
+            "medianMs": 12.1,
+            "low1Ms": 35.2,
+            "workMs": 13.7,
+            "workLow1Ms": 37.34,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 264346,
+        "maxDrawCalls": 101,
+        "fps": 93,
+        "lowestFps": 84.16,
+        "highestFps": 93,
+        "medianMs": 12.1,
+        "low1Ms": 35.2,
+        "workMs": 13.7,
+        "leastWorkMs": 13,
+        "workLow1Ms": 37.34
+      },
+      "mid": {
+        "tile": [
+          42,
+          37
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 453,
+            "fps": 75.35,
+            "medianMs": 12.2,
+            "low1Ms": 24.46,
+            "workMs": 16.3,
+            "workLow1Ms": 28.02,
+            "maxTriangles": 347738,
+            "maxDrawCalls": 73,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 458,
+            "fps": 76.26,
+            "medianMs": 12.1,
+            "low1Ms": 24.36,
+            "workMs": 15.9,
+            "workLow1Ms": 27.74,
+            "maxTriangles": 347738,
+            "maxDrawCalls": 73,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 347738,
+        "maxDrawCalls": 73,
+        "fps": 76.26,
+        "lowestFps": 75.35,
+        "highestFps": 76.26,
+        "medianMs": 12.2,
+        "low1Ms": 24.46,
+        "workMs": 16.3,
+        "leastWorkMs": 15.9,
+        "workLow1Ms": 28.02
+      },
+      "close": {
+        "tile": [
+          41,
+          47
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 434,
+            "fps": 72.11,
+            "medianMs": 12.2,
+            "low1Ms": 27.38,
+            "workMs": 17.1,
+            "workLow1Ms": 31.27,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 448,
+            "fps": 74.52,
+            "medianMs": 12.2,
+            "low1Ms": 27.43,
+            "workMs": 16.3,
+            "workLow1Ms": 31,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 346579,
+        "maxDrawCalls": 42,
+        "fps": 74.52,
+        "lowestFps": 72.11,
+        "highestFps": 74.52,
+        "medianMs": 12.2,
+        "low1Ms": 27.43,
+        "workMs": 17.1,
+        "leastWorkMs": 16.3,
+        "workLow1Ms": 31.27
+      }
+    },
+    "tight fit, 4096": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "refreshHz": [
+        163.9,
+        163.9
+      ],
+      "problems": [],
+      "island": {
+        "tile": null,
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 486,
+            "fps": 80.92,
+            "medianMs": 12.1,
+            "low1Ms": 21.96,
+            "workMs": 16.2,
+            "workLow1Ms": 24.72,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 440,
+            "fps": 73.11,
+            "medianMs": 12.2,
+            "low1Ms": 33.37,
+            "workMs": 15.9,
+            "workLow1Ms": 33.55,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 264346,
+        "maxDrawCalls": 101,
+        "fps": 80.92,
+        "lowestFps": 73.11,
+        "highestFps": 80.92,
+        "medianMs": 12.2,
+        "low1Ms": 33.37,
+        "workMs": 16.2,
+        "leastWorkMs": 15.9,
+        "workLow1Ms": 33.55
+      },
+      "mid": {
+        "tile": [
+          42,
+          37
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 392,
+            "fps": 65.14,
+            "medianMs": 12.3,
+            "low1Ms": 37.97,
+            "workMs": 18.8,
+            "workLow1Ms": 40.35,
+            "maxTriangles": 347738,
+            "maxDrawCalls": 73,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 387,
+            "fps": 64.3,
+            "medianMs": 18,
+            "low1Ms": 30.43,
+            "workMs": 18.4,
+            "workLow1Ms": 31.8,
+            "maxTriangles": 347738,
+            "maxDrawCalls": 73,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 347738,
+        "maxDrawCalls": 73,
+        "fps": 65.14,
+        "lowestFps": 64.3,
+        "highestFps": 65.14,
+        "medianMs": 18,
+        "low1Ms": 37.97,
+        "workMs": 18.8,
+        "leastWorkMs": 18.4,
+        "workLow1Ms": 40.35
+      },
+      "close": {
+        "tile": [
+          41,
+          47
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 306,
+            "fps": 50.95,
+            "medianMs": 18.3,
+            "low1Ms": 44.47,
+            "workMs": 22.4,
+            "workLow1Ms": 48.23,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 336,
+            "fps": 55.78,
+            "medianMs": 18.2,
+            "low1Ms": 36.43,
+            "workMs": 21.8,
+            "workLow1Ms": 38.87,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 346579,
+        "maxDrawCalls": 42,
+        "fps": 55.78,
+        "lowestFps": 50.95,
+        "highestFps": 55.78,
+        "medianMs": 18.3,
+        "low1Ms": 44.47,
+        "workMs": 22.4,
+        "leastWorkMs": 21.8,
+        "workLow1Ms": 48.23
+      }
+    },
+    "ratio 2, tight fit, 4096": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 3200,
+        "height": 1848,
+        "devicePixelRatio": 1.25
+      },
+      "refreshHz": [
+        55.2,
+        82
+      ],
+      "problems": [],
+      "island": {
+        "tile": null,
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 274,
+            "fps": 45.62,
+            "medianMs": 24.1,
+            "low1Ms": 66.63,
+            "workMs": 23.7,
+            "workLow1Ms": 68.3,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 96,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 294,
+            "fps": 48.9,
+            "medianMs": 18.3,
+            "low1Ms": 44.57,
+            "workMs": 23,
+            "workLow1Ms": 44.83,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 98,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 264346,
+        "maxDrawCalls": 101,
+        "fps": 48.9,
+        "lowestFps": 45.62,
+        "highestFps": 48.9,
+        "medianMs": 24.1,
+        "low1Ms": 66.63,
+        "workMs": 23.7,
+        "leastWorkMs": 23,
+        "workLow1Ms": 68.3
+      },
+      "mid": {
+        "tile": [
+          42,
+          37
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 201,
+            "fps": 33.43,
+            "medianMs": 30.3,
+            "low1Ms": 78.95,
+            "workMs": 31.9,
+            "workLow1Ms": 81.3,
+            "maxTriangles": 347738,
+            "maxDrawCalls": 73,
+            "ticksShown": 96,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 210,
+            "fps": 34.86,
+            "medianMs": 30.2,
+            "low1Ms": 72.9,
+            "workMs": 31.4,
+            "workLow1Ms": 74.95,
+            "maxTriangles": 347738,
+            "maxDrawCalls": 73,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 347738,
+        "maxDrawCalls": 73,
+        "fps": 34.86,
+        "lowestFps": 33.43,
+        "highestFps": 34.86,
+        "medianMs": 30.3,
+        "low1Ms": 78.95,
+        "workMs": 31.9,
+        "leastWorkMs": 31.4,
+        "workLow1Ms": 81.3
+      },
+      "close": {
+        "tile": [
+          41,
+          47
+        ],
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 185,
+            "fps": 30.71,
+            "medianMs": 30.4,
+            "low1Ms": 94,
+            "workMs": 35.3,
+            "workLow1Ms": 97.7,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 94,
+            "everyTickInOrder": true
+          },
+          {
+            "frames": 189,
+            "fps": 31.34,
+            "medianMs": 30.4,
+            "low1Ms": 81.95,
+            "workMs": 34.2,
+            "workLow1Ms": 83,
+            "maxTriangles": 346579,
+            "maxDrawCalls": 42,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 346579,
+        "maxDrawCalls": 42,
+        "fps": 31.34,
+        "lowestFps": 30.71,
+        "highestFps": 31.34,
+        "medianMs": 30.4,
+        "low1Ms": 94,
+        "workMs": 35.3,
+        "leastWorkMs": 34.2,
+        "workLow1Ms": 97.7
+      }
+    }
+  }
+}
