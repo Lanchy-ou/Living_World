@@ -376,3 +376,32 @@ The dev server on port 5223 is stopped.
 6. `verification`: see "Commands and results". `NOT_RUN`: backend and contract checks
    (untouched), a second machine, the owner's look (Gate 3).
 7. `open_questions`: the three above; 1 and 3 are for the owner.
+
+## Gate 2 review
+
+Reviewer: Claude Code (coordinator), 2026-12-10. The reviewer wrote this card, not the code.
+
+**Verdict: PASS.**
+
+In a separate worktree at `8cc2fa0` (main `3e6ee4b` plus this branch; every changed file is
+inside the card's allowed list, with the two kit-test lines the coordinator added to it):
+
+- Frontend: install 0; lint 0 errors; typecheck 0; build 0, and `dist/` holds `assets`,
+  `clay`, `examples`, `index.html` and `licences` only (no map page, kit page, biomes or
+  town file); `test:schema` passed; `test` 271 passed, 0 failed.
+- Backend, contract and generated types: untouched.
+- Kit-test exemptions: one line each in `kit-biomes.test.mjs` and `kit-town.test.mjs`,
+  limited to `src/kits/map/`, as decided at the checkpoint. The map modules do not name the
+  `specimens` folder; `maps.html` does, as the kit pages do.
+- Sheets: the hard-case board shows no seam or hole between kit pieces and joiners at Mid
+  and Close, Day and Night; the snow line, a river through snow, the river mouths and the
+  town edges read as intended; the owner's checkpoint change (earth as river flats, frozen
+  ground as a thaw band) is visible.
+
+Nit (no rework needed): `joiner.ts` `coverLook` falls back to `["000000", "FFFFFF", 0, 0]`
+when `KNEAD` lacks a cover, but `KNEAD` lists all twelve covers, so no input reaches the
+fallback (AGENTS.md, validate once). Remove it in a later touch of the file.
+
+For the owner at Gate 3: the look, and open questions 1 (Mid at up to 405,677 triangles in
+2 of 12 views) and 3 (hard-case patches with grass merge into the grass between patches).
+Open question 2 (no bridge piece) is a proposal for a later town-kit round.
