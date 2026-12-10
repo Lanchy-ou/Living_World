@@ -1659,7 +1659,8 @@ otherwise. None changes world rules, the WAP or IA protocols, or `display/0.2`.
 
 ## OQ-LR03-1: Resident findings before the multi-resident pilot
 
-**Entered at the LR-03 checkpoint (2026-12-10). Awaiting the owner.** The
+**Entered at the LR-03 checkpoint (2026-12-10). Decided by the owner the same day:
+CR-LR03-A and CR-LR03-B approved, CR-LR03-C not approved.** The
 [LR-03 checkpoint report](../tasks/post-p3.5/LR-03.md#checkpoint-report) diagnoses six
 findings from the M14 and LR-02 captures. Most fixes are new prompt or rendering versions
 inside the existing specs. The three requests below would change frozen text and need the
@@ -1668,7 +1669,8 @@ model.
 
 ### CR-LR03-A: Compact own responses in the day log
 
-Status: drafted, awaiting the owner.
+Status: approved by the owner (2026-12-10), option 1. Applied to decision-loop §4.3 as
+`day-log/0.2`.
 
 - Current rule. Decision-loop §4.3 writes an `own_response` entry as "The response exactly
   as returned".
@@ -1688,7 +1690,8 @@ Status: drafted, awaiting the owner.
 
 ### CR-LR03-B: Own entries show where they happened
 
-Status: drafted, awaiting the owner.
+Status: approved by the owner (2026-12-10), option 1. Applied to decision-loop §4.3 as
+`day-log/0.2`.
 
 - Current rule.
   - Decision-loop §4.3 templates for `action_result`, `body_change`, `sleep`, `progress`
@@ -1713,7 +1716,8 @@ Status: drafted, awaiting the owner.
 
 ### CR-LR03-C: Prune non-binding observed sources (optional)
 
-Status: drafted, optional, awaiting the owner.
+Status: not approved by the owner (2026-12-10). Memory formation §3.5 keeps the drop
+rule; LR-03 and LR-04 report consolidation verdict counts by reason instead.
 
 - Current rule. Memory formation §3.5: every `observed` source of an op must witness the
   record's subject, or the op is dropped for `provenance`.
@@ -1724,3 +1728,23 @@ Status: drafted, optional, awaiting the owner.
   then rests on fewer sources than the model cited.
 - Options. (1) Adopt with CR-LR03-B. (2) Decide after LR-04 measures CR-LR03-B alone.
 - Recommendation. Option 2.
+
+## OQ-LR03-2: Food supply for five residents
+
+**Entered at LR-03 (2026-12-10) for M15 planning; owner to decide. Content, not LR-03.**
+
+`content/worlds/default.toml`, used by starter-v1 over its compat-v1 base, gives six
+fruit trees. Each holds one fruit at the start and regrows one per 144 ticks (at most
+five). A fruit restores 2,000 satiety, and satiety falls by 25 a tick (3,600 a game day).
+So one resident needs about 1.8 fruit a day, while the island yields about 6 a day once
+the opening stock is eaten.
+
+- Three residents need about 5.4 a day, which fits.
+- Five residents need about 9 a day. A five-resident run longer than about two days
+  starves someone, however well the residents search. Satiety starts at 7,500, so a
+  one-day run (LR-04) is not affected.
+
+Options for M15: (1) keep the supply, and treat scarcity as part of the condition;
+(2) a content change, for example more trees, a shorter regrowth or a second food
+source, with new baselines; (3) fewer residents per world in the M15 matrix.
+No recommendation yet; LR-04 measures fruit eaten per resident-day.

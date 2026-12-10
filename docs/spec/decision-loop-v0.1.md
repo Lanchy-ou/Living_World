@@ -259,15 +259,15 @@ itself carries only identifiers authorized by this resident's own delivery.
 
 | Type | Written from | Template (fixed wording, pinned version) |
 |---|---|---|
-| `own_response` | An adopted `TurnOutput` | The response exactly as returned |
-| `action_result` | An `action_feedback` entry | "Your {action} ended: {status}{, failure}. {phenomena texts}" with the looks of its `items_used` ("using a long vine cord, …") |
+| `own_response` | An adopted `TurnOutput` | The response exactly as returned; from `day-log/0.2` (CR-LR03-A) a compact template: "You chose: {action words}. Reason: {reason}." then "Intention: set "{text}"." or "Intention: cleared." when it changed, then "You said to {addressee}: "{text}"" when it spoke, with recall requests as "You tried to recall: {query}". Empty fields, `mute` and `cite` are left out |
+| `action_result` | An `action_feedback` entry | "Your {action} ended: {status}{, failure}. {phenomena texts}" with the looks of its `items_used` ("using a long vine cord, …"); from `day-log/0.2` (CR-LR03-B) an entity target also shows its position when the same packet shows that entity in sight, and the entry ends "(you at x,y)" |
 | `utterance_result` | A `last_utterance_feedback` | "You said to {addressee}: "{text}"" on success, "Your words to {addressee} were not said: {reason words}" on failure |
 | `heard_speech` | A heard utterance | "{speaker} said to {you/addressee/everyone}: "{text}"" plus terms in words |
 | `observation` | A first sighting, a cue, a watched action, or a changed look of a visible entity | "You see …", "You notice …", "{actor} starts to {verb} with {items}", "{actor} {verb}s: {phenomena}; {items}" |
-| `inspection` | An `inspect` result's `InspectView` | "Looking closely at {thing}: {descriptor words}" |
-| `body_change` | A band change or threshold crossing | "You feel {band words}" |
-| `progress` | A progress step | "Your {action} is {progress word}" |
-| `sleep` | Falling asleep, waking | "You fall asleep." / "You wake." |
+| `inspection` | An `inspect` result's `InspectView` | "Looking closely at {thing}: {descriptor words}"; from `day-log/0.2` ending "(you at x,y)" |
+| `body_change` | A band change or threshold crossing | "You feel {band words}"; from `day-log/0.2` ending "(you at x,y)" |
+| `progress` | A progress step | "Your {action} is {progress word}"; from `day-log/0.2` ending "(you at x,y)" |
+| `sleep` | Falling asleep, waking | "You fall asleep." / "You wake."; from `day-log/0.2` ending "(you at x,y)" |
 | `recall` | A recall result | "You remember: {gist}. {text}" per record, with its ID |
 
 - An `observation` of a watched action names its phase: one entry per
@@ -292,6 +292,15 @@ itself carries only identifiers authorized by this resident's own delivery.
   cut: the schema's length limits bound the first, and the 500-character
   utterance cap and the closed terms bound the second (`verbatim` keeps the
   delivered speech exactly).
+- **Template versions (CR-LR03-A and CR-LR03-B, owner, 2026-12-10).** `day-log/0.1`
+  is the wording above without the `day-log/0.2` additions; runs started before
+  LR-03 keep it. From `day-log/0.2`, the compact `own_response` replaces the
+  verbatim one, and own perceptions (`action_result`, `body_change`, `sleep`,
+  `progress`, `inspection`) show where they happened: "(you at x,y)" from the same
+  packet's `own_position`, and the position of an entity target that the same
+  packet shows in sight. These positions are tile positions the entry shows, so
+  the witness-key rule above gives their `place:` keys. The exact adopted output
+  stays in the call record and the decision record (§10).
 - Entries hold only what the resident received. Nothing from hidden state,
   the bridge or the agreement fact enters (protocol §5.1, memory formation
   §1.1).
