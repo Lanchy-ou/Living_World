@@ -133,6 +133,8 @@ export function terrainField(rows: readonly string[]) {
 /** The kit's trees Watch draws. None has the fruit tree's light yellow-green crown. */
 const trees = ["conifer_a", "conifer_b", "conifer_c", "conifer_small_a", "conifer_small_b",
   "broadleaf_a", "broadleaf_c", "broadleaf_small_b"];
+/** The small trees a second tree inside the woods is drawn from. */
+const young = ["conifer_small_a", "conifer_small_b", "broadleaf_small_b"];
 const pick = (kinds: readonly string[], r: number) => kinds[Math.min(kinds.length - 1, Math.floor(r * kinds.length))];
 const variants = (kind: string, letters = "abc") => [...letters].map(letter => kind + "_" + letter);
 /** Nothing stands closer than this to a landmark's centre; no tree closer than `GLADE`. */
@@ -141,8 +143,9 @@ const CLEAR = 0.8, GLADE = 1.6;
 /**
  * Scatter: pieces of the landform kit, placed by a seeded hash of the map alone (§4.1).
  * Woods carry trees with low undergrowth, rock fields boulders and stones, grass tall
- * grass and flowers with bushes at the woods' edge, and beach a few stones, with reeds
- * only on beach that touches the sea. A landmark tile stays empty, and a glade round each
+ * grass and flowers with bushes at the woods' edge, damp moss close-set long grass, and
+ * beach a few stones, with reeds only on beach that touches the sea. Nothing on the island
+ * is fallen wood. A landmark tile stays empty, and a glade round each
  * landmark keeps trees from hiding it.
  */
 function islandScatter(tile: (x: number, z: number) => Symbol, width: number, height: number, seed: number,
@@ -154,8 +157,9 @@ function islandScatter(tile: (x: number, z: number) => Symbol, width: number, he
     sides.filter(([dx, dz]) => tile(x + dx, z + dz) === symbol).length;
   for (let z = 0; z < height; z++) for (let x = 0; x < width; x++) {
     const symbol = tile(x, z);
-    if (symbol === "~" || symbol === "S" || symbol === "C" || symbol === "F" || symbol === "M") continue;
-    const rand = (salt: number) => noise(x, z, seed ^ salt);
+    if (symbol === "~" || symbol === "S" || symbol === "C" || symbol === "F") continue;
+    // Salts are spread over the whole word: neighbouring small salts gave correlated draws.
+    const rand = (salt: number) => noise(x, z, seed ^ Math.imul(salt, 0x9e3779b9));
     // Up to two pieces a tile: the first in a seeded spot, the second across the tile from it.
     const turn = rand(8) * Math.PI * 2, reach = 0.12 + 0.12 * rand(9);
     const spots = [[Math.cos(turn) * reach, Math.sin(turn) * reach],
@@ -167,20 +171,35 @@ function islandScatter(tile: (x: number, z: number) => Symbol, width: number, he
         scale: size * (0.9 + rand(7 + 20 * slot) * 0.2) });
     };
     if (symbol === "W") {
-      const tree = rand(1) < 0.92 && !near(x + 0.5 + spots[0][0], z + 0.5 + spots[0][1], GLADE);
-      if (tree) put(0, pick(trees, rand(2)), 1);
-      // Undergrowth: low pieces only, and fallen logs only deep in the woods.
-      if (rand(3) < (tree ? 0.34 : 0.8)) {
-        const r = rand(4), deep = around(x, z, "W") === 8;
-        put(tree ? 1 : 0, r < 0.55 ? pick(variants("bush", "ab"), r / 0.55)
-          : r < 0.9 || !deep ? pick(variants("tallgrass"), rand(5)) : pick(variants("log"), rand(5)), 1);
+      // A tree on nearly every tile, a little larger than the kit's own, and a second small
+      // tree inside the woods, so that the woods read as one canopy from the Island stop.
+      const tree = rand(1) < 0.97 && !near(x + 0.5 + spots[0][0], z + 0.5 + spots[0][1], GLADE);
+      if (tree) put(0, pick(trees, rand(2)), 1.15);
+      const inner = around(x, z, "W") >= 6;
+      if (tree && inner && rand(3) < 0.45 && !near(x + 0.5 + spots[1][0], z + 0.5 + spots[1][1], GLADE)) {
+        put(1, pick(young, rand(4)), 1);
+      } else if (rand(3) < (tree ? 0.3 : 0.8)) {
+        // Undergrowth: low pieces only. No fallen wood: it could be read as deadwood, a
+        // resource (owner, 2026-12-10).
+        const r = rand(4);
+        put(tree ? 1 : 0, r < 0.6 ? pick(variants("bush", "ab"), r / 0.6) : pick(variants("tallgrass"), rand(5)), 1);
+      }
+    } else if (symbol === "M") {
+      // Damp moss is long grass, close-set: four clumps a tile.
+      for (const [i, [dx, dz]] of [[-1, -1], [1, -1], [-1, 1], [1, 1]].entries()) {
+        const px = x + 0.5 + dx * 0.22 + (rand(30 + i) - 0.5) * 0.12, pz = z + 0.5 + dz * 0.22 + (rand(34 + i) - 0.5) * 0.12;
+        if (rand(38 + i) < 0.9 && !near(px, pz, CLEAR)) scatter.push({ kind: pick(variants("tallgrass"), rand(42 + i)),
+          x: px, z: pz, angle: rand(46 + i) * Math.PI * 2, scale: 1.05 + rand(50 + i) * 0.2 });
       }
     } else if (symbol === "^") {
       if (rand(1) < 0.7) put(0, rand(2) < 0.45 ? pick(variants("boulder"), rand(3)) : pick(variants("rocks"), rand(3)), 1);
       if (rand(4) < 0.3) put(1, pick(variants("rocks"), rand(5)), 0.9);
     } else if (symbol === ",") {
       if (around(x, z, "W") && rand(1) < 0.14) put(0, pick(variants("bush", "ab"), rand(2)), 0.85);
-      else if (rand(1) < 0.2) put(0, rand(2) < 0.55 ? pick(variants("tallgrass"), rand(3)) : pick(variants("flowers"), rand(3)), 1);
+      else if (rand(1) < 0.2) {
+        const r = rand(2);
+        put(0, r < 0.55 ? pick(variants("tallgrass"), r / 0.55) : pick(variants("flowers"), (r - 0.55) / 0.45), 1);
+      }
     } else if (symbol === ".") {
       const sea = around(x, z, "~", [[1, 0], [-1, 0], [0, 1], [0, -1]]);
       if (sea && rand(1) < 0.1) put(0, pick(variants("reeds"), rand(2)), 1);
