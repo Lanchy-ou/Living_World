@@ -5,6 +5,13 @@ Proposed by Claude Code the same day, at the owner's request. The owner decided 
 world asset library is built ahead of need, not only when a run needs it. Nothing here
 changes a frozen spec.
 
+Progress (2026-12-11): the Tier A and Tier B tasks of §5 are merged: CH-02 (#84), ART-03 (#85),
+CH-03 (#87), ART-04 (#89) and the follow-up LIB-01 (#90). The "later" row of §5 became the
+[starter display plan](starter-display-plan-v0.1.md) (DE-04a, DE-04b and FE-06, merged).
+No Tier C study card has been written under this plan; the
+[asset expansion plan](asset-expansion-plan-v0.1.md) took up new landforms and towns as
+dev-only kits. See the [post-P3.5 card index](../tasks/post-p3.5/README.md).
+
 ## 1. Goal
 
 Build a clay asset library for everything the world can already contain but the viewer

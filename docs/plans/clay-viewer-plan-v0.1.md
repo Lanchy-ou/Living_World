@@ -4,6 +4,15 @@ Status: proposed by Claude Code on 2026-11-30 after the owner's Gate 3 signature
 `display-envelope-v0.2.md` (DE-02) and `frontend-design-v0.2.md` with ADR 0015 (SPEC-01).
 The owner asked for few, heavy tasks, since the executor is `gpt-6.2-astra`.
 
+Progress (2026-12-11): complete. Every task in §3 is merged: LAND-01 (#76), DE-03 (#77),
+FE-03 (#78), FE-01 (#79), FE-02 (#80), FE-05 (#81), FE-04 (#83) and ACC-01 (#86), with
+ART-02 (#82), which the owner inserted before wave 2 on 2026-12-07. The owner signed Gate 3
+for this plan at ACC-01 on 2026-12-08, with D6 and the three other ACC-01 decisions as
+recommended. Later viewer work follows the
+[starter display plan](starter-display-plan-v0.1.md) and the
+[asset expansion plan](asset-expansion-plan-v0.1.md); see the
+[post-P3.5 card index](../tasks/post-p3.5/README.md).
+
 ## 1. Goal
 
 Replace the pixel-art viewer for v2 runs with the clay diorama viewer specified in

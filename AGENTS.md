@@ -14,9 +14,10 @@ intents; the frontend only displays state and sends commands.
 - Specs: `docs/spec/` (`world-rules-v0.1.md`, `interface-contract-v0.1.md`,
   `balance-notes-v0.1.md`, `agent-interface-v0.1.md`, `p1-replay-frontend-v0.1.md`,
   `rule-policy-v0.1.md`, `p2-experiments-v0.1.md`, `frontend-design-v0.1.md`,
-  `frontend-design-v0.2.md`, `display-envelope-v0.2.md`, `open-questions.md`).
-- Implementation plans: `docs/plans/` (P1, P2, P3, P3.5 and clay viewer plans: tasks,
-  milestones and change requests).
+  `frontend-design-v0.2.md`, `display-envelope-v0.2.md`, `display-envelope-v0.3.md`,
+  `open-questions.md`).
+- Implementation plans: `docs/plans/` (P1, P2, P3, P3.5, clay viewer, asset library,
+  starter display and asset expansion plans: tasks, milestones and change requests).
 - Decisions: `docs/adr/`. Task briefs and handoffs: `docs/tasks/<phase>/` (e.g. `docs/tasks/p1/`).
 
 ## Current phase and entry points
@@ -48,7 +49,9 @@ the P3 v1 runtime from `main`; v1 and P3 v1 runs live only at the `v1-archive`
 tag (`4d02d31`). Read the
 [P3.5 closeout](docs/tasks/p3.5/P3.5-closeout.md) before starting new work.
 The [P3.5 retrospective](docs/tasks/p3.5/P3.5-retrospective.md) records lessons
-and a recommended next direction, which the owner has not yet decided.
+and a recommended next direction. On 2026-12-10 the owner chose to follow it in
+order: fix the resident findings offline (LR-03), run a small paid
+multi-resident pilot (LR-04), then size M15 from the pilot's costs.
 
 - [P3.5 plan](docs/plans/p3.5-implementation-plan-v0.1.md) (system index,
   milestones M11–M15, acceptance runs, deferred P3 work)
@@ -62,12 +65,44 @@ and a recommended next direction, which the owner has not yet decided.
   [evaluation](docs/spec/evaluation-v0.1.md), with the
   [owner decision sheet](docs/tasks/p3.5/P3.5-SP-01-decisions.md)
 
-The post-P3.5 viewer overhaul replaces the pixel-art viewer for v2 runs. On 2026-11-30 the
-owner signed the [v2 display envelope](docs/spec/display-envelope-v0.2.md) (DE-02) and
-the [clay viewer specification](docs/spec/frontend-design-v0.2.md) with
-[ADR 0015](docs/adr/0015-frontend-rendering-v2.md) (SPEC-01). Work follows the
-[clay viewer plan](docs/plans/clay-viewer-plan-v0.1.md). The art and UI studies live in
-`demos/visual-demos/`, with their cards in `docs/tasks/post-p3.5/`.
+Post-P3.5 work runs in the cards of `docs/tasks/post-p3.5/`. The
+[post-P3.5 card index](docs/tasks/post-p3.5/README.md) lists each card with its
+status and merge. The work of every card there is merged, except QX-01's study
+code, which stays on its branch as the report's reference.
+
+- **Clay viewer.** The clay diorama viewer replaces the pixel-art viewer for v2
+  runs. On 2026-11-30 the owner signed the
+  [v2 display envelope](docs/spec/display-envelope-v0.2.md) (DE-02) and the
+  [clay viewer specification](docs/spec/frontend-design-v0.2.md) with
+  [ADR 0015](docs/adr/0015-frontend-rendering-v2.md) (SPEC-01). The tasks of the
+  [clay viewer plan](docs/plans/clay-viewer-plan-v0.1.md) are merged, and the
+  owner signed its Gate 3 at ACC-01 on 2026-12-08. The
+  [starter display plan](docs/plans/starter-display-plan-v0.1.md) added the
+  [`display/0.3` envelope](docs/spec/display-envelope-v0.3.md) (DE-04a, signed
+  2026-12-09) and Watch drawing `starter-v1` entities and work poses (FE-06).
+  The art and UI studies live in `demos/visual-demos/`.
+- **Assets.** The [asset library plan](docs/plans/asset-library-plan-v0.1.md)
+  built the clay library of the `starter-v1` pack and two new residents, Leo and
+  Hana. The [asset expansion plan](docs/plans/asset-expansion-plan-v0.1.md) built
+  two landform kits and two town kits (ART-05 to ART-09) and a generated large
+  map demo (MAP-01), all dev-only. Watch's island draws its scatter from a
+  production file built from the first landform kit (FE-07); no other kit
+  reaches Watch. See [`tools/blender/README.md`](tools/blender/README.md).
+- **Residents.** LR-02 ran one model resident in `starter-v1` (paid pilot,
+  CNY 0.89). LR-03 fixed the resident findings of M14 and LR-02 offline. LR-04
+  ran five model residents for two game days per arm, memory on and memory off,
+  for CNY 4.83 of a CNY 20 cap. The memory-off arm stopped at tick 222 when a
+  resident died of thirst; too few period boundaries formed to show a memory
+  difference, and 15.6% of decision outputs were invalid. The owner signed LR-04
+  on 2026-12-11 and accepted its findings (OQ-LR04-1 in
+  `docs/spec/open-questions.md`) as the input to M15 sizing.
+- **Render tiers.** QX-01 compared render quality on an integrated GPU and an
+  RTX 3070. On 2026-12-11 the owner chose two tiers (standard for integrated
+  GPUs, high for the RTX 3070), no ambient occlusion in the first high tier, and
+  kept the 400,000-triangle limit. A later task builds the tiers.
+
+Next step: size M15 from OQ-LR04-1 (step 3 of the direction). The owner decides
+whether to run it.
 
 ## Source of truth order
 
