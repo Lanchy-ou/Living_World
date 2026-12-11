@@ -191,3 +191,31 @@ replay") and the P3.5 plan's own status lines.
    read changed).
 7. `open_questions`: the status notes above (items 1 to 8); nothing new for
    `docs/spec/open-questions.md`.
+
+## Gate 2 review
+
+Reviewer: coordinator (Claude Code, Opus 5.5), 2026-12-11. Reviewed `018e067`.
+
+**Verdict: PASS.**
+
+- **Scope:** `git diff --name-only origin/main...HEAD` lists only allowed files (10). No
+  spec, ADR, product, code or asset file changed.
+- **Card index:** a script compared every one of the 45 rows' PR numbers and merge commits
+  with `git log --merges --first-parent origin/main`. 31 rows match their own task branch's
+  merge. The other 14 (DE-01 and the studies SL-01 to INT-01, ART-00, ART-01, SPEC-01,
+  SPEC-01R, CH-00, CH-01) list #75 or #76. `git merge-base --is-ancestor` confirms that the
+  commits adding those cards first reach main in #75 (`14d67c6`, DE-01) and #76
+  (`1105398`, the rest).
+- **Facts in the overviews:** LR-04 (CNY 4.83 of 20, tick 222, 15.6%, two game days per
+  arm), QX-01 (both tiers, no occlusion, 400,000 kept), LR-02 (CNY 0.89) and the
+  2026-12-10 direction agree with the cards' Gate 3 sections. `island.glb` is in
+  `frontend/public/clay/` and `render3d/stage.ts` loads it beside `props.glb`, as the
+  Blender README now says.
+- **Links:** an independent one-off check found 154 relative links in the changed files,
+  0 broken.
+- **Deviation 1 accepted:** the two factual lines in the "Project" section of `AGENTS.md`
+  (the `display/0.3` spec and the newer plans) were stale for the same reason; keeping them
+  is within the allowed file.
+- **Open questions:** the eight status notes are recorded faithfully and need no change
+  before merge. Items 3 and 4 (merged cards without a recorded owner signature) are
+  history, not open work.
