@@ -1,0 +1,145 @@
+[
+ {
+  "capture": "lr04-five-on",
+  "outcomes_by_kind": {
+   "consolidation_change_set": {
+    "parsed": 2
+   },
+   "consolidation_selection": {
+    "parsed": 2
+   },
+   "decision": {
+    "invalid_output": 156,
+    "parsed": 1001
+   },
+   "morning": {
+    "parsed": 2
+   }
+  },
+  "decision_input_by_game_day": {
+   "1": {
+    "n": 652,
+    "mean": 16400,
+    "max": 33176,
+    "cache_hit_ratio": 0.9425
+   },
+   "2": {
+    "n": 505,
+    "mean": 36345,
+    "max": 57012,
+    "cache_hit_ratio": 0.9619
+   }
+  },
+  "decision_input_by_others_in_hearing": {
+   "0": {
+    "n": 953,
+    "mean": 23945,
+    "max": 57012
+   },
+   "1": {
+    "n": 152,
+    "mean": 31658,
+    "max": 56297
+   },
+   "2": {
+    "n": 52,
+    "mean": 27213,
+    "max": 52939
+   }
+  },
+  "decision_input_by_resident": {
+   "ella": {
+    "n": 244,
+    "mean": 27048,
+    "max": 49926
+   },
+   "iris": {
+    "n": 247,
+    "mean": 23223,
+    "max": 43254
+   },
+   "mia": {
+    "n": 214,
+    "mean": 28765,
+    "max": 56297
+   },
+   "noah": {
+    "n": 229,
+    "mean": 16880,
+    "max": 31288
+   },
+   "ryan": {
+    "n": 223,
+    "mean": 30001,
+    "max": 57012
+   }
+  }
+ },
+ {
+  "capture": "lr04-five-off",
+  "outcomes_by_kind": {
+   "decision": {
+    "invalid_output": 173,
+    "parsed": 779
+   }
+  },
+  "decision_input_by_game_day": {
+   "1": {
+    "n": 641,
+    "mean": 16273,
+    "max": 30517,
+    "cache_hit_ratio": 0.9464
+   },
+   "2": {
+    "n": 311,
+    "mean": 30466,
+    "max": 53458,
+    "cache_hit_ratio": 0.9581
+   }
+  },
+  "decision_input_by_others_in_hearing": {
+   "0": {
+    "n": 795,
+    "mean": 20981,
+    "max": 53458
+   },
+   "1": {
+    "n": 153,
+    "mean": 20293,
+    "max": 46388
+   },
+   "2": {
+    "n": 4,
+    "mean": 30440,
+    "max": 37899
+   }
+  },
+  "decision_input_by_resident": {
+   "ella": {
+    "n": 167,
+    "mean": 17864,
+    "max": 29827
+   },
+   "iris": {
+    "n": 192,
+    "mean": 14461,
+    "max": 22337
+   },
+   "mia": {
+    "n": 212,
+    "mean": 26166,
+    "max": 48930
+   },
+   "noah": {
+    "n": 182,
+    "mean": 19100,
+    "max": 33264
+   },
+   "ryan": {
+    "n": 199,
+    "mean": 25745,
+    "max": 53458
+   }
+  }
+ }
+]

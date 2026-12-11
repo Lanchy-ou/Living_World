@@ -1748,3 +1748,39 @@ Options for M15: (1) keep the supply, and treat scarcity as part of the conditio
 (2) a content change, for example more trees, a shorter regrowth or a second food
 source, with new baselines; (3) fewer residents per world in the M15 matrix.
 No recommendation yet; LR-04 measures fruit eaten per resident-day.
+
+## OQ-LR04-1: Findings from the five-resident pilot for M15
+
+**Entered at LR-04 (2026-12-10) for M15 planning; owner to decide. Not LR-04 scope.**
+
+The LR-04 paid pilot ran five model residents in starter-v1 for two game days per arm,
+with memory on and memory off ([LR-04](../tasks/post-p3.5/LR-04.md#paid-pilot-results)).
+It settled CNY 4.83 in total. Four findings bear on M15 (§4.1 of the P3.5 plan) more
+than cost does:
+
+1. **Period boundaries are rare.** A period ends after 36 consecutive unconscious ticks
+   (memory formation §2). In 10 memory-on resident-days there were three boundaries:
+   two committed consolidations, both Noah's, and one abandoned when Mia was woken. No
+   resident ever asked for a recall. A 7-day matrix may show no memory difference only
+   because memory rarely forms.
+   - Options: (1) keep K = 36 and report the diagnosis, as §4.1 allows; (2) make
+     residents more likely to sleep through the night, in the decision context or
+     content; (3) revisit what ends a period (spec change).
+2. **A run stops at the first death.** The harness ends a run with `resident_died`, as
+   M14 did for one resident. In LR-04, Mia died of thirst at tick 222 in the memory-off
+   arm. With food scarce (OQ-LR03-2) and water hard to find, a 7-day five-resident run
+   is likely to end early.
+   - Options: (1) keep stopping, and count early ends; (2) continue with the survivors
+     and record the death as an event (a harness change, with replay and display
+     support for a dead resident mid-run).
+3. **Invalid decision outputs:** 15.6% of decision attempts (329 of 2,109). The largest
+   group is a bare `"action": "continue"` (111). Retries recovered most; 69 turns fell
+   back to the rule policy.
+   - Option: a wording or schema change in the decision prompt, after LR-03's version
+     set.
+4. **Navigation by single-tile probing.** Mia spent 55 ticks probing east against a rock
+   ridge without going around it.
+   - Option: show reachable far targets or a route hint in the decision context.
+
+Also for M15: use `leo` (profile `bold`) and `hana` (profile `maker`), whose clay figures
+CH-02 and CH-03 built, in place of LR-04's `iris` and `noah`.

@@ -1,0 +1,1922 @@
+[
+ {
+  "capture": "lr04-five-on",
+  "last_tick": 288,
+  "residents": {
+   "ella": {
+    "started": {
+     "drink": 9,
+     "eat": 40,
+     "fill": 2,
+     "gather": 26,
+     "give": 3,
+     "inspect": 2,
+     "move_to": 110,
+     "rest": 1,
+     "sleep": 3,
+     "strike": 2
+    },
+    "failed": {
+     "eat:NO_ITEM": 36,
+     "fill:INVALID_TARGET": 2,
+     "gather:INVALID_TARGET": 1,
+     "gather:OUT_OF_REACH": 18,
+     "give:OUT_OF_REACH": 3,
+     "inspect:INVALID_TARGET": 1,
+     "move_to:INVALID_TARGET": 1,
+     "move_to:PATH_BLOCKED": 14,
+     "strike:NO_ITEM": 1
+    },
+    "settled_verbs": {
+     "drink:applied": 3,
+     "drink:unmet": 6,
+     "eat:unmatched": 4,
+     "gather:applied": 6,
+     "gather:unmet": 1,
+     "rest:applied": 1,
+     "sleep:applied": 3,
+     "strike:unmatched": 1
+    },
+    "stopped": {
+     "move_to:PATH_BLOCKED": 1
+    },
+    "unmatched": {
+     "eat": 4,
+     "strike": 1
+    },
+    "drinks": [
+     192,
+     193,
+     228
+    ],
+    "eats": [],
+    "sleeps": [
+     [
+      88,
+      20
+     ],
+     [
+      138,
+      24
+     ],
+     [
+      259,
+      24
+     ]
+    ],
+    "spoken": 80,
+    "heard": 8,
+    "fallbacks": {
+     "invalid_output": 6
+    },
+    "needs_min": {
+     "hydration": 0,
+     "satiety": 980,
+     "stamina": 1650,
+     "health": 2160
+    },
+    "first_zero": {
+     "hydration": 80
+    },
+    "ticks_at_zero": {
+     "hydration": 1
+    },
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 6925,
+      "stamina": 6740,
+      "position": [
+       49,
+       19
+      ]
+     },
+     "48": {
+      "hydration": 3300,
+      "satiety": 6325,
+      "stamina": 4610,
+      "position": [
+       27,
+       35
+      ]
+     },
+     "72": {
+      "hydration": 900,
+      "satiety": 5725,
+      "stamina": 2630,
+      "position": [
+       12,
+       17
+      ]
+     },
+     "96": {
+      "hydration": 0,
+      "satiety": 5205,
+      "stamina": 3130,
+      "health": 8880,
+      "position": [
+       18,
+       14
+      ]
+     },
+     "120": {
+      "hydration": 0,
+      "satiety": 4725,
+      "stamina": 4210,
+      "health": 7200,
+      "position": [
+       13,
+       30
+      ]
+     },
+     "144": {
+      "hydration": 0,
+      "satiety": 4185,
+      "stamina": 3730,
+      "health": 5520,
+      "position": [
+       7,
+       35
+      ]
+     },
+     "168": {
+      "hydration": 0,
+      "satiety": 3765,
+      "stamina": 6490,
+      "health": 3840,
+      "position": [
+       14,
+       42
+      ]
+     },
+     "192": {
+      "hydration": 0,
+      "satiety": 3165,
+      "stamina": 4510,
+      "health": 2160,
+      "position": [
+       37,
+       30
+      ]
+     },
+     "216": {
+      "hydration": 7700,
+      "satiety": 2565,
+      "stamina": 3220,
+      "health": 2160,
+      "position": [
+       41,
+       36
+      ]
+     },
+     "240": {
+      "hydration": 8800,
+      "satiety": 1965,
+      "stamina": 2560,
+      "health": 2160,
+      "position": [
+       40,
+       37
+      ]
+     },
+     "264": {
+      "hydration": 6600,
+      "satiety": 1415,
+      "stamina": 2550,
+      "health": 2160,
+      "position": [
+       40,
+       37
+      ]
+     },
+     "288": {
+      "hydration": 4960,
+      "satiety": 1005,
+      "stamina": 5620,
+      "health": 2160,
+      "position": [
+       40,
+       37
+      ]
+     }
+    },
+    "death": null,
+    "position": [
+     40,
+     37
+    ],
+    "decision_records": 214,
+    "decision_origins": {
+     "fallback": 6,
+     "model": 208
+    }
+   },
+   "iris": {
+    "started": {
+     "drink": 23,
+     "eat": 8,
+     "gather": 34,
+     "give": 14,
+     "move_to": 107,
+     "rest": 4,
+     "sleep": 3,
+     "wait": 1
+    },
+    "failed": {
+     "eat:NO_ITEM": 5,
+     "gather:INVALID_TARGET": 1,
+     "gather:OUT_OF_REACH": 16,
+     "give:INVALID_TARGET": 1,
+     "give:NO_ITEM": 2,
+     "give:OUT_OF_REACH": 11,
+     "move_to:INVALID_TARGET": 5,
+     "move_to:PATH_BLOCKED": 27
+    },
+    "settled_verbs": {
+     "drink:applied": 5,
+     "drink:unmet": 18,
+     "eat:applied": 3,
+     "gather:applied": 9,
+     "rest:applied": 1,
+     "sleep:applied": 2
+    },
+    "stopped": {
+     "gather:None": 8,
+     "move_to:None": 1,
+     "rest:None": 3
+    },
+    "unmatched": {},
+    "drinks": [
+     138,
+     139,
+     219
+    ],
+    "eats": [
+     61,
+     258,
+     265
+    ],
+    "sleeps": [
+     [
+      97,
+      18
+     ],
+     [
+      181,
+      30
+     ],
+     [
+      271,
+      24
+     ]
+    ],
+    "spoken": 20,
+    "heard": 10,
+    "fallbacks": {
+     "invalid_output": 5
+    },
+    "needs_min": {
+     "hydration": 0,
+     "satiety": 3555,
+     "stamina": 1930,
+     "health": 5940
+    },
+    "first_zero": {
+     "hydration": 80
+    },
+    "ticks_at_zero": {
+     "hydration": 1
+    },
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 6925,
+      "stamina": 6470,
+      "position": [
+       33,
+       58
+      ]
+     },
+     "48": {
+      "hydration": 3300,
+      "satiety": 6325,
+      "stamina": 4970,
+      "position": [
+       39,
+       57
+      ]
+     },
+     "72": {
+      "hydration": 900,
+      "satiety": 7725,
+      "stamina": 3350,
+      "position": [
+       40,
+       57
+      ]
+     },
+     "96": {
+      "hydration": 0,
+      "satiety": 7125,
+      "stamina": 2150,
+      "health": 8880,
+      "position": [
+       30,
+       59
+      ]
+     },
+     "120": {
+      "hydration": 0,
+      "satiety": 6705,
+      "stamina": 5030,
+      "health": 7200,
+      "position": [
+       37,
+       48
+      ]
+     },
+     "144": {
+      "hydration": 9600,
+      "satiety": 6105,
+      "stamina": 3380,
+      "health": 5940,
+      "position": [
+       38,
+       31
+      ]
+     },
+     "168": {
+      "hydration": 7200,
+      "satiety": 5505,
+      "stamina": 2630,
+      "health": 5940,
+      "position": [
+       40,
+       35
+      ]
+     },
+     "192": {
+      "hydration": 5240,
+      "satiety": 5015,
+      "stamina": 3910,
+      "health": 6105,
+      "position": [
+       47,
+       31
+      ]
+     },
+     "216": {
+      "hydration": 3600,
+      "satiety": 4605,
+      "stamina": 7010,
+      "health": 6390,
+      "position": [
+       44,
+       31
+      ]
+     },
+     "240": {
+      "hydration": 8000,
+      "satiety": 4005,
+      "stamina": 5330,
+      "health": 6390,
+      "position": [
+       38,
+       28
+      ]
+     },
+     "264": {
+      "hydration": 5600,
+      "satiety": 5405,
+      "stamina": 3080,
+      "health": 6390,
+      "position": [
+       41,
+       51
+      ]
+     },
+     "288": {
+      "hydration": 3880,
+      "satiety": 6975,
+      "stamina": 5560,
+      "health": 6645,
+      "position": [
+       37,
+       28
+      ]
+     }
+    },
+    "death": null,
+    "position": [
+     37,
+     28
+    ],
+    "decision_records": 214,
+    "decision_origins": {
+     "fallback": 5,
+     "model": 209
+    }
+   },
+   "mia": {
+    "started": {
+     "combine": 1,
+     "cut": 1,
+     "drink": 13,
+     "eat": 20,
+     "fill": 4,
+     "gather": 32,
+     "give": 2,
+     "inspect": 3,
+     "move_to": 89,
+     "pick_up": 1,
+     "sleep": 4,
+     "wait": 1
+    },
+    "failed": {
+     "combine:NO_ITEM": 1,
+     "eat:NO_ITEM": 17,
+     "fill:INVALID_TARGET": 4,
+     "gather:OUT_OF_REACH": 19,
+     "give:OUT_OF_REACH": 2,
+     "inspect:INVALID_TARGET": 1,
+     "move_to:INVALID_TARGET": 1,
+     "move_to:PATH_BLOCKED": 6,
+     "pick_up:INVALID_TARGET": 1
+    },
+    "settled_verbs": {
+     "cut:unmatched": 1,
+     "drink:applied": 6,
+     "drink:unmet": 7,
+     "eat:unmatched": 3,
+     "gather:applied": 10,
+     "gather:unmet": 1,
+     "sleep:applied": 3
+    },
+    "stopped": {
+     "gather:None": 2,
+     "move_to:None": 2,
+     "sleep:WOKEN": 1
+    },
+    "unmatched": {
+     "cut": 1,
+     "eat": 3
+    },
+    "drinks": [
+     147,
+     148,
+     199,
+     272
+    ],
+    "eats": [],
+    "sleeps": [
+     [
+      82,
+      12
+     ],
+     [
+      119,
+      18
+     ],
+     [
+      179,
+      18
+     ],
+     [
+      221,
+      48
+     ]
+    ],
+    "spoken": 44,
+    "heard": 25,
+    "fallbacks": {
+     "invalid_output": 3
+    },
+    "needs_min": {
+     "hydration": 0,
+     "satiety": 1110,
+     "stamina": 2200,
+     "health": 5310
+    },
+    "first_zero": {
+     "hydration": 80
+    },
+    "ticks_at_zero": {
+     "hydration": 1
+    },
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 6925,
+      "stamina": 6980,
+      "position": [
+       35,
+       44
+      ]
+     },
+     "48": {
+      "hydration": 3300,
+      "satiety": 6325,
+      "stamina": 5240,
+      "position": [
+       18,
+       44
+      ]
+     },
+     "72": {
+      "hydration": 900,
+      "satiety": 5725,
+      "stamina": 3140,
+      "position": [
+       15,
+       24
+      ]
+     },
+     "96": {
+      "hydration": 0,
+      "satiety": 5245,
+      "stamina": 4160,
+      "health": 8880,
+      "position": [
+       14,
+       40
+      ]
+     },
+     "120": {
+      "hydration": 0,
+      "satiety": 4655,
+      "stamina": 2400,
+      "health": 7200,
+      "position": [
+       28,
+       25
+      ]
+     },
+     "144": {
+      "hydration": 0,
+      "satiety": 4225,
+      "stamina": 4940,
+      "health": 5520,
+      "position": [
+       36,
+       25
+      ]
+     },
+     "168": {
+      "hydration": 8200,
+      "satiety": 3625,
+      "stamina": 3260,
+      "health": 5310,
+      "position": [
+       44,
+       34
+      ]
+     },
+     "192": {
+      "hydration": 6320,
+      "satiety": 3155,
+      "stamina": 4710,
+      "health": 5505,
+      "position": [
+       42,
+       31
+      ]
+     },
+     "216": {
+      "hydration": 8300,
+      "satiety": 2605,
+      "stamina": 4160,
+      "health": 5580,
+      "position": [
+       30,
+       33
+      ]
+     },
+     "240": {
+      "hydration": 6660,
+      "satiety": 2195,
+      "stamina": 7230,
+      "health": 5580,
+      "position": [
+       30,
+       33
+      ]
+     },
+     "264": {
+      "hydration": 4820,
+      "satiety": 1735,
+      "stamina": 9110,
+      "health": 5580,
+      "position": [
+       17,
+       36
+      ]
+     },
+     "288": {
+      "hydration": 8400,
+      "satiety": 1135,
+      "stamina": 7340,
+      "health": 5580,
+      "position": [
+       41,
+       36
+      ]
+     }
+    },
+    "death": null,
+    "position": [
+     41,
+     36
+    ],
+    "decision_records": 195,
+    "decision_origins": {
+     "fallback": 3,
+     "model": 192
+    }
+   },
+   "noah": {
+    "started": {
+     "build": 17,
+     "combine": 12,
+     "cut": 2,
+     "drink": 7,
+     "drop": 1,
+     "eat": 8,
+     "gather": 49,
+     "give": 4,
+     "inspect": 2,
+     "move_to": 56,
+     "pick_up": 4,
+     "rest": 1,
+     "sleep": 2,
+     "strike": 1
+    },
+    "failed": {
+     "build:NO_ITEM": 11,
+     "combine:NO_ITEM": 10,
+     "cut:OUT_OF_REACH": 1,
+     "eat:NO_ITEM": 3,
+     "gather:INVALID_TARGET": 1,
+     "gather:OUT_OF_REACH": 14,
+     "give:OUT_OF_REACH": 4,
+     "inspect:INVALID_TARGET": 1,
+     "move_to:INVALID_TARGET": 1,
+     "move_to:PATH_BLOCKED": 2,
+     "pick_up:INVALID_TARGET": 4,
+     "strike:NO_ITEM": 1
+    },
+    "settled_verbs": {
+     "build:unmatched": 6,
+     "combine:unmatched": 2,
+     "cut:unmatched": 1,
+     "drink:applied": 6,
+     "drink:unmet": 1,
+     "eat:unmatched": 5,
+     "gather:applied": 12,
+     "gather:unmet": 17,
+     "sleep:applied": 2
+    },
+    "stopped": {
+     "gather:None": 5,
+     "move_to:None": 1,
+     "rest:None": 1
+    },
+    "unmatched": {
+     "build": 6,
+     "combine": 2,
+     "cut": 1,
+     "eat": 5
+    },
+    "drinks": [
+     25,
+     51,
+     121,
+     138,
+     202,
+     270
+    ],
+    "eats": [],
+    "sleeps": [
+     [
+      72,
+      36
+     ],
+     [
+      206,
+      48
+     ]
+    ],
+    "spoken": 22,
+    "heard": 12,
+    "fallbacks": {
+     "invalid_output": 10
+    },
+    "needs_min": {
+     "hydration": 3600,
+     "satiety": 1140,
+     "stamina": 3680
+    },
+    "first_zero": {},
+    "ticks_at_zero": {},
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 6925,
+      "stamina": 6770,
+      "position": [
+       38,
+       28
+      ]
+     },
+     "48": {
+      "hydration": 7700,
+      "satiety": 6325,
+      "stamina": 4880,
+      "position": [
+       38,
+       31
+      ]
+     },
+     "72": {
+      "hydration": 7900,
+      "satiety": 5725,
+      "stamina": 3770,
+      "position": [
+       48,
+       31
+      ]
+     },
+     "96": {
+      "hydration": 6460,
+      "satiety": 5365,
+      "stamina": 8090,
+      "position": [
+       48,
+       31
+      ]
+     },
+     "120": {
+      "hydration": 4540,
+      "satiety": 4885,
+      "stamina": 9280,
+      "position": [
+       37,
+       30
+      ]
+     },
+     "144": {
+      "hydration": 9400,
+      "satiety": 4285,
+      "stamina": 7810,
+      "position": [
+       37,
+       31
+      ]
+     },
+     "168": {
+      "hydration": 7000,
+      "satiety": 3685,
+      "stamina": 6370,
+      "position": [
+       47,
+       34
+      ]
+     },
+     "192": {
+      "hydration": 4600,
+      "satiety": 3085,
+      "stamina": 4810,
+      "position": [
+       36,
+       43
+      ]
+     },
+     "216": {
+      "hydration": 8600,
+      "satiety": 2585,
+      "stamina": 5480,
+      "position": [
+       30,
+       33
+      ]
+     },
+     "240": {
+      "hydration": 7160,
+      "satiety": 2225,
+      "stamina": 9800,
+      "position": [
+       30,
+       33
+      ]
+     },
+     "264": {
+      "hydration": 5320,
+      "satiety": 1765,
+      "stamina": 9270,
+      "position": [
+       27,
+       40
+      ]
+     },
+     "288": {
+      "hydration": 8200,
+      "satiety": 1165,
+      "stamina": 7710,
+      "position": [
+       40,
+       38
+      ]
+     }
+    },
+    "death": null,
+    "position": [
+     40,
+     38
+    ],
+    "decision_records": 198,
+    "decision_origins": {
+     "fallback": 10,
+     "model": 188
+    }
+   },
+   "ryan": {
+    "started": {
+     "drink": 19,
+     "eat": 18,
+     "fill": 5,
+     "gather": 15,
+     "inspect": 10,
+     "move_to": 114,
+     "rest": 6,
+     "sleep": 5,
+     "wait": 5
+    },
+    "failed": {
+     "drink:NO_ITEM": 11,
+     "eat:NO_ITEM": 14,
+     "fill:INVALID_TARGET": 2,
+     "fill:NO_ITEM": 1,
+     "gather:INVALID_TARGET": 6,
+     "gather:OUT_OF_REACH": 6,
+     "inspect:INVALID_TARGET": 4,
+     "move_to:PATH_BLOCKED": 6
+    },
+    "settled_verbs": {
+     "drink:applied": 2,
+     "drink:unmatched": 3,
+     "drink:unmet": 3,
+     "eat:applied": 3,
+     "eat:unmatched": 1,
+     "fill:unmet": 2,
+     "gather:applied": 3,
+     "rest:applied": 3,
+     "sleep:applied": 2
+    },
+    "stopped": {
+     "rest:None": 3,
+     "sleep:WOKEN": 2
+    },
+    "unmatched": {
+     "drink": 3,
+     "eat": 1
+    },
+    "drinks": [
+     103,
+     234
+    ],
+    "eats": [
+     19,
+     153,
+     235
+    ],
+    "sleeps": [
+     [
+      65,
+      20
+     ],
+     [
+      141,
+      30
+     ],
+     [
+      155,
+      30
+     ],
+     [
+      264,
+      30
+     ],
+     [
+      286,
+      20
+     ]
+    ],
+    "spoken": 98,
+    "heard": 8,
+    "fallbacks": {
+     "invalid_output": 3
+    },
+    "needs_min": {
+     "hydration": 0,
+     "satiety": 5940,
+     "stamina": 3660,
+     "health": 4470
+    },
+    "first_zero": {
+     "hydration": 88
+    },
+    "ticks_at_zero": {
+     "hydration": 2
+    },
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 8925,
+      "stamina": 7040,
+      "position": [
+       15,
+       32
+      ]
+     },
+     "48": {
+      "hydration": 3300,
+      "satiety": 8325,
+      "stamina": 5120,
+      "position": [
+       9,
+       38
+      ]
+     },
+     "72": {
+      "hydration": 1180,
+      "satiety": 7795,
+      "stamina": 5220,
+      "position": [
+       15,
+       32
+      ]
+     },
+     "96": {
+      "hydration": 0,
+      "satiety": 7325,
+      "stamina": 6880,
+      "health": 9440,
+      "position": [
+       15,
+       32
+      ]
+     },
+     "120": {
+      "hydration": 4300,
+      "satiety": 6725,
+      "stamina": 5500,
+      "health": 8950,
+      "position": [
+       16,
+       33
+      ]
+     },
+     "144": {
+      "hydration": 2020,
+      "satiety": 6155,
+      "stamina": 4360,
+      "health": 8950,
+      "position": [
+       15,
+       32
+      ]
+     },
+     "168": {
+      "hydration": 180,
+      "satiety": 7695,
+      "stamina": 6520,
+      "health": 8950,
+      "position": [
+       13,
+       32
+      ]
+     },
+     "192": {
+      "hydration": 0,
+      "satiety": 7265,
+      "stamina": 9900,
+      "health": 7410,
+      "position": [
+       10,
+       30
+      ]
+     },
+     "216": {
+      "hydration": 0,
+      "satiety": 6665,
+      "stamina": 8160,
+      "health": 5730,
+      "position": [
+       13,
+       16
+      ]
+     },
+     "240": {
+      "hydration": 5400,
+      "satiety": 8065,
+      "stamina": 6420,
+      "health": 4470,
+      "position": [
+       8,
+       24
+      ]
+     },
+     "264": {
+      "hydration": 3000,
+      "satiety": 7465,
+      "stamina": 6240,
+      "health": 4470,
+      "position": [
+       19,
+       27
+      ]
+     },
+     "288": {
+      "hydration": 1360,
+      "satiety": 7055,
+      "stamina": 9160,
+      "health": 4590,
+      "position": [
+       21,
+       27
+      ]
+     }
+    },
+    "death": null,
+    "position": [
+     21,
+     27
+    ],
+    "decision_records": 207,
+    "decision_origins": {
+     "fallback": 3,
+     "model": 204
+    }
+   }
+  }
+ },
+ {
+  "capture": "lr04-five-off",
+  "last_tick": 222,
+  "residents": {
+   "ella": {
+    "started": {
+     "combine": 1,
+     "drink": 15,
+     "eat": 7,
+     "gather": 18,
+     "inspect": 3,
+     "move_to": 83,
+     "pick_up": 1,
+     "rest": 1,
+     "sleep": 3
+    },
+    "failed": {
+     "eat:NO_ITEM": 5,
+     "gather:INVALID_TARGET": 3,
+     "gather:OUT_OF_REACH": 10,
+     "inspect:INVALID_TARGET": 1,
+     "inspect:OUT_OF_REACH": 1,
+     "move_to:INVALID_TARGET": 2,
+     "move_to:PATH_BLOCKED": 5
+    },
+    "settled_verbs": {
+     "combine:unmatched": 1,
+     "drink:applied": 2,
+     "drink:unmet": 13,
+     "eat:applied": 1,
+     "eat:unmatched": 1,
+     "gather:applied": 4,
+     "sleep:applied": 2
+    },
+    "stopped": {
+     "gather:None": 1,
+     "move_to:PATH_BLOCKED": 2,
+     "rest:None": 1
+    },
+    "unmatched": {
+     "combine": 1,
+     "eat": 1
+    },
+    "drinks": [
+     183,
+     184
+    ],
+    "eats": [
+     209
+    ],
+    "sleeps": [
+     [
+      87,
+      30
+     ],
+     [
+      154,
+      12
+     ],
+     [
+      211,
+      48
+     ]
+    ],
+    "spoken": 2,
+    "heard": 1,
+    "fallbacks": {
+     "invalid_output": 6
+    },
+    "needs_min": {
+     "hydration": 0,
+     "satiety": 2720,
+     "stamina": 1790,
+     "health": 2790
+    },
+    "first_zero": {
+     "hydration": 80
+    },
+    "ticks_at_zero": {
+     "hydration": 1
+    },
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 6925,
+      "stamina": 6530,
+      "position": [
+       38,
+       20
+      ]
+     },
+     "48": {
+      "hydration": 3300,
+      "satiety": 6325,
+      "stamina": 4730,
+      "position": [
+       40,
+       11
+      ]
+     },
+     "72": {
+      "hydration": 900,
+      "satiety": 5725,
+      "stamina": 2630,
+      "position": [
+       34,
+       5
+      ]
+     },
+     "96": {
+      "hydration": 0,
+      "satiety": 5215,
+      "stamina": 3410,
+      "health": 8880,
+      "position": [
+       24,
+       23
+      ]
+     },
+     "120": {
+      "hydration": 0,
+      "satiety": 4825,
+      "stamina": 6950,
+      "health": 7200,
+      "position": [
+       23,
+       17
+      ]
+     },
+     "144": {
+      "hydration": 0,
+      "satiety": 4225,
+      "stamina": 5030,
+      "health": 5520,
+      "position": [
+       26,
+       9
+      ]
+     },
+     "168": {
+      "hydration": 0,
+      "satiety": 3745,
+      "stamina": 6110,
+      "health": 3840,
+      "position": [
+       15,
+       32
+      ]
+     },
+     "192": {
+      "hydration": 9200,
+      "satiety": 3145,
+      "stamina": 4190,
+      "health": 2790,
+      "position": [
+       16,
+       36
+      ]
+     },
+     "216": {
+      "hydration": 7000,
+      "satiety": 4595,
+      "stamina": 3490,
+      "health": 2865,
+      "position": [
+       43,
+       11
+      ]
+     }
+    },
+    "death": null,
+    "position": [
+     43,
+     11
+    ],
+    "decision_records": 144,
+    "decision_origins": {
+     "fallback": 6,
+     "model": 138
+    }
+   },
+   "iris": {
+    "started": {
+     "build": 3,
+     "combine": 1,
+     "drink": 6,
+     "drop": 2,
+     "eat": 6,
+     "gather": 41,
+     "give": 13,
+     "inspect": 3,
+     "move_to": 51,
+     "pick_up": 1,
+     "rest": 1,
+     "sleep": 2
+    },
+    "failed": {
+     "build:NO_ITEM": 3,
+     "combine:NO_ITEM": 1,
+     "drop:NO_ITEM": 2,
+     "eat:NO_ITEM": 4,
+     "gather:INVALID_TARGET": 2,
+     "gather:OUT_OF_REACH": 17,
+     "give:INVALID_TARGET": 2,
+     "give:OUT_OF_REACH": 11,
+     "move_to:PATH_BLOCKED": 2,
+     "pick_up:INVALID_TARGET": 1
+    },
+    "settled_verbs": {
+     "drink:applied": 3,
+     "drink:unmet": 3,
+     "eat:unmatched": 2,
+     "gather:applied": 10,
+     "gather:unmet": 7,
+     "rest:applied": 1,
+     "sleep:applied": 1
+    },
+    "stopped": {
+     "gather:None": 5,
+     "move_to:None": 2
+    },
+    "unmatched": {
+     "eat": 2
+    },
+    "drinks": [
+     63,
+     133,
+     168
+    ],
+    "eats": [],
+    "sleeps": [
+     [
+      81,
+      48
+     ],
+     [
+      212,
+      30
+     ]
+    ],
+    "spoken": 25,
+    "heard": 3,
+    "fallbacks": {
+     "invalid_output": 10
+    },
+    "needs_min": {
+     "hydration": 1800,
+     "satiety": 2540,
+     "stamina": 3890
+    },
+    "first_zero": {},
+    "ticks_at_zero": {},
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 6925,
+      "stamina": 7010,
+      "position": [
+       36,
+       44
+      ]
+     },
+     "48": {
+      "hydration": 3300,
+      "satiety": 6325,
+      "stamina": 5600,
+      "position": [
+       35,
+       48
+      ]
+     },
+     "72": {
+      "hydration": 6900,
+      "satiety": 5725,
+      "stamina": 4250,
+      "position": [
+       38,
+       31
+      ]
+     },
+     "96": {
+      "hydration": 5100,
+      "satiety": 5275,
+      "stamina": 6590,
+      "position": [
+       47,
+       31
+      ]
+     },
+     "120": {
+      "hydration": 3660,
+      "satiety": 4915,
+      "stamina": 10000,
+      "position": [
+       47,
+       31
+      ]
+     },
+     "144": {
+      "hydration": 7620,
+      "satiety": 4405,
+      "stamina": 8740,
+      "position": [
+       47,
+       32
+      ]
+     },
+     "168": {
+      "hydration": 5220,
+      "satiety": 3805,
+      "stamina": 6910,
+      "position": [
+       39,
+       30
+      ]
+     },
+     "192": {
+      "hydration": 7600,
+      "satiety": 3205,
+      "stamina": 5350,
+      "position": [
+       52,
+       21
+      ]
+     },
+     "216": {
+      "hydration": 5360,
+      "satiety": 2645,
+      "stamina": 4610,
+      "position": [
+       40,
+       36
+      ]
+     }
+    },
+    "death": null,
+    "position": [
+     40,
+     36
+    ],
+    "decision_records": 157,
+    "decision_origins": {
+     "fallback": 10,
+     "model": 147
+    }
+   },
+   "mia": {
+    "started": {
+     "drink": 13,
+     "gather": 24,
+     "inspect": 2,
+     "move_to": 126,
+     "rest": 4,
+     "sleep": 2
+    },
+    "failed": {
+     "gather:OUT_OF_REACH": 16,
+     "inspect:INVALID_TARGET": 1,
+     "move_to:INVALID_TARGET": 8,
+     "move_to:PATH_BLOCKED": 34
+    },
+    "settled_verbs": {
+     "drink:unmet": 13,
+     "gather:applied": 6,
+     "rest:applied": 1,
+     "sleep:applied": 2
+    },
+    "stopped": {
+     "gather:None": 2,
+     "move_to:PATH_BLOCKED": 1,
+     "rest:None": 3
+    },
+    "unmatched": {},
+    "drinks": [],
+    "eats": [],
+    "sleeps": [
+     [
+      96,
+      12
+     ],
+     [
+      132,
+      20
+     ]
+    ],
+    "spoken": 49,
+    "heard": 23,
+    "fallbacks": {
+     "invalid_output": 6
+    },
+    "needs_min": {
+     "hydration": 0,
+     "satiety": 2270,
+     "stamina": 1580,
+     "health": 0
+    },
+    "first_zero": {
+     "hydration": 80,
+     "health": 222
+    },
+    "ticks_at_zero": {
+     "health": 1,
+     "hydration": 1
+    },
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 6925,
+      "stamina": 7010,
+      "position": [
+       36,
+       45
+      ]
+     },
+     "48": {
+      "hydration": 3300,
+      "satiety": 6325,
+      "stamina": 5240,
+      "position": [
+       33,
+       52
+      ]
+     },
+     "72": {
+      "hydration": 900,
+      "satiety": 5725,
+      "stamina": 3260,
+      "position": [
+       22,
+       37
+      ]
+     },
+     "96": {
+      "hydration": 0,
+      "satiety": 5125,
+      "stamina": 1820,
+      "health": 8880,
+      "position": [
+       15,
+       34
+      ]
+     },
+     "120": {
+      "hydration": 0,
+      "satiety": 4645,
+      "stamina": 3080,
+      "health": 7200,
+      "position": [
+       5,
+       33
+      ]
+     },
+     "144": {
+      "hydration": 0,
+      "satiety": 4165,
+      "stamina": 5300,
+      "health": 5520,
+      "position": [
+       11,
+       33
+      ]
+     },
+     "168": {
+      "hydration": 0,
+      "satiety": 3645,
+      "stamina": 5500,
+      "health": 3840,
+      "position": [
+       24,
+       30
+      ]
+     },
+     "192": {
+      "hydration": 0,
+      "satiety": 3045,
+      "stamina": 4000,
+      "health": 2160,
+      "position": [
+       25,
+       34
+      ]
+     },
+     "216": {
+      "hydration": 0,
+      "satiety": 2445,
+      "stamina": 2560,
+      "health": 480,
+      "position": [
+       23,
+       29
+      ]
+     }
+    },
+    "death": {
+     "tick": 222,
+     "cause": "DEPRIVATION",
+     "position": [
+      24,
+      22
+     ]
+    },
+    "position": [
+     24,
+     22
+    ],
+    "decision_records": 186,
+    "decision_origins": {
+     "fallback": 6,
+     "model": 180
+    }
+   },
+   "noah": {
+    "started": {
+     "combine": 13,
+     "cut": 5,
+     "drink": 4,
+     "drop": 4,
+     "eat": 4,
+     "gather": 31,
+     "give": 1,
+     "inspect": 1,
+     "move_to": 31,
+     "pick_up": 2,
+     "rest": 3,
+     "sleep": 2,
+     "strike": 20
+    },
+    "failed": {
+     "combine:NO_ITEM": 7,
+     "cut:NO_ITEM": 3,
+     "drop:NO_ITEM": 4,
+     "eat:NO_ITEM": 2,
+     "gather:INVALID_TARGET": 2,
+     "gather:OUT_OF_REACH": 12,
+     "give:NO_ITEM": 1,
+     "inspect:INVALID_TARGET": 1,
+     "pick_up:INVALID_TARGET": 1,
+     "pick_up:INVENTORY_FULL": 1,
+     "strike:NO_ITEM": 13
+    },
+    "settled_verbs": {
+     "combine:unmatched": 6,
+     "cut:unmatched": 2,
+     "drink:applied": 3,
+     "drink:unmet": 1,
+     "eat:applied": 2,
+     "gather:applied": 11,
+     "gather:unmet": 1,
+     "rest:applied": 2,
+     "sleep:applied": 1,
+     "strike:applied": 2,
+     "strike:unmatched": 3
+    },
+    "stopped": {
+     "gather:None": 5,
+     "move_to:None": 2,
+     "move_to:PATH_BLOCKED": 2,
+     "rest:None": 1,
+     "strike:None": 2
+    },
+    "unmatched": {
+     "combine": 6,
+     "cut": 2,
+     "strike": 3
+    },
+    "drinks": [
+     53,
+     118,
+     182
+    ],
+    "eats": [
+     95,
+     171
+    ],
+    "sleeps": [
+     [
+      60,
+      30
+     ],
+     [
+      202,
+      24
+     ]
+    ],
+    "spoken": 3,
+    "heard": 5,
+    "fallbacks": {
+     "invalid_output": 13
+    },
+    "needs_min": {
+     "hydration": 2800,
+     "satiety": 5450,
+     "stamina": 3800
+    },
+    "first_zero": {},
+    "ticks_at_zero": {},
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 6925,
+      "stamina": 6710,
+      "position": [
+       19,
+       39
+      ]
+     },
+     "48": {
+      "hydration": 3300,
+      "satiety": 6325,
+      "stamina": 4760,
+      "position": [
+       37,
+       29
+      ]
+     },
+     "72": {
+      "hydration": 7380,
+      "satiety": 5845,
+      "stamina": 5960,
+      "position": [
+       36,
+       31
+      ]
+     },
+     "96": {
+      "hydration": 5700,
+      "satiety": 7425,
+      "stamina": 8750,
+      "position": [
+       37,
+       29
+      ]
+     },
+     "120": {
+      "hydration": 9300,
+      "satiety": 6825,
+      "stamina": 6890,
+      "position": [
+       37,
+       29
+      ]
+     },
+     "144": {
+      "hydration": 6900,
+      "satiety": 6225,
+      "stamina": 5780,
+      "position": [
+       37,
+       29
+      ]
+     },
+     "168": {
+      "hydration": 4500,
+      "satiety": 5625,
+      "stamina": 4370,
+      "position": [
+       17,
+       36
+      ]
+     },
+     "192": {
+      "hydration": 8100,
+      "satiety": 7025,
+      "stamina": 4310,
+      "position": [
+       38,
+       29
+      ]
+     },
+     "216": {
+      "hydration": 6260,
+      "satiety": 6565,
+      "stamina": 6430,
+      "position": [
+       22,
+       37
+      ]
+     }
+    },
+    "death": null,
+    "position": [
+     22,
+     37
+    ],
+    "decision_records": 153,
+    "decision_origins": {
+     "fallback": 13,
+     "model": 140
+    }
+   },
+   "ryan": {
+    "started": {
+     "drink": 29,
+     "eat": 1,
+     "fill": 7,
+     "gather": 7,
+     "give": 2,
+     "inspect": 3,
+     "move_to": 112,
+     "rest": 5,
+     "sleep": 1,
+     "strike": 2
+    },
+    "failed": {
+     "drink:NO_ITEM": 8,
+     "fill:INVALID_TARGET": 2,
+     "fill:NO_ITEM": 1,
+     "gather:INVALID_TARGET": 4,
+     "gather:OUT_OF_REACH": 3,
+     "give:OUT_OF_REACH": 2,
+     "inspect:INVALID_TARGET": 1,
+     "move_to:INVALID_TARGET": 6,
+     "move_to:PATH_BLOCKED": 12,
+     "strike:NO_ITEM": 2
+    },
+    "settled_verbs": {
+     "drink:applied": 1,
+     "drink:unmatched": 3,
+     "drink:unmet": 17,
+     "eat:unmatched": 1,
+     "fill:unmet": 4,
+     "rest:applied": 5,
+     "sleep:applied": 1
+    },
+    "stopped": {
+     "move_to:None": 1
+    },
+    "unmatched": {
+     "drink": 3,
+     "eat": 1
+    },
+    "drinks": [
+     169
+    ],
+    "eats": [],
+    "sleeps": [
+     [
+      137,
+      18
+     ]
+    ],
+    "spoken": 78,
+    "heard": 4,
+    "fallbacks": {
+     "invalid_output": 7
+    },
+    "needs_min": {
+     "hydration": 0,
+     "satiety": 2130,
+     "stamina": 940,
+     "health": 3770
+    },
+    "first_zero": {
+     "hydration": 80
+    },
+    "ticks_at_zero": {
+     "hydration": 1
+    },
+    "track": {
+     "24": {
+      "hydration": 5700,
+      "satiety": 6925,
+      "stamina": 6860,
+      "position": [
+       15,
+       36
+      ]
+     },
+     "48": {
+      "hydration": 3300,
+      "satiety": 6325,
+      "stamina": 4760,
+      "position": [
+       4,
+       36
+      ]
+     },
+     "72": {
+      "hydration": 900,
+      "satiety": 5725,
+      "stamina": 3320,
+      "position": [
+       6,
+       34
+      ]
+     },
+     "96": {
+      "hydration": 0,
+      "satiety": 5125,
+      "stamina": 3140,
+      "health": 8880,
+      "position": [
+       15,
+       34
+      ]
+     },
+     "120": {
+      "hydration": 0,
+      "satiety": 4525,
+      "stamina": 2480,
+      "health": 7200,
+      "position": [
+       15,
+       48
+      ]
+     },
+     "144": {
+      "hydration": 0,
+      "satiety": 3995,
+      "stamina": 4380,
+      "health": 5520,
+      "position": [
+       13,
+       50
+      ]
+     },
+     "168": {
+      "hydration": 0,
+      "satiety": 3505,
+      "stamina": 5540,
+      "health": 3840,
+      "position": [
+       9,
+       52
+      ]
+     },
+     "192": {
+      "hydration": 3700,
+      "satiety": 2905,
+      "stamina": 3740,
+      "health": 3770,
+      "position": [
+       25,
+       33
+      ]
+     },
+     "216": {
+      "hydration": 1300,
+      "satiety": 2305,
+      "stamina": 1640,
+      "health": 3770,
+      "position": [
+       38,
+       40
+      ]
+     }
+    },
+    "death": null,
+    "position": [
+     38,
+     31
+    ],
+    "decision_records": 181,
+    "decision_origins": {
+     "fallback": 7,
+     "model": 174
+    }
+   }
+  }
+ }
+]

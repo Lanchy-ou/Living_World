@@ -238,31 +238,35 @@ class RecordedCaller(Caller):
         return result
 
 
+def apply_revision(history: History, key: str, store: MemoryStore) -> str:
+    """Apply one recorded store revision and check its resulting hash."""
+    row = Revision.model_validate_json(history.read(key))
+    if row.kind == "use":
+        write = store.credit_dispatch(cast(DecisionDispatch, row.dispatch))
+    else:
+        write = store.apply(
+            row.before,
+            row.kind,
+            (
+                edit.id
+                if edit.body is None
+                else store.registry.parse(read_json(history.read(edit.body)))
+                for edit in row.edits
+            ),
+        )
+    if write is None or (write.before_version, write.after_version, write.store_hash) != (
+        row.before,
+        row.after,
+        row.store_hash,
+    ):
+        raise ValueError(f"{key}: store hash differs at version {row.after}")
+    return write.store_hash
+
+
 def replay_revisions(history: History, after: int, store: MemoryStore) -> Iterator[str]:
     for key in history.audit.keys(after, history.through):
-        if not key.endswith(".revision.json"):
-            continue
-        row = Revision.model_validate_json(history.read(key))
-        if row.kind == "use":
-            write = store.credit_dispatch(cast(DecisionDispatch, row.dispatch))
-        else:
-            write = store.apply(
-                row.before,
-                row.kind,
-                (
-                    edit.id
-                    if edit.body is None
-                    else store.registry.parse(read_json(history.read(edit.body)))
-                    for edit in row.edits
-                ),
-            )
-        if write is None or (write.before_version, write.after_version, write.store_hash) != (
-            row.before,
-            row.after,
-            row.store_hash,
-        ):
-            raise ValueError(f"{key}: store hash differs at version {row.after}")
-        yield write.store_hash
+        if key.endswith(".revision.json"):
+            yield apply_revision(history, key, store)
 
 
 @dataclass(frozen=True)

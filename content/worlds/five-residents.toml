@@ -1,0 +1,42 @@
+# Living Island - LR-04 five-resident roster.
+# This file is not a world config. The LR-04 harness loads the registered island
+# `content/worlds/default.toml` (CR-011) unchanged and replaces its `[[residents]]` with the
+# five rows below, in the same schema. Ella, Ryan and Mia start where the craft run and
+# LR-02/LR-03 put them. Noah (`maker`) and Iris (`bold`) are the two profiles chosen under
+# OQ-P3.5-M14-1. Their names, start positions and goals are an LR-04 assumption that the
+# owner reviews at the checkpoint (docs/tasks/post-p3.5/LR-04.md).
+
+[[residents]]
+id = "ella"
+name = "艾拉"
+position = [29, 25]
+profile_id = "explorer"
+initial_goal = "探索岛屿并寻找可持续的生存方式"
+
+[[residents]]
+id = "ryan"
+name = "莱恩"
+position = [13, 32]
+profile_id = "cautious"
+initial_goal = "确保自己有稳定的水与食物储备"
+
+[[residents]]
+id = "mia"
+name = "米娅"
+position = [36, 43]
+profile_id = "cooperative"
+initial_goal = "帮助大家在岛上活下来"
+
+[[residents]]
+id = "noah"
+name = "诺亚"
+position = [36, 32]
+profile_id = "maker"
+initial_goal = "收集材料，做出能长久使用的工具"
+
+[[residents]]
+id = "iris"
+name = "艾瑞丝"
+position = [41, 36]
+profile_id = "bold"
+initial_goal = "大胆尝试新事物，并和大家分享收获"
