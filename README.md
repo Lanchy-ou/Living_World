@@ -41,12 +41,42 @@ deferred, not passed. The post-P3.5 cleanup
 [CL-01](docs/tasks/post-p3.5/CL-01.md) removed v1 from `main`. See the
 [P3.5 closeout](docs/tasks/p3.5/P3.5-closeout.md), the
 [card index](docs/tasks/p3.5/P3.5-card-index.md) and the
-[retrospective and next direction](docs/tasks/p3.5/P3.5-retrospective.md).
+[retrospective and next direction](docs/tasks/p3.5/P3.5-retrospective.md). On
+2026-12-10 the owner chose that direction, in order: fix the resident findings
+offline, run a small paid multi-resident pilot, then size M15.
 
 - [P3.5 implementation plan](docs/plans/p3.5-implementation-plan-v0.1.md)
 - [M12 equivalence report](docs/tasks/p3.5/M12-equivalence-report.md),
   [M13 Gate 3](docs/tasks/p3.5/M13-gate3.md) and
   [M14 Gate 3](docs/tasks/p3.5/M14-gate3.md)
+
+After P3.5, a clay diorama viewer replaced the pixel-art viewer for v2 runs.
+The owner signed its specification and the v2 display envelope on 2026-11-30,
+and the viewer's Gate 3 on 2026-12-08. Watch now also draws `starter-v1`
+entities and work poses from the `display/0.3` envelope. The clay asset library
+covers the `starter-v1` pack and two new residents, Leo and Hana. Two landform
+kits, two town kits and a generated large map demo are built as dev-only pages;
+Watch's island takes its scatter from the first landform kit. On the resident
+side, LR-02 ran one model resident in `starter-v1`, and LR-03 fixed the
+resident findings offline. LR-04 ran five model residents for two game days per
+arm, memory on and off, for CNY 4.83: too few period boundaries formed to show
+a memory difference, one resident died of thirst in the memory-off arm, and
+15.6% of decision outputs were invalid. The owner accepted those findings
+(OQ-LR04-1) as the input to M15 sizing, which is the next step. QX-01 compared
+render quality on two GPUs; the owner chose a standard and a high render tier
+for a later task.
+
+- [Post-P3.5 card index](docs/tasks/post-p3.5/README.md) (every card, its
+  status and its merge)
+- [Clay viewer plan](docs/plans/clay-viewer-plan-v0.1.md),
+  [asset library plan](docs/plans/asset-library-plan-v0.1.md),
+  [starter display plan](docs/plans/starter-display-plan-v0.1.md) and
+  [asset expansion plan](docs/plans/asset-expansion-plan-v0.1.md)
+- [Clay viewer specification](docs/spec/frontend-design-v0.2.md),
+  [`display/0.2`](docs/spec/display-envelope-v0.2.md) and
+  [`display/0.3`](docs/spec/display-envelope-v0.3.md) envelopes
+- [LR-04 pilot and M15 sizing](docs/tasks/post-p3.5/LR-04.md) and the
+  [QX-01 render quality report](docs/tasks/post-p3.5/QX-01-report.md)
 
 ## Prerequisites
 
