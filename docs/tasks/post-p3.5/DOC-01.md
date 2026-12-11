@@ -219,3 +219,9 @@ Reviewer: coordinator (Claude Code, Opus 5.5), 2026-12-11. Reviewed `018e067`.
 - **Open questions:** the eight status notes are recorded faithfully and need no change
   before merge. Items 3 and 4 (merged cards without a recorded owner signature) are
   history, not open work.
+
+## Gate 3
+
+Signed by the owner on 2026-12-11, through the coordinator ("签收，合并"). The owner
+accepts the refreshed overviews, the card index and the dated notes as reviewed at Gate 2,
+including the two lines in the "Project" section of `AGENTS.md`.
