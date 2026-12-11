@@ -295,7 +295,7 @@ Findings against the card:
 - Nit (follow-up, OQ-OPS01-1): balance runs check only the temp root's drive. Passing
   their output folder needs `balance/__main__.py` and `balance/development.py`.
 - Out of scope, pre-existing: `ruff check ../scripts` and `ruff format --check ../scripts`
-  fail on `scripts/gen_v2_inspection_types.py` and one other generator script. CI runs
+  fail on `scripts/gen_v2_inspection_types.py` (import order, formatting). CI runs
   Ruff only on `backend/`, so this does not affect CI.
 - The executor saw entries disappear from `C:\Temp` during its run. That was the
   coordinator deleting the 2026-12-09 to 2026-12-11 test folders with the owner's OK.
