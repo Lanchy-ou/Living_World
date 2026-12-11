@@ -1,0 +1,2890 @@
+{
+  "gpu flag": "low",
+  "variants": {
+    "today": "",
+    "ratio 1.5": "qx-ratio=1.5",
+    "ratio 2": "qx-ratio=2",
+    "tight fit": "qx-shadow-fit=tight",
+    "tight fit + 4096": "qx-shadow-fit=tight&qx-shadow-size=4096",
+    "drawn casters": "qx-casters=drawn",
+    "drawn casters + tight fit + 4096": "qx-casters=drawn&qx-shadow-fit=tight&qx-shadow-size=4096",
+    "VSM filter": "qx-shadow-filter=vsm",
+    "occlusion": "qx-ao=1",
+    "occlusion + mild": "qx-ao=0.6&qx-ao-radius=0.35",
+    "occlusion + half size": "qx-ao=1&qx-ao-res=0.5",
+    "MSAA 4": "qx-msaa=4",
+    "MSAA 8": "qx-msaa=8",
+    "SMAA": "qx-aa=smaa",
+    "FXAA": "qx-aa=fxaa",
+    "finer copies": "qx-detail=finer",
+    "grain 1.5": "qx-grain=1.5",
+    "fine grain": "qx-grain=1.5&qx-grain-scale=0.6&qx-stamp=1024&qx-aniso=16",
+    "shoreline 16": "qx-shore=16",
+    "depth focus": "qx-focus=1.2&qx-focus-range=1.5",
+    "standard": "qx-shadow-fit=tight&qx-shore=16&qx-msaa=4",
+    "high": "qx-ratio=2&qx-shadow-fit=tight&qx-shadow-size=4096&qx-casters=drawn&qx-msaa=4&qx-detail=finer&qx-shore=16&qx-ao=0.8&qx-ao-radius=0.45",
+    "high without occlusion": "qx-ratio=2&qx-shadow-fit=tight&qx-shadow-size=4096&qx-casters=drawn&qx-msaa=4&qx-detail=finer&qx-shore=16",
+    "grain 2": "qx-grain=2"
+  },
+  "shots": {
+    "page": "1600 x 1000 CSS pixels, device pixel ratio 1.25",
+    "today": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "ratio 1.5": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2400,
+        "height": 1386,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "ratio 2": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 3200,
+        "height": 1848,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "tight fit": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "tight fit + 4096": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "drawn casters": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "drawn casters + tight fit + 4096": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "VSM filter": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "occlusion": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 348013,
+        "calls": 110,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 325963,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 351225,
+        "calls": 64,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 425067,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 305989,
+        "calls": 57,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 506429,
+        "calls": 64,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 435021,
+        "calls": 39,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 457837,
+        "calls": 52,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 248209,
+        "calls": 29,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 223093,
+        "calls": 27,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 319445,
+        "calls": 41,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 349351,
+        "calls": 112,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 346845,
+        "calls": 68,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 382483,
+        "calls": 71,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 454087,
+        "calls": 62,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 305989,
+        "calls": 57,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 510443,
+        "calls": 64,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 435021,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 447889,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 271537,
+        "calls": 36,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 223093,
+        "calls": 27,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 306605,
+        "calls": 37,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "occlusion + mild": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 348013,
+        "calls": 110,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 325963,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 351225,
+        "calls": 64,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 425067,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 305989,
+        "calls": 57,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 506429,
+        "calls": 64,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 435021,
+        "calls": 39,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 457837,
+        "calls": 52,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 248209,
+        "calls": 29,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 223093,
+        "calls": 27,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 319445,
+        "calls": 41,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 349351,
+        "calls": 112,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 346845,
+        "calls": 68,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 382483,
+        "calls": 71,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 454087,
+        "calls": 62,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 305989,
+        "calls": 57,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 510443,
+        "calls": 64,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 435021,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 447889,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 271537,
+        "calls": 36,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 223093,
+        "calls": 27,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 306605,
+        "calls": 37,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "occlusion + half size": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 348013,
+        "calls": 110,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 325963,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 351225,
+        "calls": 64,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 425067,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 305989,
+        "calls": 57,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 506429,
+        "calls": 64,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 435021,
+        "calls": 39,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 457837,
+        "calls": 52,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 248209,
+        "calls": 29,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 223093,
+        "calls": 27,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 319445,
+        "calls": 41,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 349351,
+        "calls": 112,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 346845,
+        "calls": 68,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 382483,
+        "calls": 71,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 454087,
+        "calls": 62,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 305989,
+        "calls": 57,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 510443,
+        "calls": 64,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 435021,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 447889,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 271537,
+        "calls": 36,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 223093,
+        "calls": 27,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 306605,
+        "calls": 37,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "MSAA 4": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "MSAA 8": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "SMAA": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174602,
+        "calls": 58,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162983,
+        "calls": 29,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175812,
+        "calls": 34,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212535,
+        "calls": 29,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152996,
+        "calls": 30,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253414,
+        "calls": 34,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217512,
+        "calls": 21,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229118,
+        "calls": 28,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124106,
+        "calls": 16,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111548,
+        "calls": 15,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159724,
+        "calls": 22,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175271,
+        "calls": 59,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173622,
+        "calls": 36,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191639,
+        "calls": 38,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227243,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152996,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255421,
+        "calls": 34,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217512,
+        "calls": 21,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223946,
+        "calls": 21,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135968,
+        "calls": 20,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111548,
+        "calls": 15,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153304,
+        "calls": 20,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "FXAA": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174601,
+        "calls": 57,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162982,
+        "calls": 28,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175811,
+        "calls": 33,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212534,
+        "calls": 28,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152995,
+        "calls": 29,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253413,
+        "calls": 33,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217511,
+        "calls": 20,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229117,
+        "calls": 27,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124105,
+        "calls": 15,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111547,
+        "calls": 14,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159723,
+        "calls": 21,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175270,
+        "calls": 58,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173621,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191638,
+        "calls": 37,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227242,
+        "calls": 32,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152995,
+        "calls": 29,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255420,
+        "calls": 33,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217511,
+        "calls": 20,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223945,
+        "calls": 20,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135967,
+        "calls": 19,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111547,
+        "calls": 14,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153303,
+        "calls": 19,
+        "faded": 6
+      },
+      "problems": [
+        "THREE.WebGLProgram: Program Info Log: (198,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(198,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(419,1): warning X4000: use of potentially uninitialized variable (f_ApplyFXAA)"
+      ]
+    },
+    "finer copies": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 548681,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 303719,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 319073,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 401699,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 243769,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 512295,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 552827,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 310807,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 339341,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 421217,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 243769,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 520057,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "grain 1.5": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "fine grain": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "shoreline 16": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 213066,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 201448,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 214277,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 251000,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 191461,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 291879,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 267583,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 162571,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 198189,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 213735,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 212087,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 230104,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 265708,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 191461,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 293886,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 262411,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 174433,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 191769,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "depth focus": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174599,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175268,
+        "calls": 56,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "standard": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 213066,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 201448,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 214277,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 251000,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 191461,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 291879,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 267583,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 162571,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 198189,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 213735,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 212087,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 230104,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 265708,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 191461,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 293886,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 262411,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 174433,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 191769,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "high": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 3200,
+        "height": 1848,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 1173115,
+        "calls": 110,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 684377,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 714689,
+        "calls": 64,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 880337,
+        "calls": 55,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 564477,
+        "calls": 57,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 1101133,
+        "calls": 64,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 511957,
+        "calls": 39,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 534773,
+        "calls": 52,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 325145,
+        "calls": 29,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 300029,
+        "calls": 27,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 396381,
+        "calls": 41,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 1181407,
+        "calls": 112,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 698157,
+        "calls": 68,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 754829,
+        "calls": 71,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 918977,
+        "calls": 62,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 564477,
+        "calls": 57,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 1116657,
+        "calls": 64,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 511957,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 524825,
+        "calls": 39,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 348473,
+        "calls": 36,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 300029,
+        "calls": 27,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 383541,
+        "calls": 37,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "high without occlusion": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 3200,
+        "height": 1848,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 587149,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 342187,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 357541,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 440167,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 282237,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 550763,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 267583,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 162571,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 198189,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 591295,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 349275,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 377809,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 459685,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 282237,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 558525,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 255977,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 262411,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 174433,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 150013,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 191769,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    },
+    "grain 2": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "island-day-island": {
+        "triangles": 174598,
+        "calls": 54,
+        "faded": 14
+      },
+      "mid-day-17_13": {
+        "triangles": 162980,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-42_11": {
+        "triangles": 175809,
+        "calls": 31,
+        "faded": 14
+      },
+      "mid-day-38_30": {
+        "triangles": 212532,
+        "calls": 26,
+        "faded": 14
+      },
+      "mid-day-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 14
+      },
+      "mid-day-42_37": {
+        "triangles": 253411,
+        "calls": 31,
+        "faded": 14
+      },
+      "close-day-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 14
+      },
+      "close-day-42_11": {
+        "triangles": 229115,
+        "calls": 25,
+        "faded": 14
+      },
+      "close-day-38_30": {
+        "triangles": 124103,
+        "calls": 13,
+        "faded": 14
+      },
+      "close-day-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 14
+      },
+      "close-day-42_37": {
+        "triangles": 159721,
+        "calls": 19,
+        "faded": 14
+      },
+      "island-night-island": {
+        "triangles": 175267,
+        "calls": 55,
+        "faded": 6
+      },
+      "mid-night-17_13": {
+        "triangles": 173619,
+        "calls": 33,
+        "faded": 6
+      },
+      "mid-night-42_11": {
+        "triangles": 191636,
+        "calls": 35,
+        "faded": 6
+      },
+      "mid-night-38_30": {
+        "triangles": 227240,
+        "calls": 30,
+        "faded": 6
+      },
+      "mid-night-14_32": {
+        "triangles": 152993,
+        "calls": 27,
+        "faded": 6
+      },
+      "mid-night-42_37": {
+        "triangles": 255418,
+        "calls": 31,
+        "faded": 6
+      },
+      "close-night-17_13": {
+        "triangles": 217509,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-42_11": {
+        "triangles": 223943,
+        "calls": 18,
+        "faded": 6
+      },
+      "close-night-38_30": {
+        "triangles": 135965,
+        "calls": 17,
+        "faded": 6
+      },
+      "close-night-14_32": {
+        "triangles": 111545,
+        "calls": 12,
+        "faded": 6
+      },
+      "close-night-42_37": {
+        "triangles": 153301,
+        "calls": 17,
+        "faded": 6
+      },
+      "problems": []
+    }
+  }
+}

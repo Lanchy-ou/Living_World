@@ -1,0 +1,84 @@
+{
+  "gpu flag": "default",
+  "variants": {
+    "today": "",
+    "asks for high performance": "qx-gpu=high"
+  },
+  "fps": {
+    "page": "1600 x 1000 CSS pixels, device pixel ratio 1.25, headed",
+    "waits for the GPU each frame": false,
+    "speed": "16 ticks per second",
+    "sample ms": 6000,
+    "rounds": 1,
+    "today": {
+      "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "refreshHz": [
+        163.9
+      ],
+      "problems": [],
+      "island": {
+        "tile": null,
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 978,
+            "fps": 162.84,
+            "medianMs": 6.1,
+            "low1Ms": 14.73,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 264346,
+        "maxDrawCalls": 101,
+        "fps": 162.84,
+        "lowestFps": 162.84,
+        "highestFps": 162.84,
+        "medianMs": 6.1,
+        "low1Ms": 14.73
+      }
+    },
+    "asks for high performance": {
+      "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "refreshHz": [
+        163.9
+      ],
+      "problems": [],
+      "island": {
+        "tile": null,
+        "retaken": 0,
+        "runs": [
+          {
+            "frames": 992,
+            "fps": 165.17,
+            "medianMs": 6.1,
+            "low1Ms": 6.3,
+            "maxTriangles": 264346,
+            "maxDrawCalls": 101,
+            "ticksShown": 97,
+            "everyTickInOrder": true
+          }
+        ],
+        "maxTriangles": 264346,
+        "maxDrawCalls": 101,
+        "fps": 165.17,
+        "lowestFps": 165.17,
+        "highestFps": 165.17,
+        "medianMs": 6.1,
+        "low1Ms": 6.3
+      }
+    }
+  }
+}
