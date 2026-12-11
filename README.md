@@ -88,6 +88,19 @@ uv sync --directory backend --locked
 pnpm --dir frontend install --frozen-lockfile
 ```
 
+Scratch folders and the heavy-run lock go under the folder in `LIVING_WORLD_TMP`, or the
+system temp folder when it is unset; point it at a short folder on a drive with room. Run
+the backend tests through the wrapper, which deletes its pytest base when the run ends,
+and list old `li-*` leftovers now and then (add `--delete` to remove them):
+
+```sh
+uv run --directory backend python ../scripts/pytest_run.py
+uv run --directory backend python ../scripts/clean_tmp.py
+```
+
+Set `UV_CACHE_DIR` to a folder on the same drive as the checkout, so uv can hardlink
+packages into `backend/.venv` instead of copying them.
+
 ## v1 and P3 v1 runs
 
 The v1 engine, its `python -m living_island run/resume/reexecute` CLI, the P2 and P3

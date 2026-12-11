@@ -74,6 +74,7 @@ from living_island.sim.v2.harness.replay import (
     replay_revisions,
 )
 from living_island.sim.v2.harness.session import ResidentSession
+from living_island.temp_root import heavy_lock_path
 from living_island.world.content import EffectiveConfig
 from living_island.world.v2.engine import World, initialize
 from living_island.world.v2.engine.snapshot import encode_snapshot
@@ -1194,7 +1195,7 @@ def run_command(args: argparse.Namespace, case: ResidentCase) -> int:
 
     with ExitStack() as locks:
         if authority is not None:
-            locks.enter_context(lock(args.lock, case.task))
+            locks.enter_context(lock(heavy_lock_path(args.lock, directory), case.task))
         if args.resume:
             locks.enter_context(lock(directory / ".writer.lock", case.task))
             capture = checked_capture(directory, case, write=True)
@@ -1234,7 +1235,9 @@ def main(load: Callable[[], ResidentCase] | None = None, description: str | None
     run.add_argument("--implementation")
     run.add_argument("--resume", action="store_true")
     run.add_argument("--through", type=int, help="pause after a committed tick")
-    run.add_argument("--lock", type=Path, default=Path("C:/Temp/li-heavy.lock"))
+    run.add_argument(
+        "--lock", type=Path, help="host-wide heavy lock (default: <temp root>/li-heavy.lock)"
+    )
     offline = commands.add_parser("replay", help="verify the capture without a provider")
     offline.add_argument("--out", type=Path, required=True)
     inspection = commands.add_parser(

@@ -73,6 +73,7 @@ from living_island.sim.v2.harness.session import (
 )
 from living_island.sim.v2.manifest import FallbackTurn, StopRecord, TerminalStop
 from living_island.sim.v2.turns import TurnRequest
+from living_island.temp_root import heavy_lock_path
 from living_island.world.v2 import protocol as wap
 from living_island.world.v2.engine import TickResult, World, initialize
 from living_island.world.v2.engine.snapshot import encode_snapshot, restore_snapshot
@@ -965,7 +966,7 @@ def run_command(args: argparse.Namespace, case: PartyCase) -> int:
 
     with ExitStack() as locks:
         if authority is not None:
-            locks.enter_context(m14.lock(args.lock, case.task))
+            locks.enter_context(m14.lock(heavy_lock_path(args.lock, directory), case.task))
         if args.resume:
             locks.enter_context(m14.lock(directory / ".writer.lock", case.task))
             capture = checked_capture(directory, case, write=True)
@@ -1001,7 +1002,9 @@ def main[A: str](load: Callable[[A], PartyCase], arms: tuple[A, ...], descriptio
     run.add_argument("--implementation")
     run.add_argument("--resume", action="store_true")
     run.add_argument("--through", type=int, help="pause after a committed tick")
-    run.add_argument("--lock", type=Path, default=Path("C:/Temp/li-heavy.lock"))
+    run.add_argument(
+        "--lock", type=Path, help="host-wide heavy lock (default: <temp root>/li-heavy.lock)"
+    )
     offline = commands.add_parser("replay", help="verify the capture without a provider")
     watch = commands.add_parser("display", help="verify and write the Watch display file")
     watch.add_argument("--destination", type=Path, required=True)

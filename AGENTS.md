@@ -183,9 +183,17 @@ test paths require it. Some backend tests run Git in child processes, for exampl
 to read the pinned historical blobs. If those need the same setting, use Git's
 command-scope configuration in a fresh PowerShell session so child Git processes
 inherit it.
-Use an existing short, writable parent in place of `C:\Temp`. Each pytest run
-needs a dedicated base path that does not already exist. Keep that path separate
-from working directories and retained data because pytest may clear its base.
+Set `LIVING_WORLD_TMP` to a short folder on a drive with room, for example
+`F:\li-tmp`; without it, scratch goes to the system temp folder. Pytest bases and
+the heavy-run lock `li-heavy.lock` live there. Heavy runs refuse to start when
+that drive, or a resident harness run's output drive, has less than 20 GiB free.
+Run pytest through `scripts/pytest_run.py`: it makes a fresh `li-<id>` base
+there, passes it as `--basetemp`, and deletes it when pytest ends (`--keep` keeps
+it). Do not pass `--basetemp` yourself. Now and then, run `scripts/clean_tmp.py`
+to list `li-*` leftovers older than three days, and add `--delete` to remove
+them. Put `UV_CACHE_DIR` on the same drive as the worktrees: uv hardlinks
+packages only within one drive, and otherwise copies them into every
+`backend\.venv`.
 
 ```powershell
 # Optional command-scope configuration for the test repositories
@@ -193,8 +201,10 @@ $env:GIT_CONFIG_COUNT = '1'
 $env:GIT_CONFIG_KEY_0 = 'core.longpaths'
 $env:GIT_CONFIG_VALUE_0 = 'true'
 
-$pytestBase = Join-Path 'C:\Temp' ('li-' + [guid]::NewGuid().ToString('N').Substring(0, 12))
-uv run --directory backend pytest --basetemp $pytestBase
+$env:LIVING_WORLD_TMP = 'F:\li-tmp'
+$env:UV_CACHE_DIR = 'F:\uv-cache'
+uv run --directory backend python ../scripts/pytest_run.py
+uv run --directory backend python ../scripts/clean_tmp.py
 ```
 
 ## Workflow rules
@@ -234,8 +244,8 @@ Pass the commands above locally with locked dependencies. The jobs in the
 [CI workflow](.github/workflows/ci.yml) map to these checks.
 
 - `backend` installs with `uv sync --directory backend --locked`, then runs Ruff
-  lint and format checks, mypy, import-linter, and pytest. On Windows, use a new
-  dedicated `--basetemp` for each pytest run as shown above.
+  lint and format checks, mypy, import-linter, and pytest. Locally, run pytest
+  through `scripts/pytest_run.py` as shown above.
 - `frontend` installs with `pnpm --dir frontend install --frozen-lockfile`, then
   runs lint, typecheck, build, `pnpm --dir frontend run test:schema`, and
   `pnpm --dir frontend run test`.
