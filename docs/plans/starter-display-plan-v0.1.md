@@ -4,6 +4,12 @@ Status: accepted by the owner on 2026-12-09 (all four decisions in §5 as recomm
 Proposed by Claude Code the same day, at the owner's request ("Plan DE-04/FE-06"). Nothing here changes a frozen spec; DE-04 proposes a spec
 change that needs the owner's Gate 3 signature.
 
+Progress (2026-12-11): complete. DE-04a (#93, Gate 3 signed 2026-12-09), DE-04b (#94) and
+FE-06 (#95, Gate 3 signed 2026-12-09) are merged. LR-02, the "later" row of §3, ran after
+the owner started it on 2026-12-09 and is merged (#98); LR-03 (#100) and LR-04 (#105)
+followed under the owner's direction of 2026-12-10. See the
+[post-P3.5 card index](../tasks/post-p3.5/README.md).
+
 ## 1. Goal
 
 Let Watch show a `starter-v1` run: deposits, ground items, the campfire, the shelter site

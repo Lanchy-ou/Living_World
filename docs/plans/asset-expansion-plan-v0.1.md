@@ -5,6 +5,14 @@ same day after a discussion with the owner. It extends the
 [asset library plan](asset-library-plan-v0.1.md); every rule in its §2 still holds. Nothing
 here changes a frozen spec, the world engine or the Watch scene.
 
+Progress (2026-12-11): round 1 is merged, ART-06 (#96) and ART-05 (#97), both signed at
+Gate 3 on 2026-12-09. On 2026-12-10 the owner opened the later rounds of §4 and brought the
+kits into use. Merged since: ART-07 (#99, town kit follow-ups), MAP-01 (#101, a dev-only
+generated map), FE-07 (#102, Watch's island scatter from the landform kit, with the §2
+item 5 amendment), ART-09 (#103, town kit round 2) and ART-08 (#104, landform kit round 2).
+Open: the open questions the cards leave, for example which scene task places town pieces (ART-06) and crossings in the map
+generator (ART-09). See the [post-P3.5 card index](../tasks/post-p3.5/README.md).
+
 ## 1. Direction (owner, 2026-12-09)
 
 The island is a demo. Later worlds are large maps: generated maps with many landforms, maps
