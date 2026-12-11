@@ -410,7 +410,8 @@ test("ART-06 only the kit page reads the town kit, and the production build leav
   walk("src/");
   const users = sources.filter(path => /town\.(glb|catalogue|record)|kits\/town/.test(read(path).toString()));
   assert.ok(users.length > 0);
-  for (const path of users) assert.ok(path.startsWith("src/kits/town/"), path);
+  // The generated map page (MAP-01, dev-only) draws the kit too.
+  for (const path of users) assert.ok(path.startsWith("src/kits/town/") || path.startsWith("src/kits/map/"), path);
   // No module names the folder of the dev-only files: the kit page's own HTML does.
   for (const path of sources.filter(path => path.startsWith("src/kits/town/"))) assert.ok(!/specimens/.test(read(path).toString()), path);
   assert.match(read("kits-town.html").toString(), /data-files="specimens\/clay\/"/);

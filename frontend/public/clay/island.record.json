@@ -1,0 +1,9 @@
+[
+  {
+    "file": "island.glb",
+    "script": "tools/blender/island/build.py",
+    "sha256": "6dcbab9d81039e8956caac1107252d8be9186a9aea3b489bf51fe64143187cfe",
+    "triangles": 40985,
+    "licence": "project original"
+  }
+]

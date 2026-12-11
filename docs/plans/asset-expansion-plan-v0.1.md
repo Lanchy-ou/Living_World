@@ -32,9 +32,16 @@ existing game. Everything stays in the project's own clay style (ART-02).
    assets. Animals, weather and boats move and act on residents; they stay Tier C sketches
    until their rules exist.
 5. **Library is not scene.** Kits are seen only on dev-only kit pages, as the specimen
-   gallery is. Nothing here adds terrain symbols to the map legend, changes the map, or
-   draws a kit in Watch. Using a kit in a world is a later world and spec change that needs
-   the owner.
+   gallery is. Nothing here adds terrain symbols to the map legend or changes
+   the map. Watch draws a kit's piece only through a production file built from the kit's
+   sculpts for that purpose, after the owner agrees. The first such use is FE-07: the
+   temperate scatter of the landform kit, built into `frontend/public/clay/island.glb` by
+   `tools/blender/island/`, with the kit's clays of sand, grass and forest floor in the
+   island's ground. Fallen logs are not used, because on the island they could be read as
+   deadwood, a resource. The town kit and the snow landform stay off Watch: the world has
+   no buildings and no snow, and Watch must not show facts that do not exist. The kit
+   pages and their files stay dev-only. Any other use of a kit in a world is a later world
+   and spec change that needs the owner.
 6. **Flat first.** The world is a flat tile grid. Height (hills, cliffs, terraces) is a
    world and frontend-design change; this round makes no relief.
 
@@ -95,3 +102,5 @@ existing clay material, lighting and stage code read-only. No task edits `fronte
 4. Contrasting landform: snow. The owner left the choice between snow and desert open;
    Claude chose snow because the island already has sand and coast, so snow tests the kit
    against the most different palette. The owner may swap it before ART-05's Gate 3.
+
+FE-07 amendment signed by the owner on 2026-12-10 (§2 item 5).

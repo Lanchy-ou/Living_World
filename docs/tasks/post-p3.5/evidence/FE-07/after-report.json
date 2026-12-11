@@ -1,0 +1,4774 @@
+{
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "island Day": {
+    "triangles": 174598,
+    "calls": 54,
+    "faded": 14
+  },
+  "island Night": {
+    "triangles": 175267,
+    "calls": 55,
+    "faded": 6
+  },
+  "mid Day 17,13": {
+    "triangles": 162980,
+    "calls": 26,
+    "faded": 14
+  },
+  "mid Day 42,11": {
+    "triangles": 175809,
+    "calls": 31,
+    "faded": 14
+  },
+  "mid Day 38,30": {
+    "triangles": 212532,
+    "calls": 26,
+    "faded": 14
+  },
+  "mid Day 14,32": {
+    "triangles": 152993,
+    "calls": 27,
+    "faded": 14
+  },
+  "mid Night 17,13": {
+    "triangles": 173619,
+    "calls": 33,
+    "faded": 6
+  },
+  "mid Night 42,11": {
+    "triangles": 191636,
+    "calls": 35,
+    "faded": 6
+  },
+  "mid Night 38,30": {
+    "triangles": 227240,
+    "calls": 30,
+    "faded": 6
+  },
+  "mid Night 14,32": {
+    "triangles": 152993,
+    "calls": 27,
+    "faded": 6
+  },
+  "close Day 17,13": {
+    "triangles": 217509,
+    "calls": 18,
+    "faded": 14
+  },
+  "close Day 42,11": {
+    "triangles": 229115,
+    "calls": 25,
+    "faded": 14
+  },
+  "close Day 38,30": {
+    "triangles": 124103,
+    "calls": 13,
+    "faded": 14
+  },
+  "close Day 14,32": {
+    "triangles": 111545,
+    "calls": 12,
+    "faded": 14
+  },
+  "close Night 17,13": {
+    "triangles": 217509,
+    "calls": 18,
+    "faded": 6
+  },
+  "close Night 42,11": {
+    "triangles": 223943,
+    "calls": 18,
+    "faded": 6
+  },
+  "close Night 38,30": {
+    "triangles": 135965,
+    "calls": 17,
+    "faded": 6
+  },
+  "close Night 14,32": {
+    "triangles": 111545,
+    "calls": 12,
+    "faded": 6
+  },
+  "walk 4": {
+    "triangles": 247151,
+    "calls": 29,
+    "faded": 9,
+    "mia": [
+      49.5,
+      27.5
+    ]
+  },
+  "walk 5": {
+    "triangles": 242355,
+    "calls": 29,
+    "faded": 10,
+    "mia": [
+      49.5,
+      29.5
+    ]
+  },
+  "walk 6": {
+    "triangles": 235495,
+    "calls": 30,
+    "faded": 8,
+    "mia": [
+      49.5,
+      31.5
+    ]
+  },
+  "walk 7": {
+    "triangles": 229337,
+    "calls": 30,
+    "faded": 5,
+    "mia": [
+      51.5,
+      31.5
+    ]
+  },
+  "sweep": {
+    "places": 103,
+    "densest": {
+      "tile": [
+        42,
+        37
+      ],
+      "camera": [
+        42.4,
+        37.4
+      ],
+      "triangles": 351382,
+      "calls": 77
+    },
+    "most draw calls": 81,
+    "all": [
+      {
+        "tile": [
+          27,
+          2
+        ],
+        "camera": [
+          27.6,
+          2.6
+        ],
+        "triangles": 181640,
+        "calls": 45
+      },
+      {
+        "tile": [
+          22,
+          7
+        ],
+        "camera": [
+          22.5,
+          7.4
+        ],
+        "triangles": 215117,
+        "calls": 50
+      },
+      {
+        "tile": [
+          27,
+          7
+        ],
+        "camera": [
+          27.4,
+          7.5
+        ],
+        "triangles": 243642,
+        "calls": 58
+      },
+      {
+        "tile": [
+          32,
+          7
+        ],
+        "camera": [
+          32.4,
+          7.5
+        ],
+        "triangles": 249879,
+        "calls": 62
+      },
+      {
+        "tile": [
+          37,
+          7
+        ],
+        "camera": [
+          37.4,
+          7.4
+        ],
+        "triangles": 250371,
+        "calls": 58
+      },
+      {
+        "tile": [
+          17,
+          12
+        ],
+        "camera": [
+          17.6,
+          12.5
+        ],
+        "triangles": 206790,
+        "calls": 58
+      },
+      {
+        "tile": [
+          22,
+          12
+        ],
+        "camera": [
+          22.4,
+          12.4
+        ],
+        "triangles": 237652,
+        "calls": 58
+      },
+      {
+        "tile": [
+          27,
+          12
+        ],
+        "camera": [
+          27.4,
+          12.5
+        ],
+        "triangles": 276904,
+        "calls": 66
+      },
+      {
+        "tile": [
+          32,
+          12
+        ],
+        "camera": [
+          32.4,
+          12.5
+        ],
+        "triangles": 309493,
+        "calls": 74
+      },
+      {
+        "tile": [
+          37,
+          12
+        ],
+        "camera": [
+          37.4,
+          12.4
+        ],
+        "triangles": 277904,
+        "calls": 69
+      },
+      {
+        "tile": [
+          42,
+          12
+        ],
+        "camera": [
+          42.4,
+          12.4
+        ],
+        "triangles": 269155,
+        "calls": 72
+      },
+      {
+        "tile": [
+          47,
+          12
+        ],
+        "camera": [
+          47.4,
+          12.5
+        ],
+        "triangles": 262884,
+        "calls": 70
+      },
+      {
+        "tile": [
+          12,
+          17
+        ],
+        "camera": [
+          12.6,
+          17.6
+        ],
+        "triangles": 183001,
+        "calls": 57
+      },
+      {
+        "tile": [
+          17,
+          17
+        ],
+        "camera": [
+          17.4,
+          17.4
+        ],
+        "triangles": 223845,
+        "calls": 63
+      },
+      {
+        "tile": [
+          22,
+          17
+        ],
+        "camera": [
+          22.4,
+          17.4
+        ],
+        "triangles": 249832,
+        "calls": 62
+      },
+      {
+        "tile": [
+          27,
+          17
+        ],
+        "camera": [
+          27.4,
+          17.5
+        ],
+        "triangles": 308485,
+        "calls": 66
+      },
+      {
+        "tile": [
+          32,
+          17
+        ],
+        "camera": [
+          32.4,
+          17.5
+        ],
+        "triangles": 330978,
+        "calls": 76
+      },
+      {
+        "tile": [
+          37,
+          17
+        ],
+        "camera": [
+          37.4,
+          17.4
+        ],
+        "triangles": 334776,
+        "calls": 81
+      },
+      {
+        "tile": [
+          42,
+          17
+        ],
+        "camera": [
+          42.4,
+          17.4
+        ],
+        "triangles": 308425,
+        "calls": 75
+      },
+      {
+        "tile": [
+          47,
+          17
+        ],
+        "camera": [
+          47.4,
+          17.4
+        ],
+        "triangles": 284642,
+        "calls": 71
+      },
+      {
+        "tile": [
+          52,
+          17
+        ],
+        "camera": [
+          52.4,
+          17.5
+        ],
+        "triangles": 270214,
+        "calls": 64
+      },
+      {
+        "tile": [
+          7,
+          22
+        ],
+        "camera": [
+          7.6,
+          22.6
+        ],
+        "triangles": 150938,
+        "calls": 52
+      },
+      {
+        "tile": [
+          12,
+          22
+        ],
+        "camera": [
+          12.5,
+          22.5
+        ],
+        "triangles": 194062,
+        "calls": 61
+      },
+      {
+        "tile": [
+          17,
+          22
+        ],
+        "camera": [
+          17.4,
+          22.4
+        ],
+        "triangles": 250556,
+        "calls": 65
+      },
+      {
+        "tile": [
+          22,
+          22
+        ],
+        "camera": [
+          22.4,
+          22.4
+        ],
+        "triangles": 289521,
+        "calls": 75
+      },
+      {
+        "tile": [
+          27,
+          22
+        ],
+        "camera": [
+          27.4,
+          22.5
+        ],
+        "triangles": 311793,
+        "calls": 74
+      },
+      {
+        "tile": [
+          32,
+          22
+        ],
+        "camera": [
+          32.4,
+          22.5
+        ],
+        "triangles": 338696,
+        "calls": 78
+      },
+      {
+        "tile": [
+          37,
+          22
+        ],
+        "camera": [
+          37.4,
+          22.4
+        ],
+        "triangles": 350783,
+        "calls": 80
+      },
+      {
+        "tile": [
+          42,
+          22
+        ],
+        "camera": [
+          42.4,
+          22.4
+        ],
+        "triangles": 320252,
+        "calls": 75
+      },
+      {
+        "tile": [
+          47,
+          22
+        ],
+        "camera": [
+          47.4,
+          22.4
+        ],
+        "triangles": 300835,
+        "calls": 74
+      },
+      {
+        "tile": [
+          52,
+          22
+        ],
+        "camera": [
+          52.4,
+          22.5
+        ],
+        "triangles": 264728,
+        "calls": 71
+      },
+      {
+        "tile": [
+          7,
+          27
+        ],
+        "camera": [
+          7.6,
+          27.6
+        ],
+        "triangles": 156140,
+        "calls": 56
+      },
+      {
+        "tile": [
+          12,
+          27
+        ],
+        "camera": [
+          12.5,
+          27.5
+        ],
+        "triangles": 206871,
+        "calls": 65
+      },
+      {
+        "tile": [
+          17,
+          27
+        ],
+        "camera": [
+          17.4,
+          27.4
+        ],
+        "triangles": 261239,
+        "calls": 71
+      },
+      {
+        "tile": [
+          22,
+          27
+        ],
+        "camera": [
+          22.4,
+          27.4
+        ],
+        "triangles": 287981,
+        "calls": 76
+      },
+      {
+        "tile": [
+          27,
+          27
+        ],
+        "camera": [
+          27.4,
+          27.4
+        ],
+        "triangles": 289059,
+        "calls": 76
+      },
+      {
+        "tile": [
+          32,
+          27
+        ],
+        "camera": [
+          32.4,
+          27.5
+        ],
+        "triangles": 301898,
+        "calls": 74
+      },
+      {
+        "tile": [
+          37,
+          27
+        ],
+        "camera": [
+          37.4,
+          27.4
+        ],
+        "triangles": 335728,
+        "calls": 76
+      },
+      {
+        "tile": [
+          42,
+          27
+        ],
+        "camera": [
+          42.4,
+          27.4
+        ],
+        "triangles": 327212,
+        "calls": 81
+      },
+      {
+        "tile": [
+          47,
+          27
+        ],
+        "camera": [
+          47.4,
+          27.4
+        ],
+        "triangles": 294783,
+        "calls": 76
+      },
+      {
+        "tile": [
+          52,
+          27
+        ],
+        "camera": [
+          52.4,
+          27.5
+        ],
+        "triangles": 268976,
+        "calls": 75
+      },
+      {
+        "tile": [
+          57,
+          27
+        ],
+        "camera": [
+          57.5,
+          27.5
+        ],
+        "triangles": 227793,
+        "calls": 60
+      },
+      {
+        "tile": [
+          7,
+          32
+        ],
+        "camera": [
+          7.6,
+          32.6
+        ],
+        "triangles": 171020,
+        "calls": 56
+      },
+      {
+        "tile": [
+          12,
+          32
+        ],
+        "camera": [
+          12.5,
+          32.5
+        ],
+        "triangles": 200001,
+        "calls": 59
+      },
+      {
+        "tile": [
+          17,
+          32
+        ],
+        "camera": [
+          17.4,
+          32.4
+        ],
+        "triangles": 228101,
+        "calls": 62
+      },
+      {
+        "tile": [
+          22,
+          32
+        ],
+        "camera": [
+          22.4,
+          32.4
+        ],
+        "triangles": 274672,
+        "calls": 74
+      },
+      {
+        "tile": [
+          27,
+          32
+        ],
+        "camera": [
+          27.4,
+          32.4
+        ],
+        "triangles": 281531,
+        "calls": 76
+      },
+      {
+        "tile": [
+          32,
+          32
+        ],
+        "camera": [
+          32.5,
+          32.5
+        ],
+        "triangles": 274699,
+        "calls": 74
+      },
+      {
+        "tile": [
+          37,
+          32
+        ],
+        "camera": [
+          37.5,
+          32.5
+        ],
+        "triangles": 311516,
+        "calls": 77
+      },
+      {
+        "tile": [
+          42,
+          32
+        ],
+        "camera": [
+          42.4,
+          32.4
+        ],
+        "triangles": 332169,
+        "calls": 77
+      },
+      {
+        "tile": [
+          47,
+          32
+        ],
+        "camera": [
+          47.4,
+          32.4
+        ],
+        "triangles": 312380,
+        "calls": 78
+      },
+      {
+        "tile": [
+          52,
+          32
+        ],
+        "camera": [
+          52.4,
+          32.5
+        ],
+        "triangles": 289663,
+        "calls": 71
+      },
+      {
+        "tile": [
+          57,
+          32
+        ],
+        "camera": [
+          57.5,
+          32.5
+        ],
+        "triangles": 237644,
+        "calls": 63
+      },
+      {
+        "tile": [
+          7,
+          37
+        ],
+        "camera": [
+          7.6,
+          37.6
+        ],
+        "triangles": 181828,
+        "calls": 58
+      },
+      {
+        "tile": [
+          12,
+          37
+        ],
+        "camera": [
+          12.5,
+          37.5
+        ],
+        "triangles": 212083,
+        "calls": 63
+      },
+      {
+        "tile": [
+          17,
+          37
+        ],
+        "camera": [
+          17.4,
+          37.4
+        ],
+        "triangles": 239168,
+        "calls": 62
+      },
+      {
+        "tile": [
+          22,
+          37
+        ],
+        "camera": [
+          22.4,
+          37.4
+        ],
+        "triangles": 279549,
+        "calls": 70
+      },
+      {
+        "tile": [
+          27,
+          37
+        ],
+        "camera": [
+          27.4,
+          37.4
+        ],
+        "triangles": 296818,
+        "calls": 74
+      },
+      {
+        "tile": [
+          32,
+          37
+        ],
+        "camera": [
+          32.5,
+          37.5
+        ],
+        "triangles": 290119,
+        "calls": 78
+      },
+      {
+        "tile": [
+          37,
+          37
+        ],
+        "camera": [
+          37.5,
+          37.5
+        ],
+        "triangles": 315876,
+        "calls": 78
+      },
+      {
+        "tile": [
+          42,
+          37
+        ],
+        "camera": [
+          42.4,
+          37.4
+        ],
+        "triangles": 351382,
+        "calls": 77
+      },
+      {
+        "tile": [
+          47,
+          37
+        ],
+        "camera": [
+          47.4,
+          37.4
+        ],
+        "triangles": 336654,
+        "calls": 69
+      },
+      {
+        "tile": [
+          52,
+          37
+        ],
+        "camera": [
+          52.5,
+          37.4
+        ],
+        "triangles": 273116,
+        "calls": 66
+      },
+      {
+        "tile": [
+          57,
+          37
+        ],
+        "camera": [
+          57.5,
+          37.5
+        ],
+        "triangles": 223590,
+        "calls": 67
+      },
+      {
+        "tile": [
+          62,
+          37
+        ],
+        "camera": [
+          62.4,
+          37.3
+        ],
+        "triangles": 163736,
+        "calls": 54
+      },
+      {
+        "tile": [
+          7,
+          42
+        ],
+        "camera": [
+          7.7,
+          42.5
+        ],
+        "triangles": 180009,
+        "calls": 51
+      },
+      {
+        "tile": [
+          12,
+          42
+        ],
+        "camera": [
+          12.5,
+          42.5
+        ],
+        "triangles": 222414,
+        "calls": 61
+      },
+      {
+        "tile": [
+          17,
+          42
+        ],
+        "camera": [
+          17.4,
+          42.3
+        ],
+        "triangles": 239865,
+        "calls": 61
+      },
+      {
+        "tile": [
+          22,
+          42
+        ],
+        "camera": [
+          22.4,
+          42.4
+        ],
+        "triangles": 259029,
+        "calls": 59
+      },
+      {
+        "tile": [
+          27,
+          42
+        ],
+        "camera": [
+          27.4,
+          42.4
+        ],
+        "triangles": 304886,
+        "calls": 73
+      },
+      {
+        "tile": [
+          32,
+          42
+        ],
+        "camera": [
+          32.5,
+          42.5
+        ],
+        "triangles": 321429,
+        "calls": 79
+      },
+      {
+        "tile": [
+          37,
+          42
+        ],
+        "camera": [
+          37.5,
+          42.5
+        ],
+        "triangles": 321079,
+        "calls": 77
+      },
+      {
+        "tile": [
+          42,
+          42
+        ],
+        "camera": [
+          42.4,
+          42.4
+        ],
+        "triangles": 317526,
+        "calls": 69
+      },
+      {
+        "tile": [
+          47,
+          42
+        ],
+        "camera": [
+          47.4,
+          42.4
+        ],
+        "triangles": 302110,
+        "calls": 67
+      },
+      {
+        "tile": [
+          52,
+          42
+        ],
+        "camera": [
+          52.5,
+          42.4
+        ],
+        "triangles": 248618,
+        "calls": 61
+      },
+      {
+        "tile": [
+          57,
+          42
+        ],
+        "camera": [
+          57.5,
+          42.5
+        ],
+        "triangles": 196943,
+        "calls": 59
+      },
+      {
+        "tile": [
+          7,
+          47
+        ],
+        "camera": [
+          7.7,
+          47.5
+        ],
+        "triangles": 169888,
+        "calls": 48
+      },
+      {
+        "tile": [
+          12,
+          47
+        ],
+        "camera": [
+          12.5,
+          47.5
+        ],
+        "triangles": 182960,
+        "calls": 52
+      },
+      {
+        "tile": [
+          17,
+          47
+        ],
+        "camera": [
+          17.5,
+          47.5
+        ],
+        "triangles": 225874,
+        "calls": 63
+      },
+      {
+        "tile": [
+          22,
+          47
+        ],
+        "camera": [
+          22.3,
+          47.4
+        ],
+        "triangles": 255541,
+        "calls": 62
+      },
+      {
+        "tile": [
+          27,
+          47
+        ],
+        "camera": [
+          27.3,
+          47.5
+        ],
+        "triangles": 291811,
+        "calls": 66
+      },
+      {
+        "tile": [
+          32,
+          47
+        ],
+        "camera": [
+          32.4,
+          47.5
+        ],
+        "triangles": 278634,
+        "calls": 62
+      },
+      {
+        "tile": [
+          37,
+          47
+        ],
+        "camera": [
+          37.4,
+          47.5
+        ],
+        "triangles": 276402,
+        "calls": 61
+      },
+      {
+        "tile": [
+          42,
+          47
+        ],
+        "camera": [
+          42.3,
+          47.4
+        ],
+        "triangles": 269200,
+        "calls": 60
+      },
+      {
+        "tile": [
+          47,
+          47
+        ],
+        "camera": [
+          47.3,
+          47.4
+        ],
+        "triangles": 264889,
+        "calls": 60
+      },
+      {
+        "tile": [
+          52,
+          47
+        ],
+        "camera": [
+          52.3,
+          47.5
+        ],
+        "triangles": 229647,
+        "calls": 56
+      },
+      {
+        "tile": [
+          57,
+          47
+        ],
+        "camera": [
+          57.4,
+          47.5
+        ],
+        "triangles": 183653,
+        "calls": 53
+      },
+      {
+        "tile": [
+          12,
+          52
+        ],
+        "camera": [
+          12.6,
+          52.6
+        ],
+        "triangles": 164667,
+        "calls": 45
+      },
+      {
+        "tile": [
+          17,
+          52
+        ],
+        "camera": [
+          17.4,
+          52.5
+        ],
+        "triangles": 193138,
+        "calls": 55
+      },
+      {
+        "tile": [
+          22,
+          52
+        ],
+        "camera": [
+          22.3,
+          52.4
+        ],
+        "triangles": 229515,
+        "calls": 60
+      },
+      {
+        "tile": [
+          27,
+          52
+        ],
+        "camera": [
+          27.3,
+          52.5
+        ],
+        "triangles": 250952,
+        "calls": 59
+      },
+      {
+        "tile": [
+          32,
+          52
+        ],
+        "camera": [
+          32.4,
+          52.5
+        ],
+        "triangles": 253827,
+        "calls": 57
+      },
+      {
+        "tile": [
+          37,
+          52
+        ],
+        "camera": [
+          37.4,
+          52.5
+        ],
+        "triangles": 254495,
+        "calls": 57
+      },
+      {
+        "tile": [
+          42,
+          52
+        ],
+        "camera": [
+          42.3,
+          52.4
+        ],
+        "triangles": 241449,
+        "calls": 58
+      },
+      {
+        "tile": [
+          47,
+          52
+        ],
+        "camera": [
+          47.3,
+          52.4
+        ],
+        "triangles": 223956,
+        "calls": 55
+      },
+      {
+        "tile": [
+          52,
+          52
+        ],
+        "camera": [
+          52.4,
+          52.5
+        ],
+        "triangles": 205608,
+        "calls": 52
+      },
+      {
+        "tile": [
+          17,
+          57
+        ],
+        "camera": [
+          17.6,
+          57.6
+        ],
+        "triangles": 151672,
+        "calls": 48
+      },
+      {
+        "tile": [
+          22,
+          57
+        ],
+        "camera": [
+          22.3,
+          57.4
+        ],
+        "triangles": 167526,
+        "calls": 55
+      },
+      {
+        "tile": [
+          27,
+          57
+        ],
+        "camera": [
+          27.3,
+          57.4
+        ],
+        "triangles": 195393,
+        "calls": 53
+      },
+      {
+        "tile": [
+          32,
+          57
+        ],
+        "camera": [
+          32.4,
+          57.5
+        ],
+        "triangles": 213397,
+        "calls": 53
+      },
+      {
+        "tile": [
+          37,
+          57
+        ],
+        "camera": [
+          37.4,
+          57.5
+        ],
+        "triangles": 211705,
+        "calls": 52
+      },
+      {
+        "tile": [
+          42,
+          57
+        ],
+        "camera": [
+          42.3,
+          57.4
+        ],
+        "triangles": 209572,
+        "calls": 53
+      },
+      {
+        "tile": [
+          47,
+          57
+        ],
+        "camera": [
+          47.3,
+          57.4
+        ],
+        "triangles": 190700,
+        "calls": 52
+      }
+    ]
+  },
+  "sweepclose": {
+    "places": 281,
+    "densest": {
+      "tile": [
+        41,
+        47
+      ],
+      "camera": [
+        41.5,
+        47.5
+      ],
+      "triangles": 321731,
+      "calls": 37
+    },
+    "most draw calls": 64,
+    "all": [
+      {
+        "tile": [
+          26,
+          2
+        ],
+        "camera": [
+          26.5,
+          2.5
+        ],
+        "triangles": 116426,
+        "calls": 24
+      },
+      {
+        "tile": [
+          29,
+          2
+        ],
+        "camera": [
+          29.5,
+          2.5
+        ],
+        "triangles": 106539,
+        "calls": 19
+      },
+      {
+        "tile": [
+          23,
+          5
+        ],
+        "camera": [
+          23.6,
+          5.5
+        ],
+        "triangles": 155835,
+        "calls": 34
+      },
+      {
+        "tile": [
+          26,
+          5
+        ],
+        "camera": [
+          26.5,
+          5.5
+        ],
+        "triangles": 151840,
+        "calls": 32
+      },
+      {
+        "tile": [
+          29,
+          5
+        ],
+        "camera": [
+          29.5,
+          5.5
+        ],
+        "triangles": 156275,
+        "calls": 36
+      },
+      {
+        "tile": [
+          32,
+          5
+        ],
+        "camera": [
+          32.5,
+          5.5
+        ],
+        "triangles": 169168,
+        "calls": 38
+      },
+      {
+        "tile": [
+          35,
+          5
+        ],
+        "camera": [
+          35.4,
+          5.5
+        ],
+        "triangles": 187868,
+        "calls": 37
+      },
+      {
+        "tile": [
+          20,
+          8
+        ],
+        "camera": [
+          20.6,
+          8.5
+        ],
+        "triangles": 192375,
+        "calls": 36
+      },
+      {
+        "tile": [
+          23,
+          8
+        ],
+        "camera": [
+          23.5,
+          8.5
+        ],
+        "triangles": 199296,
+        "calls": 36
+      },
+      {
+        "tile": [
+          26,
+          8
+        ],
+        "camera": [
+          26.5,
+          8.5
+        ],
+        "triangles": 215050,
+        "calls": 39
+      },
+      {
+        "tile": [
+          29,
+          8
+        ],
+        "camera": [
+          29.5,
+          8.5
+        ],
+        "triangles": 216320,
+        "calls": 39
+      },
+      {
+        "tile": [
+          32,
+          8
+        ],
+        "camera": [
+          32.5,
+          8.5
+        ],
+        "triangles": 216990,
+        "calls": 40
+      },
+      {
+        "tile": [
+          35,
+          8
+        ],
+        "camera": [
+          35.5,
+          8.5
+        ],
+        "triangles": 247813,
+        "calls": 43
+      },
+      {
+        "tile": [
+          38,
+          8
+        ],
+        "camera": [
+          38.4,
+          8.5
+        ],
+        "triangles": 250791,
+        "calls": 42
+      },
+      {
+        "tile": [
+          41,
+          8
+        ],
+        "camera": [
+          41.4,
+          8.5
+        ],
+        "triangles": 240296,
+        "calls": 43
+      },
+      {
+        "tile": [
+          17,
+          11
+        ],
+        "camera": [
+          17.6,
+          11.5
+        ],
+        "triangles": 230759,
+        "calls": 35
+      },
+      {
+        "tile": [
+          20,
+          11
+        ],
+        "camera": [
+          20.5,
+          11.4
+        ],
+        "triangles": 240467,
+        "calls": 35
+      },
+      {
+        "tile": [
+          23,
+          11
+        ],
+        "camera": [
+          23.5,
+          11.5
+        ],
+        "triangles": 244582,
+        "calls": 39
+      },
+      {
+        "tile": [
+          26,
+          11
+        ],
+        "camera": [
+          26.5,
+          11.5
+        ],
+        "triangles": 249087,
+        "calls": 41
+      },
+      {
+        "tile": [
+          29,
+          11
+        ],
+        "camera": [
+          29.5,
+          11.5
+        ],
+        "triangles": 249604,
+        "calls": 42
+      },
+      {
+        "tile": [
+          32,
+          11
+        ],
+        "camera": [
+          32.4,
+          11.5
+        ],
+        "triangles": 257952,
+        "calls": 40
+      },
+      {
+        "tile": [
+          35,
+          11
+        ],
+        "camera": [
+          35.5,
+          11.5
+        ],
+        "triangles": 274851,
+        "calls": 43
+      },
+      {
+        "tile": [
+          38,
+          11
+        ],
+        "camera": [
+          38.5,
+          11.5
+        ],
+        "triangles": 309694,
+        "calls": 50
+      },
+      {
+        "tile": [
+          41,
+          11
+        ],
+        "camera": [
+          41.4,
+          11.5
+        ],
+        "triangles": 295210,
+        "calls": 50
+      },
+      {
+        "tile": [
+          44,
+          11
+        ],
+        "camera": [
+          44.4,
+          11.5
+        ],
+        "triangles": 260408,
+        "calls": 53
+      },
+      {
+        "tile": [
+          47,
+          11
+        ],
+        "camera": [
+          47.5,
+          11.5
+        ],
+        "triangles": 221837,
+        "calls": 56
+      },
+      {
+        "tile": [
+          14,
+          14
+        ],
+        "camera": [
+          14.6,
+          14.5
+        ],
+        "triangles": 200146,
+        "calls": 38
+      },
+      {
+        "tile": [
+          17,
+          14
+        ],
+        "camera": [
+          17.5,
+          14.5
+        ],
+        "triangles": 245561,
+        "calls": 36
+      },
+      {
+        "tile": [
+          20,
+          14
+        ],
+        "camera": [
+          20.5,
+          14.5
+        ],
+        "triangles": 256724,
+        "calls": 37
+      },
+      {
+        "tile": [
+          23,
+          14
+        ],
+        "camera": [
+          23.5,
+          14.4
+        ],
+        "triangles": 247864,
+        "calls": 39
+      },
+      {
+        "tile": [
+          26,
+          14
+        ],
+        "camera": [
+          26.5,
+          14.5
+        ],
+        "triangles": 262988,
+        "calls": 43
+      },
+      {
+        "tile": [
+          29,
+          14
+        ],
+        "camera": [
+          29.5,
+          14.5
+        ],
+        "triangles": 266742,
+        "calls": 45
+      },
+      {
+        "tile": [
+          32,
+          14
+        ],
+        "camera": [
+          32.5,
+          14.5
+        ],
+        "triangles": 280824,
+        "calls": 39
+      },
+      {
+        "tile": [
+          35,
+          14
+        ],
+        "camera": [
+          35.4,
+          14.5
+        ],
+        "triangles": 277497,
+        "calls": 39
+      },
+      {
+        "tile": [
+          38,
+          14
+        ],
+        "camera": [
+          38.5,
+          14.5
+        ],
+        "triangles": 308333,
+        "calls": 52
+      },
+      {
+        "tile": [
+          41,
+          14
+        ],
+        "camera": [
+          41.5,
+          14.5
+        ],
+        "triangles": 310596,
+        "calls": 57
+      },
+      {
+        "tile": [
+          44,
+          14
+        ],
+        "camera": [
+          44.4,
+          14.5
+        ],
+        "triangles": 269237,
+        "calls": 56
+      },
+      {
+        "tile": [
+          47,
+          14
+        ],
+        "camera": [
+          47.4,
+          14.5
+        ],
+        "triangles": 234620,
+        "calls": 55
+      },
+      {
+        "tile": [
+          50,
+          14
+        ],
+        "camera": [
+          50.5,
+          14.5
+        ],
+        "triangles": 213172,
+        "calls": 53
+      },
+      {
+        "tile": [
+          11,
+          17
+        ],
+        "camera": [
+          11.5,
+          17.5
+        ],
+        "triangles": 135691,
+        "calls": 34
+      },
+      {
+        "tile": [
+          14,
+          17
+        ],
+        "camera": [
+          14.5,
+          17.5
+        ],
+        "triangles": 180129,
+        "calls": 41
+      },
+      {
+        "tile": [
+          17,
+          17
+        ],
+        "camera": [
+          17.5,
+          17.4
+        ],
+        "triangles": 230490,
+        "calls": 41
+      },
+      {
+        "tile": [
+          20,
+          17
+        ],
+        "camera": [
+          20.5,
+          17.5
+        ],
+        "triangles": 256603,
+        "calls": 37
+      },
+      {
+        "tile": [
+          23,
+          17
+        ],
+        "camera": [
+          23.5,
+          17.5
+        ],
+        "triangles": 253970,
+        "calls": 34
+      },
+      {
+        "tile": [
+          26,
+          17
+        ],
+        "camera": [
+          26.5,
+          17.4
+        ],
+        "triangles": 249902,
+        "calls": 47
+      },
+      {
+        "tile": [
+          29,
+          17
+        ],
+        "camera": [
+          29.5,
+          17.5
+        ],
+        "triangles": 247584,
+        "calls": 48
+      },
+      {
+        "tile": [
+          32,
+          17
+        ],
+        "camera": [
+          32.5,
+          17.5
+        ],
+        "triangles": 243075,
+        "calls": 41
+      },
+      {
+        "tile": [
+          35,
+          17
+        ],
+        "camera": [
+          35.4,
+          17.4
+        ],
+        "triangles": 262580,
+        "calls": 40
+      },
+      {
+        "tile": [
+          38,
+          17
+        ],
+        "camera": [
+          38.4,
+          17.5
+        ],
+        "triangles": 274843,
+        "calls": 47
+      },
+      {
+        "tile": [
+          41,
+          17
+        ],
+        "camera": [
+          41.5,
+          17.5
+        ],
+        "triangles": 279189,
+        "calls": 54
+      },
+      {
+        "tile": [
+          44,
+          17
+        ],
+        "camera": [
+          44.5,
+          17.5
+        ],
+        "triangles": 274426,
+        "calls": 56
+      },
+      {
+        "tile": [
+          47,
+          17
+        ],
+        "camera": [
+          47.4,
+          17.5
+        ],
+        "triangles": 255691,
+        "calls": 57
+      },
+      {
+        "tile": [
+          50,
+          17
+        ],
+        "camera": [
+          50.4,
+          17.5
+        ],
+        "triangles": 224973,
+        "calls": 52
+      },
+      {
+        "tile": [
+          8,
+          20
+        ],
+        "camera": [
+          8.5,
+          20.5
+        ],
+        "triangles": 106583,
+        "calls": 30
+      },
+      {
+        "tile": [
+          11,
+          20
+        ],
+        "camera": [
+          11.4,
+          20.5
+        ],
+        "triangles": 132617,
+        "calls": 37
+      },
+      {
+        "tile": [
+          14,
+          20
+        ],
+        "camera": [
+          14.4,
+          20.5
+        ],
+        "triangles": 158998,
+        "calls": 42
+      },
+      {
+        "tile": [
+          17,
+          20
+        ],
+        "camera": [
+          17.5,
+          20.5
+        ],
+        "triangles": 206365,
+        "calls": 41
+      },
+      {
+        "tile": [
+          20,
+          20
+        ],
+        "camera": [
+          20.5,
+          20.4
+        ],
+        "triangles": 238198,
+        "calls": 48
+      },
+      {
+        "tile": [
+          23,
+          20
+        ],
+        "camera": [
+          23.5,
+          20.5
+        ],
+        "triangles": 229061,
+        "calls": 45
+      },
+      {
+        "tile": [
+          26,
+          20
+        ],
+        "camera": [
+          26.5,
+          20.5
+        ],
+        "triangles": 202995,
+        "calls": 46
+      },
+      {
+        "tile": [
+          29,
+          20
+        ],
+        "camera": [
+          29.5,
+          20.4
+        ],
+        "triangles": 208356,
+        "calls": 50
+      },
+      {
+        "tile": [
+          32,
+          20
+        ],
+        "camera": [
+          32.5,
+          20.5
+        ],
+        "triangles": 216219,
+        "calls": 47
+      },
+      {
+        "tile": [
+          35,
+          20
+        ],
+        "camera": [
+          35.5,
+          20.5
+        ],
+        "triangles": 254262,
+        "calls": 56
+      },
+      {
+        "tile": [
+          38,
+          20
+        ],
+        "camera": [
+          38.4,
+          20.4
+        ],
+        "triangles": 250472,
+        "calls": 57
+      },
+      {
+        "tile": [
+          41,
+          20
+        ],
+        "camera": [
+          41.4,
+          20.5
+        ],
+        "triangles": 262619,
+        "calls": 55
+      },
+      {
+        "tile": [
+          44,
+          20
+        ],
+        "camera": [
+          44.5,
+          20.5
+        ],
+        "triangles": 276880,
+        "calls": 55
+      },
+      {
+        "tile": [
+          47,
+          20
+        ],
+        "camera": [
+          47.5,
+          20.5
+        ],
+        "triangles": 267429,
+        "calls": 57
+      },
+      {
+        "tile": [
+          50,
+          20
+        ],
+        "camera": [
+          50.4,
+          20.5
+        ],
+        "triangles": 237050,
+        "calls": 54
+      },
+      {
+        "tile": [
+          53,
+          20
+        ],
+        "camera": [
+          53.4,
+          20.5
+        ],
+        "triangles": 203357,
+        "calls": 51
+      },
+      {
+        "tile": [
+          8,
+          23
+        ],
+        "camera": [
+          8.5,
+          23.5
+        ],
+        "triangles": 108327,
+        "calls": 28
+      },
+      {
+        "tile": [
+          11,
+          23
+        ],
+        "camera": [
+          11.4,
+          23.5
+        ],
+        "triangles": 127318,
+        "calls": 41
+      },
+      {
+        "tile": [
+          14,
+          23
+        ],
+        "camera": [
+          14.4,
+          23.5
+        ],
+        "triangles": 150332,
+        "calls": 41
+      },
+      {
+        "tile": [
+          17,
+          23
+        ],
+        "camera": [
+          17.5,
+          23.5
+        ],
+        "triangles": 158476,
+        "calls": 48
+      },
+      {
+        "tile": [
+          20,
+          23
+        ],
+        "camera": [
+          20.5,
+          23.5
+        ],
+        "triangles": 181885,
+        "calls": 50
+      },
+      {
+        "tile": [
+          23,
+          23
+        ],
+        "camera": [
+          23.5,
+          23.5
+        ],
+        "triangles": 180341,
+        "calls": 48
+      },
+      {
+        "tile": [
+          26,
+          23
+        ],
+        "camera": [
+          26.5,
+          23.5
+        ],
+        "triangles": 179051,
+        "calls": 48
+      },
+      {
+        "tile": [
+          29,
+          23
+        ],
+        "camera": [
+          29.5,
+          23.5
+        ],
+        "triangles": 215433,
+        "calls": 58
+      },
+      {
+        "tile": [
+          32,
+          23
+        ],
+        "camera": [
+          32.5,
+          23.4
+        ],
+        "triangles": 224232,
+        "calls": 60
+      },
+      {
+        "tile": [
+          35,
+          23
+        ],
+        "camera": [
+          35.5,
+          23.5
+        ],
+        "triangles": 239040,
+        "calls": 61
+      },
+      {
+        "tile": [
+          38,
+          23
+        ],
+        "camera": [
+          38.5,
+          23.5
+        ],
+        "triangles": 227743,
+        "calls": 61
+      },
+      {
+        "tile": [
+          41,
+          23
+        ],
+        "camera": [
+          41.4,
+          23.4
+        ],
+        "triangles": 252127,
+        "calls": 59
+      },
+      {
+        "tile": [
+          44,
+          23
+        ],
+        "camera": [
+          44.4,
+          23.5
+        ],
+        "triangles": 267745,
+        "calls": 55
+      },
+      {
+        "tile": [
+          47,
+          23
+        ],
+        "camera": [
+          47.5,
+          23.5
+        ],
+        "triangles": 268142,
+        "calls": 53
+      },
+      {
+        "tile": [
+          50,
+          23
+        ],
+        "camera": [
+          50.5,
+          23.5
+        ],
+        "triangles": 275110,
+        "calls": 55
+      },
+      {
+        "tile": [
+          53,
+          23
+        ],
+        "camera": [
+          53.4,
+          23.5
+        ],
+        "triangles": 238904,
+        "calls": 50
+      },
+      {
+        "tile": [
+          8,
+          26
+        ],
+        "camera": [
+          8.5,
+          26.5
+        ],
+        "triangles": 102683,
+        "calls": 23
+      },
+      {
+        "tile": [
+          11,
+          26
+        ],
+        "camera": [
+          11.4,
+          26.5
+        ],
+        "triangles": 124174,
+        "calls": 29
+      },
+      {
+        "tile": [
+          14,
+          26
+        ],
+        "camera": [
+          14.4,
+          26.5
+        ],
+        "triangles": 132490,
+        "calls": 34
+      },
+      {
+        "tile": [
+          17,
+          26
+        ],
+        "camera": [
+          17.4,
+          26.5
+        ],
+        "triangles": 133591,
+        "calls": 38
+      },
+      {
+        "tile": [
+          20,
+          26
+        ],
+        "camera": [
+          20.5,
+          26.5
+        ],
+        "triangles": 154140,
+        "calls": 42
+      },
+      {
+        "tile": [
+          23,
+          26
+        ],
+        "camera": [
+          23.5,
+          26.5
+        ],
+        "triangles": 177067,
+        "calls": 45
+      },
+      {
+        "tile": [
+          26,
+          26
+        ],
+        "camera": [
+          26.5,
+          26.5
+        ],
+        "triangles": 196197,
+        "calls": 54
+      },
+      {
+        "tile": [
+          29,
+          26
+        ],
+        "camera": [
+          29.5,
+          26.5
+        ],
+        "triangles": 233430,
+        "calls": 64
+      },
+      {
+        "tile": [
+          32,
+          26
+        ],
+        "camera": [
+          32.5,
+          26.5
+        ],
+        "triangles": 226242,
+        "calls": 64
+      },
+      {
+        "tile": [
+          35,
+          26
+        ],
+        "camera": [
+          35.4,
+          26.5
+        ],
+        "triangles": 216724,
+        "calls": 61
+      },
+      {
+        "tile": [
+          38,
+          26
+        ],
+        "camera": [
+          38.5,
+          26.5
+        ],
+        "triangles": 223545,
+        "calls": 58
+      },
+      {
+        "tile": [
+          41,
+          26
+        ],
+        "camera": [
+          41.5,
+          26.5
+        ],
+        "triangles": 245121,
+        "calls": 63
+      },
+      {
+        "tile": [
+          44,
+          26
+        ],
+        "camera": [
+          44.4,
+          26.5
+        ],
+        "triangles": 265730,
+        "calls": 57
+      },
+      {
+        "tile": [
+          47,
+          26
+        ],
+        "camera": [
+          47.4,
+          26.5
+        ],
+        "triangles": 301101,
+        "calls": 53
+      },
+      {
+        "tile": [
+          50,
+          26
+        ],
+        "camera": [
+          50.5,
+          26.5
+        ],
+        "triangles": 308912,
+        "calls": 49
+      },
+      {
+        "tile": [
+          53,
+          26
+        ],
+        "camera": [
+          53.5,
+          26.5
+        ],
+        "triangles": 286616,
+        "calls": 49
+      },
+      {
+        "tile": [
+          56,
+          26
+        ],
+        "camera": [
+          56.4,
+          26.5
+        ],
+        "triangles": 220849,
+        "calls": 49
+      },
+      {
+        "tile": [
+          8,
+          29
+        ],
+        "camera": [
+          8.5,
+          29.5
+        ],
+        "triangles": 115614,
+        "calls": 20
+      },
+      {
+        "tile": [
+          11,
+          29
+        ],
+        "camera": [
+          11.4,
+          29.5
+        ],
+        "triangles": 116234,
+        "calls": 21
+      },
+      {
+        "tile": [
+          14,
+          29
+        ],
+        "camera": [
+          14.4,
+          29.5
+        ],
+        "triangles": 126329,
+        "calls": 22
+      },
+      {
+        "tile": [
+          17,
+          29
+        ],
+        "camera": [
+          17.4,
+          29.5
+        ],
+        "triangles": 129545,
+        "calls": 26
+      },
+      {
+        "tile": [
+          20,
+          29
+        ],
+        "camera": [
+          20.5,
+          29.5
+        ],
+        "triangles": 163075,
+        "calls": 34
+      },
+      {
+        "tile": [
+          23,
+          29
+        ],
+        "camera": [
+          23.5,
+          29.5
+        ],
+        "triangles": 172432,
+        "calls": 39
+      },
+      {
+        "tile": [
+          26,
+          29
+        ],
+        "camera": [
+          26.5,
+          29.5
+        ],
+        "triangles": 209945,
+        "calls": 55
+      },
+      {
+        "tile": [
+          29,
+          29
+        ],
+        "camera": [
+          29.5,
+          29.5
+        ],
+        "triangles": 229088,
+        "calls": 64
+      },
+      {
+        "tile": [
+          32,
+          29
+        ],
+        "camera": [
+          32.5,
+          29.5
+        ],
+        "triangles": 214186,
+        "calls": 56
+      },
+      {
+        "tile": [
+          35,
+          29
+        ],
+        "camera": [
+          35.5,
+          29.5
+        ],
+        "triangles": 213319,
+        "calls": 49
+      },
+      {
+        "tile": [
+          38,
+          29
+        ],
+        "camera": [
+          38.4,
+          29.5
+        ],
+        "triangles": 211691,
+        "calls": 47
+      },
+      {
+        "tile": [
+          41,
+          29
+        ],
+        "camera": [
+          41.5,
+          29.5
+        ],
+        "triangles": 236251,
+        "calls": 63
+      },
+      {
+        "tile": [
+          44,
+          29
+        ],
+        "camera": [
+          44.5,
+          29.5
+        ],
+        "triangles": 282761,
+        "calls": 64
+      },
+      {
+        "tile": [
+          47,
+          29
+        ],
+        "camera": [
+          47.4,
+          29.5
+        ],
+        "triangles": 309206,
+        "calls": 55
+      },
+      {
+        "tile": [
+          50,
+          29
+        ],
+        "camera": [
+          50.4,
+          29.5
+        ],
+        "triangles": 297703,
+        "calls": 51
+      },
+      {
+        "tile": [
+          53,
+          29
+        ],
+        "camera": [
+          53.5,
+          29.5
+        ],
+        "triangles": 275747,
+        "calls": 53
+      },
+      {
+        "tile": [
+          56,
+          29
+        ],
+        "camera": [
+          56.4,
+          29.5
+        ],
+        "triangles": 222974,
+        "calls": 53
+      },
+      {
+        "tile": [
+          59,
+          29
+        ],
+        "camera": [
+          59.4,
+          29.5
+        ],
+        "triangles": 175056,
+        "calls": 48
+      },
+      {
+        "tile": [
+          8,
+          32
+        ],
+        "camera": [
+          8.5,
+          32.6
+        ],
+        "triangles": 117844,
+        "calls": 23
+      },
+      {
+        "tile": [
+          11,
+          32
+        ],
+        "camera": [
+          11.4,
+          32.5
+        ],
+        "triangles": 120040,
+        "calls": 22
+      },
+      {
+        "tile": [
+          14,
+          32
+        ],
+        "camera": [
+          14.4,
+          32.5
+        ],
+        "triangles": 122807,
+        "calls": 21
+      },
+      {
+        "tile": [
+          17,
+          32
+        ],
+        "camera": [
+          17.4,
+          32.5
+        ],
+        "triangles": 137281,
+        "calls": 25
+      },
+      {
+        "tile": [
+          20,
+          32
+        ],
+        "camera": [
+          20.5,
+          32.4
+        ],
+        "triangles": 169871,
+        "calls": 34
+      },
+      {
+        "tile": [
+          23,
+          32
+        ],
+        "camera": [
+          23.5,
+          32.5
+        ],
+        "triangles": 169924,
+        "calls": 36
+      },
+      {
+        "tile": [
+          26,
+          32
+        ],
+        "camera": [
+          26.5,
+          32.5
+        ],
+        "triangles": 186159,
+        "calls": 38
+      },
+      {
+        "tile": [
+          29,
+          32
+        ],
+        "camera": [
+          29.5,
+          32.5
+        ],
+        "triangles": 216766,
+        "calls": 51
+      },
+      {
+        "tile": [
+          32,
+          32
+        ],
+        "camera": [
+          32.5,
+          32.5
+        ],
+        "triangles": 217579,
+        "calls": 44
+      },
+      {
+        "tile": [
+          35,
+          32
+        ],
+        "camera": [
+          35.5,
+          32.5
+        ],
+        "triangles": 211172,
+        "calls": 43
+      },
+      {
+        "tile": [
+          38,
+          32
+        ],
+        "camera": [
+          38.5,
+          32.5
+        ],
+        "triangles": 213960,
+        "calls": 44
+      },
+      {
+        "tile": [
+          41,
+          32
+        ],
+        "camera": [
+          41.4,
+          32.5
+        ],
+        "triangles": 216608,
+        "calls": 55
+      },
+      {
+        "tile": [
+          44,
+          32
+        ],
+        "camera": [
+          44.5,
+          32.5
+        ],
+        "triangles": 242974,
+        "calls": 54
+      },
+      {
+        "tile": [
+          47,
+          32
+        ],
+        "camera": [
+          47.5,
+          32.5
+        ],
+        "triangles": 262619,
+        "calls": 53
+      },
+      {
+        "tile": [
+          50,
+          32
+        ],
+        "camera": [
+          50.4,
+          32.5
+        ],
+        "triangles": 277758,
+        "calls": 55
+      },
+      {
+        "tile": [
+          53,
+          32
+        ],
+        "camera": [
+          53.4,
+          32.5
+        ],
+        "triangles": 247296,
+        "calls": 54
+      },
+      {
+        "tile": [
+          56,
+          32
+        ],
+        "camera": [
+          56.4,
+          32.5
+        ],
+        "triangles": 209390,
+        "calls": 49
+      },
+      {
+        "tile": [
+          59,
+          32
+        ],
+        "camera": [
+          59.4,
+          32.5
+        ],
+        "triangles": 163876,
+        "calls": 44
+      },
+      {
+        "tile": [
+          5,
+          35
+        ],
+        "camera": [
+          5.5,
+          35.5
+        ],
+        "triangles": 101671,
+        "calls": 17
+      },
+      {
+        "tile": [
+          8,
+          35
+        ],
+        "camera": [
+          8.4,
+          35.5
+        ],
+        "triangles": 119632,
+        "calls": 24
+      },
+      {
+        "tile": [
+          11,
+          35
+        ],
+        "camera": [
+          11.5,
+          35.5
+        ],
+        "triangles": 120776,
+        "calls": 23
+      },
+      {
+        "tile": [
+          14,
+          35
+        ],
+        "camera": [
+          14.4,
+          35.5
+        ],
+        "triangles": 119989,
+        "calls": 25
+      },
+      {
+        "tile": [
+          17,
+          35
+        ],
+        "camera": [
+          17.4,
+          35.5
+        ],
+        "triangles": 120854,
+        "calls": 26
+      },
+      {
+        "tile": [
+          20,
+          35
+        ],
+        "camera": [
+          20.4,
+          35.5
+        ],
+        "triangles": 165187,
+        "calls": 36
+      },
+      {
+        "tile": [
+          23,
+          35
+        ],
+        "camera": [
+          23.5,
+          35.4
+        ],
+        "triangles": 171422,
+        "calls": 37
+      },
+      {
+        "tile": [
+          26,
+          35
+        ],
+        "camera": [
+          26.5,
+          35.5
+        ],
+        "triangles": 166214,
+        "calls": 32
+      },
+      {
+        "tile": [
+          29,
+          35
+        ],
+        "camera": [
+          29.5,
+          35.5
+        ],
+        "triangles": 195181,
+        "calls": 41
+      },
+      {
+        "tile": [
+          32,
+          35
+        ],
+        "camera": [
+          32.5,
+          35.4
+        ],
+        "triangles": 205545,
+        "calls": 42
+      },
+      {
+        "tile": [
+          35,
+          35
+        ],
+        "camera": [
+          35.5,
+          35.5
+        ],
+        "triangles": 207423,
+        "calls": 40
+      },
+      {
+        "tile": [
+          38,
+          35
+        ],
+        "camera": [
+          38.5,
+          35.5
+        ],
+        "triangles": 193041,
+        "calls": 36
+      },
+      {
+        "tile": [
+          41,
+          35
+        ],
+        "camera": [
+          41.5,
+          35.5
+        ],
+        "triangles": 179368,
+        "calls": 41
+      },
+      {
+        "tile": [
+          44,
+          35
+        ],
+        "camera": [
+          44.4,
+          35.5
+        ],
+        "triangles": 218643,
+        "calls": 47
+      },
+      {
+        "tile": [
+          47,
+          35
+        ],
+        "camera": [
+          47.5,
+          35.5
+        ],
+        "triangles": 234246,
+        "calls": 54
+      },
+      {
+        "tile": [
+          50,
+          35
+        ],
+        "camera": [
+          50.5,
+          35.5
+        ],
+        "triangles": 234870,
+        "calls": 48
+      },
+      {
+        "tile": [
+          53,
+          35
+        ],
+        "camera": [
+          53.4,
+          35.5
+        ],
+        "triangles": 209837,
+        "calls": 49
+      },
+      {
+        "tile": [
+          56,
+          35
+        ],
+        "camera": [
+          56.4,
+          35.5
+        ],
+        "triangles": 181126,
+        "calls": 48
+      },
+      {
+        "tile": [
+          59,
+          35
+        ],
+        "camera": [
+          59.4,
+          35.5
+        ],
+        "triangles": 148827,
+        "calls": 37
+      },
+      {
+        "tile": [
+          62,
+          35
+        ],
+        "camera": [
+          62.4,
+          35.5
+        ],
+        "triangles": 107045,
+        "calls": 23
+      },
+      {
+        "tile": [
+          5,
+          38
+        ],
+        "camera": [
+          5.5,
+          38.5
+        ],
+        "triangles": 103288,
+        "calls": 16
+      },
+      {
+        "tile": [
+          8,
+          38
+        ],
+        "camera": [
+          8.4,
+          38.5
+        ],
+        "triangles": 108357,
+        "calls": 25
+      },
+      {
+        "tile": [
+          11,
+          38
+        ],
+        "camera": [
+          11.4,
+          38.5
+        ],
+        "triangles": 136506,
+        "calls": 37
+      },
+      {
+        "tile": [
+          14,
+          38
+        ],
+        "camera": [
+          14.5,
+          38.5
+        ],
+        "triangles": 145303,
+        "calls": 38
+      },
+      {
+        "tile": [
+          17,
+          38
+        ],
+        "camera": [
+          17.4,
+          38.5
+        ],
+        "triangles": 141623,
+        "calls": 39
+      },
+      {
+        "tile": [
+          20,
+          38
+        ],
+        "camera": [
+          20.4,
+          38.5
+        ],
+        "triangles": 137033,
+        "calls": 43
+      },
+      {
+        "tile": [
+          23,
+          38
+        ],
+        "camera": [
+          23.5,
+          38.5
+        ],
+        "triangles": 168818,
+        "calls": 47
+      },
+      {
+        "tile": [
+          26,
+          38
+        ],
+        "camera": [
+          26.5,
+          38.4
+        ],
+        "triangles": 156542,
+        "calls": 37
+      },
+      {
+        "tile": [
+          29,
+          38
+        ],
+        "camera": [
+          29.5,
+          38.5
+        ],
+        "triangles": 164664,
+        "calls": 31
+      },
+      {
+        "tile": [
+          32,
+          38
+        ],
+        "camera": [
+          32.5,
+          38.5
+        ],
+        "triangles": 203251,
+        "calls": 44
+      },
+      {
+        "tile": [
+          35,
+          38
+        ],
+        "camera": [
+          35.4,
+          38.4
+        ],
+        "triangles": 194767,
+        "calls": 43
+      },
+      {
+        "tile": [
+          38,
+          38
+        ],
+        "camera": [
+          38.5,
+          38.5
+        ],
+        "triangles": 210443,
+        "calls": 38
+      },
+      {
+        "tile": [
+          41,
+          38
+        ],
+        "camera": [
+          41.5,
+          38.5
+        ],
+        "triangles": 220877,
+        "calls": 40
+      },
+      {
+        "tile": [
+          44,
+          38
+        ],
+        "camera": [
+          44.5,
+          38.5
+        ],
+        "triangles": 219677,
+        "calls": 46
+      },
+      {
+        "tile": [
+          47,
+          38
+        ],
+        "camera": [
+          47.4,
+          38.5
+        ],
+        "triangles": 226095,
+        "calls": 48
+      },
+      {
+        "tile": [
+          50,
+          38
+        ],
+        "camera": [
+          50.5,
+          38.5
+        ],
+        "triangles": 218112,
+        "calls": 48
+      },
+      {
+        "tile": [
+          53,
+          38
+        ],
+        "camera": [
+          53.5,
+          38.5
+        ],
+        "triangles": 189241,
+        "calls": 46
+      },
+      {
+        "tile": [
+          56,
+          38
+        ],
+        "camera": [
+          56.4,
+          38.5
+        ],
+        "triangles": 144660,
+        "calls": 38
+      },
+      {
+        "tile": [
+          59,
+          38
+        ],
+        "camera": [
+          59.4,
+          38.5
+        ],
+        "triangles": 114036,
+        "calls": 25
+      },
+      {
+        "tile": [
+          5,
+          41
+        ],
+        "camera": [
+          5.5,
+          41.5
+        ],
+        "triangles": 118445,
+        "calls": 31
+      },
+      {
+        "tile": [
+          8,
+          41
+        ],
+        "camera": [
+          8.4,
+          41.4
+        ],
+        "triangles": 141697,
+        "calls": 37
+      },
+      {
+        "tile": [
+          11,
+          41
+        ],
+        "camera": [
+          11.4,
+          41.5
+        ],
+        "triangles": 169924,
+        "calls": 37
+      },
+      {
+        "tile": [
+          14,
+          41
+        ],
+        "camera": [
+          14.4,
+          41.5
+        ],
+        "triangles": 186312,
+        "calls": 36
+      },
+      {
+        "tile": [
+          17,
+          41
+        ],
+        "camera": [
+          17.5,
+          41.5
+        ],
+        "triangles": 183611,
+        "calls": 39
+      },
+      {
+        "tile": [
+          20,
+          41
+        ],
+        "camera": [
+          20.4,
+          41.5
+        ],
+        "triangles": 165411,
+        "calls": 42
+      },
+      {
+        "tile": [
+          23,
+          41
+        ],
+        "camera": [
+          23.4,
+          41.5
+        ],
+        "triangles": 162939,
+        "calls": 45
+      },
+      {
+        "tile": [
+          26,
+          41
+        ],
+        "camera": [
+          26.5,
+          41.5
+        ],
+        "triangles": 172755,
+        "calls": 44
+      },
+      {
+        "tile": [
+          29,
+          41
+        ],
+        "camera": [
+          29.5,
+          41.4
+        ],
+        "triangles": 176383,
+        "calls": 44
+      },
+      {
+        "tile": [
+          32,
+          41
+        ],
+        "camera": [
+          32.5,
+          41.5
+        ],
+        "triangles": 199764,
+        "calls": 45
+      },
+      {
+        "tile": [
+          35,
+          41
+        ],
+        "camera": [
+          35.5,
+          41.5
+        ],
+        "triangles": 235027,
+        "calls": 40
+      },
+      {
+        "tile": [
+          38,
+          41
+        ],
+        "camera": [
+          38.4,
+          41.4
+        ],
+        "triangles": 264945,
+        "calls": 42
+      },
+      {
+        "tile": [
+          41,
+          41
+        ],
+        "camera": [
+          41.5,
+          41.5
+        ],
+        "triangles": 252946,
+        "calls": 44
+      },
+      {
+        "tile": [
+          44,
+          41
+        ],
+        "camera": [
+          44.5,
+          41.5
+        ],
+        "triangles": 242610,
+        "calls": 44
+      },
+      {
+        "tile": [
+          47,
+          41
+        ],
+        "camera": [
+          47.5,
+          41.5
+        ],
+        "triangles": 238610,
+        "calls": 46
+      },
+      {
+        "tile": [
+          50,
+          41
+        ],
+        "camera": [
+          50.4,
+          41.5
+        ],
+        "triangles": 215185,
+        "calls": 45
+      },
+      {
+        "tile": [
+          53,
+          41
+        ],
+        "camera": [
+          53.5,
+          41.5
+        ],
+        "triangles": 175775,
+        "calls": 38
+      },
+      {
+        "tile": [
+          56,
+          41
+        ],
+        "camera": [
+          56.5,
+          41.5
+        ],
+        "triangles": 125777,
+        "calls": 34
+      },
+      {
+        "tile": [
+          59,
+          41
+        ],
+        "camera": [
+          59.4,
+          41.5
+        ],
+        "triangles": 111253,
+        "calls": 19
+      },
+      {
+        "tile": [
+          5,
+          44
+        ],
+        "camera": [
+          5.5,
+          44.5
+        ],
+        "triangles": 140637,
+        "calls": 37
+      },
+      {
+        "tile": [
+          8,
+          44
+        ],
+        "camera": [
+          8.5,
+          44.5
+        ],
+        "triangles": 170571,
+        "calls": 40
+      },
+      {
+        "tile": [
+          11,
+          44
+        ],
+        "camera": [
+          11.4,
+          44.5
+        ],
+        "triangles": 202096,
+        "calls": 39
+      },
+      {
+        "tile": [
+          14,
+          44
+        ],
+        "camera": [
+          14.4,
+          44.5
+        ],
+        "triangles": 234865,
+        "calls": 35
+      },
+      {
+        "tile": [
+          17,
+          44
+        ],
+        "camera": [
+          17.4,
+          44.5
+        ],
+        "triangles": 234466,
+        "calls": 34
+      },
+      {
+        "tile": [
+          20,
+          44
+        ],
+        "camera": [
+          20.5,
+          44.5
+        ],
+        "triangles": 216277,
+        "calls": 41
+      },
+      {
+        "tile": [
+          23,
+          44
+        ],
+        "camera": [
+          23.4,
+          44.5
+        ],
+        "triangles": 181645,
+        "calls": 42
+      },
+      {
+        "tile": [
+          26,
+          44
+        ],
+        "camera": [
+          26.5,
+          44.5
+        ],
+        "triangles": 159532,
+        "calls": 41
+      },
+      {
+        "tile": [
+          29,
+          44
+        ],
+        "camera": [
+          29.5,
+          44.5
+        ],
+        "triangles": 186247,
+        "calls": 44
+      },
+      {
+        "tile": [
+          32,
+          44
+        ],
+        "camera": [
+          32.5,
+          44.4
+        ],
+        "triangles": 228211,
+        "calls": 44
+      },
+      {
+        "tile": [
+          35,
+          44
+        ],
+        "camera": [
+          35.5,
+          44.5
+        ],
+        "triangles": 261689,
+        "calls": 45
+      },
+      {
+        "tile": [
+          38,
+          44
+        ],
+        "camera": [
+          38.5,
+          44.5
+        ],
+        "triangles": 266187,
+        "calls": 39
+      },
+      {
+        "tile": [
+          41,
+          44
+        ],
+        "camera": [
+          41.4,
+          44.4
+        ],
+        "triangles": 281406,
+        "calls": 42
+      },
+      {
+        "tile": [
+          44,
+          44
+        ],
+        "camera": [
+          44.5,
+          44.5
+        ],
+        "triangles": 297005,
+        "calls": 41
+      },
+      {
+        "tile": [
+          47,
+          44
+        ],
+        "camera": [
+          47.5,
+          44.5
+        ],
+        "triangles": 287154,
+        "calls": 42
+      },
+      {
+        "tile": [
+          50,
+          44
+        ],
+        "camera": [
+          50.5,
+          44.5
+        ],
+        "triangles": 234990,
+        "calls": 42
+      },
+      {
+        "tile": [
+          53,
+          44
+        ],
+        "camera": [
+          53.4,
+          44.5
+        ],
+        "triangles": 184229,
+        "calls": 43
+      },
+      {
+        "tile": [
+          56,
+          44
+        ],
+        "camera": [
+          56.4,
+          44.5
+        ],
+        "triangles": 132805,
+        "calls": 37
+      },
+      {
+        "tile": [
+          59,
+          44
+        ],
+        "camera": [
+          59.5,
+          44.5
+        ],
+        "triangles": 93846,
+        "calls": 21
+      },
+      {
+        "tile": [
+          5,
+          47
+        ],
+        "camera": [
+          5.5,
+          47.5
+        ],
+        "triangles": 130614,
+        "calls": 36
+      },
+      {
+        "tile": [
+          8,
+          47
+        ],
+        "camera": [
+          8.4,
+          47.5
+        ],
+        "triangles": 178657,
+        "calls": 39
+      },
+      {
+        "tile": [
+          11,
+          47
+        ],
+        "camera": [
+          11.5,
+          47.5
+        ],
+        "triangles": 218962,
+        "calls": 38
+      },
+      {
+        "tile": [
+          14,
+          47
+        ],
+        "camera": [
+          14.4,
+          47.5
+        ],
+        "triangles": 253689,
+        "calls": 33
+      },
+      {
+        "tile": [
+          17,
+          47
+        ],
+        "camera": [
+          17.4,
+          47.5
+        ],
+        "triangles": 261655,
+        "calls": 33
+      },
+      {
+        "tile": [
+          20,
+          47
+        ],
+        "camera": [
+          20.4,
+          47.5
+        ],
+        "triangles": 232918,
+        "calls": 36
+      },
+      {
+        "tile": [
+          23,
+          47
+        ],
+        "camera": [
+          23.5,
+          47.5
+        ],
+        "triangles": 192335,
+        "calls": 39
+      },
+      {
+        "tile": [
+          26,
+          47
+        ],
+        "camera": [
+          26.5,
+          47.5
+        ],
+        "triangles": 162816,
+        "calls": 39
+      },
+      {
+        "tile": [
+          29,
+          47
+        ],
+        "camera": [
+          29.5,
+          47.5
+        ],
+        "triangles": 173204,
+        "calls": 40
+      },
+      {
+        "tile": [
+          32,
+          47
+        ],
+        "camera": [
+          32.5,
+          47.5
+        ],
+        "triangles": 210283,
+        "calls": 43
+      },
+      {
+        "tile": [
+          35,
+          47
+        ],
+        "camera": [
+          35.5,
+          47.4
+        ],
+        "triangles": 243763,
+        "calls": 41
+      },
+      {
+        "tile": [
+          38,
+          47
+        ],
+        "camera": [
+          38.5,
+          47.5
+        ],
+        "triangles": 281082,
+        "calls": 41
+      },
+      {
+        "tile": [
+          41,
+          47
+        ],
+        "camera": [
+          41.5,
+          47.5
+        ],
+        "triangles": 321731,
+        "calls": 37
+      },
+      {
+        "tile": [
+          44,
+          47
+        ],
+        "camera": [
+          44.4,
+          47.4
+        ],
+        "triangles": 321134,
+        "calls": 40
+      },
+      {
+        "tile": [
+          47,
+          47
+        ],
+        "camera": [
+          47.5,
+          47.5
+        ],
+        "triangles": 291672,
+        "calls": 42
+      },
+      {
+        "tile": [
+          50,
+          47
+        ],
+        "camera": [
+          50.5,
+          47.5
+        ],
+        "triangles": 240362,
+        "calls": 42
+      },
+      {
+        "tile": [
+          53,
+          47
+        ],
+        "camera": [
+          53.4,
+          47.4
+        ],
+        "triangles": 187132,
+        "calls": 38
+      },
+      {
+        "tile": [
+          56,
+          47
+        ],
+        "camera": [
+          56.4,
+          47.5
+        ],
+        "triangles": 134404,
+        "calls": 35
+      },
+      {
+        "tile": [
+          8,
+          50
+        ],
+        "camera": [
+          8.5,
+          50.5
+        ],
+        "triangles": 152764,
+        "calls": 34
+      },
+      {
+        "tile": [
+          11,
+          50
+        ],
+        "camera": [
+          11.4,
+          50.5
+        ],
+        "triangles": 202841,
+        "calls": 34
+      },
+      {
+        "tile": [
+          14,
+          50
+        ],
+        "camera": [
+          14.5,
+          50.5
+        ],
+        "triangles": 241699,
+        "calls": 36
+      },
+      {
+        "tile": [
+          17,
+          50
+        ],
+        "camera": [
+          17.4,
+          50.5
+        ],
+        "triangles": 252230,
+        "calls": 33
+      },
+      {
+        "tile": [
+          20,
+          50
+        ],
+        "camera": [
+          20.4,
+          50.5
+        ],
+        "triangles": 224257,
+        "calls": 34
+      },
+      {
+        "tile": [
+          23,
+          50
+        ],
+        "camera": [
+          23.4,
+          50.5
+        ],
+        "triangles": 188022,
+        "calls": 38
+      },
+      {
+        "tile": [
+          26,
+          50
+        ],
+        "camera": [
+          26.4,
+          50.5
+        ],
+        "triangles": 158510,
+        "calls": 37
+      },
+      {
+        "tile": [
+          29,
+          50
+        ],
+        "camera": [
+          29.5,
+          50.5
+        ],
+        "triangles": 157538,
+        "calls": 37
+      },
+      {
+        "tile": [
+          32,
+          50
+        ],
+        "camera": [
+          32.5,
+          50.5
+        ],
+        "triangles": 183088,
+        "calls": 43
+      },
+      {
+        "tile": [
+          35,
+          50
+        ],
+        "camera": [
+          35.5,
+          50.5
+        ],
+        "triangles": 225199,
+        "calls": 41
+      },
+      {
+        "tile": [
+          38,
+          50
+        ],
+        "camera": [
+          38.5,
+          50.5
+        ],
+        "triangles": 267474,
+        "calls": 40
+      },
+      {
+        "tile": [
+          41,
+          50
+        ],
+        "camera": [
+          41.5,
+          50.5
+        ],
+        "triangles": 291618,
+        "calls": 37
+      },
+      {
+        "tile": [
+          44,
+          50
+        ],
+        "camera": [
+          44.5,
+          50.5
+        ],
+        "triangles": 290047,
+        "calls": 42
+      },
+      {
+        "tile": [
+          47,
+          50
+        ],
+        "camera": [
+          47.4,
+          50.5
+        ],
+        "triangles": 262970,
+        "calls": 41
+      },
+      {
+        "tile": [
+          50,
+          50
+        ],
+        "camera": [
+          50.5,
+          50.5
+        ],
+        "triangles": 210725,
+        "calls": 37
+      },
+      {
+        "tile": [
+          53,
+          50
+        ],
+        "camera": [
+          53.5,
+          50.5
+        ],
+        "triangles": 166535,
+        "calls": 35
+      },
+      {
+        "tile": [
+          11,
+          53
+        ],
+        "camera": [
+          11.5,
+          53.5
+        ],
+        "triangles": 161708,
+        "calls": 30
+      },
+      {
+        "tile": [
+          14,
+          53
+        ],
+        "camera": [
+          14.4,
+          53.5
+        ],
+        "triangles": 186365,
+        "calls": 31
+      },
+      {
+        "tile": [
+          17,
+          53
+        ],
+        "camera": [
+          17.5,
+          53.5
+        ],
+        "triangles": 195578,
+        "calls": 31
+      },
+      {
+        "tile": [
+          20,
+          53
+        ],
+        "camera": [
+          20.4,
+          53.5
+        ],
+        "triangles": 184985,
+        "calls": 31
+      },
+      {
+        "tile": [
+          23,
+          53
+        ],
+        "camera": [
+          23.4,
+          53.5
+        ],
+        "triangles": 167812,
+        "calls": 34
+      },
+      {
+        "tile": [
+          26,
+          53
+        ],
+        "camera": [
+          26.4,
+          53.5
+        ],
+        "triangles": 140296,
+        "calls": 37
+      },
+      {
+        "tile": [
+          29,
+          53
+        ],
+        "camera": [
+          29.5,
+          53.4
+        ],
+        "triangles": 127425,
+        "calls": 39
+      },
+      {
+        "tile": [
+          32,
+          53
+        ],
+        "camera": [
+          32.5,
+          53.5
+        ],
+        "triangles": 154482,
+        "calls": 41
+      },
+      {
+        "tile": [
+          35,
+          53
+        ],
+        "camera": [
+          35.5,
+          53.5
+        ],
+        "triangles": 183742,
+        "calls": 42
+      },
+      {
+        "tile": [
+          38,
+          53
+        ],
+        "camera": [
+          38.5,
+          53.5
+        ],
+        "triangles": 212178,
+        "calls": 41
+      },
+      {
+        "tile": [
+          41,
+          53
+        ],
+        "camera": [
+          41.5,
+          53.5
+        ],
+        "triangles": 224709,
+        "calls": 41
+      },
+      {
+        "tile": [
+          44,
+          53
+        ],
+        "camera": [
+          44.5,
+          53.5
+        ],
+        "triangles": 227761,
+        "calls": 40
+      },
+      {
+        "tile": [
+          47,
+          53
+        ],
+        "camera": [
+          47.5,
+          53.5
+        ],
+        "triangles": 207916,
+        "calls": 38
+      },
+      {
+        "tile": [
+          50,
+          53
+        ],
+        "camera": [
+          50.4,
+          53.5
+        ],
+        "triangles": 181747,
+        "calls": 37
+      },
+      {
+        "tile": [
+          53,
+          53
+        ],
+        "camera": [
+          53.5,
+          53.5
+        ],
+        "triangles": 145623,
+        "calls": 31
+      },
+      {
+        "tile": [
+          17,
+          56
+        ],
+        "camera": [
+          17.5,
+          56.5
+        ],
+        "triangles": 139278,
+        "calls": 28
+      },
+      {
+        "tile": [
+          20,
+          56
+        ],
+        "camera": [
+          20.5,
+          56.5
+        ],
+        "triangles": 134236,
+        "calls": 29
+      },
+      {
+        "tile": [
+          23,
+          56
+        ],
+        "camera": [
+          23.4,
+          56.5
+        ],
+        "triangles": 118026,
+        "calls": 33
+      },
+      {
+        "tile": [
+          26,
+          56
+        ],
+        "camera": [
+          26.4,
+          56.5
+        ],
+        "triangles": 106338,
+        "calls": 28
+      },
+      {
+        "tile": [
+          29,
+          56
+        ],
+        "camera": [
+          29.5,
+          56.5
+        ],
+        "triangles": 101640,
+        "calls": 26
+      },
+      {
+        "tile": [
+          32,
+          56
+        ],
+        "camera": [
+          32.5,
+          56.4
+        ],
+        "triangles": 123353,
+        "calls": 40
+      },
+      {
+        "tile": [
+          35,
+          56
+        ],
+        "camera": [
+          35.5,
+          56.5
+        ],
+        "triangles": 143782,
+        "calls": 42
+      },
+      {
+        "tile": [
+          38,
+          56
+        ],
+        "camera": [
+          38.5,
+          56.5
+        ],
+        "triangles": 153253,
+        "calls": 40
+      },
+      {
+        "tile": [
+          41,
+          56
+        ],
+        "camera": [
+          41.5,
+          56.5
+        ],
+        "triangles": 164300,
+        "calls": 39
+      },
+      {
+        "tile": [
+          44,
+          56
+        ],
+        "camera": [
+          44.5,
+          56.5
+        ],
+        "triangles": 163561,
+        "calls": 38
+      },
+      {
+        "tile": [
+          47,
+          56
+        ],
+        "camera": [
+          47.5,
+          56.5
+        ],
+        "triangles": 153152,
+        "calls": 36
+      },
+      {
+        "tile": [
+          50,
+          56
+        ],
+        "camera": [
+          50.5,
+          56.5
+        ],
+        "triangles": 134870,
+        "calls": 33
+      },
+      {
+        "tile": [
+          20,
+          59
+        ],
+        "camera": [
+          20.5,
+          59.5
+        ],
+        "triangles": 97678,
+        "calls": 21
+      },
+      {
+        "tile": [
+          23,
+          59
+        ],
+        "camera": [
+          23.5,
+          59.5
+        ],
+        "triangles": 89571,
+        "calls": 18
+      },
+      {
+        "tile": [
+          26,
+          59
+        ],
+        "camera": [
+          26.4,
+          59.5
+        ],
+        "triangles": 92682,
+        "calls": 15
+      },
+      {
+        "tile": [
+          29,
+          59
+        ],
+        "camera": [
+          29.4,
+          59.5
+        ],
+        "triangles": 98744,
+        "calls": 17
+      },
+      {
+        "tile": [
+          32,
+          59
+        ],
+        "camera": [
+          32.5,
+          59.5
+        ],
+        "triangles": 100975,
+        "calls": 30
+      }
+    ]
+  },
+  "problems": []
+}

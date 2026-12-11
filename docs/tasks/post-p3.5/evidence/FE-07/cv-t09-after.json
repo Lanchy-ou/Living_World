@@ -1,0 +1,75 @@
+{
+ "served": "production build",
+ "replay": "F:/p35-w1/fe07/frontend/public/examples/showcase-day1.json",
+ "replay sha256": "eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62",
+ "frames": 145,
+ "last tick": 144,
+ "lowPower": true,
+ "headed": true,
+ "ticks": {
+  "day": 36,
+  "night": 84,
+  "speech in the six ticks to the day tick": 0,
+  "sleepers at the night tick": 3
+ },
+ "budget": [
+  {
+   "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "headed": true,
+   "replay sha256": "eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62",
+   "size": "1600 x 1000, DPR 1",
+   "stop": "Island",
+   "speed": "16 ticks per second",
+   "runs": [
+    {
+     "displayRefreshHz": 163.9,
+     "sampledMs": 6007,
+     "renderedFrames": 684,
+     "fps": 113.9,
+     "animationFrames": 684,
+     "maxTriangles": 264346,
+     "maxDrawCalls": 101,
+     "firstTick": 0,
+     "lastTick": 96,
+     "ticksShown": 97,
+     "everyTickInOrder": true,
+     "outOfOrder": []
+    },
+    {
+     "displayRefreshHz": 156.3,
+     "sampledMs": 6010,
+     "renderedFrames": 536,
+     "fps": 89.2,
+     "animationFrames": 536,
+     "maxTriangles": 264346,
+     "maxDrawCalls": 101,
+     "firstTick": 0,
+     "lastTick": 96,
+     "ticksShown": 97,
+     "everyTickInOrder": true,
+     "outOfOrder": []
+    },
+    {
+     "displayRefreshHz": 163.9,
+     "sampledMs": 6005,
+     "renderedFrames": 607,
+     "fps": 101.1,
+     "animationFrames": 607,
+     "maxTriangles": 264346,
+     "maxDrawCalls": 101,
+     "firstTick": 0,
+     "lastTick": 96,
+     "ticksShown": 97,
+     "everyTickInOrder": true,
+     "outOfOrder": []
+    }
+   ],
+   "maxTriangles": 264346,
+   "maxDrawCalls": 101,
+   "lowestFps": 89.2,
+   "throttled samples": [],
+   "pass": true
+  }
+ ],
+ "failures": []
+}

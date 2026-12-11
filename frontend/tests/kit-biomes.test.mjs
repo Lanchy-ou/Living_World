@@ -314,7 +314,9 @@ test("ART-05 the kit stays out of the scene and out of the production build", ()
   const files = readdirSync(source, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile());
   for (const entry of files) {
     const path = `${entry.parentPath}/${entry.name}`.replaceAll("\\", "/");
-    if (path.includes("/src/kits/biomes/")) continue;
+    // The generated map page (MAP-01, dev-only) draws the kit too.
+    if (path.includes("/src/kits/biomes/") || path.includes("/src/kits/map/")) continue;
+    if (path.includes("/src/kits/lands/")) continue; // ART-08: the lands kit page builds on the first kit.
     assert.ok(!/biomes|kits-biomes/.test(readFileSync(path, "utf8")), path);
   }
   assert.ok(!readFileSync(new URL("index.html", frontend), "utf8").includes("kits"));

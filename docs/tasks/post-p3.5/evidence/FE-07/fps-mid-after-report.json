@@ -1,0 +1,306 @@
+{
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "midfps": [
+    {
+      "tile": [
+        42,
+        37
+      ],
+      "stop": "Mid",
+      "headed": true,
+      "runs": [
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6001,
+          "renderedFrames": 779,
+          "fps": 129.8,
+          "animationFrames": 779,
+          "maxTriangles": 351382,
+          "maxDrawCalls": 77,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6004,
+          "renderedFrames": 820,
+          "fps": 136.6,
+          "animationFrames": 820,
+          "maxTriangles": 351382,
+          "maxDrawCalls": 77,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6000,
+          "renderedFrames": 838,
+          "fps": 139.7,
+          "animationFrames": 838,
+          "maxTriangles": 351382,
+          "maxDrawCalls": 77,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        }
+      ],
+      "maxTriangles": 351382,
+      "maxDrawCalls": 77,
+      "lowestFps": 129.8,
+      "refreshHz": [
+        163.9,
+        163.9,
+        163.9
+      ]
+    },
+    {
+      "tile": [
+        17,
+        13
+      ],
+      "stop": "Mid",
+      "headed": true,
+      "runs": [
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6002,
+          "renderedFrames": 830,
+          "fps": 138.3,
+          "animationFrames": 830,
+          "maxTriangles": 220756,
+          "maxDrawCalls": 66,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6004,
+          "renderedFrames": 866,
+          "fps": 144.2,
+          "animationFrames": 866,
+          "maxTriangles": 220756,
+          "maxDrawCalls": 66,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6000,
+          "renderedFrames": 881,
+          "fps": 146.8,
+          "animationFrames": 881,
+          "maxTriangles": 220756,
+          "maxDrawCalls": 66,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        }
+      ],
+      "maxTriangles": 220756,
+      "maxDrawCalls": 66,
+      "lowestFps": 138.3,
+      "refreshHz": [
+        163.9,
+        163.9,
+        163.9
+      ]
+    },
+    {
+      "tile": [
+        42,
+        11
+      ],
+      "stop": "Mid",
+      "headed": true,
+      "runs": [
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6001,
+          "renderedFrames": 835,
+          "fps": 139.1,
+          "animationFrames": 835,
+          "maxTriangles": 263227,
+          "maxDrawCalls": 72,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6001,
+          "renderedFrames": 801,
+          "fps": 133.5,
+          "animationFrames": 801,
+          "maxTriangles": 263227,
+          "maxDrawCalls": 72,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6005,
+          "renderedFrames": 815,
+          "fps": 135.7,
+          "animationFrames": 815,
+          "maxTriangles": 263227,
+          "maxDrawCalls": 72,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        }
+      ],
+      "maxTriangles": 263227,
+      "maxDrawCalls": 72,
+      "lowestFps": 133.5,
+      "refreshHz": [
+        163.9,
+        163.9,
+        163.9
+      ]
+    },
+    {
+      "tile": [
+        38,
+        30
+      ],
+      "stop": "Mid",
+      "headed": true,
+      "runs": [
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6001,
+          "renderedFrames": 798,
+          "fps": 133,
+          "animationFrames": 798,
+          "maxTriangles": 327203,
+          "maxDrawCalls": 78,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6004,
+          "renderedFrames": 840,
+          "fps": 139.9,
+          "animationFrames": 840,
+          "maxTriangles": 327203,
+          "maxDrawCalls": 78,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6004,
+          "renderedFrames": 814,
+          "fps": 135.6,
+          "animationFrames": 814,
+          "maxTriangles": 327203,
+          "maxDrawCalls": 78,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        }
+      ],
+      "maxTriangles": 327203,
+      "maxDrawCalls": 78,
+      "lowestFps": 133,
+      "refreshHz": [
+        163.9,
+        163.9,
+        163.9
+      ]
+    },
+    {
+      "tile": [
+        14,
+        32
+      ],
+      "stop": "Mid",
+      "headed": true,
+      "runs": [
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6000,
+          "renderedFrames": 815,
+          "fps": 135.8,
+          "animationFrames": 815,
+          "maxTriangles": 214548,
+          "maxDrawCalls": 64,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6004,
+          "renderedFrames": 899,
+          "fps": 149.7,
+          "animationFrames": 899,
+          "maxTriangles": 214548,
+          "maxDrawCalls": 64,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        },
+        {
+          "displayRefreshHz": 163.9,
+          "sampledMs": 6001,
+          "renderedFrames": 887,
+          "fps": 147.8,
+          "animationFrames": 887,
+          "maxTriangles": 214548,
+          "maxDrawCalls": 64,
+          "firstTick": 0,
+          "lastTick": 96,
+          "ticksShown": 97,
+          "everyTickInOrder": true,
+          "outOfOrder": []
+        }
+      ],
+      "maxTriangles": 214548,
+      "maxDrawCalls": 64,
+      "lowestFps": 135.8,
+      "refreshHz": [
+        163.9,
+        163.9,
+        163.9
+      ]
+    }
+  ],
+  "problems": []
+}
