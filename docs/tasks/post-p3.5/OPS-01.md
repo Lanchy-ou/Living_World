@@ -254,3 +254,53 @@ Frontend and contract checks: NOT_RUN. No file they read changed.
    Frontend and contract checks are `NOT_RUN`.
 7. `open_questions`: OQ-OPS01-1 (balance output drive); `--days` default; machine setup.
 
+
+## Gate 2 review (Claude Code, coordinator, 2026-12-11)
+
+**Verdict: PASS.** Reviewed result commit `29b2f8c` (implementation `7332474`) against
+the card. I did not write this work.
+
+Checks, run in `F:\p35-w1\ops01` with `DEEPSEEK_API_KEY` unset, `LIVING_WORLD_TMP=F:\li-tmp`
+in the process only, and command-scope Git long paths. `origin/main` is still `66f9a19`,
+so no merge was needed.
+
+| Command | Exit | Result |
+| --- | --- | --- |
+| `uv sync --directory backend --locked` | 0 | |
+| `uv run --directory backend ruff check .` / `ruff format --check .` | 0 / 0 | all passed; 373 files formatted |
+| `ruff check` / `ruff format --check` on `scripts/pytest_run.py`, `scripts/clean_tmp.py` | 0 / 0 | |
+| `uv run --directory backend mypy src` | 0 | no issues in 224 source files |
+| `uv run --directory backend lint-imports --no-cache` | 0 | 14 kept, 0 broken |
+| `uv run --directory backend python ../scripts/pytest_run.py -q -p no:cacheprovider` | 0 | 1751 passed, 21 skipped in 8:03; `F:\li-tmp` empty afterwards; no new entry in `C:\Temp` |
+
+Mutation checks (each applied in place, run against the two new test files, then
+restored with `git checkout`):
+
+| Mutation | Result |
+| --- | --- |
+| `pytest_run.py` never deletes its base | 4 failed |
+| free-space comparison disabled in `temp_root.py` | 2 failed |
+| `clean_tmp.py` no longer skips `li-heavy.lock` | 4 failed |
+| `heavy_lock_path` default back to `C:/Temp/li-heavy.lock` | 2 failed |
+
+Findings against the card:
+
+- Goal items 1–5 are met. No `C:/Temp` literal is left in `backend/src` or `scripts/`.
+  The diff lists only allowed files. Every new check has a test that reaches it.
+- Tests that take the heavy lock elsewhere (`test_ct06_balance.py`) pass an explicit
+  path, so the free-space check never reads the CI runner's real disk.
+- Nit (accepted): `campaign.heavy_lock(path)` skips the space check for an explicit path,
+  while the harness entry points check even with `--lock`. The reason in deviation 1
+  holds; no entry point passes a path to `heavy_lock`.
+- Nit (follow-up, OQ-OPS01-1): balance runs check only the temp root's drive. Passing
+  their output folder needs `balance/__main__.py` and `balance/development.py`.
+- Out of scope, pre-existing: `ruff check ../scripts` and `ruff format --check ../scripts`
+  fail on `scripts/gen_v2_inspection_types.py` and one other generator script. CI runs
+  Ruff only on `backend/`, so this does not affect CI.
+- The executor saw entries disappear from `C:\Temp` during its run. That was the
+  coordinator deleting the 2026-12-09 to 2026-12-11 test folders with the owner's OK.
+- In this review commit I also corrected the stale DOC-01 row in the post-P3.5 index
+  (merged as #107) and set the OPS-01 row.
+
+Machine setup (setting `LIVING_WORLD_TMP` and `UV_CACHE_DIR` as user variables,
+scheduling `clean_tmp.py`) is left to the owner, after merge.
