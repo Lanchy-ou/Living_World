@@ -1,0 +1,164 @@
+{
+  "summary": {
+    "files": 22,
+    "identical": true,
+    "largest mean channel difference": 0.0,
+    "largest share of pixels differing by more than 8": 0.0
+  },
+  "files": {
+    "same-today-close-day-14_32.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-close-day-17_13.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-close-day-38_30.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-close-day-42_11.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-close-day-42_37.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-close-night-14_32.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-close-night-17_13.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-close-night-38_30.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-close-night-42_11.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-close-night-42_37.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-island-day-island.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-island-night-island.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-day-14_32.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-day-17_13.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-day-38_30.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-day-42_11.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-day-42_37.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-night-14_32.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-night-17_13.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-night-38_30.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-night-42_11.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    },
+    "same-today-mid-night-42_37.png": {
+      "differing pixels": 0,
+      "pixels": 1600000,
+      "pixels differing by more than 8 of 255": 0,
+      "largest channel difference": 0,
+      "mean channel difference": 0.0
+    }
+  }
+}

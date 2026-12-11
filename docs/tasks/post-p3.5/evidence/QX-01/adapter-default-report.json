@@ -1,0 +1,28 @@
+{
+  "gpu flag": "default",
+  "variants": {
+    "today": "",
+    "asks for high performance": "qx-gpu=high"
+  },
+  "shots": {
+    "page": "1600 x 1000 CSS pixels, device pixel ratio 1.25",
+    "today": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "problems": []
+    },
+    "asks for high performance": {
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawing buffer": {
+        "width": 2000,
+        "height": 1155,
+        "devicePixelRatio": 1.25
+      },
+      "problems": []
+    }
+  }
+}
