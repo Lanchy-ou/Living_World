@@ -133,3 +133,124 @@ Open risks / deferred decisions:
 ```
 
 ## Handoff
+
+### What changed
+
+- New module `backend/src/living_island/temp_root.py`. `temp_root()` returns the
+  directory in `LIVING_WORLD_TMP` when the variable is set, else
+  `tempfile.gettempdir()`. It rejects a relative value (an empty value counts as
+  relative) with a `ValueError` and creates a missing directory.
+  `require_free_space(*paths)` is the one shared free-space check: below 20 GiB free on
+  any drive that holds the given paths, it raises `SystemExit` with a message that
+  names the drive (its mount point) and the free GiB. `heavy_lock_path(lock, *outputs)`
+  runs that check on the root's drive and the outputs' drives, then returns the explicit
+  `--lock` or `<root>/li-heavy.lock`. `remove_entry()` deletes a scratch file or folder
+  and clears read-only flags (Git objects in test repositories) on Windows.
+- `campaign.heavy_lock()` takes `heavy_lock_path(None)` by default, so the balance entry
+  points check the root's drive and lock `<root>/li-heavy.lock`. The three harness entry
+  points (`live_resident`, `multi_resident`, `five_residents provider-check`) now default
+  `--lock` to `None`. Where they take the lock, they call
+  `heavy_lock_path(args.lock, <out>)`, which checks the root's drive and the run's
+  output drive before the lock file exists. The `--lock` flag stays.
+- `backend/pyproject.toml`: the "world is pure" contract also forbids
+  `living_island.temp_root` (the card says `world` must not import it). `world.v2`
+  already forbids every `living_island.*` module.
+- `scripts/pytest_run.py` makes `<root>/li-<12 hex>`, runs
+  `python -m pytest --basetemp <base> [args]` and deletes the base when pytest
+  ends, whether it passes, fails or gets Ctrl+C. It exits with pytest's code: 2 on
+  Ctrl+C, pytest's own "interrupted" code. `--keep` keeps the base and prints its
+  path. An explicit `--basetemp` gets exit 4 (pytest's usage-error code) before
+  anything is created. If the base cannot be deleted, the script prints a warning that
+  points to `clean_tmp.py` and still returns pytest's code.
+- `scripts/clean_tmp.py [--dir DIR] [--days N] [--delete]` lists the `li-*` entries
+  under the root (or `--dir`) that are older than `--days` (default 3, by the entry's
+  own mtime), with their sizes. It never lists `li-heavy.lock`. It skips and names
+  every registered worktree of this repository, from
+  `git worktree list --porcelain`, and says to use `git worktree remove`. It deletes
+  only with `--delete`, reports each entry it could not delete, prints the space freed
+  and exits 0. A `--dir` that is not a folder is a usage error.
+- Tests: `backend/tests/unit/test_temp_root.py` (9 tests) and
+  `backend/tests/unit/test_tmp_scripts.py` (11 tests; 20 test functions, 23 cases).
+- Docs: the `AGENTS.md` "Windows backend checks" section and its definition-of-done
+  line, the `README.md` prerequisites, dated notes (2026-12-11, OPS-01) in
+  `M12-orchestration.md` (§3 clean-up step, §4.1 Windows rules, §4.2 reviewer
+  prompt) and in `M13-plan.md` (host lock), and the OPS-01 row in the post-P3.5 index.
+  CI and its command list are unchanged.
+
+### Commands and results
+
+Run in `F:\p35-w1\ops01` with `DEEPSEEK_API_KEY` unset and `LIVING_WORLD_TMP=F:\li-tmp`
+in the process only, plus the command-scope Git long-paths variables.
+
+| Command | Exit | Result |
+| --- | --- | --- |
+| `uv sync --directory backend --locked` | 0 | |
+| `uv run --directory backend ruff check .` | 0 | All checks passed |
+| `uv run --directory backend ruff format --check .` | 0 | 373 files already formatted |
+| `ruff check` and `ruff format --check` on the two new scripts | 0 | (outside the backend `ruff .` scope) |
+| `uv run --directory backend mypy src` | 0 | no issues in 224 source files |
+| `uv run --directory backend lint-imports --no-cache` | 0 | 14 kept, 0 broken |
+| `uv run --directory backend python ../scripts/pytest_run.py` (on commit `7332474`) | 0 | 1751 passed, 21 skipped in 8:31 |
+| `grep -rni "c:/temp\|c:\\temp" backend/src scripts` | 1 | no match |
+| `uv run --directory backend python ../scripts/clean_tmp.py --dir C:\Temp` (list only) | 0 | 118 entries listed, nothing deleted |
+
+Afterwards `F:\li-tmp` was empty: the base was deleted. I compared listings of
+`C:\Temp` taken before and after: no new entry appeared there. Many entries
+disappeared from `C:\Temp` during the session, including non-`li-*` files
+(`lib01-*.log`, `tmp*`) that no code here touches. Someone else was cleaning that
+folder at the same time. This task deleted nothing outside the worktree and
+`F:\li-tmp`.
+
+An earlier full run, on the uncommitted tree with `-p no:cacheprovider`, ended with
+17 failed, 1724 passed, 21 skipped and 10 errors (exit 1). All 27 came from the
+existing guard "commit executable source and input changes before running the matrix",
+because `backend/src` had uncommitted edits. That run still deleted its base. After the
+commit, the run in the table passed.
+
+Frontend and contract checks: NOT_RUN. No file they read changed.
+
+### Deviations
+
+1. **Explicit path in `campaign.heavy_lock` skips the free-space check.** Only the
+   default path (the one every entry point uses) runs it. The existing test
+   `test_ct06_balance.py` calls `heavy_lock(tmp_path / ...)`. With the check there, it
+   would depend on the real free space of the CI runner, and `ubuntu-latest` often has
+   about 20 GiB free. That test file is outside the allowed files. The harness entry
+   points run the check with an explicit `--lock` too.
+2. **Balance runs check only the temp root's drive.** `balance/__main__.py` and
+   `balance/development.py` call `heavy_lock()` without their output directory, and
+   neither file is in the allowed list. Passing the output there is a two-line follow-up
+   (see open questions).
+3. **`SystemExit` for the space refusal.** The balance entry points have no error
+   handler, so `SystemExit` is the one way all four give a clean message and exit 1.
+   The harness handlers keep catching the relative-path `ValueError` as before.
+4. The free-space check runs where the heavy lock is taken: live harness runs and
+   balance runs. Offline harness runs never took the lock and are unchanged.
+5. No test reaches the live harness lock sites, because a live run needs an owner
+   release. `heavy_lock_path` is tested directly with a lock given and without one.
+
+### Open questions
+
+- OQ-OPS01-1 (not added to `docs/spec/open-questions.md`, which this card does not
+  allow): should the balance entry points pass `--out` / `runs/m13` into
+  `heavy_lock()`, so their output drive is checked too? That needs `__main__.py` and
+  `development.py` in scope.
+- `clean_tmp.py --days 3` is the card's assumption; the owner may change it.
+- Scheduling `clean_tmp.py`, and setting `LIVING_WORLD_TMP` and `UV_CACHE_DIR` as user
+  variables, is machine setup for the coordinator and the owner.
+
+### Required fields
+
+1. `base_commit` / `result_commit`: `66f9a19` (card at `962d15d`) / implementation
+   `7332474`; the result commit is the Handoff commit that follows it on
+   `task/OPS-01-temp-root`.
+2. `status`: `READY_FOR_REVIEW`
+3. `scope_changed`: no. Deviations 1–2 keep within the allowed files.
+4. `human_interventions`: 0.
+5. `rework_rounds`: 0. The first full-suite run failed only because the tree was not
+   yet committed.
+6. `verification`: see the table above. Ruff, format, mypy, import-linter and the full
+   pytest suite through `scripts/pytest_run.py` all exit 0 (1751 passed, 21 skipped).
+   Frontend and contract checks are `NOT_RUN`.
+7. `open_questions`: OQ-OPS01-1 (balance output drive); `--days` default; machine setup.
+
