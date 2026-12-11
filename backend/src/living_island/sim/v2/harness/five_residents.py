@@ -82,6 +82,7 @@ from living_island.sim.v2.harness.provider_check import (
 from living_island.sim.v2.harness.replay import History
 from living_island.sim.v2.harness.starter_resident import PilotFake
 from living_island.sim.v2.scenarios.craft import SEED
+from living_island.temp_root import heavy_lock_path
 from living_island.world.content import EffectiveConfig, ResidentConfig
 from living_island.world.v2.engine import World, initialize
 from living_island.world.v2.engine.snapshot import encode_snapshot
@@ -551,7 +552,9 @@ def check_command(argv: list[str]) -> int:
     parser.add_argument("--live", action="store_true", help="use the released live transport")
     parser.add_argument("--release", type=Path)
     parser.add_argument("--ledger", type=Path)
-    parser.add_argument("--lock", type=Path, default=Path("C:/Temp/li-heavy.lock"))
+    parser.add_argument(
+        "--lock", type=Path, help="host-wide heavy lock (default: <temp root>/li-heavy.lock)"
+    )
     args = parser.parse_args(argv)
     try:
         case = PilotArm.load("on")
@@ -575,7 +578,7 @@ def check_command(argv: list[str]) -> int:
             if not key:
                 raise ValueError("DEEPSEEK_API_KEY must be set in the live process environment")
             transport = ProtectedTransport(p3.HTTPSByteTransport(key), key.encode(), lambda: None)
-            with m14.lock(args.lock, case.task):
+            with m14.lock(heavy_lock_path(args.lock, output), case.task):
                 report = provider_check(
                     case,
                     args.samples,

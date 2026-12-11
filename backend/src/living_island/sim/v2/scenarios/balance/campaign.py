@@ -3,7 +3,6 @@
 import os
 import platform
 import sqlite3
-import tempfile
 from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing, contextmanager
@@ -16,6 +15,7 @@ from typing import Any, Literal
 
 from living_island.persistence.v2.journal import store_once
 from living_island.sim.v2 import cli
+from living_island.temp_root import heavy_lock_path
 from living_island.world.v2.rules.schema import content_hash
 
 from ..calibration.campaign import require_calibration
@@ -33,9 +33,13 @@ type Stage = Literal["development", "acceptance"]
 
 @contextmanager
 def heavy_lock(path: Path | None = None) -> Iterator[None]:
+    """Hold the host-wide heavy lock; the entry points take ``<root>/li-heavy.lock``.
+
+    The default path first runs the shared free-space check on the temp root's drive.
+    An explicit ``path`` is the tests' seam and skips it.
+    """
     if path is None:
-        parent = Path("C:/Temp") if os.name == "nt" else Path(tempfile.gettempdir())
-        path = parent / "li-heavy.lock"
+        path = heavy_lock_path(None)
     lock = path.open("x", encoding="utf-8")
     try:
         with lock:

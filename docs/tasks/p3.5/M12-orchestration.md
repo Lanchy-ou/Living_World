@@ -200,6 +200,11 @@ items from the phase A direction check:
    reads these later; do not wait for a reply.
 9. **Clean up** only what this runbook created:
    - the pytest base folders `C:\Temp\li-*` of finished runs;
+
+     *Note (2026-12-11, OPS-01): pytest bases now live under the temp root
+     (`LIVING_WORLD_TMP`, else the system temp folder) and
+     `scripts/pytest_run.py` deletes them; `scripts/clean_tmp.py` removes old
+     `li-*` leftovers. Remove scratch worktrees with `git worktree remove`.*
    - archive the card's executor and reviewer threads after the notes PR
      merges (the app snapshots their worktrees).
 
@@ -233,6 +238,10 @@ items from the phase A direction check:
   - each pytest run gets a new, unused `--basetemp` under `C:\Temp\li-*`;
   - set command-scope Git long paths: `GIT_CONFIG_COUNT=1`,
     `GIT_CONFIG_KEY_0=core.longpaths`, `GIT_CONFIG_VALUE_0=true`.
+  - *Note (2026-12-11, OPS-01): pytest bases, scratch worktrees and the heavy
+    lock now live under the temp root (`LIVING_WORLD_TMP`, else the system
+    temp folder), not `C:\Temp`. Run pytest through `scripts/pytest_run.py`,
+    which makes and deletes the base (AGENTS.md, "Windows backend checks").*
 - The full suite takes about 40 minutes. Run it in the background with a log
   file, and read the result when it ends.
 - The handoff follows `docs/tasks/_template.md`, with the seven fields.
@@ -257,6 +266,8 @@ items from the phase A direction check:
   `pytest tests/v2 tests/p3/test_trial_registration.py` yourself (§4.1
   Windows rules). Use a scratch worktree on a short path under `C:\Temp`, and
   remove it afterwards.
+  *Note (2026-12-11, OPS-01): put the scratch worktree under the temp root
+  (`LIVING_WORLD_TMP`) instead, and remove it with `git worktree remove`.*
 - **Output.** Write `docs/tasks/p3.5/<ID>-review.md` in the format of
   [P3.5-EN-02-review.md](P3.5-EN-02-review.md):
   - Verdict;

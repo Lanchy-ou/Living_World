@@ -67,6 +67,7 @@ forbidden_modules = [
     "living_island.sim",
     "living_island.persistence",
     "living_island.contract",
+    "living_island.temp_root",
     "anthropic",
     "openai",
     "httpx",

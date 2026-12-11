@@ -25,6 +25,7 @@ viewer studies landed on `main` together, as one squashed commit, in
 | --- | --- | --- | --- |
 | [CL-01](CL-01.md) | Remove the v1 engine from `main` | Accepted at Gate 2 (Codex recheck GATE2_PASS) | #74, `98d0451` (2026-11-29); v1 kept at the `v1-archive` tag |
 | [DOC-01](DOC-01.md) | Overview docs refresh after the post-P3.5 work | This card; Gate 2 and Gate 3 pending | Lands with this index |
+| [OPS-01](OPS-01.md) | Configurable temp root and cleanup for tests and heavy runs | Handoff READY_FOR_REVIEW; Gate 2 and Gate 3 pending | Branch `task/OPS-01-temp-root`, not merged |
 
 ## Display envelope and specification
 
