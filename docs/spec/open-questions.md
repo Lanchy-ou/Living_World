@@ -1787,7 +1787,7 @@ CH-02 and CH-03 built, in place of LR-04's `iris` and `noah`.
 
 ## CR-MT-01: Mountain travel on an elevation layer
 
-**Spec text drafted in MT-01S; awaiting owner signature**
+**Approved; spec text drafted in MT-01S and signed by the owner 2026-12-12**
 
 2026-12-12. The owner requested mountain travel, resident choice between a climb
 and a detour, and slope-dependent stamina. This change is scoped to opt-in v2

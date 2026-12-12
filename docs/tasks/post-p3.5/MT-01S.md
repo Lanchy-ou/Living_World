@@ -149,3 +149,10 @@ the amendment awaits the owner's signature.
 5. `rework_rounds` — 0 review rounds.
 6. `verification` — Gate 1 backend and document checks above passed. Gate 2, Gate 3 and live runs NOT_RUN.
 7. `open_questions` — None for the draft. Owner signature pending.
+
+## Gate 3 (owner, 2026-12-12)
+
+The owner signed the amended spec text on 2026-12-12. The coordinator replaced
+each "pending owner signature" marker with "signed by the owner 2026-12-12" and
+updated the CR-MT-01 status line in `docs/spec/open-questions.md`. No other spec
+text changed.

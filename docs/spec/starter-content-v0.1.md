@@ -544,7 +544,7 @@ need more than a phrase.
 
 ### 5.8 Placements
 
-**Amended by CR-MT-01 (2026-12-12), pending owner signature**
+**Amended by CR-MT-01 (2026-12-12), signed by the owner 2026-12-12**
 
 The base map is unchanged (ADR 0010 Q4, owner CT-D6). An optional elevation
 layer changes the effective map hash (world engine §2). The demonstration
