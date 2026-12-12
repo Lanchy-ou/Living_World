@@ -43,12 +43,18 @@ def bounds(folder, name, kit, stop):
         boxes.append(mask.getbbox())
     pad = {"close": 42, "mid": 28, "map": 18}[stop]
     left, top, right, bottom = zip(*boxes)
-    return (
-        max(0, min(left) - pad),
-        max(0, min(top) - pad),
-        min(2000, max(right) + pad),
-        min(1250, max(bottom) + pad),
-    )
+    x0, y0 = max(0, min(left) - pad), max(0, min(top) - pad)
+    x1, y1 = min(2000, max(right) + pad), min(1250, max(bottom) + pad)
+    # Include the whole scale reference if a native crop reaches her. These pixel
+    # envelopes cover both studio aims on the locked 2000 by 1250 drawing buffer.
+    reach, head, toes, right_edge = {
+        "close": (1254, 884, 1216, 1420),
+        "mid": (1106, 737, 885, 1191),
+        "map": (1029, 652, 701, 1064),
+    }[stop]
+    if x1 > reach and y1 > head:
+        x1, y1 = max(x1, right_edge), max(y1, toes)
+    return x0, y0, x1, y1
 
 
 def subject(folder, kit, name):

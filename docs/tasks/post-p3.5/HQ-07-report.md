@@ -30,7 +30,8 @@ a fixed camera, hour, 1600 × 1000 viewport and 1.25 DPR. The studio plate for
 the high barn raises **both** targets 0.57 tile to include the ridge without
 changing scale. The drawing buffer shows at least 57 pixels above the ridge
 and 75 below the model in both Close masks. The stage uses the HQ-00
-projection and no band lens. The 18 full pairs are below.
+projection and no band lens. The native studio crops include the full scale figure when the subject reaches her.
+The 18 full pairs are below.
 
 | Board · stop | Day | Dusk | Night |
 |---|---|---|---|
