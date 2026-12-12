@@ -4,9 +4,10 @@ import type { Distance } from "./description.ts";
 import { word, type LibraryCatalogue, type Sculpt } from "./entityRows.ts";
 import { YAW, type TerrainField } from "./field.ts";
 import { fireMaterial } from "./material.ts";
+import { quality } from "./quality.ts";
 import type { ShelterBeds } from "./residents/work.ts";
 
-const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
+const suffix = quality.levels;
 const polar = (radius: number, degrees: number) =>
   ({ x: radius * Math.sin(degrees * Math.PI / 180), z: radius * Math.cos(degrees * Math.PI / 180) });
 /**

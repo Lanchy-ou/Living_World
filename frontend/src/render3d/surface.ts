@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { TerrainField } from "./field.ts";
 import type { Look } from "./material.ts";
+import { quality } from "./quality.ts";
 
 /** Lattice units per tile. Leaves are squares of a whole tile, a quarter or an eighth. */
 const UNIT = 16;
@@ -37,7 +38,8 @@ export function buildGround(field: TerrainField, material: THREE.Material) {
     leaves.push([x, z, size]);
     for (const [cx, cz] of [[x, z], [x + size, z], [x, z + size], [x + size, z + size]]) corners.add((cz + UNIT) * stride + cx + UNIT);
   };
-  const quarter = UNIT / 4, eighth = UNIT / 8;
+  // QX-01: `quality.shore` cells a tile side along the waterline (8 on main, or 16).
+  const quarter = UNIT / 4, eighth = UNIT / quality.shore, split = quarter / eighth;
   for (let j = -1; j <= field.height; j++) for (let i = -1; i <= field.width; i++) {
     const x = i * UNIT, z = j * UNIT;
     const grid: number[] = [];
@@ -47,7 +49,7 @@ export function buildGround(field: TerrainField, material: THREE.Material) {
       const ys = [grid[b * 5 + a], grid[b * 5 + a + 1], grid[b * 5 + a + 5], grid[b * 5 + a + 6]].map(at => heights[at]);
       const cx = x + a * quarter, cz = z + b * quarter;
       if (Math.min(...ys) < -0.2 && Math.max(...ys) > -0.65) {
-        for (const [dx, dz] of [[0, 0], [eighth, 0], [0, eighth], [eighth, eighth]]) leaf(cx + dx, cz + dz, eighth);
+        for (let dz = 0; dz < split; dz++) for (let dx = 0; dx < split; dx++) leaf(cx + dx * eighth, cz + dz * eighth, eighth);
       } else leaf(cx, cz, quarter);
     }
   }
@@ -88,10 +90,11 @@ const LEVEL = -0.42, MARGIN = 8;
  * distance from land. The surface carries a meniscus line at the shore and slow sheen.
  */
 export function buildWater(field: TerrainField, look: Look) {
-  const w = (field.width + 2 * MARGIN) * 4, h = (field.height + 2 * MARGIN) * 4;
+  const T = quality.water.texels;
+  const w = (field.width + 2 * MARGIN) * T, h = (field.height + 2 * MARGIN) * T;
   const data = new Uint8Array(w * h * 2), far = new Float32Array(w * h);
   for (let z = 0; z < h; z++) for (let x = 0; x < w; x++) {
-    const sea = field.sample((x + 0.5) / 4 - MARGIN, (z + 0.5) / 4 - MARGIN).sea;
+    const sea = field.sample((x + 0.5) / T - MARGIN, (z + 0.5) / T - MARGIN).sea;
     data[(z * w + x) * 2] = Math.round(255 * sea);
     far[z * w + x] = sea < 0.5 ? 0 : 1e9;
   }
@@ -102,7 +105,7 @@ export function buildWater(field: TerrainField, look: Look) {
     far[i] = Math.min(far[i], reach(x - dir, z) + 1, reach(x, z - dir) + 1,
       reach(x - dir, z - dir) + 1.414, reach(x + dir, z - dir) + 1.414);
   }
-  for (let i = 0; i < w * h; i++) data[i * 2 + 1] = Math.round(255 * Math.min(1, far[i] / 4 / MARGIN));
+  for (let i = 0; i < w * h; i++) data[i * 2 + 1] = Math.round(255 * Math.min(1, far[i] / T / MARGIN));
   const tex = new THREE.DataTexture(data, w, h, THREE.RGFormat);
   tex.minFilter = tex.magFilter = THREE.LinearFilter;
   tex.needsUpdate = true;
@@ -111,15 +114,28 @@ export function buildWater(field: TerrainField, look: Look) {
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
     uniforms: { depthField: { value: tex }, stamp: { value: look.stamp }, sky: look.sky, time, light,
-      span: { value: new THREE.Vector2(w / 4, h / 4) } },
+      span: { value: new THREE.Vector2(w / T, h / T) } },
+    defines: quality.water.cubic ? { CUBIC_FIELD: T.toFixed(1) } : {},
     vertexShader: `varying vec3 world;
       void main(){ world=(modelMatrix*vec4(position,1.)).xyz;
         gl_Position=projectionMatrix*viewMatrix*vec4(world,1.); }`,
     fragmentShader: `uniform sampler2D depthField, stamp; uniform vec2 span; uniform vec3 sky;
       uniform float time, light; varying vec3 world;
+      #ifdef CUBIC_FIELD
+        // QX-01: a bicubic B-spline read of the field from four bilinear taps.
+        vec2 field(vec2 uv){
+          vec2 size=span*CUBIC_FIELD, st=uv*size-.5, i=floor(st), t=st-i;
+          vec2 w0=(1.-t)*(1.-t)*(1.-t)/6., w1=(4.-6.*t*t+3.*t*t*t)/6., w3=t*t*t/6., w2=1.-w0-w1-w3;
+          vec2 g0=w0+w1, g1=w2+w3, h0=(i-.5+w1/g0)/size, h1=(i+1.5+w3/g1)/size;
+          return g0.y*(g0.x*texture2D(depthField,h0).rg+g1.x*texture2D(depthField,vec2(h1.x,h0.y)).rg)
+                +g1.y*(g0.x*texture2D(depthField,vec2(h0.x,h1.y)).rg+g1.x*texture2D(depthField,h1).rg);
+        }
+      #else
+        #define field(uv) texture2D(depthField,uv).rg
+      #endif
       void main(){
         vec2 p=world.xz;
-        vec2 f=texture2D(depthField,(p+${MARGIN}.)/span).rg;
+        vec2 f=field((p+${MARGIN}.)/span);
         // The bank profile of the terrain field gives the depth of resin over the bed.
         float t=clamp((f.r-.32)/.36,0.,1.);
         float depth=max(0.,${LEVEL}+1.09*t*t*(3.-2.*t));

@@ -3,6 +3,7 @@ import type { DisplayFrame } from "../replay/types.ts";
 import { describeFrame } from "./description.ts";
 import { YAW, type TerrainField } from "./field.ts";
 import type { MapCamera } from "./camera.ts";
+import { quality } from "./quality.ts";
 
 type Frame = ReturnType<typeof describeFrame>;
 type Label = { node: HTMLSpanElement; anchor: THREE.Vector3; size?: { width: number; height: number } };
@@ -15,7 +16,7 @@ export interface QuantityLabels {
 export interface ScreenBox { left: number; top: number; right: number; bottom: number }
 /** Asset level: the sculpt, its `_mid` copy for Mid, or its `_map` copy for Island. */
 type Level = "" | "_mid" | "_map";
-const levels = { Island: "_map", Mid: "_mid", Close: "" } as const;
+const levels = quality.levels;
 /**
  * The layer of the scatter's shadow casters: the sun's shadow camera sees it, the map
  * camera does not. A scatter piece casts its shadow from its `_map` copy at every stop: a
@@ -50,7 +51,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
   const root = new THREE.Group();
   const specimen = (name: string) => library.getObjectByName(name) as THREE.Mesh;
   const piece = (name: string) => kit.getObjectByName(name) as THREE.Mesh;
-  let level: Level = "_map";
+  let level: Level = levels.Island;
   // A piece without a copy at a level (the canteen, a landmark at Mid) is drawn in full.
   const shape = (name: string, at: Level) => (specimen(name + at) ?? specimen(name)).geometry;
   const scatterShape = (name: string, at: Level) => (piece(name + at) ?? piece(name)).geometry;
@@ -149,6 +150,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     placed.forEach(dress);
     for (const b of batches) {
       b.mesh.geometry = scatterShape(b.kind, level);
+      if (quality.shadow.drawn) b.caster.geometry = b.mesh.geometry;
       fill(b);
     }
   }
