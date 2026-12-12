@@ -3,7 +3,6 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { coveLayout, MARGIN, SEED } from "../lands/coveLayout.ts";
 import { inlay } from "../lands/coveSurface.ts";
 import { joined, turnAngle, type Catalogue, type Placement } from "../lands/layout.ts";
-import type { KitStage } from "../biomes/stage.ts";
 import { distance, type Lod, type Settings } from "./stage.ts";
 import rig from "./rig.json";
 
@@ -13,28 +12,31 @@ interface Manifest {
   approach: string;
   stops: Record<Lod, { file: string; triangles: number }>;
 }
-const files = import.meta.glob<Manifest>("../../../specimens/quality/*/manifest.json", {
-  eager: true, import: "default",
-});
-export const models = Object.entries(files).map(([path, entry]) => ({
-  ...entry, base: new URL(path, import.meta.url),
-})).sort((a, b) => a.id.localeCompare(b.id));
+export const models: (Manifest & { base: URL })[] = [];
+export function register(files: Record<string, Manifest>) {
+  for (const [path, entry] of Object.entries(files)) {
+    if (models.some(model => model.id === entry.id)) throw Error("Duplicate model id " + entry.id);
+    models.push({ ...entry, base: new URL(path, location.href) });
+  }
+  models.sort((a, b) => a.id.localeCompare(b.id));
+}
 
 const loader = new GLTFLoader();
 const load = async (file: string) => (await loader.loadAsync(file)).scene;
 
 async function cove(root: T.Group, clay: T.MeshStandardMaterial, s: Settings) {
-  const kitFile = (name: string) => "/specimens/clay/" + name;
+  const { files, lands: terrain, first: roundOne, harbour } = document.body.dataset as Record<string, string>;
+  const kitFile = (name: string) => files + name;
   const catalogue = async (name: string) => (await fetch(kitFile(name + ".catalogue.json"))).json() as Promise<Catalogue>;
-  const [lands, first, kit, biomes, port] = await Promise.all([catalogue("lands"), catalogue("biomes"),
-    load(kitFile("lands.glb")), load(kitFile("biomes.glb")), load(kitFile("village.glb"))]);
-  kit.add(...biomes.children, ...port.children);
+  const [lands, first, kit, ground, port] = await Promise.all([catalogue(terrain), catalogue(roundOne),
+    load(kitFile(terrain + ".glb")), load(kitFile(roundOne + ".glb")), load(kitFile(harbour + ".glb"))]);
+  kit.add(...ground.children, ...port.children);
   const board = coveLayout(joined(lands, first));
   const lot = board.grass.find(p => p.node === "shore_cottage")!;
   const level = (cover: string) => first.covers.find(row => row.cover === cover)!.level;
   const grass = level("grass") - 0.004;
   // inlay only uses the mesh library and the clay shader from the kit stage.
-  inlay({ kit, clay } as KitStage, SEED, s.light === "night");
+  inlay({ kit, clay } as Parameters<typeof inlay>[0], SEED, s.light === "night");
   const suffix = { close: "", mid: "_mid", map: "_map" }[distance(s.view)];
   function layer(places: Placement[], y: number, cast: boolean) {
     const groups = new Map<string, Placement[]>();
@@ -102,10 +104,10 @@ async function house(s: Settings) {
   return { scene, data: { lod, glbBytes: bytes.byteLength, loadMs, modelTriangles: stop.triangles } };
 }
 
-export async function build(s: Settings, clay: T.MeshStandardMaterial) {
+export async function build(s: Settings, clay?: T.MeshStandardMaterial) {
   const root = new T.Group();
   const [model, residents, origin] = await Promise.all([house(s), load("/clay/residents.glb"),
-    s.context === "cove" ? cove(root, clay, s) : new T.Vector3()]);
+    clay ? cove(root, clay, s) : new T.Vector3()]);
   if (s.context === "studio") {
     const floor = new T.Mesh(new T.PlaneGeometry(250, 250),
       new T.MeshStandardMaterial({ color: new T.Color(0.48, 0.445, 0.39), roughness: 0.86 }));
@@ -117,6 +119,12 @@ export async function build(s: Settings, clay: T.MeshStandardMaterial) {
   function resident(id: string, at: T.Vector3) {
     const person = residents.getObjectByName(id)!;
     person.position.copy(at);
+    // The small alpha decal varied by one RGB step across GPU mip builds at Mid.
+    // Sample the original artwork directly, on both sides of the comparison.
+    const face = person.getObjectByName(id + "-face") as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
+    const paint = face.material.map!;
+    paint.generateMipmaps = false;
+    paint.minFilter = T.LinearFilter;
     person.traverse(node => {
       if (node.name.endsWith("-canteen")) node.visible = false;
       if (node instanceof T.Mesh && !node.name.endsWith("-face")) node.castShadow = node.receiveShadow = true;

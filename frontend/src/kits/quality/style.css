@@ -22,6 +22,8 @@ canvas { display: block; width: 100%; aspect-ratio: 8/5 }
 #caption { top: 14px }
 output { bottom: 14px; font: 12px/1.55 monospace; max-width: calc(100% - 28px) }
 .hidden :is(output, #caption), output:empty { display: none }
+.bare .viewer { position: fixed; inset: 0; border-radius: 0 }
+.bare :is(header, aside, output, #caption) { display: none }
 aside { width: 255px; padding: 16px 0 }
 #controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px 10px }
 #controls label:first-child { grid-column: 1/-1 }
