@@ -1,0 +1,397 @@
+{
+  "mode": "work",
+  "chrome": "158.0.8127.108",
+  "gpu": "high",
+  "native": [
+    1,
+    2560,
+    1440
+  ],
+  "dpr": 1,
+  "viewport": [
+    1600,
+    1000
+  ],
+  "speed": 16,
+  "durationMs": 6000,
+  "variants": {
+    "default": {
+      "query": "",
+      "showcase": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": {
+          "width": 1600,
+          "height": 924,
+          "devicePixelRatio": 1
+        },
+        "refreshHz": 163.9,
+        "island": {
+          "tile": null,
+          "camera": {
+            "x": 29.638529207611235,
+            "y": 0,
+            "z": 33.17799291826574,
+            "height": 49.79204771066541,
+            "level": "Island",
+            "followId": null
+          },
+          "maxTriangles": 264346,
+          "maxCalls": 101,
+          "frames": 951,
+          "elapsed": 6000.0,
+          "ticks": 97,
+          "firstTick": 0,
+          "lastTick": 96,
+          "skipped": [],
+          "fps": 158.5,
+          "median": 163.93,
+          "p05": 161.29,
+          "intervalsMs": {
+            "5.9": 46,
+            "6": 344,
+            "6.1": 456,
+            "6.2": 65,
+            "6.3": 4,
+            "12": 3,
+            "12.1": 21,
+            "12.2": 10,
+            "12.3": 1,
+            "30.4": 1
+          },
+          "workMedianMs": 4.6
+        },
+        "mid": {
+          "tile": [
+            42,
+            37
+          ],
+          "camera": {
+            "x": 42.34992281913324,
+            "y": 0,
+            "z": 37.44388531547971,
+            "height": 15,
+            "level": "Mid",
+            "followId": null
+          },
+          "maxTriangles": 351382,
+          "maxCalls": 77,
+          "frames": 938,
+          "elapsed": 6006.1,
+          "ticks": 95,
+          "firstTick": 0,
+          "lastTick": 94,
+          "skipped": [],
+          "fps": 156.17,
+          "median": 163.93,
+          "p05": 161.29,
+          "intervalsMs": {
+            "5.8": 3,
+            "5.9": 43,
+            "6": 347,
+            "6.1": 428,
+            "6.2": 79,
+            "6.3": 6,
+            "12": 4,
+            "12.1": 21,
+            "12.2": 3,
+            "12.3": 1,
+            "18.1": 1,
+            "48.6": 1,
+            "96.9": 1
+          },
+          "workMedianMs": 4.7
+        },
+        "close": {
+          "tile": [
+            41,
+            47
+          ],
+          "camera": {
+            "x": 41.49062771096888,
+            "y": 0,
+            "z": 47.45548619642343,
+            "height": 6.5,
+            "level": "Close",
+            "followId": null
+          },
+          "maxTriangles": 346579,
+          "maxCalls": 42,
+          "frames": 982,
+          "elapsed": 6000,
+          "ticks": 97,
+          "firstTick": 0,
+          "lastTick": 96,
+          "skipped": [],
+          "fps": 163.67,
+          "median": 163.93,
+          "p05": 161.29,
+          "intervalsMs": {
+            "5.8": 2,
+            "5.9": 46,
+            "6": 377,
+            "6.1": 465,
+            "6.2": 84,
+            "6.3": 3,
+            "12": 1,
+            "12.1": 2,
+            "18.3": 1,
+            "24.3": 1
+          },
+          "workMedianMs": 3.9
+        },
+        "problems": []
+      }
+    },
+    "coast": {
+      "query": "rq-ground&rq-scatter&rq-forest&rq-light&rq-water",
+      "showcase": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": {
+          "width": 1600,
+          "height": 924,
+          "devicePixelRatio": 1
+        },
+        "refreshHz": 163.9,
+        "island": {
+          "tile": null,
+          "camera": {
+            "x": 29.638529207611235,
+            "y": 0,
+            "z": 33.17799291826574,
+            "height": 49.79204771066541,
+            "level": "Island",
+            "followId": null
+          },
+          "maxTriangles": 262010,
+          "maxCalls": 103,
+          "frames": 617,
+          "elapsed": 6005.9,
+          "ticks": 97,
+          "firstTick": 0,
+          "lastTick": 96,
+          "skipped": [],
+          "fps": 102.73,
+          "median": 83.33,
+          "p05": 54.95,
+          "intervalsMs": {
+            "5.9": 4,
+            "6": 122,
+            "6.1": 162,
+            "6.2": 16,
+            "12": 36,
+            "12.1": 154,
+            "12.2": 78,
+            "12.3": 3,
+            "18.1": 4,
+            "18.2": 25,
+            "18.3": 2,
+            "24.2": 4,
+            "24.3": 3,
+            "30.3": 1,
+            "36.3": 2,
+            "42.4": 1
+          },
+          "workMedianMs": 10.9
+        },
+        "mid": {
+          "tile": [
+            42,
+            37
+          ],
+          "camera": {
+            "x": 42.34992281913324,
+            "y": 0,
+            "z": 37.44388531547971,
+            "height": 15,
+            "level": "Mid",
+            "followId": null
+          },
+          "maxTriangles": 351100,
+          "maxCalls": 77,
+          "frames": 898,
+          "elapsed": 6006,
+          "ticks": 97,
+          "firstTick": 0,
+          "lastTick": 96,
+          "skipped": [],
+          "fps": 149.52,
+          "median": 163.93,
+          "p05": 82.64,
+          "intervalsMs": {
+            "5.8": 1,
+            "5.9": 41,
+            "6": 309,
+            "6.1": 396,
+            "6.2": 53,
+            "6.3": 5,
+            "12": 3,
+            "12.1": 59,
+            "12.2": 27,
+            "12.3": 3,
+            "12.4": 1
+          },
+          "workMedianMs": 5.5
+        },
+        "close": {
+          "tile": [
+            41,
+            47
+          ],
+          "camera": {
+            "x": 41.49062771096888,
+            "y": 0,
+            "z": 47.45548619642343,
+            "height": 6.5,
+            "level": "Close",
+            "followId": null
+          },
+          "maxTriangles": 341164,
+          "maxCalls": 44,
+          "frames": 989,
+          "elapsed": 6005.8,
+          "ticks": 97,
+          "firstTick": 0,
+          "lastTick": 96,
+          "skipped": [],
+          "fps": 164.67,
+          "median": 163.93,
+          "p05": 161.29,
+          "intervalsMs": {
+            "5.7": 1,
+            "5.8": 1,
+            "5.9": 50,
+            "6": 382,
+            "6.1": 459,
+            "6.2": 92,
+            "6.3": 2,
+            "12.2": 2
+          },
+          "workMedianMs": 3.6
+        },
+        "problems": []
+      }
+    },
+    "high": {
+      "query": "rq-ground&rq-scatter&rq-forest&rq-light&rq-water&rq-press&rq-clay&rq-air&rq-finish",
+      "showcase": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": {
+          "width": 1600,
+          "height": 924,
+          "devicePixelRatio": 1
+        },
+        "refreshHz": 163.9,
+        "island": {
+          "tile": null,
+          "camera": {
+            "x": 29.638529207611235,
+            "y": 0,
+            "z": 33.17799291826574,
+            "height": 49.79204771066541,
+            "level": "Island",
+            "followId": null
+          },
+          "maxTriangles": 300479,
+          "maxCalls": 104,
+          "frames": 907,
+          "elapsed": 6012,
+          "ticks": 97,
+          "firstTick": 0,
+          "lastTick": 96,
+          "skipped": [],
+          "fps": 150.86,
+          "median": 163.93,
+          "p05": 82.64,
+          "intervalsMs": {
+            "5.8": 1,
+            "5.9": 32,
+            "6": 334,
+            "6.1": 405,
+            "6.2": 63,
+            "6.3": 2,
+            "12": 10,
+            "12.1": 32,
+            "12.2": 23,
+            "12.3": 2,
+            "18.2": 1,
+            "24.2": 1,
+            "84.9": 1
+          },
+          "workMedianMs": 6.0
+        },
+        "mid": {
+          "tile": [
+            42,
+            37
+          ],
+          "camera": {
+            "x": 42.34992281913324,
+            "y": 0,
+            "z": 37.44388531547971,
+            "height": 15,
+            "level": "Mid",
+            "followId": null
+          },
+          "maxTriangles": 389568,
+          "maxCalls": 77,
+          "frames": 990,
+          "elapsed": 6006.0,
+          "ticks": 97,
+          "firstTick": 0,
+          "lastTick": 96,
+          "skipped": [],
+          "fps": 164.84,
+          "median": 163.93,
+          "p05": 161.29,
+          "intervalsMs": {
+            "5.7": 1,
+            "5.8": 2,
+            "5.9": 47,
+            "6": 371,
+            "6.1": 487,
+            "6.2": 77,
+            "6.3": 3,
+            "6.4": 1,
+            "12": 1
+          },
+          "workMedianMs": 3.7
+        },
+        "close": {
+          "tile": [
+            41,
+            47
+          ],
+          "camera": {
+            "x": 41.49062771096888,
+            "y": 0,
+            "z": 47.45548619642343,
+            "height": 6.5,
+            "level": "Close",
+            "followId": null
+          },
+          "maxTriangles": 379632,
+          "maxCalls": 44,
+          "frames": 991,
+          "elapsed": 6006.1,
+          "ticks": 97,
+          "firstTick": 0,
+          "lastTick": 96,
+          "skipped": [],
+          "fps": 165.0,
+          "median": 163.93,
+          "p05": 161.29,
+          "intervalsMs": {
+            "5.8": 2,
+            "5.9": 37,
+            "6": 388,
+            "6.1": 491,
+            "6.2": 68,
+            "6.3": 5
+          },
+          "workMedianMs": 3.6
+        },
+        "problems": []
+      }
+    }
+  }
+}
