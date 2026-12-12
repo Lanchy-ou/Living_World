@@ -22,6 +22,11 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     throw error;
   }
   const discard = () => { disposeLibrary(library); disposeLibrary(kit); };
+  const study = import.meta.env.DEV && location.search.includes("hq-")
+    ? await import("./hq/study.ts").then(m => m.experiment(location.search)).catch(error => {
+      discard();
+      throw error;
+    }) : undefined;
   if (signal.aborted) { discard(); return; }
   let renderer: THREE.WebGLRenderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" }); }
@@ -44,6 +49,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   const ground = buildGround(field, sheet), water = buildWater(field, look);
   const props = makeProps(library, kit, field, bundle.frames[0], clay, overlay, wording);
   const lens = makeLens();
+  if (import.meta.env.DEV && study?.post) lens.configure?.(study.post);
   const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight();
   const rim = new THREE.DirectionalLight(), sun = new THREE.DirectionalLight();
   fill.position.set(1, 0.7, 0.65);
@@ -56,6 +62,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   sun.shadow.normalBias = 0.012;
   sun.shadow.radius = 2.4;
   scene.add(ground, water.mesh, props.root, hemi, fill, rim, sun, sun.target);
+  if (import.meta.env.DEV) study?.setup(renderer, scene, sun, hemi, clay, sheet, signal);
 
   const towardSun = new THREE.Vector3(), aim = new THREE.Matrix4();
   const axisX = new THREE.Vector3(), axisY = new THREE.Vector3(), centre = new THREE.Vector3();
@@ -77,6 +84,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     sun.position.copy(centre).addScaledVector(towardSun, reach + 8);
     Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach,
       near: 0.1, far: 2 * reach + 16 });
+    if (import.meta.env.DEV) study?.fit(sun.shadow.camera, axisX, axisY, width, depth);
     sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
   }
@@ -100,6 +108,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     // Scatter is warm under the sun and a faint grey-blue under the moon.
     look.graze.value.setRGB(0.035, 0.05, 0.075).lerp(new THREE.Color(0.19, 0.085, 0.043), day);
     water.light.value = day;
+    if (import.meta.env.DEV) study?.light(day);
   }
 
   function resize() {
