@@ -55,7 +55,7 @@ class Bench:
             bm.faces.new([points[i] for i in f])
         bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
         bm.normal_update()
-        if self.icon or (not self.close and radius < 0.014):
+        if self.icon or (not self.close and radius < 0.022):
             radius = 0
         if radius:
             edges = [e for e in bm.edges if e.calc_face_angle() > 0.57]
@@ -97,6 +97,19 @@ class Bench:
         faces = [tuple(range(n)), tuple(range(n, 2 * n))]
         faces += [((i - 1) % n, i, i + n, (i - 1) % n + n) for i in range(n)]
         self.solid([(x, y, z) for z in (z0, z1) for x, y in outline], faces, *args)
+
+    def lap(self, half, length, lip, tone, variant):
+        """Mid roof field. Only the face and the downturned toe survive at this scale."""
+        corners = ((-half, 0, 0), (half, 0, 0), (-half, 0, lip),
+                   (half, 0, lip), (-half, length, lip), (half, length, lip))
+        start = len(self.positions)
+        self.positions.extend(self.transform @ Vector(v) for v in corners)
+        for offset, patch, axis in ((0, "edge", (0, -1, 0)), (2, variant, (0, 0, 1))):
+            self.faces.append(tuple(start + offset + i for i in (0, 1, 3, 2)))
+            self.panes.append(False)
+            normal = self.transform.to_3x3() @ Vector(axis)
+            for uv in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                self.corners.append((normal, linear(tone), patch, uv))
 
     def box(self, center, size, *args):
         x, y, z = center

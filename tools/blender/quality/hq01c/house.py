@@ -76,10 +76,11 @@ def eye(b, center, r):
     with b.frame(center, tilt=pi / 2):
         b.lathe((0, 0, 0), [(r, -0.025), (r, 0.05)], OIL, sides=32)
         b.lathe((0, 0, 0), [(r * 0.72, 0.045), (r * 0.72, 0.055)], LAMP, "glass", 32)
-        if not b.icon:
+        if b.close:
             b.lathe((0, 0, 0), [(r * k, h) for k, h in
                     ((0.68, 0.045), (0.68, 0.073), (0.73, 0.08), (0.84, 0.08),
                      (0.91, 0.07), (0.94, 0.043))], CREAM, sides=32, closed=True)
+        if not b.icon:
             for a in (0, pi / 2):
                 with b.frame(turn=a):
                     b.box((0, 0, 0.065), (r * 1.45, 0.023, 0.025), FIR, 0.004, "wood")

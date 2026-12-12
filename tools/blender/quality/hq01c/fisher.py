@@ -50,12 +50,12 @@ def blossoms(b):
         x = rng.uniform(-0.27, 0.27)
         length = rng.uniform(0.105, 0.199)
         green = rng.choice(("296455", "4b8850", "7cb347", "99b843", "348364"))
-        with b.frame((x, -0.229, -0.252), turn=rng.uniform(-1.2, 1.2),
-                     tilt=rng.uniform(-0.56, 1.94), roll=rng.uniform(-0.69, 0.69)):
+        with b.frame((x, -0.229, -0.239), turn=rng.uniform(-1.2, 1.2),
+                     tilt=rng.uniform(-0.49, 1.2), roll=rng.uniform(-0.64, 0.64)):
             b.solid([(0, 0, 0), (-0.048, -0.006, length * 0.54), (0, -0.048, length),
                      (0.048, -0.006, length * 0.54), (0, -0.033, length * 0.5),
                      (0, 0.007, length * 0.51)],
-                    [(j, (j + 1) % 4, tip) for j in range(4) for tip in (4, 5)], green)
+                    [(j, (j + 1) % 4, tip) for j in range(4) for tip in (4, 5)], green, smooth=True)
     for x, z, paint in ((-0.205, -0.118, "ff5841"), (-0.126, -0.058, CREAM),
                         (-0.03, -0.143, "f7403f"), (0.088, -0.082, "ff6945"),
                         (0.214, -0.119, "ffce59")):
@@ -68,7 +68,8 @@ def blossoms(b):
             for j in range(5):
                 a = tau * j / 5
                 b.lathe((0.031 * cos(a), 0.031 * sin(a), 0),
-                        [(0.013, -0.019), (0.028, 0.002), (0.019, 0.019)], paint, sides=7)
+                        [(0.013, -0.019), (0.028, 0.002), (0.023, 0.016),
+                         (0.011, 0.021)], paint, sides=10)
             b.lathe((0, 0, 0), [(0.02, 0), (0.018, 0.022), (0.009, 0.029)], GILT, sides=10)
 
 

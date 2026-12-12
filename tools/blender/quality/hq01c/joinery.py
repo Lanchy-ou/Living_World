@@ -62,8 +62,7 @@ def slope(b, size, side):
                                (a - bevel, 0), (a, bevel * 0.7), (a, length)]
                     b.plate(outline, 0, lip, color, 0.007 if b.close else 0, f"tile{variant}")
                 else:
-                    # Mid reads the cuts on a flat tile. Only the eaves need a return.
-                    b.box((0, length / 2, lip / 2), (2 * a, length, lip), color, 0, f"tile{variant}")
+                    b.lap(a, length, lip, color, f"tile{variant}")
 
 
 def ridge(b, size):
@@ -72,7 +71,8 @@ def ridge(b, size):
     r = 0.092 if small else 0.146
     count = 4 if small else 10
     step = 2 * half / count
-    arc = [(cos(pi * i / 10) * r, sin(pi * i / 10) * r - 0.024) for i in range(11)]
+    n = 12 if b.close else 5
+    arc = [(cos(pi * i / n) * r, sin(pi * i / n) * r - 0.024) for i in range(n + 1)]
     arc += [(-r, -0.08), (r, -0.08)]
     with b.frame(turn=pi / 2):
         for i in range(count):
@@ -142,7 +142,7 @@ def window(b, side, x):
                     b.box((u, -0.035, 0), (0.072, 0.021, 0.679), "328478", 0.005, "wood")
                 b.panel([(-0.043, 0), (0, 0.074), (0.043, 0), (0, -0.074)],
                         -0.049, 0.012, MINT, 0.004)
-    b.box((0, -0.14, 0), (0.033, 0.045, 0.58), CREAM, 0.006, "wood")
+    b.box((0, -0.14, 0), (0.033, 0.045, 0.604), CREAM, 0.006, "wood")
     b.box((0, -0.14, 0.024), (0.48, 0.049, 0.036), CREAM, 0.006, "wood")
     b.box((0, -0.116, -0.37), (0.736, 0.237, 0.093), FIR, 0.013, "wood")
     if b.close:
@@ -182,7 +182,7 @@ def door(b):
     b.box((0.169, -0.197, 0.621), (0.094, 0.03, 0.193), LEAD, 0.014, "metal")
     if b.close:
         tack(b, 0.169, -0.21, 0.555)
-    with b.frame((0.169, -0.185, 0.657), tilt=pi / 2):
+    with b.frame((0.169, -0.206, 0.657), tilt=pi / 2):
         b.lathe((0, 0, 0), [(0.053, 0), (0.047, 0.018), (0.031, 0.033),
                             (0.044, 0.063), (0.021, 0.085)], GILT, "metal")
     for i in range(2):
