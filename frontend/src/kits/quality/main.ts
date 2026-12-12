@@ -6,6 +6,8 @@ import { resources } from "./resources.ts";
 import rig from "./rig.json";
 
 const canvas = document.querySelector("canvas")!;
+const bare = new URLSearchParams(location.search).has("bare");
+document.body.classList.toggle("bare", bare);
 const { scene, frame, paint, renderer } = stage(canvas);
 const get = (id: string) => document.getElementById(id)!;
 const picker = get("model") as HTMLSelectElement;
@@ -46,15 +48,16 @@ const settings: Settings = { id: "baseline", view: "close", light: "day", contex
 let assets: ReturnType<typeof resources> | undefined;
 let data: Awaited<ReturnType<typeof build>>["data"];
 let intervals: number[] = [], previous = 0, loading = false;
+let timing = false;
 const mb = (bytes: number) => (bytes / 1048576).toFixed(2);
 const mean = (items: number[]) => items.reduce((a, b) => a + b, 0) / items.length;
 function stats() {
   const { triangles, calls } = renderer.info.render;
   return { ...settings, ...data, ...assets!.bytes, triangles, calls, ...renderer.info.memory,
-    gpu, width: canvas.width, height: canvas.height };
+    gpu, width: canvas.width, height: canvas.height, cssWidth: canvas.clientWidth, cssHeight: canvas.clientHeight };
 }
 function update(now: number) {
-  if (!loading && assets) {
+  if (!loading && assets && (!bare || timing)) {
     paint();
     if (previous) intervals.push(now - previous);
     previous = now;
@@ -63,7 +66,7 @@ function update(now: number) {
       const s = stats();
       get("stats").textContent = [
         `${s.triangles.toLocaleString("en")} triangles   ${s.calls} calls   ${(1000 / ms).toFixed(1)} fps   ${ms.toFixed(2)} ms`,
-        `${s.geometries} geometries ~${mb(s.geometryBytes!)} MiB   ${s.textures} textures ~${mb(s.textureBytes!)} MiB`,
+        `${s.geometries} geometries ~${mb(s.geometryBytes)} MiB   ${s.textures} textures ~${mb(s.textureBytes)} MiB`,
         `GLB ${s.glbBytes.toLocaleString("en")} B   ${s.loadMs.toFixed(1)} ms   ${s.width} × ${s.height}`,
       ].join("\n");
       intervals = [];
@@ -89,18 +92,20 @@ async function show(change: Partial<Settings>) {
   get("reference").setAttribute("aria-pressed", String(base));
   candidate.setAttribute("aria-pressed", String(!base));
   assets?.dispose();
-  const clay = clayMaterial();
+  const clay = settings.context === "cove" ? clayMaterial() : undefined;
   const result = await build(settings, clay);
   assets = resources(result.root);
   data = result.data;
   scene.add(result.root);
-  frame(settings, result.origin, clay);
+  frame(settings, result.origin, clay?.userData.look);
   const model = models.find(m => m.id === settings.id)!;
   get("caption").textContent = `${model.title}  /  ${data.lod}  ·  ${data.modelTriangles.toLocaleString("en")} tris per house`;
   get("message").textContent = model.approach;
   intervals = [];
   previous = 0;
   loading = false;
+  // Prime the shadow pass. A paused capture only paints again on request.
+  if (bare) paint();
   await next();
   await next();
   document.body.dataset.ready = "1";
@@ -131,6 +136,8 @@ window.onkeydown = event => {
   if (event.key.toLowerCase() === "h") document.body.classList.toggle("hidden");
 };
 async function measure() {
+  timing = true;
+  await next();
   const start = await next(), samples = [];
   let last = start;
   while (last - start < 6000) {
@@ -139,6 +146,7 @@ async function measure() {
     last = now;
   }
   samples.sort((a, b) => a - b);
+  timing = false;
   return { ...stats(), frames: samples.length, elapsedMs: last - start, frameMs: mean(samples),
     p95Ms: samples[Math.floor(samples.length * 0.95)], fps: 1000 / mean(samples) };
 }

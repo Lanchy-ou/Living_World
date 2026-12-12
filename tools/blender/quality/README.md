@@ -65,6 +65,42 @@ Use Studio for 1, 12 or 48 copies. Copper Cove replaces the front cottage in the
 seeded VIS-10 layout, leaving the second cottage as context. The subject always
 uses its own GLB materials, including the baseline. Grey and wire affect only the subject.
 
+## Capture and measure
+
+With the page served as above, use Chrome, Playwright and Pillow from the existing
+environment. Replace the example ID with the exact value of your manifest's `id`.
+Choose a new output folder for each trial. Do not commit these full sets.
+
+```powershell
+python frontend/tests/quality-capture.py --candidate hq01a --out "$out/runtime"
+python frontend/tests/quality-capture.py --candidate hq01a --out "$out/detail" --images-only --view window roof --mode material --light day
+python frontend/tests/quality-capture.py --candidate hq01a --out "$out/grid" --timing-only
+```
+
+The first command produces 81 studio pairs (9 views × 3 lights × 3 modes),
+9 Copper Cove pairs (3 stops × 3 lights, material), and `measurements.json`.
+The left half is the baseline. The right half is the candidate. Each half is a
+lossless 2000 × 1250 capture, named by context, mode, view and light. The script
+uses the paused canvas with reduced motion and no UI. Use `--candidate baseline`
+for single frames. Use `--verify-identical` with a duplicate under a different
+ID to fail on a nonzero RGB difference. Compare `rgbSha256` between runs, since
+timings will vary. Use `--url http://127.0.0.1:PORT` for a different Vite port.
+`--lens` and `--lod close|mid|map` change photos only. Map has no lens in Watch.
+
+The grid holds the Map camera, day, material and lens off fixed, at 1600 × 1000
+CSS pixels and DPR 1.25. Each model gets nine six-second animation-frame windows,
+one per forced LOD × 1, 12 and 48 copies. All houses stay in view. Clones share
+geometry and materials without merging draw calls across houses. Compare one axis
+at a time. The FPS and mean / p95 frame times include browser scheduling and
+refresh limits. They are not GPU timers. Calls and triangles are steady-state
+renderer totals with Ella and the floor, after warming the cached shadow pass.
+The model-only count comes from the manifest. Load time covers GLB fetch through
+parse including dependent image loads, with normal browser caching. It excludes
+shader compilation, neighbors, residents and upload. GLB bytes exclude external
+textures. Approximate bytes count shared geometry arrays once and estimate RGBA8
+material maps including mipmaps, excluding render targets and driver overhead.
+The resident face decal uses direct linear sampling to keep tiny features stable.
+
 ## Rebuild the reference
 
 ```powershell

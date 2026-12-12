@@ -42,7 +42,9 @@ export function stage(canvas: HTMLCanvasElement) {
   scene.add(hemi, fill, rim, sun, sun.target);
   const lens = makeLens();
   let strength = 0;
-  function frame(s: Settings, origin: T.Vector3, clay: T.MeshStandardMaterial) {
+  function frame(s: Settings, origin: T.Vector3, look?: {
+    sky: { value: T.Color }; graze: { value: T.Color }; dents: { value: number }; prints: { value: number };
+  }) {
     renderer.setPixelRatio(s.dpr);
     renderer.setSize(rig.width, rig.height, false);
     lens.resize(canvas.width, canvas.height);
@@ -70,11 +72,12 @@ export function stage(canvas: HTMLCanvasElement) {
     sun.color.copy(tint("#C4D4EC", "#FFEBD0")).lerp(new T.Color("#FFB786"), twilight);
     sun.intensity = 1.2 + 2.2 * day;
     scene.background = tint("#203347", "#538A89");
-    const look = clay.userData.look;
-    look.sky.value.copy(tint("#5B7C9E", "#CFE6F2"));
-    look.graze.value.setRGB(0.035, 0.05, 0.075).lerp(new T.Color(0.19, 0.085, 0.043), day);
-    look.dents.value = T.MathUtils.clamp((rig.height / height - 12) / 60, 0.15, 1);
-    look.prints.value = T.MathUtils.clamp((rig.height / height - 75) / 45, 0, 1);
+    if (look) {
+      look.sky.value.copy(tint("#5B7C9E", "#CFE6F2"));
+      look.graze.value.setRGB(0.035, 0.05, 0.075).lerp(new T.Color(0.19, 0.085, 0.043), day);
+      look.dents.value = T.MathUtils.clamp((rig.height / height - 12) / 60, 0.15, 1);
+      look.prints.value = T.MathUtils.clamp((rig.height / height - 75) / 45, 0, 1);
+    }
 
     const direction = new T.Vector3(-0.5, 0.74 - 0.3 * twilight, 0.45).normalize();
     const reach = Math.hypot(width, height * Math.SQRT2) / 2 + 2.5;
