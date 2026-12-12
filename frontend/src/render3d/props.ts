@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import type { DisplayFrame } from "../replay/types.ts";
 import { describeFrame } from "./description.ts";
-import { YAW, type TerrainField } from "./field.ts";
+import { noise, YAW, type TerrainField } from "./field.ts";
+import { study } from "./study.ts";
 import type { MapCamera } from "./camera.ts";
 import { quality } from "./quality.ts";
 
@@ -139,7 +140,16 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
       if (within(view.drawn, across, toward)) drawn.push(matrix);
       else if (within(view.cast, across, toward)) cast.push(matrix);
     });
-    [...drawn, ...cast].forEach((matrix, i) => b.mesh.setMatrixAt(i, matrix));
+    const tint = study.forest && /^(conifer|broadleaf)/.test(b.kind) ? new THREE.Color() : undefined;
+    [...drawn, ...cast].forEach((matrix, i) => {
+      b.mesh.setMatrixAt(i, matrix);
+      if (tint) {
+        // Use the tile, never the instance index (which changes with culling).
+        const t = noise(matrix.elements[12], matrix.elements[14], field.seed ^ 137);
+        b.mesh.setColorAt(i, tint.setRGB(.64 + .63 * t, .82 + .35 * t, 1.29 - .54 * t));
+      }
+    });
+    if (b.mesh.instanceColor) b.mesh.instanceColor.needsUpdate = true;
     b.mesh.count = drawn.length;
     b.caster.count = drawn.length + cast.length;
     b.mesh.instanceMatrix.needsUpdate = true;

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { study } from "./study.ts";
 
 /**
  * QX-01 study switches (docs/tasks/post-p3.5/QX-01.md). Each is a `qx-` query parameter of
@@ -43,19 +44,21 @@ export const quality = {
     return asked === null ? Math.min(1.5, device) : asked === "device" ? device : Number(asked);
   },
   shadow: {
-    size: number("qx-shadow-size") ?? 2048,
-    tight: query.get("qx-shadow-fit") === "tight",
+    size: number("qx-shadow-size") ?? (study.finish ? 4096 : 2048),
+    tight: study.finish || study.light || query.get("qx-shadow-fit") === "tight",
     filter: filters[query.get("qx-shadow-filter") as keyof typeof filters] ?? THREE.PCFShadowMap,
-    radius: number("qx-shadow-radius") ?? 2.4,
+    radius: number("qx-shadow-radius") ?? (study.light ? (study.finish ? 6 : 3.4) : 2.4),
     /** Scatter casts from the drawn copy. */
     drawn: query.get("qx-casters") === "drawn",
   },
   post: {
-    samples: number("qx-msaa") ?? (query.has("qx-aa") ? 0 : 2),
-    occlusion: query.has("qx-ao") ? { strength: Number(query.get("qx-ao")), radius: number("qx-ao-radius") ?? 0.5,
+    samples: number("qx-msaa") ?? (study.smaa || query.has("qx-aa") ? 0 : study.finish ? 4 : 2),
+    occlusion: study.ao ? { strength: 0.85, radius: 0.55, scale: 0.5 }
+      : query.has("qx-ao") ? { strength: Number(query.get("qx-ao")), radius: number("qx-ao-radius") ?? 0.5,
       scale: number("qx-ao-res") ?? 1 } : undefined,
-    smoothing: query.get("qx-aa") as "fxaa" | "smaa" | null,
-    focus: query.has("qx-focus") ? { strength: Number(query.get("qx-focus")), range: number("qx-focus-range") ?? 2 } : undefined,
+    smoothing: study.smaa ? "smaa" : query.get("qx-aa") as "fxaa" | "smaa" | null,
+    focus: study.focus ? { strength: 1.4, range: 1.7 }
+      : query.has("qx-focus") ? { strength: Number(query.get("qx-focus")), range: number("qx-focus-range") ?? 2 } : undefined,
   },
   /** The copy of a sculpt drawn at each stop. */
   levels: query.get("qx-detail") === "finer" ? { Island: "_mid", Mid: "", Close: "" } as const
@@ -66,6 +69,6 @@ export const quality = {
     size: number("qx-stamp") ?? 512,
     anisotropy: number("qx-aniso") ?? 4,
   },
-  shore: number("qx-shore") ?? 8,
+  shore: number("qx-shore") ?? (study.finish ? 16 : 8),
   water: { texels: number("qx-water") ?? 4, cubic: query.get("qx-water-filter") === "cubic" },
 } as const;

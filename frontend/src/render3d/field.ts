@@ -1,3 +1,5 @@
+import { study } from "./study.ts";
+
 /** The importer admits exactly these symbols. Coordinates are tile units, with +z down a row. */
 // Beach, grass and woods take the landform kit's clays of sand, grass and forest floor
 // (ART-05). The kit has no sea bed under resin, rock field, spring ground or damp moss, so
@@ -158,6 +160,8 @@ function islandScatter(tile: (x: number, z: number) => Symbol, width: number, he
     if (symbol === "~" || symbol === "S" || symbol === "C" || symbol === "F") continue;
     // Salts are spread over the whole word: neighbouring small salts gave correlated draws.
     const rand = (salt: number) => noise(x, z, seed ^ Math.imul(salt, 0x9e3779b9));
+    // Neighbours share a preference, while the tile still chooses a specimen.
+    const patch = (salt: number) => noise(Math.floor((x + z * 0.38) / 3), Math.floor((z - x * 0.38) / 3), seed ^ salt);
     // Up to two pieces a tile: the first in a seeded spot, the second across the tile from it.
     const turn = rand(8) * Math.PI * 2, reach = 0.12 + 0.12 * rand(9);
     const spots = [[Math.cos(turn) * reach, Math.sin(turn) * reach],
@@ -171,11 +175,14 @@ function islandScatter(tile: (x: number, z: number) => Symbol, width: number, he
     if (symbol === "W") {
       // A tree on nearly every tile, larger than the kit's own, so that the crowns close
       // into one canopy from the Island stop. Size costs no triangles; a second tree would.
-      const tree = rand(1) < 0.97 && !near(x + 0.5 + spots[0][0], z + 0.5 + spots[0][1], GLADE);
+      const edge = study.forest ? Math.min(1, (8 - around(x, z, "W")) / 4) : 0;
+      const tree = rand(1) < 0.97 - 0.41 * edge && !near(x + 0.5 + spots[0][0], z + 0.5 + spots[0][1], GLADE);
       if (tree) {
         // Broad crowns grow most; the kit's conifers are already tall.
-        const kind = pick(trees, rand(2));
-        put(0, kind, kind.startsWith("conifer") ? 1.15 : 1.35);
+        const kind = study.forest ? pick(rand(14) < 0.26 + 0.58 * patch(413)
+          ? trees.slice(5) : trees.slice(0, 5), rand(2)) : pick(trees, rand(2));
+        const size = study.forest ? (0.77 + 0.23 * rand(15)) * (1 - 0.36 * edge) : 1;
+        put(0, kind, (kind.startsWith("conifer") ? 1.15 : 1.35) * size);
       }
       // Undergrowth where no crown covers it: in the glades and the odd treeless tile.
       if (!tree && rand(3) < 0.8) {
@@ -192,11 +199,21 @@ function islandScatter(tile: (x: number, z: number) => Symbol, width: number, he
           x: px, z: pz, angle: rand(46 + i) * Math.PI * 2, scale: 1.05 + rand(50 + i) * 0.2 });
       }
     } else if (symbol === "^") {
-      if (rand(1) < 0.7) put(0, rand(2) < 0.45 ? pick(variants("boulder"), rand(3)) : pick(variants("rocks"), rand(3)), 1);
-      if (rand(4) < 0.3) put(1, pick(variants("rocks"), rand(5)), 0.9);
+      if (study.scatter) {
+        put(0, pick(variants(rand(2) < 0.76 ? "boulder" : "rocks"), rand(3)), 0.85 + 0.68 * rand(4));
+        if (rand(1) < 0.54) put(1, pick(variants("rocks"), rand(5)), 0.55 + 0.45 * rand(12));
+      } else {
+        if (rand(1) < 0.7) put(0, rand(2) < 0.45 ? pick(variants("boulder"), rand(3)) : pick(variants("rocks"), rand(3)), 1);
+        if (rand(4) < 0.3) put(1, pick(variants("rocks"), rand(5)), 0.9);
+      }
     } else if (symbol === ",") {
       if (around(x, z, "W") && rand(1) < 0.14) put(0, pick(variants("bush", "ab"), rand(2)), 0.85);
-      else if (rand(1) < 0.13) {
+      else if (study.scatter) {
+        if (rand(1) < 0.024 + 0.29 * patch(733) ** 3) {
+          put(0, pick(variants(rand(2) < 0.86 ? "tallgrass" : "flowers"), rand(3)), 0.67 + 0.68 * rand(5));
+          if (rand(4) < 0.62) put(1, pick(variants("tallgrass"), rand(13)), 0.47 + 0.33 * rand(12));
+        }
+      } else if (rand(1) < 0.13) {
         const r = rand(2);
         // Flowers are a fifth: the kit's flower patch keeps about 700 triangles at Mid.
         put(0, r < 0.8 ? pick(variants("tallgrass"), r / 0.8) : pick(variants("flowers"), (r - 0.8) / 0.2), 1);

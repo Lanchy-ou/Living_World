@@ -2,6 +2,7 @@ import * as THREE from "three";
 import type { TerrainField } from "./field.ts";
 import type { Look } from "./material.ts";
 import { quality } from "./quality.ts";
+import { study } from "./study.ts";
 
 /** Lattice units per tile. Leaves are squares of a whole tile, a quarter or an eighth. */
 const UNIT = 16;
@@ -83,7 +84,8 @@ export function buildGround(field: TerrainField, material: THREE.Material) {
 }
 
 /** Still water level, and the sea margin the depth field covers around the map, in tiles. */
-const LEVEL = -0.42, MARGIN = 8;
+export const WATER_LEVEL = -0.42;
+const LEVEL = WATER_LEVEL, MARGIN = 8;
 
 /**
  * Poured resin: clear over the sand at the bank, tinted deeper with the bed and with the
@@ -115,7 +117,7 @@ export function buildWater(field: TerrainField, look: Look) {
     transparent: true, depthWrite: false,
     uniforms: { depthField: { value: tex }, stamp: { value: look.stamp }, sky: look.sky, time, light,
       span: { value: new THREE.Vector2(w / T, h / T) } },
-    defines: quality.water.cubic ? { CUBIC_FIELD: T.toFixed(1) } : {},
+    defines: { ...quality.water.cubic && { CUBIC_FIELD: T.toFixed(1) }, ...study.water && { RQ_WATER: "" } },
     vertexShader: `varying vec3 world;
       void main(){ world=(modelMatrix*vec4(position,1.)).xyz;
         gl_Position=projectionMatrix*viewMatrix*vec4(world,1.); }`,
@@ -168,6 +170,27 @@ export function buildWater(field: TerrainField, look: Look) {
         col=mix(col,mix(vec3(.3,.42,.5),vec3(.86,.95,.9),light),min(1.,lip+.22*rings));
         // The flat bed is hidden, so the sheet may end one tile past the map.
         float alpha=mix(1.-.92*exp(-5.5*depth),1.,smoothstep(.45,.65,depth));
+        #ifdef RQ_WATER
+          // Stretch the shallow gradient across the sand shelf. The second
+          // channel is distance to the recorded coast, in units of MARGIN.
+          vec2 ripple=texture2D(stamp,vec2(p.x+.37*p.y,2.9*p.y)/11.+time*vec2(.001,-.0015)).ba-.5;
+          float shore=max(0.,f.g+.028*a.x+.012*ripple.y);
+          vec3 lagoon=mix(vec3(.027,.19,.21),vec3(.16,.7,.59),light);
+          vec3 marine=mix(vec3(.01,.064,.12),vec3(.026,.30,.33),light);
+          vec3 ocean=mix(vec3(.008,.024,.07),vec3(.018,.093,.185),light);
+          col=mix(mix(lagoon,marine,smoothstep(.0,.38,shore)),ocean,smoothstep(.12,1.,shore));
+          vec3 normalSea=normalize(n+vec3(.12*ripple.x,0.,.19*ripple.y));
+          float shine=pow(max(0.,dot(normalSea,normalize(eye+vec3(-.45,.92,-.47)))),115.);
+          col*=1.+.14*(tilt.x-tilt.y)+.065*ripple.y;
+          col+=sky*(.014+.052*shine+.021*sheen)*mix(.37,1.,light);
+          float lace=1.-smoothstep(.009,.043+fwidth(shore),abs(shore-.079+.024*b.y));
+          float froth=(.23+.43*smoothstep(-.3,.35,ripple.x+a.y))*lace;
+          float foam=max(froth,1.-smoothstep(.09,.53,depth+.12*ripple.y));
+          col=mix(col,mix(vec3(.18,.37,.48),vec3(.81,.99,.91),light),foam);
+          // A soft edge over the first wet texels avoids a hard white stair.
+          alpha=smoothstep(.0,.26,depth);
+          lip=0.;
+        #endif
         gl_FragColor=vec4(col,max(alpha,.9*lip));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

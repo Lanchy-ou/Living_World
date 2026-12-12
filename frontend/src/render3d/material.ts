@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { noise } from "./field.ts";
 import { quality } from "./quality.ts";
+import { study } from "./study.ts";
+import type { groundStudy } from "./groundStudy.ts";
 
 const SIZE = 512;
 /** One stamp repeat in tiles for the fine channels, and for the broad channels. */
@@ -119,12 +121,14 @@ export interface Look {
   prints: { value: number };
 }
 
-function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][] }, figure = false,
+type Ground = { stamp: THREE.DataTexture; pigments: readonly number[][]; wash?: ReturnType<typeof groundStudy> };
+
+function build(look: Look, ground?: Ground, figure = false,
   glow?: { value: number }) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
   mat.userData.look = look;
   mat.customProgramCacheKey = () => ground ? "clay-ground" : figure ? "clay-figure" : glow ? "clay-fire" : "clay";
-  if (ground) mat.defines = { CLAY_GROUND: "" };
+  if (ground) mat.defines = { CLAY_GROUND: "", ...ground.wash && { RQ_GROUND: "" }, ...study.press && { RQ_PRESS: "" } };
   if (figure) mat.defines = { CLAY_FIGURE: "" };
   if (glow) mat.defines = { CLAY_FIRE: "" };
   mat.onBeforeCompile = (shader) => {
@@ -135,6 +139,10 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
     shader.uniforms.clayDents = look.dents;
     shader.uniforms.clayPrints = look.prints;
     if (ground) {
+      if (ground.wash) {
+        shader.uniforms.wash = { value: ground.wash.texture };
+        shader.uniforms.mapSpan = { value: ground.wash.span };
+      }
       shader.uniforms.clayMarks = { value: ground.stamp };
       shader.uniforms.clayPigments = { value: ground.pigments.map(rgb => new THREE.Vector3(...rgb)) };
     }
@@ -175,6 +183,10 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
         uniform sampler2D clayStamp;
         uniform vec3 claySky, clayGraze;
         uniform float clayDents, clayPrints;
+        #ifdef RQ_GROUND
+          uniform sampler2D wash;
+          uniform vec2 mapSpan;
+        #endif
         varying vec3 clayPosition, clayNormal;
         varying float clayGlaze;
         #ifdef CLAY_FIRE
@@ -219,12 +231,18 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           }
           // The seam stays about two pixels wide at every distance.
           float sharp = clamp(.8 / (fwidth(lead) + 1e-4), 5., 36.);
+          #ifdef RQ_GROUND
+            sharp = 1.35 + .45 * wobble.x;
+          #endif
           for (int i = 0; i < 7; i++) {
             cover[i] = pow(cover[i] / lead, sharp);
             total += cover[i];
           }
           // A shallow groove where two clays were pressed together.
           float seam = (1. - smoothstep(0., .075, lead - next)) * (1. - smoothstep(.35, .5, clayCoverA.x));
+          #ifdef RQ_GROUND
+            seam *= .12;
+          #endif
           vec4 mark = texture2D(clayMarks, clayPosition.xz / 3.1);
           float stroke = 2. * mark.r - 1., grain = 2. * mark.g - 1., crack = mark.b, plate = mark.a - .5;
           // Rock ground: the same grains read again at a coarser scale as pressed-in gravel.
@@ -242,6 +260,33 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           // Sand darkens and shines where the water has just been.
           wet = smoothstep(-.12, -.34, clayPosition.y);
           diffuseColor.rgb = terrain / total * mix(1., .74, wet) * (1. - .1 * seam);
+          #ifdef RQ_GROUND
+            vec4 earth = texture2D(wash, (clayPosition.xz + wobble * .21) / mapSpan);
+            float driftValue = clamp(earth.r + .18 * wobble.y + .085 * plate, 0., 1.);
+            vec3 meadow = mix(vec3(.37,.67,.65), vec3(1.22,1.08,.59), driftValue);
+            meadow *= mix(vec3(1.), vec3(.56,.84,.98), earth.g);
+            meadow *= mix(vec3(1.), vec3(.48,.64,.56), earth.b);
+            meadow = mix(meadow, vec3(1.12,.69,.53), earth.a);
+            vec3 sand = mix(vec3(1.05,.93,.78), vec3(.47,.50,.48), earth.g);
+            sand *= .85 + .32 * driftValue;
+            vec3 stone = mix(vec3(.29,.38,.42), vec3(1.14,1.,.86), driftValue + .29 * plate);
+            diffuseColor.rgb *= 1. + ((meadow - 1.) * cover[2] + (sand - 1.) * cover[1]
+              + (stone - 1.) * cover[4] + (driftValue - .62) * .65 * cover[3]) / total;
+          #endif
+          #ifdef RQ_PRESS
+            // Stagger a second comb across the first. Ridges run through the
+            // sand in world space and break up before reaching the bank.
+            vec2 tool = mat2(.8,.6,-.6,.8)*clayPosition.xz;
+            vec4 smallMark = texture2D(clayMarks, tool / 4.9 + .18 * wobble);
+            float comb = stroke + 1.4 * (smallMark.r - .5);
+            float wave = 31. * tool.y + 3. * sin(3. * tool.x + wobble.x) + 10. * wobble.y;
+            float ripple = sin(wave) * (1. - smoothstep(.65,3.,fwidth(wave))) * (.5 + wobble.x);
+            float chips = smallMark.a - .5 + gravel - 1.3 * crack;
+            marks += (.0023 * comb * cover[2] + (.003 * ripple + .003 * grain) * cover[1]
+              + .008 * chips * cover[4]) / total;
+            diffuseColor.rgb *= 1. + ((.16 * comb + .082 * plate) * cover[2]
+              + (.085 * ripple + .24 * grain) * cover[1] + .34 * chips * cover[4]) / total;
+          #endif
         #endif`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
         // Heights in tiles: print ridges, pores, then the dents of a pressing thumb.
@@ -257,6 +302,7 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           float relief = matte * (.0018 * clayPrints * fine.r + .0016 * fine.g + .014 * clayDents * broad.b);
           float tone = .16 * mix(.45, 1., clayDents) * (broad.a - .5) + .07 * (fine.g - .5) + .025 * clayPrints * (fine.r - .35);
         #endif
+        ${study.clay && !ground ? "relief += matte * .002 * clayPrints * fine.r;" : ""}
         ${quality.grain.strength === 1 ? "" : `relief *= ${quality.grain.strength.toFixed(3)}; tone *= ${quality.grain.strength.toFixed(3)};`}
         vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
         vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
@@ -269,6 +315,11 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
         // A broad grazing response approximates light scattered in the clay.
         float graze = 1. - max(dot(normal, geometryViewDir), 0.);
         reflectedLight.indirectDiffuse += diffuseColor.rgb * clayGraze * graze * graze * matte;
+        ${study.clay && !ground ? `
+          // Soft backscatter on unfinished clay. Glazed pieces keep their sky reflection.
+          float wrap = smoothstep(-.65,.45,dot(normal,normalize(vec3(-.8,.5,-.3))));
+          reflectedLight.indirectDiffuse += matte * clayGraze *
+            (.48 * wrap * diffuseColor.rgb + .54 * graze * graze * sqrt(max(vec3(0.),diffuseColor.rgb)));` : ""}
         reflectedLight.indirectSpecular += clayGlaze * clayGlaze * claySky * (.05 + .6 * graze * graze * graze);
         #ifdef CLAY_FIRE
           totalEmissiveRadiance += 1.0 * clayGlow * clayEmber;
@@ -317,9 +368,10 @@ export function fireMaterial(clay: THREE.Material): THREE.MeshStandardMaterial {
  * The island sheet. It shares the look of `clay` and draws each ground cover from the
  * `coverA` / `coverB` vertex weights of `buildGround`, in the order of `covers` in field.ts.
  */
-export function groundMaterial(clay: THREE.Material, pigments: readonly number[][]): THREE.MeshStandardMaterial {
+export function groundMaterial(clay: THREE.Material, pigments: readonly number[][],
+  wash?: ReturnType<typeof groundStudy>): THREE.MeshStandardMaterial {
   const stamp = makeGroundStamp();
-  const mat = build(clay.userData.look as Look, { stamp, pigments });
+  const mat = build(clay.userData.look as Look, { stamp, pigments, wash });
   mat.addEventListener("dispose", () => stamp.dispose());
   return mat;
 }

@@ -5,10 +5,12 @@ import type { ReplayStore } from "../replay/store.ts";
 import { MapCamera } from "./camera.ts";
 import { describeFrame, lensStrength, motionClock, type FrameClock } from "./description.ts";
 import { coverPigments, terrainField } from "./field.ts";
+import { groundStudy } from "./groundStudy.ts";
 import { makeLens } from "./lens.ts";
 import { clayMaterial, groundMaterial } from "./material.ts";
 import { CASTERS, disposeLibrary, makeProps, type QuantityLabels } from "./props.ts";
 import { quality } from "./quality.ts";
+import { study } from "./study.ts";
 import { buildGround, buildWater } from "./surface.ts";
 
 export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement, store: ReplayStore,
@@ -40,11 +42,12 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   scene.background = sky;
   const field = terrainField(bundle.map.rows);
   const rig = new MapCamera(field);
-  const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments);
+  const wash = study.ground ? groundStudy(bundle.map.rows, field.seed) : undefined;
+  const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments, wash);
   const look = clay.userData.look;
   const ground = buildGround(field, sheet), water = buildWater(field, look);
   const props = makeProps(library, kit, field, bundle.frames[0], clay, overlay, wording);
-  const lens = makeLens();
+  const lens = makeLens(field.seed);
   const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight();
   const rim = new THREE.DirectionalLight(), sun = new THREE.DirectionalLight();
   fill.position.set(1, 0.7, 0.65);
@@ -118,6 +121,19 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     // Scatter is warm under the sun and a faint grey-blue under the moon.
     look.graze.value.setRGB(0.035, 0.05, 0.075).lerp(new THREE.Color(0.19, 0.085, 0.043), day);
     water.light.value = day;
+    if (study.light) {
+      hemi.color.copy(tint("#94B8FF", "#B4D8FF", day));
+      hemi.groundColor.copy(tint("#786888", "#FFBA82", day));
+      hemi.intensity = 0.54 + 0.13 * day;
+      fill.intensity = 0.14;
+      rim.color.copy(tint("#8BCBFF", "#FFCF90", day));
+      rim.intensity = 0.85 + 0.32 * day;
+      sun.color.copy(tint("#9EBFFE", "#FFE3B9", day)).lerp(new THREE.Color("#FF935C"), twilight);
+      sun.intensity = 1.7 + 3.65 * day;
+      towardSun.set(-0.78, 0.7 - 0.2 * twilight, 0.21).normalize();
+      sun.shadow.normalBias = 0.007;
+    }
+    lens.day.value = day;
   }
 
   function resize() {
@@ -144,6 +160,10 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   const stats = { frames: 0, calls: 0, triangles: 0 };
   function paint() {
     renderer.info.reset();
+    if (study.grade) {
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      renderer.toneMappingExposure = 1.24;
+    }
     lens.draw(renderer, scene, rig.camera, strength);
   }
   function draw(now: number) {
@@ -154,6 +174,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
       tickStart = now;
       currentTick = tick;
       const frame = describeFrame(bundle.frames[tick], bundle.clock);
+      wash?.update(bundle.frames[tick]);
       props.update(frame);
       light(frame.day);
       water.tick(tick * bundle.clock.tick_minutes / 5);
@@ -166,6 +187,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     if (props.setView(rig)) renderer.shadowMap.needsUpdate = true;
     look.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.15, 1);
     look.prints.value = THREE.MathUtils.clamp((rig.pxPerTile - 75) / 45, 0, 1);
+    if (study.clay && rig.level !== "Close") look.prints.value = 0;
     strength = lensStrength("Watch", rig.level, reduced.matches);
     paint();
     props.project(rig);
@@ -198,6 +220,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     discard();
     ground.geometry.dispose();
     sheet.dispose();
+    wash?.texture.dispose();
     clay.dispose();
     water.texture.dispose(); water.mesh.geometry.dispose(); water.mesh.material.dispose();
     sun.shadow.dispose(); lens.dispose(); renderer.dispose();
@@ -238,6 +261,10 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
       renderer.setViewport(0, 0, width, height);
       renderer.setScissor(0, 0, width, height);
       renderer.setScissorTest(true);
+      if (study.grade) {
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+      }
       renderer.render(subject, camera);
       into.width = w;
       into.height = h;

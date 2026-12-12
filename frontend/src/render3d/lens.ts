@@ -5,30 +5,49 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 import { SMAAPass } from "three/examples/jsm/postprocessing/SMAAPass.js";
 import { quality } from "./quality.ts";
+import { noise } from "./field.ts";
+import { study } from "./study.ts";
+import { WATER_LEVEL } from "./surface.ts";
 
-export function makeLens() {
+export function makeLens(seed = 0) {
   const { samples, occlusion, smoothing, focus } = quality.post;
+  const day = { value: 1 };
+  // Three r187 generates a random simplex texture in the constructor. Supply
+  // the denoiser's rotations from the map instead, including on a fresh load.
+  class MapOcclusion extends GTAOPass {
+    _generateNoise(side = 64) {
+      const data = Uint8Array.from({ length: side * side * 4 }, (_, i) => 256 * noise(i, 51, seed));
+      const texture = new THREE.DataTexture(data, side, side);
+      texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+      texture.needsUpdate = true;
+      return texture;
+    }
+  }
   // QX-01: with occlusion, a smoothing pass or depth focus the frame goes through the target
   // at every stop.
-  const staged = occlusion !== undefined || smoothing !== null || focus !== undefined;
-  const depth = focus && new THREE.DepthTexture(1, 1);
+  const staged = occlusion !== undefined || smoothing !== null || focus !== undefined || study.air || study.grade;
+  const depth = focus || study.air ? new THREE.DepthTexture(1, 1) : undefined;
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples, ...depth && { depthTexture: depth } });
   const lens = new THREE.ShaderMaterial({
     uniforms: {
       sceneColor: { value: target.texture }, pixel: { value: new THREE.Vector2() },
       radius: { value: 0 }, band: { value: 0.32 },
       sceneDepth: { value: depth ?? null }, focus: { value: new THREE.Vector3() },
+      day, air: { value: new THREE.Vector3() },
     },
-    defines: focus ? { DEPTH_FOCUS: "" } : {},
+    defines: { ...focus && { DEPTH_FOCUS: "" }, ...study.air && { AIR: "" }, ...study.grade && { GRADE: "" } },
     depthTest: false, depthWrite: false,
     vertexShader: `varying vec2 vUv;
       void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
     fragmentShader: `uniform sampler2D sceneColor; uniform vec2 pixel;
       uniform float radius, band; varying vec2 vUv;
+      uniform sampler2D sceneDepth;
+      uniform vec3 air;
+      uniform float day;
       #ifdef DEPTH_FOCUS
         // QX-01: blur grows with the distance, along the view, from the plane in focus.
         // focus: depth-buffer value in focus, in-focus half range, radius in pixels per unit.
-        uniform sampler2D sceneDepth; uniform vec3 focus;
+        uniform vec3 focus;
         vec4 gather(float r){
           vec4 sum=.2*texture2D(sceneColor,vUv);
           for(int i=0;i<8;i++){
@@ -52,6 +71,27 @@ export function makeLens() {
                    +texture2D(sceneColor,vUv+vec2(d.x,-d.y))+texture2D(sceneColor,vUv+vec2(-d.x,d.y)));
         }
         #endif
+        #ifdef AIR
+          // Orthographic depth relative to the target. At 45 degrees the
+          // vertical screen component minus this depth recovers world height.
+          float dz=texture2D(sceneDepth,vUv).r*air.y-air.x;
+          // Transparent resin doesn't write depth. Stop at its plane, even
+          // beyond the seabed mesh, so the sheet edge never shows in the fog.
+          float vertical=(vUv.y-.5)*air.z;
+          dz=min(dz,vertical+${(-WATER_LEVEL * Math.SQRT2).toFixed(6)});
+          float height=(vertical-dz)*.707107;
+          float farSide=smoothstep(-.18,.62,dz/air.z);
+          float haze=farSide*mix(.045,.19,smoothstep(12.,40.,air.z))
+                     *mix(1.,.58,smoothstep(0.,2.6,height));
+          center.rgb=mix(center.rgb,mix(vec3(.069,.115,.22),vec3(.51,.69,.82),day),haze);
+          vec2 edge=vUv-.5;
+          center.rgb*=1.-.20*smoothstep(.09,.49,dot(edge,edge));
+        #endif
+        #ifdef GRADE
+          float y=dot(center.rgb,vec3(.2126,.7152,.0722));
+          center.rgb=mix(vec3(y),center.rgb,1.08)*mix(vec3(.93,1.,1.12),vec3(1.04,1.,.93),day)
+                     +vec3(.014,.021,.038)*(1.-smoothstep(.04,.3,y));
+        #endif
         gl_FragColor=center;
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -70,6 +110,7 @@ export function makeLens() {
   let gtao: GTAOPass | undefined;
   const size = new THREE.Vector2(1, 1), toward = new THREE.Vector3();
   return {
+    day,
     resize(w: number, h: number) {
       size.set(w, h);
       target.setSize(w, h);
@@ -86,7 +127,8 @@ export function makeLens() {
         let frame = target;
         if (occlusion && shaded) {
           if (!gtao) {
-            gtao = new GTAOPass(scene, camera, Math.round(size.x * occlusion.scale), Math.round(size.y * occlusion.scale));
+            const Pass = study.ao ? MapOcclusion : GTAOPass;
+            gtao = new Pass(scene, camera, Math.round(size.x * occlusion.scale), Math.round(size.y * occlusion.scale));
             gtao.updateGtaoMaterial({ radius: occlusion.radius });
             gtao.blendIntensity = occlusion.strength;
           }
@@ -98,11 +140,12 @@ export function makeLens() {
           frame = smoothed;
         }
         lens.uniforms.sceneColor.value = frame.texture;
-        if (focus) {
+        if (focus || study.air) {
           // In focus: the ground at the middle of the frame.
           const ortho = camera as THREE.OrthographicCamera, range = ortho.far - ortho.near;
           const at = ortho.position.y / -ortho.getWorldDirection(toward).y;
-          lens.uniforms.focus.value.set((at - ortho.near) / range, focus.range / range,
+          lens.uniforms.air.value.set(at - ortho.near, range, 2 * ortho.top);
+          if (focus) lens.uniforms.focus.value.set((at - ortho.near) / range, focus.range / range,
             focus.strength * range * renderer.getPixelRatio());
         }
         if (fxaa && develop && smoothed && finished) {
