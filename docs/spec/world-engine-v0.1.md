@@ -15,8 +15,11 @@
 > [rule representation](rule-representation-v0.1.md). It
 > supersedes for new work in the v2 lane the settlement, timing and
 > resource-dynamics parts of `world-rules-v0.1.md` (§3 physiology, §4.1
-> timing, §5.4–§5.6). Sight, hearing, pathfinding and movement (§5.1–§5.3)
-> are kept unchanged. The v1 text stays in force for v1 runs.
+> timing, §5.4–§5.6). The v1 text stays in force for v1 runs.
+>
+> **Amended by CR-MT-01 (2026-12-12), pending owner signature**.
+> Sight and hearing (§5.1–§5.2) stay unchanged. Pathfinding and movement
+> (§5.3) keep the v1 rules except for opt-in elevation maps (§§2, 4 and 9).
 
 ## 0. Scope
 
@@ -43,6 +46,11 @@
 | Rule format, matching, specificity count, validator, conservation | `rule-representation-v0.1.md` |
 | Every value: rates, durations, thresholds, limits, fatigue coefficients | `starter-content-v0.1.md` |
 | Turn scheduling and model calls between ticks | `decision-loop-v0.1.md` |
+
+**Amended by CR-MT-01 (2026-12-12), pending owner signature**
+
+For mountain travel the active map supplies the uphill rate (§2).
+Starter content §5.8 gives the demonstration value.
 
 The engine is a generic interpreter of the rule language. It contains no code
 for any recipe, archetype or material ID (ADR 0009 consequences, ADR 0010 D4).
@@ -114,6 +122,19 @@ event cursor) and adds:
   the loaded content plus the snapshot's added rules. There is no implicit
   migration (ADR 0009 D5).
 
+**Amended by CR-MT-01 (2026-12-12), pending owner signature**
+
+The static map may carry `relief` with one integer `elevations[y][x]` per
+tile and a positive integer `stamina_per_level`. Setup and snapshot restore
+reject grids that do not match the rectangular terrain.
+
+With relief, the island setup computes `map_hash` as SHA-256 of the canonical
+JSON object with `base` equal to the pinned map hash and `relief` equal to
+the parsed layer including its rate. The generated run ID includes this hash.
+The snapshot stores `static_map.relief` and any active route for replay.
+Without the layer, setup keeps the original map hash and run ID, and snapshots
+omit `relief` to preserve the original bytes.
+
 ## 3. The tick
 
 A completed tick `t → t+1` runs these phases. Phases 2 and 3 keep the v1
@@ -156,6 +177,10 @@ resource transfer settles in this phase, as in v1.
 
 - Kernel actions run their start checks (protocol §4.2). A failure fixes the
   outcome now: it ends at `t + invalid_attempt_ticks` with its failure code.
+- **Amended by CR-MT-01 (2026-12-12), pending owner signature**.
+  At `move_to` start, store the route selected under world rules §5.3.
+  On an elevation map only `low` and `critical` stamina trigger the
+  whole-trip comparison.
 - `act` runs the generic checks (protocol §4.3), resolves item choices
   (protocol §3.2) and selects a rule:
   1. **Candidates**: the active rules with trigger `verb:<verb>`.
@@ -213,6 +238,9 @@ In this order, for the actor's running action:
 3. **Movement** traverses steps under its budget, recomputing sight after
    each step, exactly as v1 (`world-rules-v0.1.md` §5.1, §5.3). A blocked next
    step stops the movement with `PATH_BLOCKED` (§10.1). Completed steps stay.
+   **Amended by CR-MT-01 (2026-12-12), pending owner signature**.
+   Accumulate climb costs for phase 5 only on steps actually entered,
+   using the actual elevations even on a frontier step.
 4. **Contribution.** A running `contribute` adds one unit of work to its
    process when §7.2 allows it.
 5. Elapsed work advances by one. An action that reaches its due tick, and a
@@ -377,9 +405,12 @@ values, and its lineage through splits and merges is in the log.
   not accept the item (protocol §4.2). With the validator's rule that portable
   containers never accept containers (rule representation §3.1), this case
   cannot arise in a valid pack; the check stays as a guard.
-- Sight and paths read static terrain only, as v1. The v0.1 loader therefore
-  refuses an archetype whose `footprint` has `blocks_movement` or `opaque`
-  set to `true`; those fields are reserved for a later version.
+- **Amended by CR-MT-01 (2026-12-12), pending owner signature**.
+  Elevation changes neither sight nor passability. Paths still use static
+  terrain and may also use explored elevations and the actor's stamina band
+  (§4.1). The v0.1 loader therefore refuses an archetype whose `footprint`
+  has `blocks_movement` or `opaque` set to `true`; those fields are reserved
+  for a later version.
 
 ## 7. Processes
 
@@ -482,9 +513,15 @@ For each living resident in ascending ID order, with pack values
    asleep rate. The rates are separate so the starter pack can make them
    slower asleep (protocol §6.3, owner PR-D6); the compatibility pack sets
    both to the v1 rates.
-2. Stamina: an awake resident loses the awake rate. A resident that moved at
-   least one tile this tick loses the movement extra cost once. Rule effects
-   (rest, sleep, gather) were already applied in phases 2 and 3.
+2. **Amended by CR-MT-01 (2026-12-12), pending owner signature**.
+   With stamina enabled, an awake resident loses the awake rate. If the
+   resident entered any tiles this tick, deduct the movement extra once
+   plus the sum of the tick's climb costs. With relief, use the map's rate
+   (§2) to charge `max(0, destination elevation − origin elevation) × stamina_per_level`
+   per entered step. Level and downhill steps never refund stamina.
+   Without relief the climb cost is zero. The phase 6 exhaustion check for
+   unfinished walks stays unchanged (§10.1). Rule effects (rest, sleep,
+   gather) were already applied in phases 2 and 3.
 3. Deprivation: if satiety or hydration is at its minimum, health falls by
    the deprivation loss, once.
 4. Otherwise, an asleep or unconscious resident whose satiety and hydration

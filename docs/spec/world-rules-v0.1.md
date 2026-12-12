@@ -11,6 +11,10 @@
 
 **Separation of concerns:** This specification defines mechanics, invariants, algorithms, data ownership and parameter names. Tunable values are in TOML; their initial values and rationale are in Balance Notes. This is not an implementation request.
 
+**Amended by CR-MT-01 (2026-12-12), pending owner signature**
+
+Opt-in v2 mountain travel has one exception to the TOML convention. The map's JSON elevation layer supplies the uphill stamina rate (world engine §2).
+
 ## 0. Decisions, scope and ownership
 
 ### 0.1 Confirmed product direction
@@ -104,6 +108,10 @@ An `ActiveAction` saves its **complete ActionIntent**, including target and type
 
 ### 4.2 Action table (durations in configuration)
 
+**Amended by CR-MT-01 (2026-12-12), pending owner signature**
+
+On v2 maps with elevation and stamina enabled, the world chooses the `move_to` route at the start of the walk using the resident's stamina band (§5.3). Climbing adds stamina cost in phase 5 (world engine §9.2) without changing terrain entry units. Worlds without elevation keep the original route and costs.
+
 | `action_type` | Mandatory preconditions and target | Duration / progression | Successful effect | Principal failure codes |
 |---|---|---|---|---|
 | `move_to` | alive, positive stamina; target tile known passable or one unexplored frontier tile adjacent to already explored passable tile; world plans through explored passable terrain | Each tick up to `map.walk_cost_budget_per_tick` cost units, many adjacent steps possible | authoritative position advances tile-by-tile; complete on entering target | `DEAD`, `EXHAUSTED`, `INVALID_TARGET`, `PATH_BLOCKED`, `NO_PATH` |
@@ -171,6 +179,14 @@ Use **Dijkstra shortest path** on four cardinal neighbors. Entering a tile incur
 Required test vectors: (a) on an open 3×3 grass grid, `(0,0) → (1,1)` gives `[E, S]`; (b) on the **fully explored** default map, the cave `(13,32)` to the spring-adjacent tile `(37,30)` costs 36 units. All route tiles are marked explored for these geometry tests; they do not grant initial residents map knowledge. Implementations must reproduce both.
 
 At each movement tick take as many successive route steps as fit `map.walk_cost_budget_per_tick`, in route order. A step emits `resident_moved` at its entry; the per-tick movement budget resets next tick. Paths may be recomputed at the next tick boundary after an interrupt; completed steps remain authoritative.
+
+**Amended by CR-MT-01 (2026-12-12), pending owner signature**
+
+On v2 maps with elevation, the minimum terrain-cost path above remains the ordinary route. Keep it for `moderate`, `good` or `strong` stamina and for packs without stamina. For `low` or `critical` stamina, choose the route with the lowest whole-trip stamina cost, keeping the ordinary route on a tie.
+
+Count awake decay and the movement extra once per moving tick, plus each climb (world engine §9.2). Start a fresh tick for the first step and whenever the next entry exceeds the remaining budget, discarding unused units. Price climbs only between tiles the resident has explored. Both searches treat an allowed unknown final tile as level grass until the physical attempt.
+
+To find a strictly cheaper route, run Dijkstra on `(tile, remaining budget)` in the same cardinal order. Pop the smallest `(stamina spent, terrain units, y, x, remaining budget)` first. For each state keep the first predecessor unless the pair `(stamina spent, terrain units)` improves.
 
 ### 5.4 Synchronous decision and conflict settlement order
 
