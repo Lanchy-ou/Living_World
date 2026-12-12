@@ -6,7 +6,7 @@
     <link rel="icon" href="data:,">
     <title>Shore cottage · Comparison studio</title>
   </head>
-  <body>
+  <body data-files="/specimens/clay/" data-lands="lands" data-first="biomes" data-harbour="village">
     <header>
       <div><small>Living Island &nbsp; / &nbsp; Art study &nbsp; 01</small><h1>Shore cottage</h1></div>
       <div id="switch">
@@ -28,6 +28,10 @@
         <footer>Press <kbd>Space</kbd> to switch models.<br>Press <kbd>H</kbd> to hide the overlay.</footer>
       </aside>
     </main>
-    <script type="module" src="/src/kits/quality/main.ts"></script>
+    <script type="module">
+      import { register } from "/src/kits/quality/models.ts";
+      register(import.meta.glob("/specimens/quality/*/manifest.json", { eager: true, import: "default" }));
+      await import("/src/kits/quality/main.ts");
+    </script>
   </body>
 </html>
