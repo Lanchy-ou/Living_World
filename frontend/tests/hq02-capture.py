@@ -11,8 +11,9 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 CASES = (
-    "default off gentle dpr msaa smaa fxaa taa size fit bias soft vsm contact "
-    "sao sao-half gtao gtao-half sky replace agx neutral exposure aniso mip physical"
+    "default off gentle dpr msaa ref1 resolve noaa smaa fxaa taa ref2 size fit bias soft vsm "
+    "ref3 contact sao sao-half gtao gtao-half ref4 sky replace agx neutral exposure ref5 "
+    "linear stamp aniso mip physical ref6"
 ).split()
 TIMES = {"day": 36, "dusk": 87, "night": 90}
 STOPS = ["Island", "Mid", "Close"]
@@ -49,7 +50,7 @@ def run(browser, url, case, args):
         if (a[2] === this.RGBA16F) allocations.push([a[3],a[4],a[1],
           this.getRenderbufferParameter(this.RENDERBUFFER, this.RENDERBUFFER_SAMPLES)]);
       };""")
-    query = "" if case == "default" else "?hq-" + case.replace("+", "&hq-")
+    query = "" if case == "default" or case.startswith("ref") else "?hq-" + case.replace("+", "&hq-")
     page.goto(url + query)
     if args.app:
         page.locator('input[type=file]').first.set_input_files(args.dist / "examples/showcase-day1.json")
@@ -85,7 +86,7 @@ def run(browser, url, case, args):
                         errors.append(str(row["error"]))
                     if args.count and view == "main":
                         row["draws"] = page.evaluate("n=>trial.measure(n)", args.count)
-                if args.photos:
+                if args.photos and not case.startswith("ref"):
                     photograph(page, folder / f"{key}.png")
                 if errors:
                     raise RuntimeError(errors)
