@@ -460,6 +460,206 @@
     "instancable": true
   },
   {
+    "node": "wall_board_window",
+    "group": "module",
+    "part": "wall with shuttered pane",
+    "material": "board",
+    "stands": "edge",
+    "footprint": [
+      1,
+      0
+    ],
+    "triangles": {
+      "close": 516,
+      "mid": 308,
+      "map": 8
+    },
+    "budget": "module",
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "wall_board_gable_s2",
+    "group": "module",
+    "part": "wall of boards, short gable",
+    "material": "board",
+    "stands": "plate",
+    "footprint": [
+      2,
+      0
+    ],
+    "triangles": {
+      "close": 80,
+      "mid": 47,
+      "map": 3
+    },
+    "budget": "module",
+    "instancable": true,
+    "height": 1.5
+  },
+  {
+    "node": "roof_slate_slope_s2",
+    "group": "module",
+    "part": "blue tile slope",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 224,
+      "mid": 134,
+      "map": 6
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "roof_slate_gable_s2_l",
+    "group": "module",
+    "part": "blue tile slope, left verge",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 308,
+      "mid": 183,
+      "map": 8
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "roof_slate_gable_s2_r",
+    "group": "module",
+    "part": "blue tile slope, right verge",
+    "material": "tile",
+    "stands": "roof",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 308,
+      "mid": 183,
+      "map": 8
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "beacon_foot",
+    "group": "module",
+    "part": "tower foot",
+    "material": "stone",
+    "stands": "tile",
+    "footprint": [
+      2,
+      2
+    ],
+    "triangles": {
+      "close": 1232,
+      "mid": 240,
+      "map": 48
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "beacon_entry",
+    "group": "module",
+    "part": "arched entrance",
+    "material": "stone",
+    "stands": "tile",
+    "footprint": [
+      2,
+      2
+    ],
+    "triangles": {
+      "close": 650,
+      "mid": 338,
+      "map": 28
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "beacon_shaft",
+    "group": "module",
+    "part": "banded shaft",
+    "material": "stone",
+    "stands": "plate",
+    "footprint": [
+      2,
+      2
+    ],
+    "triangles": {
+      "close": 1428,
+      "mid": 300,
+      "map": 60
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "beacon_gallery",
+    "group": "module",
+    "part": "lantern gallery",
+    "material": "timber",
+    "stands": "plate",
+    "footprint": [
+      2,
+      2
+    ],
+    "triangles": {
+      "close": 1336,
+      "mid": 366,
+      "map": 56
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "beacon_lantern",
+    "group": "module",
+    "part": "amber lantern",
+    "material": "glass",
+    "stands": "plate",
+    "footprint": [
+      1,
+      1
+    ],
+    "triangles": {
+      "close": 744,
+      "mid": 280,
+      "map": 48
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
+    "node": "beacon_cap",
+    "group": "module",
+    "part": "copper canopy",
+    "material": "copper",
+    "stands": "roof",
+    "footprint": [
+      2,
+      2
+    ],
+    "triangles": {
+      "close": 826,
+      "mid": 250,
+      "map": 60
+    },
+    "budget": "module",
+    "instancable": true
+  },
+  {
     "node": "house_smithy",
     "group": "house",
     "part": "smithy",
@@ -2560,6 +2760,332 @@
     ]
   },
   {
+    "node": "harbour_beacon",
+    "group": "house",
+    "part": "lighthouse",
+    "material": "stone+stone+copper",
+    "stands": "tile",
+    "footprint": [
+      2,
+      2
+    ],
+    "triangles": {
+      "close": 6216,
+      "mid": 1774,
+      "map": 300
+    },
+    "budget": "house",
+    "instancable": true,
+    "storeys": 2,
+    "roof": "cone",
+    "modules": [
+      [
+        "beacon_foot",
+        0.0,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "beacon_entry",
+        0.0,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        "beacon_shaft",
+        0.0,
+        0.0,
+        1.4,
+        0
+      ],
+      [
+        "beacon_gallery",
+        0.0,
+        0.0,
+        2.55,
+        0
+      ],
+      [
+        "beacon_lantern",
+        0.0,
+        0.0,
+        2.765,
+        0
+      ],
+      [
+        "beacon_cap",
+        0.0,
+        0.0,
+        3.52,
+        0
+      ]
+    ],
+    "doors": [
+      [
+        0.0,
+        -0.9,
+        0.0,
+        0
+      ]
+    ]
+  },
+  {
+    "node": "shore_cottage",
+    "group": "house",
+    "part": "fisher cottage",
+    "material": "board+tile",
+    "stands": "tile",
+    "footprint": [
+      3,
+      2
+    ],
+    "triangles": {
+      "close": 5634,
+      "mid": 1622,
+      "map": 146
+    },
+    "budget": "house",
+    "instancable": true,
+    "storeys": 1,
+    "roof": "gable",
+    "modules": [
+      [
+        "wall_board_corner",
+        -1.5,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_board_window",
+        -1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_board_door",
+        0.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_board_window",
+        1.0,
+        -1.0,
+        0.0,
+        0
+      ],
+      [
+        "wall_board_corner",
+        1.5,
+        -1.0,
+        0.0,
+        90
+      ],
+      [
+        "wall_board_window",
+        1.5,
+        -0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_board",
+        1.5,
+        0.5,
+        0.0,
+        90
+      ],
+      [
+        "wall_board_corner",
+        1.5,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_board",
+        1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_board_window",
+        0.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_board",
+        -1.0,
+        1.0,
+        0.0,
+        180
+      ],
+      [
+        "wall_board_corner",
+        -1.5,
+        1.0,
+        0.0,
+        270
+      ],
+      [
+        "wall_board",
+        -1.5,
+        0.5,
+        0.0,
+        270
+      ],
+      [
+        "wall_board",
+        -1.5,
+        -0.5,
+        0.0,
+        270
+      ],
+      [
+        "floor_earth",
+        -1.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        -1.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        0.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.0,
+        -0.5,
+        0.0,
+        0
+      ],
+      [
+        "floor_earth",
+        1.0,
+        0.5,
+        0.0,
+        0
+      ],
+      [
+        "wall_board_gable_s2",
+        1.5,
+        0.0,
+        1.5,
+        90
+      ],
+      [
+        "wall_board_gable_s2",
+        -1.5,
+        0.0,
+        1.5,
+        270
+      ],
+      [
+        "roof_slate_gable_s2_l",
+        -1.0,
+        -1.0,
+        1.32,
+        0
+      ],
+      [
+        "roof_slate_gable_s2_r",
+        -1.0,
+        1.0,
+        1.32,
+        180
+      ],
+      [
+        "roof_tile_ridge_end",
+        -1.0,
+        0.0,
+        2.47,
+        180
+      ],
+      [
+        "roof_slate_slope_s2",
+        0.0,
+        -1.0,
+        1.32,
+        0
+      ],
+      [
+        "roof_slate_slope_s2",
+        0.0,
+        1.0,
+        1.32,
+        180
+      ],
+      [
+        "roof_tile_ridge",
+        0.0,
+        0.0,
+        2.47,
+        0
+      ],
+      [
+        "roof_slate_gable_s2_r",
+        1.0,
+        -1.0,
+        1.32,
+        0
+      ],
+      [
+        "roof_slate_gable_s2_l",
+        1.0,
+        1.0,
+        1.32,
+        180
+      ],
+      [
+        "roof_tile_ridge_end",
+        1.0,
+        0.0,
+        2.47,
+        0
+      ],
+      [
+        "chimney_stone",
+        -0.88,
+        0.0,
+        2.25,
+        0
+      ]
+    ],
+    "doors": [
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0
+      ]
+    ]
+  },
+  {
     "node": "crossing_timber_s1",
     "group": "crossing",
     "part": "footbridge, span 1",
@@ -3137,6 +3663,24 @@
       "close": 1386,
       "mid": 373,
       "map": 54
+    },
+    "budget": "street",
+    "instancable": true
+  },
+  {
+    "node": "beached_hull",
+    "group": "street",
+    "part": "beached hull",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      2,
+      1
+    ],
+    "triangles": {
+      "close": 1354,
+      "mid": 372,
+      "map": 46
     },
     "budget": "street",
     "instancable": true

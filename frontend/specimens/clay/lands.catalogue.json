@@ -11925,6 +11925,66 @@
       },
       "instancable": true,
       "anchor": "ground contact"
+    },
+    {
+      "node": "reef_a",
+      "group": "scatter",
+      "kind": "reef",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 978,
+        "mid": 270,
+        "map": 36
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "marram_a",
+      "group": "scatter",
+      "kind": "marram",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1056,
+        "mid": 288,
+        "map": 32
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "shells_a",
+      "group": "scatter",
+      "kind": "shells",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 948,
+        "mid": 258,
+        "map": 36
+      },
+      "instancable": true,
+      "anchor": "ground contact"
     }
   ]
 }

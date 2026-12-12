@@ -25,7 +25,14 @@ const resident = (name: string): Piece => ({ kind: "resident", resident: name, l
 const room = (row: VillageRow) => 0.88 * Math.max(1, row.footprint[0]) + 0.47 * row.footprint[1] + 0.6;
 export const floatLine = (node: string) => node === "quay_pier" || node === "net_rack";
 const BRIDGE = /^bridge_(timber|stone)_/;
-const sheet = (row: VillageRow) => row.group === "street" ? "market" : row.node.startsWith("wall_") ? "walls" : "trades";
+function sheet(row: VillageRow) {
+  if (row.node.startsWith("beacon_")) return "lighthouse";
+  if (row.node.startsWith("roof_slate_") || row.node === "wall_board_gable_s2" || row.node === "wall_board_window") {
+    return "cottage";
+  }
+  if (row.node === "beached_hull") return "strand";
+  return row.group === "street" ? "market" : row.node.startsWith("wall_") ? "walls" : "trades";
+}
 
 /** The height of a crossing's deck at `x` along it: its walking line, between its points. */
 export function deckAt(row: VillageRow, x: number) {
@@ -155,5 +162,17 @@ export function kitSets(kits: Kits): KitSet[] {
       { kind: "board", board: quayBoard(kits, true), label: "24 drying racks and 24 pier sections" },
     ] },
   );
+  sets.push({ id: "harbour", title: "Harbour buildings and beached hull", pieces: [{
+    kind: "board", label: "Lighthouse, cottage, beached hull with Hana for scale",
+    board: {
+      pieces: [
+        { kit: "village", node: "harbour_beacon", x: -2, y: -1, z: 0, turn: 0 },
+        { kit: "village", node: "shore_cottage", x: 1.5, y: 0, z: 0, turn: 0 },
+        { kit: "village", node: "beached_hull", x: 1, y: -2.5, z: 0, turn: 0 },
+      ],
+      residents: [{ asset: "hana", x: -0.74, y: -2.29, z: 0, turn: 34 }],
+      water: [[-18, -16, 18, -4]],
+    },
+  }] });
   return sets;
 }

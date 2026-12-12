@@ -382,7 +382,9 @@ const GAP = 1.5;
 export function pieceSheet(catalogue: Catalogue, group: CatalogueRow["group"], landform: Landform | "coast") {
   const rows = catalogue.pieces.filter(row => row.group === group && row.landform === landform);
   const kinds = [...new Set(rows.map(row => row.kind))];
-  const perLine = group === "cover" ? 2 : 1, lineGap = group === "scatter" ? 2.4 : GAP;
+  // Three single-variant coast kinds fit side by side at Close.
+  const perLine = group === "cover" ? 2 : landform === "coast" ? 3 : 1;
+  const lineGap = group === "scatter" ? 2.4 : GAP;
   const pieces: Shown[] = [];
   let width = 0;
   kinds.forEach((kind, k) => {

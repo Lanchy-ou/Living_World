@@ -18,7 +18,7 @@ const selected = query.get("landform");
 const landform: Landform | "coast" = selected === "wetland" || selected === "coast" ? selected : "desert";
 const views = landform === "coast" ? [
   ["map", "Tideline, 16 x 16"], ["repeat", "Dense repeat, 16 x 16"],
-  ["cover", "Thumbprint pool"], ["scatter", "Split stack and ribbon kelp"],
+  ["cover", "Thumbprint pool"], ["scatter", "Coastal scatter, each alone"],
 ] as const : [["map", "Sample map, 16 x 16"], ["meet", "Meeting temperate land, 16 x 16"],
   ["cover", "Ground covers, each alone"], ["edge", "Edge pieces, each alone"], ["edges", "Edge cases, assembled"],
   ["scatter", "Scatter, each alone"], ["stress", "Stress field, 256 x 256"]] as const;

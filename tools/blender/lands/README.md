@@ -1,8 +1,8 @@
 # Landform kit, round 2 (`lands.glb`)
 
-Desert and wetland have ground covers, edges and scatter. Tideline adds three
-decorative coast pieces on sand. Only the development page `frontend/kits-lands.html`
-loads the kit. No production module reads it.
+Desert and wetland have ground covers, edges and scatter. Tideline and the
+small shore scatter set add six decorations on sand. The kit is available through
+`frontend/kits-lands.html` during development. No production module reads it.
 
 ```sh
 python tools/blender/lands/build.py --blender /path/to/blender --out frontend/specimens/clay
@@ -20,6 +20,7 @@ scratch folder while sculpting; never write a subset over the committed files.
 | `ground.py` | The look of every cover and how two covers meet, on the first kit's sheets and border rule. |
 | `scatter.py` | The scatter sculpts, on the props clay kit and the first kit's crown and leaf helpers. |
 | `coast.py` | The thumbprint pool, split stack and ribbon kelp, including their hand-shaped Map copies. |
+| `strand.py` | Low reefs, marram grass and fluted shells on the coast scatter sheet. |
 | `sculpt.py` | The Blender entry: builds every piece and its distance copies, exports the GLB. |
 | `build.py` | The host entry: runs Blender, checks budgets, writes the record and the catalogue. |
 
@@ -104,3 +105,21 @@ python frontend/tests/kit-lands-capture.py --chrome /path/to/chrome --out /path/
 actual peak and 240 animation-frame intervals at 1600 × 1000 and DPR 1. The report
 gives both median interval and frame rate over the entire sample. The coast map
 also writes a standalone Close daylight frame, `tideline.webp`.
+
+## Small shore scatter (VIS-10)
+
+Open `/kits-lands.html?landform=coast&view=scatter` to see the five coastal
+scatter kinds together. The original Tideline and dense repeat boards retain
+their placements and seeds. This pass adds three sand decorations in `strand.py`.
+Each distance is sculpted separately from the same profiles, with fewer layers,
+ribs or stems. All three fit a single tile and use the existing scatter budget.
+
+| Node | Close / Mid / Map | Distance treatment |
+| --- | --- | --- |
+| `reef_a` | 978 / 270 / 36 | Three overlapping blue shelves retain their wet foot. Small ivory rings drop out at Map. |
+| `marram_a` | 1,056 / 288 / 32 | The fine seed heads give way to four broad swept leaves. The desert's `dunegrass_a` is unchanged. |
+| `shells_a` | 948 / 258 / 36 | Three fluted fans retain their pastel colours after the pebble chips disappear. |
+
+Use the same Vite server and capture script with `--landforms coast --sheets scatter --measure`
+to record the three day and night pairs. The scatter sheet is for scale and
+lighting. Performance in a populated board needs its own measurement.

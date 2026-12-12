@@ -128,7 +128,7 @@ def pieces():
     # It has no ground class or edges of its own. Keep the old swatch sets intact.
     yield cover_node("tidepool", "a"), {"group": "cover", "kind": "tidepool", "landform": "coast",
                                        "variant": "a", "footprint": [1, 1]}
-    for kind in ("seastack", "kelp"):
+    for kind in ("seastack", "kelp", "reef", "marram", "shells"):
         yield scatter_node(kind, "a"), {"group": "scatter", "kind": kind, "landform": "coast",
                                        "variant": "a", "footprint": [1, 1], "stands_on": "sand"}
 
