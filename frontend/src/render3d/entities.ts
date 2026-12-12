@@ -4,6 +4,7 @@ import type { Distance } from "./description.ts";
 import { word, type LibraryCatalogue, type Sculpt } from "./entityRows.ts";
 import { YAW, type TerrainField } from "./field.ts";
 import { fireMaterial } from "./material.ts";
+import { makePropBatches } from "./instances.ts";
 import type { ShelterBeds } from "./residents/work.ts";
 
 const suffix = { Island: "_map", Mid: "_mid", Close: "" } as const;
@@ -42,6 +43,7 @@ export interface EntityLayerOptions {
   /** The stage's clay material. */
   clay: THREE.Material;
   field: Pick<TerrainField, "sample">;
+  instancing?: boolean;
 }
 
 /** The sleeper slots of the library's shelter, read from the nodes its catalogue row names. */
@@ -59,9 +61,10 @@ export function shelterBeds(library: THREE.Object3D, catalogue: LibraryCatalogue
  * with the library sculpt its recorded words name. Rows held by a resident are drawn by the
  * figures; rows inside a process show only through that process's stage (spec §5).
  */
-export function makeEntityLayer({ library, catalogue, clay, field }: EntityLayerOptions) {
+export function makeEntityLayer({ library, catalogue, clay, field, instancing = false }: EntityLayerOptions) {
   const root = new THREE.Group();
   root.name = "entities";
+  const models = makePropBatches(root, instancing);
   const shape = (name: string) => (library.getObjectByName(name) as THREE.Mesh | undefined)?.geometry;
   const marker = markerShape();
   const fire = fireMaterial(clay);
@@ -86,7 +89,7 @@ export function makeEntityLayer({ library, catalogue, clay, field }: EntityLayer
     mesh.position.set(x, field.sample(x, z).y, z);
     // A sculpt faces the map camera as it was made.
     mesh.rotation.y = YAW;
-    root.add(mesh);
+    models.source.add(mesh);
     const piece: Piece = { id, node, mesh };
     dress(piece);
     pieces.push(piece);
@@ -173,6 +176,7 @@ export function makeEntityLayer({ library, catalogue, clay, field }: EntityLayer
           if (state === "burning" || state === "embers") fires.push({ id: row.id, state, x, y, z });
           shown.push({ id: row.id, node: piece.node, copies: 1, x, z });
         }
+        models.sync();
       }
       light(day);
       return changed;
@@ -182,6 +186,7 @@ export function makeEntityLayer({ library, catalogue, clay, field }: EntityLayer
       if (next === level) return false;
       level = next;
       pieces.forEach(dress);
+      models.sync();
       return true;
     },
     /** World boxes of the deposits and structures, for scatter fading. */
@@ -193,6 +198,7 @@ export function makeEntityLayer({ library, catalogue, clay, field }: EntityLayer
       glow: fire.userData.glow.value as number,
     }),
     dispose() {
+      models.dispose();
       marker.dispose();
       fire.dispose();
     },
