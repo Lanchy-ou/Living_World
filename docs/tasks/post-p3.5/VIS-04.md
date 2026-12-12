@@ -63,3 +63,86 @@ of the first kit's stones. Dense repeat has 12 pools, 12 stacks and 36 kelp
 clumps. Its Close frame rises from 252,237 to 391,185 triangles on a shadow
 refresh. Only 8,815 triangles remain in that frame. These measurements apply
 to static specimens. They do not measure Watch playback or a populated island.
+
+## Handoff
+
+### What changed
+
+The complete lands library now has 474 catalogue entries and 1,422 distance
+nodes. The [record](../../../frontend/specimens/clay/lands.record.json) totals
+310,276 triangles across the whole library. The board instances only the
+pieces it needs. The new layout, kit controls, sculpt, catalogue, tests and
+[reproduction notes](../../../tools/blender/lands/README.md) stay within the
+development kit. The three pieces remain decorative.
+
+### Commands and results
+
+All final checks below exited 0. Work ran in `F:\p35-w1\vis04\Living_World`
+with `DEEPSEEK_API_KEY` unset and `LIVING_WORLD_TMP=F:\li-tmp`. Here
+`$s` denotes `F:\li-tmp\VIS-04-tideline`, `$blender` is
+`E:\Tools\blender-5.2.5-windows-x64\blender.exe` and `$chrome` is
+`C:\Program Files\Google\Chrome\Application\chrome.exe`.
+
+- Ran `python tools/blender/lands/build.py --blender $blender --out <dir>`
+  for `$s/first`, `$s/second`, then `frontend/specimens/clay`. All three
+  files compared byte for byte across all three exports. GLB SHA-256
+  `28a8cc4c9206224fb71caa7a62dd6e4a093e65c05b0a6ab55554c91eadbf27cd`.
+  A separate `--only tidepool,seastack,kelp` build wrote just a scratch GLB.
+- `python tools/blender/lands/test_build.py -v` passed 2 tests. The host
+  accepted the nine boundary counts, rejected each synthetic limit plus
+  one and caught an absent Map mesh in a partial build. No actual sculpt
+  was refused. No budget was adjusted.
+- The temporary check `python $s/verify.py lands first second` compared the
+  recorded SHA, GLB indices, bounds and attributes with the catalogue.
+  All 471 previous rows and all 1,413 old node transforms, index and vertex
+  streams matched the main baseline. The single material is unchanged.
+  All six new scatter meshes touch Y = 0. The pool uses the original sand
+  border and deliberately dips below it. `node $s/compare.mjs lands`
+  matched 32 earlier layout outputs, including both 256 × 256 stress fields,
+  and repeated both seed 89 layouts exactly.
+- `pnpm --dir frontend install --frozen-lockfile --offline` and the same
+  prefix with `lint`, `typecheck`, `build`, `run test:schema` and `run test`
+  passed. Schema checks passed 17 + 3 + 4. The full suite passed 304/304,
+  including 16 lands tests. Checks include four pool rotations on both
+  sides of a shore at three distances. Lint reported five existing generated
+  file warnings. Vite reported its existing chunk size warning.
+- Blender 5.2.5 LTS ran `--background --factory-startup --python-exit-code 1
+  --python $s/bench.py -- $s/first/lands.glb cover_tidepool_a seastack_a kelp_a`.
+  `python $s/plates.py plates` assembled the 18 views and three details.
+  On the local Vite server at port 5314, ran
+  `python frontend/tests/kit-lands-capture.py --url http://127.0.0.1:5314 --chrome $chrome --out $s/capture --measure --quality 81`
+  with `--landforms coast --sheets map repeat` and
+  `--landforms wetland --sheets meet`. All 18 day and night observations
+  met both targets. The seven WebPs above are each under 600,000 bytes.
+- `python $s/controls.py lands` exercised the real menu, views, lighting
+  and distance controls in Chrome. `python $s/watch-check.py` scanned
+  1,242 production files and loaded `showcase-day1` in Chinese and
+  `craft-scripted` in English at tick 1 across all three Watch stops.
+  Neither replay requested any kit data. No page or console errors.
+  `git diff --cached --check` passed.
+
+### Deviations
+
+None in scope or budget. The negative budget fixtures inject counts into
+the builder's own check without changing an exported file. Scratch scripts
+and raw measurements remain under `$s`. Only WebP evidence is tracked.
+
+### Open questions
+
+Would a usable pool require water quality and source rules? Should a stack
+ever block a tile? Would collectable kelp need a recorded deposit and
+depletion states? None of those behaviours is part of this card.
+
+### Required fields
+
+1. `base_commit` / `result_commit` — `69a9ea808356b145ef6e62a2cb7c25f71c58781e` /
+   `c969a97d4fc3cc4d959c07022ca6d0e760bcf9a1`. The next commit adds this handoff.
+2. `status` — `READY_FOR_REVIEW`. Independent Gate 2 belongs to the coordinator.
+3. `scope_changed` — No. The owner selected VIS-04 and VIS-07, each on its own branch.
+4. `human_interventions` — 0 during implementation after card selection.
+5. `rework_rounds` — 0 external review rounds.
+6. `verification` — Gate 1 passed as above, including 304 frontend and 2 builder
+   tests. `NOT_RUN` for backend and contract jobs on this frontend and asset
+   card, PR CI, independent Gate 2 and owner acceptance. No paid calls.
+7. `open_questions` — Visual acceptance and the three potential world
+   interactions above. No production promotion, PR or merge.
