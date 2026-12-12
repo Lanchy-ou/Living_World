@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from pydantic.json_schema import models_json_schema
 
 from living_island import contract
-from living_island.contract import display_v2, display_v3
+from living_island.contract import display_v2, display_v3, terrain
 from living_island.contract.replay import ReplayBundle
 from living_island.world.facts import PAYLOAD_MODEL_BY_TYPE
 
@@ -95,6 +95,7 @@ def main() -> int:
     for name, model in (
         ("display-v2", display_v2.DisplayReplay),
         ("display-v3", display_v3.DisplayReplay),
+        ("terrain-v1", terrain.TerrainReplay),
     ):
         display = {"$schema": JSON_SCHEMA_2020_12, **model.model_json_schema()}
         write_text(OUT_DIR / f"{name}.schema.json", render_schema(display))
