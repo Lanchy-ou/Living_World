@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
-    <title>Living Island: desert and wetland kit</title>
+    <title>Living Island: desert, wetland and coast kit</title>
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #335a63; font: 14px system-ui, sans-serif; }
       canvas, #labels { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -18,6 +18,14 @@
       #note { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 8px;
         background: #fff9eb; color: #41382f; border: 1px solid #9c8d74; white-space: pre; }
       body[data-bare="1"] nav, body[data-bare="1"] #note, body[data-bare="1"] #labels { display: none; }
+      #tideline { display: none; }
+      body[data-landform="coast"] #tideline { display: block; position: absolute; left: 22px; bottom: 56px;
+        color: #fff5db; background: #153941ed; border-left: 5px solid #ffa96e; padding: 13px 22px 15px;
+        border-radius: 4px; font-size: 13px; letter-spacing: .3px; pointer-events: none; }
+      #tideline strong { display: block; font: italic 30px Georgia, serif; margin: 4px 0 6px; }
+      #tideline small { font-weight: 700; color: #ffd4a4; letter-spacing: 2px; }
+      body[data-bare="1"] #tideline { bottom: 28px; }
+      body[data-landform="coast"] nav { max-width: calc(100% - 46px); }
     </style>
   </head>
   <!-- The kits' files are dev-only: the dev server serves this folder, the build never copies it.
@@ -31,6 +39,11 @@
       <span id="stops"></span>
       <span id="hours"></span>
     </nav>
+    <aside id="tideline">
+      <small>LANDS &nbsp; / &nbsp; COAST &nbsp; · &nbsp; LANE B</small>
+      <strong>The strand at low water</strong>
+      Decorative kit &nbsp; · &nbsp; No replay data
+    </aside>
     <div id="note"></div>
     <script type="module" src="/src/kits/lands/main.ts"></script>
   </body>

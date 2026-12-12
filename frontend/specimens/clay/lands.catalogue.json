@@ -11866,6 +11866,65 @@
       },
       "instancable": true,
       "anchor": "ground contact"
+    },
+    {
+      "node": "cover_tidepool_a",
+      "group": "cover",
+      "kind": "tidepool",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 112,
+        "map": 24
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "seastack_a",
+      "group": "scatter",
+      "kind": "seastack",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2756,
+        "mid": 718,
+        "map": 40
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "kelp_a",
+      "group": "scatter",
+      "kind": "kelp",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2941,
+        "mid": 719,
+        "map": 40
+      },
+      "instancable": true,
+      "anchor": "ground contact"
     }
   ]
 }
