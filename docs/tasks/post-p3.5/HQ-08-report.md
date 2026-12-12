@@ -2,9 +2,9 @@
 
 [Task](HQ-08.md) · [Quality plan](HQ-plan.md) · [Capture rig](../../../tools/blender/quality/README.md)
 
-**Interim record.** Both adapters have completed all 81 standard grid
-conditions, each five times. The copied layouts, matched boards, production
-Watch comparisons and budget decisions are still in progress.
+**Interim record.** The standard grid, first-block recheck and complete
+catalogues have finished on both GPUs. Measurements for the installed
+layouts, production options and rollout budgets follow separately.
 
 ## Measurement build
 
@@ -286,6 +286,183 @@ combined colour and shadow workload. Island uses Map geometry.
 
 </details>
 
+## G · Recheck of the first block
+
+I reran all nine 12-copy Close cases five times per GPU with a new order
+(seed 423). G and all suites after A use the same extra preparation.
+After each quiet check, run six consecutive HQ-04 Mid × 48 windows,
+then start the randomized schedule. Keep those six setup records separate.
+The first RTX preparation went from 1.170 to 3.083 ms on the same view.
+The driver's cumulative software thermal slowdown counter advanced across
+all 45 RTX recheck windows. The hardware thermal slowdown counter stayed flat.
+Each read brackets a complete window including setup and drain. It cannot
+assign a particular clock rate to an individual GPU query.
+
+**The sign repeated for every house on both GPUs.** The 12-copy HQ-05
+increase over baseline changed from +3.852 to +4.470 ms on RTX and
+from +2.106 to +2.218 ms on Iris. The RTX pier difference reversed from
+−0.056 to +0.265 ms. Treat that particular comparison as inconclusive
+despite its within-run consistency. The Iris pier remained lower than the
+cottage in both runs. Preserve both sets of observations independently.
+
+<details>
+<summary>All second 12-copy Close measurements · 9 conditions on each adapter</summary>
+
+Times are in milliseconds. Each GPU has the median [minimum, maximum] of the
+window means, median within-window p95, median completed frames/s and paired
+change from the reference. The first two counters give the
+combined colour and shadow workload. Island uses Map geometry.
+
+**12× · Close · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 162,586 | 29 | 2.188 [2.153, 2.193] | 2.30 | 428.1 | — | 2.922 [2.880, 3.059] | 3.51 | 324.1 | — |
+| HQ-01A | 3,709,738 | 149 | 6.780 [2.714, 6.812] | 7.74 | 143.8 | ↑ +4.590 | 5.471 [5.388, 5.603] | 5.96 | 177.2 | ↑ +2.545 |
+| HQ-01B | 1,605,178 | 29 | 6.010 [2.384, 6.030] | 6.96 | 162.0 | ↑ +3.816 | 5.273 [5.160, 5.656] | 5.72 | 183.7 | ↑ +2.319 |
+| HQ-01C | 1,142,218 | 53 | 6.361 [4.323, 6.435] | 7.30 | 152.6 | ↑ +4.171 | 4.996 [4.922, 5.051] | 5.55 | 193.8 | ↑ +2.075 |
+| HQ-04 | 1,279,498 | 53 | 6.435 [3.298, 7.049] | 7.17 | 151.0 | ↑ +4.241 | 5.094 [5.028, 5.323] | 5.65 | 190.3 | ↑ +2.167 |
+| HQ-05 | 1,279,498 | 53 | 6.659 [3.668, 7.065] | 7.34 | 146.4 | ↑ +4.470 | 5.160 [5.056, 5.451] | 5.65 | 187.8 | ↑ +2.218 |
+| HQ-07 | 811,834 | 197 | 5.294 [2.820, 5.356] | 5.35 | 182.4 | ↑ +3.101 | 4.426 [4.377, 4.583] | 4.94 | 217.1 | ↑ +1.524 |
+| HQ-09 | 503,818 | 149 | 3.992 [2.365, 4.025] | 3.99 | 239.8 | ↑ +1.799 | 3.744 [3.700, 3.883] | 4.31 | 255.1 | ↑ +0.794 |
+| HQ-11 | 204,874 | 101 | 2.455 [1.287, 2.472] | 2.48 | 381.0 | ↑ +0.265 | 2.621 [2.585, 2.670] | 3.22 | 359.0 | ↓ -0.299 |
+
+</details>
+
+## B · Complete catalogues
+
+A copy here contains every lot delivered up to that batch. The four
+catalogues contain 7, 11, 35 and 89 lots. This includes mutually exclusive
+campfire and construction states. This test prices the library and the
+reuse of shared parts. It greatly exaggerates the number of active lots
+in a replay.
+
+Using the [street reader](../../../frontend/specimens/quality/hq05/street.ts),
+open all four kits and restrict its catalogue by batch. Keep HQ-00's
+studio floor and Ella and place the repeated catalogue in insertion order.
+For N lots use `ceil(sqrt(1.5 N))` columns, 5.35 × 4.25 tile pitch and a
+uniform scale capped at one so that the layout diagonal fits 64 tiles.
+Call [kit.place](../../../frontend/specimens/quality/hq05/instances.ts)
+once over the full list. Batches share geometry, sheets and instance
+matrices across copies, with one depth pass. Day, forced LOD, wide Map
+camera, DPR 1.25, seed 418. The independent floor and Ella block is the
+fixed-cost reference for every row. Match each result to 27,370 plus
+twice the sum of all lot triangles, including all copies.
+
+| One of each delivered lot | Close | Mid | Map |
+| --- | ---: | ---: | ---: |
+| HQ-05 · 7 lots | 404,214 | 96,582 | 32,986 |
+| Through HQ-07 · 11 | 685,346 | 138,134 | 35,186 |
+| Through HQ-09 · 35 | 1,217,822 | 220,782 | 46,834 |
+| Through HQ-11 · 89 | 1,376,836 | 251,674 | 52,326 |
+
+The last row takes 7.566 / 3.421 / 1.981 ms on RTX and
+7.658 / 3.951 / 2.526 ms on Iris, in Close, Mid and Map order.
+The fixed floor and figure take 1.461 and 2.037 ms respectively.
+The 48-copy Close extreme submits **64,801,738 triangles in 225 calls**,
+reaching 144.358 ms on RTX and 238.448 ms on Iris. A low call count
+alone is a poor budget for dense instanced art.
+
+<details>
+<summary>All complete kit measurements · 37 conditions on each adapter</summary>
+
+Times are in milliseconds. Each GPU has the median [minimum, maximum] of the
+window means, median within-window p95, median completed frames/s and paired
+change from the reference. The first two counters give the
+combined colour and shadow workload. Island uses Map geometry.
+
+Each batch here includes the batches before it. The change is relative to
+the floor and Ella alone. Copy counts refer to entire catalogues.
+
+**1× · Close · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HQ-05 | 404,214 | 33 | 3.263 [3.187, 3.437] | 3.78 | 292.9 | ↑ +1.760 | 3.572 [3.496, 3.602] | 4.12 | 267.1 | ↑ +1.523 |
+| HQ-07 | 685,346 | 47 | 4.685 [4.370, 4.871] | 5.30 | 205.9 | ↑ +3.226 | 4.734 [4.681, 4.824] | 5.31 | 203.5 | ↑ +2.700 |
+| HQ-09 | 1,217,822 | 111 | 7.224 [6.521, 7.281] | 7.78 | 135.0 | ↑ +5.713 | 6.998 [6.910, 7.163] | 7.51 | 138.0 | ↑ +4.970 |
+| HQ-11 | 1,376,836 | 225 | 7.566 [7.470, 7.845] | 8.56 | 128.4 | ↑ +6.130 | 7.658 [7.520, 7.759] | 8.17 | 125.8 | ↑ +5.540 |
+
+**12× · Close · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HQ-05 | 4,549,498 | 33 | 19.483 [12.267, 21.990] | 22.54 | 50.9 | ↑ +17.980 | 18.764 [18.488, 19.563] | 19.18 | 52.8 | ↑ +16.736 |
+| HQ-07 | 7,923,082 | 47 | 33.363 [16.359, 34.843] | 37.86 | 29.9 | ↑ +31.860 | 31.365 [30.744, 32.405] | 31.87 | 31.7 | ↑ +29.317 |
+| HQ-09 | 14,312,794 | 111 | 47.023 [22.662, 49.406] | 54.49 | 21.2 | ↑ +45.520 | 55.174 [54.366, 55.349] | 55.78 | 18.1 | ↑ +53.149 |
+| HQ-11 | 16,220,962 | 225 | 46.394 [25.161, 48.524] | 54.62 | 21.5 | ↑ +44.933 | 62.196 [61.053, 62.496] | 62.91 | 16.0 | ↑ +60.073 |
+
+**48× · Close · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HQ-05 | 18,115,882 | 33 | 58.114 [33.373, 77.811] | 64.27 | 17.2 | ↑ +56.653 | 65.523 [65.180, 66.436] | 66.56 | 15.2 | ↑ +63.399 |
+| HQ-07 | 31,610,218 | 47 | 102.007 [57.599, 126.344] | 111.57 | 9.8 | ↑ +100.504 | 117.139 [114.457, 118.352] | 118.18 | 8.5 | ↑ +115.015 |
+| HQ-09 | 57,169,066 | 111 | 144.451 [92.997, 218.611] | 164.76 | 6.9 | ↑ +142.989 | 210.651 [210.152, 213.751] | 214.32 | 4.7 | ↑ +208.626 |
+| HQ-11 | 64,801,738 | 225 | 144.358 [95.696, 219.500] | 163.75 | 6.9 | ↑ +142.897 | 238.448 [237.528, 242.335] | 242.93 | 4.2 | ↑ +236.423 |
+
+**1× · Mid · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HQ-05 | 96,582 | 33 | 2.143 [2.074, 2.202] | 2.52 | 432.9 | ↑ +0.640 | 2.699 [2.600, 2.708] | 3.19 | 346.7 | ↑ +0.651 |
+| HQ-07 | 138,134 | 47 | 2.563 [2.529, 2.634] | 3.06 | 364.8 | ↑ +1.085 | 3.110 [3.053, 3.126] | 3.58 | 302.4 | ↑ +1.070 |
+| HQ-09 | 220,782 | 111 | 3.271 [3.264, 3.435] | 3.79 | 288.2 | ↑ +1.932 | 3.865 [3.854, 3.894] | 4.28 | 244.5 | ↑ +1.846 |
+| HQ-11 | 251,674 | 225 | 3.421 [3.253, 3.447] | 3.84 | 277.4 | ↑ +1.892 | 3.951 [3.898, 3.973] | 4.36 | 236.9 | ↑ +1.918 |
+
+**12× · Mid · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HQ-05 | 857,914 | 33 | 7.447 [7.076, 7.534] | 8.52 | 131.7 | ↑ +5.988 | 8.178 [8.099, 8.235] | 8.47 | 119.8 | ↑ +6.152 |
+| HQ-07 | 1,356,538 | 47 | 10.091 [8.865, 10.311] | 10.86 | 97.7 | ↑ +8.629 | 11.305 [11.176, 11.393] | 11.66 | 86.8 | ↑ +9.269 |
+| HQ-09 | 2,348,314 | 111 | 11.664 [11.234, 14.289] | 14.49 | 84.6 | ↑ +10.161 | 14.360 [14.237, 14.431] | 14.74 | 68.7 | ↑ +12.308 |
+| HQ-11 | 2,719,018 | 225 | 11.090 [10.578, 15.095] | 13.24 | 89.0 | ↑ +9.630 | 14.894 [14.871, 14.966] | 15.24 | 66.0 | ↑ +12.845 |
+
+**48× · Mid · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HQ-05 | 3,349,546 | 33 | 16.950 [8.007, 18.126] | 19.02 | 58.5 | ↑ +15.489 | 19.294 [18.452, 19.473] | 19.71 | 51.4 | ↑ +17.175 |
+| HQ-07 | 5,344,042 | 47 | 23.593 [14.145, 24.550] | 28.79 | 42.2 | ↑ +22.113 | 29.425 [27.891, 29.670] | 29.90 | 33.8 | ↑ +27.390 |
+| HQ-09 | 9,311,146 | 111 | 30.246 [20.105, 32.343] | 37.39 | 32.9 | ↑ +28.785 | 47.899 [46.235, 48.153] | 48.48 | 20.8 | ↑ +45.841 |
+| HQ-11 | 10,793,962 | 225 | 28.789 [13.438, 30.372] | 36.32 | 34.5 | ↑ +27.329 | 52.905 [51.272, 53.703] | 53.81 | 18.8 | ↑ +50.867 |
+
+**1× · Map · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HQ-05 | 32,986 | 29 | 1.682 [1.614, 2.016] | 2.08 | 547.9 | ↑ +0.179 | 2.182 [2.127, 2.224] | 2.70 | 424.8 | ↑ +0.157 |
+| HQ-07 | 35,186 | 43 | 1.779 [1.726, 2.010] | 2.19 | 517.9 | ↑ +0.285 | 2.287 [2.245, 2.352] | 2.81 | 406.8 | ↑ +0.237 |
+| HQ-09 | 46,834 | 107 | 1.978 [1.938, 2.294] | 2.29 | 468.7 | ↑ +0.479 | 2.515 [2.499, 2.557] | 3.00 | 367.8 | ↑ +0.477 |
+| HQ-11 | 52,326 | 217 | 1.981 [1.939, 2.229] | 2.29 | 464.7 | ↑ +0.481 | 2.526 [2.458, 2.548] | 2.98 | 360.0 | ↑ +0.461 |
+
+**12× · Map · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HQ-05 | 94,762 | 29 | 2.702 [2.658, 2.883] | 3.17 | 353.1 | ↑ +1.242 | 3.472 [3.339, 3.492] | 3.89 | 273.7 | ↑ +1.444 |
+| HQ-07 | 121,162 | 43 | 3.150 [2.934, 3.240] | 3.65 | 302.7 | ↑ +1.673 | 3.818 [3.736, 3.907] | 4.20 | 249.8 | ↑ +1.793 |
+| HQ-09 | 260,938 | 107 | 3.086 [2.009, 3.206] | 3.55 | 308.5 | ↑ +1.606 | 3.965 [3.793, 649.522] | 4.33 | 243.1 | ↑ +1.935 |
+| HQ-11 | 326,842 | 217 | 2.927 [2.737, 3.077] | 3.21 | 320.3 | ↑ +1.484 | 3.647 [3.535, 3.691] | 4.03 | 256.2 | ↑ +1.602 |
+
+**48× · Map · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HQ-05 | 296,938 | 29 | 3.587 [3.276, 3.729] | 4.18 | 269.9 | ↑ +2.127 | 4.590 [4.530, 4.654] | 5.00 | 209.6 | ↑ +2.547 |
+| HQ-07 | 402,538 | 43 | 4.194 [3.992, 4.296] | 4.92 | 231.3 | ↑ +2.735 | 5.380 [5.304, 5.473] | 5.76 | 180.1 | ↑ +3.343 |
+| HQ-09 | 961,642 | 107 | 4.801 [4.768, 5.285] | 5.83 | 201.6 | ↑ +3.307 | 7.146 [7.003, 7.227] | 7.54 | 136.2 | ↑ +5.103 |
+| HQ-11 | 1,225,258 | 217 | 4.633 [4.546, 5.943] | 5.89 | 209.3 | ↑ +3.120 | 6.458 [6.411, 6.643] | 6.90 | 149.2 | ↑ +4.428 |
+
+**1× · Map · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Floor + Ella | 27,370 | 5 | 1.461 [1.053, 1.568] | 1.92 | 627.9 | — | 2.037 [1.983, 2.124] | 2.64 | 456.7 | — |
+
+</details>
+
 ## Session audit
 
 Preflight times use Singapore local time on 13 December 2026. Seconds
@@ -297,8 +474,12 @@ during that streak. Counts below cover only the timed windows.
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | A | RTX | 03:00:48.793–03:01:18.857 | 30.064 | 0.292% | 0% | 405 | 1,007,920 | 0 |
 | A | Iris | 03:44:56.058–03:45:26.120 | 30.062 | 3.679% | 0% | 405 | 769,600 | 0 |
+| G | RTX | 04:36:35.322–04:37:05.387 | 30.065 | 0.309% | 0% | 45 | 68,320 | 0 |
+| G | Iris | 04:43:01.420–04:43:31.489 | 30.069 | 0.922% | 0% | 45 | 62,512 | 0 |
+| B | RTX | 04:49:17.190–04:49:47.251 | 30.061 | 4.271% | 4% | 185 | 233,712 | 0 |
+| B | Iris | 05:10:58.120–05:11:28.180 | 30.060 | 0.198% | 4% | 185 | 187,424 | 0 |
 
-Total of **1,777,520** accepted hardware queries. An automated check matched
+Total of **2,329,488** accepted hardware queries. An automated check matched
 each result to its schedule and confirmed the same per-case calls and
 triangle submissions on both adapters in every pass.
 
@@ -312,5 +493,9 @@ preflight traces and the append-only measurements used for these tables.
 | --- | --- |
 | `A-rtx/measurements.jsonl` | `9192ecf0a3443dc6a550d446c90ae7744dfa49d9e7f1d84ce661e48dfd62f860` |
 | `A-iris/measurements.jsonl` | `145054933d31e2db5798f268cb0bb75c6d522d89a21d04c53052ddbf41f3490e` |
+| `G-rtx/measurements.jsonl` | `5dd6dfb650df4d9e5d4b91375270e3dd5e56ea3a89d784a795839fb9e852f666` |
+| `G-iris/measurements.jsonl` | `17391bd4ed3dffb5f09cba1f5c1d69b05766a9c1f1fd759e67ce73e8fd7dabac` |
+| `B-rtx/measurements.jsonl` | `b17950b5c2f30828a3193b1763faf82e5b6c13a379d9e860c29771d28f74e2c0` |
+| `B-iris/measurements.jsonl` | `d83cbaa7f48828dfb8446dc601339c5a29d4df5e4af6db0a20137255911a63d1` |
 
 </details>
