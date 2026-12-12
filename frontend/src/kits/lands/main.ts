@@ -1,4 +1,4 @@
-// The desert, wetland and coast kit page: a development page, served by `vite` and not linked from
+// The desert, wetland, coast and valley kit page: a development page, served by `vite` and not linked from
 // the app. The production build has one entry, index.html, and never includes it; the kits'
 // files it reads sit outside public/, so the build does not copy them either. kits-lands.html
 // names their folder and files (`data-files`, `data-lands`, `data-first`): no module under
@@ -15,21 +15,21 @@ const [lands, first] = await Promise.all([read(landsName), read(firstName)]);
 /** Both kits: a link edge or a temperate sample draws the first kit's swatches and scatter. */
 const both = joined(lands, first);
 const selected = query.get("landform");
-const landform: Landform | "coast" = selected === "wetland" || selected === "coast" ? selected : "desert";
-const views = landform === "coast" ? [
+const landform: Landform | "coast" | "valley" = selected === "wetland" || selected === "coast" || selected === "valley" ? selected : "desert";
+const views = landform === "valley" ? [["scatter", "Fern Falls, each alone"]] as const : landform === "coast" ? [
   ["map", "Tideline, 16 x 16"], ["repeat", "Dense repeat, 16 x 16"],
   ["cover", "Thumbprint pool"], ["scatter", "Coastal scatter, each alone"],
 ] as const : [["map", "Sample map, 16 x 16"], ["meet", "Meeting temperate land, 16 x 16"],
   ["cover", "Ground covers, each alone"], ["edge", "Edge pieces, each alone"], ["edges", "Edge cases, assembled"],
   ["scatter", "Scatter, each alone"], ["stress", "Stress field, 256 x 256"]] as const;
 type View = typeof views[number][0];
-const view: View = views.find(([id]) => id === query.get("view"))?.[0] ?? "map";
+const view: View = views.find(([id]) => id === query.get("view"))?.[0] ?? views[0][0];
 // The stress field has a fourth stop, drawn back until all of it is in view.
 const stops: Stop[] = view === "stress" ? ["Field", "Map", "Mid", "Close"] : ["Map", "Mid", "Close"];
 const stop = stops.find(name => name === query.get("stop")) ?? (landform === "coast" ? "Close" : "Mid");
 const hour = Number(query.get("hour") ?? 14);
 /** Seeds of the sample maps; `?seed=` shows another. */
-const defaultSeed = landform === "coast" ? SHORE_SEED : view === "stress" ? STRESS_SEED
+const defaultSeed = landform === "valley" || landform === "coast" ? SHORE_SEED : view === "stress" ? STRESS_SEED
   : view === "meet" ? SEEDS.meet[landform] : SEEDS.map[landform];
 const seed = Number(query.get("seed") ?? defaultSeed);
 document.body.dataset.landform = landform;
@@ -51,7 +51,7 @@ function buttons(host: string, choices: [string, string][], current: string, key
     document.querySelector(host)!.append(button);
   }
 }
-buttons("#landforms", [["Desert", "desert"], ["Wetland", "wetland"], ["Coast", "coast"]], landform, "landform");
+buttons("#landforms", [["Desert", "desert"], ["Wetland", "wetland"], ["Coast", "coast"], ["Valley", "valley"]], landform, "landform");
 buttons("#stops", stops.map(name => [name, name]), stop, "stop");
 buttons("#hours", [["Day", "14"], ["Night", "23"]], String(hour), "hour");
 
@@ -61,10 +61,12 @@ let labels: { text: string; x: number; z: number }[] = [];
 let stand: { x: number; z: number } | undefined;
 /** The stress field's size and densities, for the capture script's report. */
 let field: { tiles: number; ground: number; scatter: number; perTile: { trees: number; scatter: number } } | undefined;
-if (view === "cover" || view === "scatter" || view === "edge") {
-  const sheet = pieceSheet(lands, view, landform);
+const sheetGroup = view === "cover" || view === "edge" || view === "scatter" ? view : undefined;
+if (landform === "valley" || sheetGroup) {
+  const group = sheetGroup ?? "scatter";
+  const sheet = pieceSheet(lands, group, landform);
   ({ width, depth } = sheet);
-  if (view === "scatter") standing = sheet.pieces; else ground = sheet.pieces;
+  if (group === "scatter") standing = sheet.pieces; else ground = sheet.pieces;
   labels = sheet.pieces.map(piece => ({ text: piece.label, x: piece.x, z: piece.z + 0.6 }));
   note = `${sheet.pieces.length} pieces at the ${stop} stop`;
 } else if (landform === "coast") {

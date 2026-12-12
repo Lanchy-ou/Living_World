@@ -6,7 +6,7 @@ import build
 import catalogue
 
 
-class TestCoastBudgets(unittest.TestCase):
+class TestLandBudgets(unittest.TestCase):
     def test_distance_limits(self):
         # A synthetic triangle reader stands in for the GLB index counts. The same
         # catalogue and host checker run before the real build writes its record.
@@ -17,13 +17,22 @@ class TestCoastBudgets(unittest.TestCase):
             "reef_a": (3000, 800, 45),
             "marram_a": (3000, 800, 45),
             "shells_a": (3000, 800, 45),
+            "firspire_a": (3000, 800, 70),
+            "bracken_a": (3000, 800, 45),
+            "toadstools_a": (3000, 800, 45),
+            "crag_a": (3000, 800, 45),
+            "ledge_a": (3000, 800, 45),
+            "scree_a": (3000, 800, 45),
+            "cascade_a": (3000, 800, 45),
+            "riffle_a": (3000, 800, 45),
+            "iris_a": (3000, 800, 45),
         }
         measured = {
             node + suffix: limit
             for node, limits in counts.items()
             for suffix, limit in zip(catalogue.STOPS.values(), limits, strict=True)
         }
-        rows = [row for row in catalogue.rows(measured.get) if row["landform"] == "coast"]
+        rows = [row for row in catalogue.rows(measured.get) if row["landform"] in ("coast", "valley")]
         self.assertEqual([row["node"] for row in rows], list(counts))
         build.check_budgets(rows)
         for row in rows:

@@ -81,7 +81,7 @@ test("ART-08 every piece has a catalogue row, three stops and one shared materia
   for (const row of rows) {
     assert.equal(row.instancable, true);
     assert.deepEqual(row.footprint, [1, 1]);
-    assert.ok([...landforms, "coast"].includes(row.landform));
+    assert.ok([...landforms, "coast", "valley"].includes(row.landform));
     assert.equal(row.anchor, row.group === "scatter" ? "ground contact" : "tile corner");
     for (const [stop, suffix] of Object.entries(stops)) {
       assert.equal(gltf.meshes[nodes.get(row.node + suffix).mesh].primitives.length, 1);
@@ -103,7 +103,7 @@ test("ART-08 every catalogue row is within the budgets of the expansion plan §3
     scatter: { close: 3000, mid: 800, map: 45 }, tree: { close: 3000, mid: 800, map: 70 },
     "bare tree": { close: 3000, mid: 800, map: 110 }, ground: { close: 400, mid: 120, map: 24 },
   };
-  const lines = { palm: "tree", willow: "tree", alder: "tree" };
+  const lines = { palm: "tree", willow: "tree", alder: "tree", firspire: "tree" };
   assert.deepEqual(catalogue.budgets, budgets);
   for (const row of rows) {
     assert.equal(row.budget, row.group === "scatter" ? lines[row.kind] ?? "scatter" : "ground", row.node);
@@ -366,6 +366,7 @@ test("ART-08 every piece has a view on the kit page", () => {
   for (const group of ["cover", "scatter"]) {
     for (const piece of pieceSheet(catalogue, group, "coast").pieces) shown.add(piece.node);
   }
+  for (const piece of pieceSheet(catalogue, "scatter", "valley").pieces) shown.add(piece.node);
   assert.deepEqual(shown, new Set(rows.map(row => row.node)));
 });
 
@@ -389,7 +390,7 @@ test("ART-08 the kit stays out of the scene and out of the production build", ()
 });
 
 test("VIS-04 keeps the first three coast rows and existing choices and seeds", () => {
-  const old = { ...catalogue, pieces: rows.filter(row => row.landform !== "coast") };
+  const old = { ...catalogue, pieces: rows.filter(row => landforms.includes(row.landform)) };
   // SHA of the parsed ART-08 catalogue at 69a9ea8, before the three study rows.
   assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),
     "da58fa840304df4d5a7c66cc985552ca78a004f3471a4e915ab911a427d95397");
@@ -493,7 +494,7 @@ test("VIS-10 keeps every Tideline row and board while adding only three decorati
   for (const repeat of [false, true]) {
     assert.deepEqual(coastSample(repeat, SHORE_SEED, both), coastSample(repeat, SHORE_SEED, joined(baseline, first.catalogue)));
   }
-  const added = rows.slice(baseline.pieces.length);
+  const added = rows.slice(baseline.pieces.length, 477);
   assert.deepEqual(added.map(row => row.node), ["reef_a", "marram_a", "shells_a"]);
   const sheet = pieceSheet(catalogue, "scatter", "coast");
   assert.equal(sheet.pieces.length, 5);
@@ -510,6 +511,30 @@ test("VIS-10 keeps every Tideline row and board while adding only three decorati
       assert.equal(points.length, pigment.length);
       assert.equal(points.length, lands.values(attributes._GLAZE).length);
       assert.ok(row.triangles[stop] <= { close: 1100, mid: 300, map: 36 }[stop], row.node + suffix);
+    }
+  }
+});
+
+test("VIS-11 preserves the complete VIS-10 catalogue and adds nine grounded valley pieces", () => {
+  const old = { ...catalogue, pieces: rows.slice(0, 477) };
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),
+    "3aac87a0962a8d7e1654a6c19a1988715b492e97867bba23773981520201b971");
+  const added = rows.slice(477);
+  assert.deepEqual(added.map(row => row.kind),
+    ["firspire", "bracken", "toadstools", "crag", "ledge", "scree", "cascade", "riffle", "iris"]);
+  const sheet = pieceSheet(catalogue, "scatter", "valley");
+  assert.deepEqual(sheet.pieces.map(piece => piece.node), added.map(row => row.node));
+  for (const row of added) {
+    assert.equal(row.landform, "valley");
+    assert.equal(row.group, "scatter");
+    for (const suffix of Object.values(stops)) {
+      const { attributes } = lands.primitive(row.node + suffix);
+      const points = lands.values(attributes.POSITION);
+      const pigment = lands.values(attributes.COLOR_0);
+      assert.ok(Math.min(...points.map(p => p[1])) === 0, row.node + suffix);
+      assert.ok(new Set(pigment.map(rgb => rgb.join())).size > 1, row.node + suffix);
+      assert.equal(points.length, pigment.length);
+      assert.equal(points.length, lands.values(attributes._GLAZE).length);
     }
   }
 });

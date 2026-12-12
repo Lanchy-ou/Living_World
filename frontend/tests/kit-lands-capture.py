@@ -1,6 +1,6 @@
 """Capture evidence sheets of the desert, wetland and coast kit from the dev-only kit page.
 
-Use --cove --measure for Copper Cove, the joined coast and harbour board.
+Use --cove --measure for Copper Cove or --valley --measure for Fern Falls.
 It includes pixel-matched ground comparisons and a day/night sheet.
 
 Requires Playwright, Pillow and Chrome. Start the dev server first:
@@ -92,14 +92,19 @@ SAMPLE = """async () => {
 }"""
 
 
-def cove(page, args, report):
+def diorama(page, args, report):
     """The connected diorama, plus matching crops with the same light and camera."""
-    def visit(stop, hour, place="harbour"):
+    board = "valley" if args.valley else "cove"
+    main_view = "valley" if args.valley else "harbour"
+    comparisons = {"grove": (387, 228), "bend": (382, 230)} if args.valley else {"beach": (210, 306), "garden": (400, 310)}
+    views = ("grove", "bend", "ridge", "falls") if args.valley else ("beach", "garden", "lantern")
+
+    def visit(stop, hour, place=main_view):
         query = urlencode(dict(stop=stop, hour=hour, place=place, bare=1))
-        page.goto(args.url + "/kits-cove.html?" + query)
+        page.goto(args.url + f"/kits-{board}.html?" + query)
         page.wait_for_selector("body[data-ready='1']", timeout=60000)
         page.wait_for_function("document.querySelector('canvas').dataset.level === "
-                               "(kit.stop === 'Map' ? 'Island' : kit.stop)")
+                               "(kit.stop === 'Map' ? 'Island' : kit.stop === 'Wide' ? 'Mid' : kit.stop)")
         page.wait_for_timeout(250)
 
     def photo():
@@ -117,25 +122,77 @@ def cove(page, args, report):
         pair = []
         for time, hour in HOURS:
             visit(stop, hour)
-            sample("cove", f"{stop} {time}")
+            sample(board, f"{stop} {time}")
             photo_at_stop = photo()
             if stop == "Mid":
-                save(photo_at_stop, f"cove-{time}")
+                save(photo_at_stop, f"{board}-{time}")
             pair.append(tag(photo_at_stop.resize((800, 500), Image.LANCZOS), f"{stop}, {time} (half size)"))
         rows.append(beside(pair))
-    save(stack(rows), "cove-stops")
+    save(stack(rows), f"{board}-stops")
+
+    if args.valley:
+        for time, hour in HOURS:
+            visit("Wide", hour)
+            sample(board, f"Wide {time}")
+            save(photo(), f"{board}-wide-{time}")
+
+    if args.valley:
+        for stop in ("Wide", "Close", "Mid", "Map"):
+            for time, hour in HOURS:
+                visit(stop, hour, "trail")
+                sample("trail", f"{stop} {time}")
+                if time != "day":
+                    continue
+                if stop == "Wide":
+                    save(photo(), "trail-wide")
+                if stop == "Close":
+                    # A flat-ground cull used to drop the area below the lookout.
+                    # Include the full displacement range at every trail stop.
+                    page.evaluate("""async () => {
+                        const {stage, size} = kit;
+                        const point = document.querySelector('#point');
+                        const next = () => new Promise(resolve => requestAnimationFrame(resolve));
+                        for (let i = 0; i <= Number(point.max); i++) {
+                            point.value = i;
+                            point.dispatchEvent(new Event('input'));
+                            await next();
+                            await next();
+                            const visible = new Set();
+                            stage.scene.traverse(o => {
+                                if (!o.isInstancedMesh || !o.visible || !o.geometry.attributes.terrain?.getX(0)) return;
+                                const m = o.instanceMatrix.array;
+                                for (let j = 0; j < o.count; j++) visible.add(m[16*j+12] + ',' + m[16*j+14]);
+                            });
+                            for (let x = 0; x <= size; x++) for (let z = 0; z <= size; z++) {
+                                const foot = stage.rig.project(x, 0, z), top = stage.rig.project(x, 4, z);
+                                if (foot.x < 0 || foot.x > innerWidth || foot.y < 0 || top.y > innerHeight) continue;
+                                if (!visible.has(x + ',' + z)) throw Error('Missing ground at ' + [i, x, z]);
+                            }
+                        }
+                    }""")
+                    frames = []
+                    for step, title in ((0, "Foot"), (8, "First bend"), (16, "Second bend"), (23, "Lookout")):
+                        page.evaluate("""i => { const p = document.querySelector('#point');
+                            p.value = i; p.dispatchEvent(new Event('input')); }""", step)
+                        page.wait_for_timeout(250)
+                        frames.append(tag(photo().crop((430, 214, 1170, 786)), f"{title}  /  {step}"))
+                    save(stack([beside(frames[:2]), beside(frames[2:])]), "trail-positions")
+                if stop == "Mid":
+                    page.locator('[data-step="23"]').evaluate("el => el.click()")
+                    page.wait_for_timeout(250)
+                    save(photo(), "trail-lookout")
 
     # Measure every close preset as well. A retained light or camera change
     # would invalidate a comparison. Toggle just the surface on the live page.
-    for place in ("beach", "garden", "lantern"):
+    for place in views:
         for time, hour in HOURS:
             visit("Close", hour, place)
-            sample(f"cove-{place}", f"Close {time}")
+            sample(f"{board}-{place}", f"Close {time}")
             if time != "day":
                 continue
             marked = photo()
-            save(marked, f"cove-{place}")
-            if place == "lantern":
+            save(marked, f"{board}-{place}")
+            if place not in comparisons:
                 continue
             page.evaluate("kit.setDetail(false)")
             page.wait_for_timeout(200)
@@ -146,8 +203,9 @@ def cove(page, args, report):
             assert photo().tobytes() == marked.tobytes(), place
             assert plain.tobytes() != marked.tobytes(), place
             if args.measure:
-                assert report["plain"][place]["triangles"] == report[f"cove-{place}"]["Close day"]["triangles"]
-            box = (400, 310, 1200, 970) if place == "garden" else (210, 306, 1010, 966)
+                assert report["plain"][place]["triangles"] == report[f"{board}-{place}"]["Close day"]["triangles"]
+            x, y = comparisons[place]
+            box = (x, y, x + 800, y + 660)
             save(beside([tag(plain.crop(box), "Original clay"), tag(marked.crop(box), "Ground detail")]),
                  f"ground-{place}")
 
@@ -164,7 +222,9 @@ def main():
                         help="low-power selects the integrated adapter, the budget's reference")
     parser.add_argument("--quality", type=int, default=80, help="WebP quality of the sheets")
     parser.add_argument("--measure", action="store_true", help="measure 240 frames per static view")
-    parser.add_argument("--cove", action="store_true", help="capture the joined coast and harbour and compare surfaces")
+    boards = parser.add_mutually_exclusive_group()
+    boards.add_argument("--valley", action="store_true", help="capture Fern Falls and compare surfaces")
+    boards.add_argument("--cove", action="store_true", help="capture the joined coast and harbour and compare surfaces")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     kept = args.out / "report.json"
@@ -177,10 +237,12 @@ def main():
         problems = []
         page.on("pageerror", lambda e: problems.append(str(e)))
         page.on("console", lambda m: problems.append(m.text) if m.type == "error" else None)
-        if args.cove:
-            cove(page, args, report)
-        for landform in ([] if args.cove else args.landforms):
+        if args.cove or args.valley:
+            diorama(page, args, report)
+        for landform in ([] if args.cove or args.valley else args.landforms):
             sheets = COAST_SHEETS if landform == "coast" else SHEETS
+            if landform == "valley":
+                sheets = (("scatter", "scatter", ("Close", "Mid", "Map"), True),)
             for suffix, view, stops, labelled in sheets:
                 if wanted is not None and suffix not in wanted:
                     continue
@@ -215,7 +277,7 @@ def main():
                 head = Image.new("RGB", (max(row.width for row in rows), 22), PAPER)
                 ImageDraw.Draw(head).text((6, 4), name if not labelled else f"{name} (labels are node names)", fill=INK)
                 stack([head] + rows).save(args.out / f"{name}.webp", quality=args.quality, method=6)
-            if landform == "coast" or (wanted is not None and "stress" not in wanted):
+            if landform in ("coast", "valley") or (wanted is not None and "stress" not in wanted):
                 continue
             frames, report[f"{landform}_stress"] = [], {}
             for stop in STRESS:
