@@ -8,10 +8,13 @@ import { coverPigments, terrainField } from "./field.ts";
 import { makeLens } from "./lens.ts";
 import { clayMaterial, groundMaterial } from "./material.ts";
 import { CASTERS, disposeLibrary, makeProps, type QuantityLabels } from "./props.ts";
+import { fitSun, readRenderOptions } from "./quality.ts";
 import { buildGround, buildWater } from "./surface.ts";
 
 export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement, store: ReplayStore,
   bundle: ReplayBundle, signal: AbortSignal, wording: QuantityLabels) {
+  const search = location.search;
+  const options = readRenderOptions(search);
   // Landmarks and ground items come from the props; the scatter is the island's kit pieces.
   const files = ["clay/props.glb", "clay/island.glb"].map(path => new GLTFLoader().loadAsync(import.meta.env.BASE_URL + path));
   let library: THREE.Group, kit: THREE.Group;
@@ -22,8 +25,8 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     throw error;
   }
   const discard = () => { disposeLibrary(library); disposeLibrary(kit); };
-  const study = import.meta.env.DEV && location.search.includes("hq-")
-    ? await import("./hq/study.ts").then(m => m.experiment(location.search)).catch(error => {
+  const study = import.meta.env.DEV && !options.high && search.includes("hq-")
+    ? await import("./hq/study.ts").then(m => m.experiment(search)).catch(error => {
       discard();
       throw error;
     }) : undefined;
@@ -48,7 +51,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   const look = clay.userData.look;
   const ground = buildGround(field, sheet), water = buildWater(field, look);
   const props = makeProps(library, kit, field, bundle.frames[0], clay, overlay, wording);
-  const lens = makeLens();
+  const lens = makeLens(options.samples);
   if (import.meta.env.DEV && study?.post) lens.configure?.(study.post);
   const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight();
   const rim = new THREE.DirectionalLight(), sun = new THREE.DirectionalLight();
@@ -71,19 +74,17 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   // Its centre moves by whole texels, which keeps the edges still while panning.
   function fitShadow() {
     const depth = rig.height * Math.SQRT2, width = rig.height * rig.camera.right / rig.camera.top;
-    const reach = Math.hypot(width, depth) / 2 + 2.5, texel = 2 * reach / sun.shadow.mapSize.x;
     aim.lookAt(towardSun, centre.set(0, 0, 0), THREE.Object3D.DEFAULT_UP);
     axisX.setFromMatrixColumn(aim, 0); axisY.setFromMatrixColumn(aim, 1);
-    centre.copy(rig.target);
-    centre.addScaledVector(axisX, Math.round(centre.dot(axisX) / texel) * texel - centre.dot(axisX));
-    centre.addScaledVector(axisY, Math.round(centre.dot(axisY) / texel) * texel - centre.dot(axisY));
-    const key = [centre.x, centre.y, centre.z, reach, towardSun.y].join();
+    const { right, top, distance } = fitSun(options.high, rig.target, centre, axisX, axisY,
+      width, depth, sun.shadow.mapSize, field);
+    const key = [centre.x, centre.y, centre.z, right, top, distance, towardSun.y].join();
     if (key === shadowKey) return;
     shadowKey = key;
     sun.target.position.copy(centre);
-    sun.position.copy(centre).addScaledVector(towardSun, reach + 8);
-    Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach,
-      near: 0.1, far: 2 * reach + 16 });
+    sun.position.copy(centre).addScaledVector(towardSun, distance + 8);
+    Object.assign(sun.shadow.camera, { left: -right, right, top, bottom: -top,
+      near: 0.1, far: 2 * distance + 16 });
     if (import.meta.env.DEV) study?.fit(sun.shadow.camera, axisX, axisY, width, depth);
     sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
@@ -158,7 +159,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     if (props.setView(rig)) renderer.shadowMap.needsUpdate = true;
     look.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.15, 1);
     look.prints.value = THREE.MathUtils.clamp((rig.pxPerTile - 75) / 45, 0, 1);
-    strength = lensStrength("Watch", rig.level, reduced.matches);
+    strength = lensStrength("Watch", rig.level, reduced.matches) * options.blur;
     paint();
     props.project(rig);
     stats.frames++;
