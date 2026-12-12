@@ -234,3 +234,37 @@ sand. The final browser capture also includes the dev page icon fix.
    and owner acceptance. No paid calls.
 7. `open_questions` — Visual acceptance, wider reuse of the ground and any
    future recorded semantics. No production promotion, PR or merge.
+
+## Gate 2 review (Claude Opus, independent reviewer, 2026-12-12)
+
+**Verdict: PASS.** Reviewed `7e11525`: the coordinator's merge of main `98e6808` (with
+VIS-01, VIS-04 and VIS-07) into the executor's result `2beedf3`. VIS-10 carried copies of
+the VIS-04 and VIS-07 patches with identical patch ids, so its side of every conflicted code
+and generated file was kept; the VIS-07 card took main's version. The reviewer did not
+write this work.
+
+| Command (review worktree at `7e11525`) | Exit | Result |
+| --- | --- | --- |
+| `pnpm --dir frontend install --frozen-lockfile` | 0 | |
+| `lint` / `typecheck` / `build` | 0 / 0 / 0 | existing chunk-size warning; no kit names or kit GLBs in `dist/` |
+| `run test:schema` / `run test` | 0 / 0 | 17 + 3 + 4; 317/317 (VIS-04, VIS-07 and VIS-10 tests included) |
+| `python tools/blender/lands/test_build.py -v` | 0 | 2/2 |
+
+- Scope: 63 files, all in the card's allowed list; nothing in production, `render3d/`,
+  backend, specs, generated types or the lockfile; the VIS-01/04/07 cards equal main.
+- Merge correctness, scripted against main: all 1,422 lands nodes and all 139 village nodes
+  byte-equal; all 474 lands rows and 43 village rows unchanged and in order; 9 new lands
+  nodes and 44 new village nodes; record SHA-256 values match the GLBs; triangle totals
+  314,178 (lands) and 140,269 (village) match the index sums.
+- Budgets met at every copy (largest: `harbour_beacon` 6,216/1,774/300, `shore_cottage`
+  5,634/1,622/146), minimum Y 0, `_mid`/`_map` present.
+- The ground-detail shader patches only the page's own instance of `clayMaterial()`;
+  `render3d/` is untouched. Seeded noise, no `Math.random`. 30 WebPs, largest 252 KB;
+  two viewed and confirmed as real captures.
+- Mutation check: moving the second pier from x 14.22 to 14.5 fails the cove join test.
+
+Nits (not blocking): `coveSurface.ts:407-467` injects GLSL that relies on private names in
+the production clay shader (`material.ts:194-196`) with no automated test, so a rename
+would break the dev page silently; `cove.ts:111` reads `?seed=` without a check (NaN on a
+non-number); VIS-10 relaxed the VIS-04 row test (`kit-lands.test.mjs:391-397`) but pins the
+full 474-row baseline hash instead.

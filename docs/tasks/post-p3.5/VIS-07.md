@@ -172,3 +172,34 @@ The kit contains only the static art.
    and asset card, PR CI, independent Gate 2 and owner acceptance. No paid calls.
 7. `open_questions` — Visual acceptance and possible future crossing and
    drying rules. No production promotion, PR or merge.
+
+## Gate 2 review (Claude Opus, independent reviewer, 2026-12-12)
+
+**Verdict: PASS.** Reviewed `7f1a74b` (implementation `58578af`) against main `69a9ea8`.
+The reviewer did not write this work.
+
+| Command (review worktree at `7f1a74b`) | Exit | Result |
+| --- | --- | --- |
+| `pnpm --dir frontend install --frozen-lockfile` | 0 | |
+| `lint` / `typecheck` / `build` | 0 / 0 / 0 | the 5 existing generated-file warnings; the existing chunk-size warning |
+| `run test:schema` / `run test` | 0 / 0 | 17 + 3 + 4; 305/305 |
+| `node --test frontend/tests/kit-village.test.mjs` | 0 | 15/15 |
+
+- Scope: 20 files, all in the card's allowed list; nothing in production, renderer,
+  backend, specs, generated files or the lockfile; `git diff --check` clean; no secrets.
+- Independent comparison with main's `village.glb` and catalogue: all 133 old nodes are
+  byte-identical (transforms, children, index and attribute bytes), the material is
+  unchanged, all 41 old rows are unchanged and in order, two rows are added.
+- New meshes: no transform, minimum Y 0, within x ±1 and z ±0.5; 1,490/356/58
+  (`quay_pier`) and 1,386/373/54 (`net_rack`) against the street limit 1,500/400/60.
+- `dist/` holds no kit strings after the build; the board uses no `Math.random`; the
+  rotation convention matches the renderer's `(x, z, -y)` mapping; WebPs at most
+  550,730 bytes.
+- Mutation checks: moving a pier by 0.05 tiles fails the join test; removing the rack
+  fails the hanging-hem test. Both restored; 15/15 again.
+
+Nits (not blocking): the four-rotation join test turns both sections together, so turns
+1–3 add little beyond turn 0 (`kit-village.test.mjs:439-452`); `scene.ts:96` uses a
+non-null assertion where `clayMesh` throws a named error; the Mid `net_rack` grounding
+snaps every vertex below z 0.04 to 0 (`sculpt.py:88-92`); the capture script writes the
+Close day file even without `--measure`.
