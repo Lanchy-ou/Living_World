@@ -36,7 +36,8 @@ for (const [name, [label, ...values]] of Object.entries(options)) {
   const field = document.createElement("select");
   field.id = name;
   for (const value of values) {
-    const title = value === "cove" ? "Copper Cove" : value[0].toUpperCase() + value.slice(1);
+    const title = value === "cove" ? "Copper Cove" : value === "door" ? "Door and step" :
+      value[0].toUpperCase() + value.slice(1);
     field.add(new Option(title, value));
   }
   row.append(label, field);
@@ -99,7 +100,7 @@ async function show(change: Partial<Settings>) {
   scene.add(result.root);
   frame(settings, result.origin, clay?.userData.look);
   const model = models.find(m => m.id === settings.id)!;
-  get("caption").textContent = `${model.title}  /  ${data.lod}  ·  ${data.modelTriangles.toLocaleString("en")} tris per house`;
+  get("caption").textContent = `${model.id}  /  ${data.lod}  ·  ${data.modelTriangles.toLocaleString("en")} tris per house`;
   get("message").textContent = model.approach;
   intervals = [];
   previous = 0;
@@ -110,15 +111,27 @@ async function show(change: Partial<Settings>) {
   await next();
   document.body.dataset.ready = "1";
 }
-function select(change: Partial<Settings>) {
-  if (loading) return;
-  show(change).catch(error => {
+// Keep controls and image in sync during slow decodes and quick successive changes.
+let pending: Partial<Settings> | undefined;
+async function select(change: Partial<Settings>) {
+  if (loading) {
+    pending = { ...pending, ...change };
+    return;
+  }
+  try {
+    await show(change);
+  } catch (error) {
     loading = false;
     assets = undefined;
     get("message").textContent = String(error);
     document.body.dataset.ready = "error";
     console.error(error);
-  });
+  }
+  if (pending) {
+    const nextChange = pending;
+    pending = undefined;
+    await select(nextChange);
+  }
 }
 picker.onchange = candidate.onclick = () => select({ id: picker.value });
 get("reference").onclick = () => select({ id: "baseline" });
@@ -128,12 +141,12 @@ for (const [name, field] of controls) field.onchange = () => {
   select({ [name]: value });
 };
 window.onkeydown = event => {
+  if (event.key.toLowerCase() === "h") document.body.classList.toggle("hidden");
   if (event.target instanceof HTMLSelectElement || event.target instanceof HTMLButtonElement) return;
   if (event.key === " ") {
     event.preventDefault();
     select({ id: settings.id === "baseline" ? picker.value : "baseline" });
   }
-  if (event.key.toLowerCase() === "h") document.body.classList.toggle("hidden");
 };
 async function measure() {
   timing = true;

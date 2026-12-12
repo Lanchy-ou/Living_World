@@ -86,6 +86,8 @@ def main():
     parser.add_argument("--lod", choices=("auto", *STOPS), default="auto")
     parser.add_argument("--lens", action="store_true")
     parser.add_argument("--verify-identical", action="store_true", help="fail on any differing pixel")
+    parser.add_argument("--idle-gpu", action="store_true",
+                        help="operator confirms an idle GPU for this pass (default: CONTENDED)")
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument("--images-only", action="store_true")
     operation.add_argument("--timing-only", action="store_true")
@@ -114,6 +116,8 @@ def main():
             if not report["rgbSha256"]:
                 parser.error("Copper Cove captures use material at close, mid or map")
         if not args.images_only:
+            report["timingStatus"] = "IDLE" if args.idle_gpu else "CONTENDED"
+            print("Timing status", report["timingStatus"], flush=True)
             report["measurements"] = grid(page, models)
         browser.close()
     if errors:
