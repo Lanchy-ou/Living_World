@@ -1,6 +1,7 @@
 """Pitched section, tile bond and pot. Dimensions in tiles, Blender Z up."""
 
 from math import atan, cos, pi, sin
+from random import Random
 
 CROWN = 2.52
 PITCH = atan(0.94)
@@ -46,6 +47,7 @@ def courses(b, front):
     gauge = RUN / 7
     width = WIDTH / 14
     lip = 0.031
+    cutter = Random(b.rng.getrandbits(32))
     for row in range(7):
         heel = row * gauge - RUN - 0.028
         for column in range(14 + row % 2):
@@ -63,13 +65,17 @@ def courses(b, front):
             a = (right - left - (0.007 if b.close else 0.011)) / 2
             length = gauge + (0.061 if row < 6 else 0.005)
             tone = b.rng.choice(SLATES)
-            pattern = "tile" + str(b.rng.randrange(4))
+            stamp = b.rng.random() < 0.14 and a > 0.095 and row < 6
+            pattern = "tile3" if stamp else "tile" + str(b.rng.randrange(3))
             jitter = b.rng.uniform(-0.005, 0.005)
             with b.frame((x, heel + jitter, 0.051), tilt=-atan(lip / gauge)):
                 if b.close or row == 0:
                     # A shallow scallop leaves a wide shoulder for a dark side joint.
-                    outline = [(-a, length), (-a, 0.036), (-0.71*a, 0.009), (0, 0),
-                               (0.71*a, 0.009), (a, 0.036), (a, length)]
+                    rise = cutter.uniform(0.028, 0.041)
+                    toe = cutter.uniform(-0.24, 0.24)
+                    outline = [(-a, length), (-a, rise), (-0.88*a, rise*0.51), (-0.59*a, 0.006),
+                               (toe*a, 0), (0.59*a, 0.006), (0.88*a, rise*0.51),
+                               (a, rise), (a, length)]
                     b.plate(outline, 0, lip, tone, min(0.006, a * 0.21), pattern)
                 else:
                     b.lap(a, length, lip, tone, pattern)
@@ -85,8 +91,19 @@ def ridge(b):
         arc = [(r*cos(pi*j/n), r*sin(pi*j/n) + 0.015) for j in range(n+1)]
         arc.extend([(-r, -0.042), (r, -0.042)])
         b.panel(arc, y, 0.336, (CLAY, "da7652", "e08459")[i % 3], 0.005)
-        if b.close and i:
-            b.panel([(x * 1.062, z * 1.066) for x, z in arc], y - 0.17, 0.036, "e99165", 0.006)
+        if b.close:
+            b.panel([(x * 1.062, z * 1.066) for x, z in arc], y - 0.152, 0.041, "eb9669", 0.006)
+            b.panel([(x * 1.023, z * 1.022) for x, z in arc], y - 0.116, 0.012, "bf643f", 0.003)
+    for turn in (0, pi):
+        with b.frame(turn=turn):
+            with b.frame((0, -1.701, 0.044), tilt=pi/2):
+                b.lathe((0, 0, 0), [(0.082, -0.012), (0.079, 0.016), (0.064, 0.02)],
+                        "b5583a", sides=20)
+                if b.close:
+                    for i in range(5):
+                        with b.frame(turn=(i-2)*0.48):
+                            b.lathe((0, 0.03, 0.022), [(0.01, -0.008), (0.012, 0.005),
+                                                        (0.008, 0.014)], "efae73", sides=9)
 
 
 def stack(b):
@@ -96,17 +113,23 @@ def stack(b):
         if b.icon:
             b.box((0, 0, 0.898), (0.27, 0.27, 0.14), CLAY)
             return
-        b.box((0, 0, 0.305), (0.429, 0.433, 0.204), COPPER, 0.007, "metal")
+        b.box((0, 0, 0.235), (0.429, 0.433, 0.345), "426b69", 0.007, "metal")
+        b.box((0, 0, 0.397), (0.448, 0.456, 0.038), "b98052", 0.005, "metal")
         for side in (0, pi):
-            with b.frame(turn=side, tilt=PITCH):
-                b.box((0, -0.225, 0.363), (0.475, 0.39, 0.026), COPPER, 0.005, "metal")
+            with b.frame((0, 0, 0.27), turn=side, tilt=PITCH):
+                b.box((0, -0.277, 0.085), (0.475, 0.266, 0.023), COPPER, 0.005, "metal")
+                b.box((0, -0.402, 0.089), (0.486, 0.034, 0.032), "72938a", 0.005, "metal")
         if b.close:
             for j in range(4):
                 for corner in range(4):
                     with b.frame(turn=corner * pi / 2):
-                        for x in (-0.096, 0.096):
-                            b.box((x, -0.184, 0.45 + j*0.086), (0.188, 0.033, 0.083),
+                        bond = ((-0.1, 0.18), (0.085, 0.18)) if j%2 else ((-0.05, 0.286), (0.139, 0.084))
+                        for x, width in bond:
+                            b.box((x, -0.184, 0.45 + j*0.086), (width, 0.043, 0.083),
                                   b.rng.choice(("eac9a4", "d7b697", "f2d6b9")), 0.007, "stone")
+            for z in (0.863, 0.954):
+                b.lathe((0, 0, z), [(0.105, -0.01), (0.12, -0.006), (0.121, 0.004),
+                                     (0.105, 0.009)], "df8050", sides=32, closed=True)
         pot = [(0.13, 0), (0.132, 0.026), (0.11, 0.05), (0.109, 0.137),
                (0.132, 0.151), (0.129, 0.185), (0.116, 0.193), (0.086, 0.193),
                (0.077, 0.178), (0.079, 0)]

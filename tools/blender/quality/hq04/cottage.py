@@ -43,6 +43,24 @@ def arc(r, n, rise=1):
     return [(r*cos(pi*i/n), r*rise*sin(pi*i/n)) for i in range(n+1)]
 
 
+def saddle(b, n):
+    """Fold a strip over the cut where the barrel intersects the pitched roof."""
+    section = ((0.477, -0.10), (0.52, -0.10), (0.535, -0.065), (0.535, 0.052), (0.477, 0.052))
+    vertices, faces = [], []
+    m = len(section)
+    for i in range(n+1):
+        a = pi*i/n
+        for j, (radius, offset) in enumerate(section):
+            x, z = radius*cos(a), radius*sin(a)
+            y = 1.201 + (z + 1.562 - 2.636) / 0.94 + offset
+            vertices.append((x, y, z))
+            if i:
+                k, p = i*m+j, i*m+(j+1)%m
+                faces.append((k, p, p-m, k-m))
+    faces.extend([tuple(range(m)), tuple(range(n*m, (n+1)*m))])
+    b.solid(vertices, faces, "57887f", 0, "metal")
+
+
 def hood(b):
     n = 24 if b.close else 10 if not b.icon else 6
     with b.frame((0, -1.201, 1.562)):
@@ -52,6 +70,7 @@ def hood(b):
         b.panel(arc(0.351, n, 0.965), -0.021, 0.041, HONEY, 0, "glass")
         if b.icon:
             return
+        saddle(b, n)
         b.panel(arc(0.394, n) + arc(0.325, n)[::-1], -0.042, 0.067, SALT, 0.006, "wood")
         b.panel(arc(0.493, n) + arc(0.445, n)[::-1], -0.102, 0.038, "73a096", 0.005, "metal")
         b.box((0, -0.034, -0.016), (0.812, 0.075, 0.06), SALT, 0.008, "wood")
@@ -63,6 +82,11 @@ def hood(b):
             for i in range(-3, 4):
                 with b.frame(roll=i*pi/8):
                     b.box((0, 0.36, 0.49), (0.019, 0.902, 0.029), "65938a", 0.005, "metal")
+            for i in range(-4, 5):
+                with b.frame(roll=i*pi/8):
+                    with b.frame((0, -0.12, 0.468), tilt=pi/2):
+                        b.lathe((0, 0, 0), [(0.012, -0.005), (0.012, 0.004), (0.008, 0.01)],
+                                BRASS, "metal", 10)
 
 
 def porch(b):
