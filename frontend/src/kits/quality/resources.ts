@@ -3,7 +3,7 @@ import { PAPER } from "../lands/covePress.ts";
 
 // Count each uploaded array once even if 48 copies share it. Texture estimates use
 // uncompressed RGBA8 plus mipmaps. Driver storage, MSAA and targets are separate.
-export function resources(root: T.Group) {
+export function resources(root: T.Group, inCove: boolean) {
   const geometries = new Set<T.BufferGeometry>(), materials = new Set<T.Material>();
   const textures = new Set<T.Texture>(), instances = new Set<T.InstancedMesh>();
   const arrays = new Set<T.TypedArray>();
@@ -27,7 +27,7 @@ export function resources(root: T.Group) {
   const geometryBytes = [...arrays].reduce((sum, a) => sum + a.byteLength, 0);
   // The Cove inlay adds a mipmapped RGBA stamp via onBeforeCompile. Its texture
   // is private to that closure and released by the clay's dispose listener.
-  const beachBytes = [...materials].some(m => m.userData.look) ? PAPER ** 2 * 4 * 4 / 3 : 0;
+  const beachBytes = inCove ? PAPER ** 2 * 4 * 4 / 3 : 0;
   const textureBytes = Math.round([...textures].reduce((sum, texture) => {
     const { width, height } = texture.image as { width: number; height: number };
     return sum + width * height * 4 * (texture.generateMipmaps ? 4 / 3 : 1);
