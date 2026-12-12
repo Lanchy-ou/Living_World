@@ -118,3 +118,28 @@ Does the owner prefer the more articulated roof and closed red entrance in Coppe
 5. `rework_rounds` — five Close revisions after the first assembly for roof joints, joinery, bevel profile, surface and fittings. Two further Mid passes replaced strips and corrected subpixel gaps.
 6. `verification` — Gate 1 results, exit codes, counts and NOT_RUN items above. Independent review and aesthetic acceptance pending.
 7. `open_questions` — owner preference on the entrance and Mid construction, then idle grid cost and a mixed-scene budget.
+
+## Gate 2 (Claude Opus, 2026-12-12)
+
+Verdict: **PASS**, no blocking items. Reviewed at `f13942c`.
+
+- Scope: 16 files arrived through the HQ-00 merges and equal the rig at `4e7ba97`; the
+  other 76 are in the allowed hq01a paths. No production, Watch, world or protocol change;
+  no `.blend` or EXR. GLBs 4.73 MB, WebP 12.42 MB (within caps).
+- Reproducibility: all three stops and the manifest rebuild SHA-256 identical.
+- Manifest: 153,432 / 8,344 / 620 triangles confirmed; footprint 3 x 2; ground at y = 0.
+  Close is 6 primitives (one per finish), so 48 copies reach 292 draw calls against 52
+  for the baseline; clones share buffers but there is no cross-house instancing (declared).
+  Mid and Map are scripted simplifications, not decimation.
+- Evidence: matching camera, light and resolution across the checked pairs; the forced-Mid
+  and joint-gap studies change one factor; a fresh Three.js re-capture matched the
+  executor's frame hashes; timings labelled CONTENDED; all ten plan items present.
+- Frontend CI: lint 0 errors, typecheck, build, test:schema 24, test 350/350;
+  `quality-capture.py --candidate hq01a` exits 0 with no console errors.
+- The "closed red entrance" is the executor's own design change (the baseline door
+  stands open), raised as an open question for the owner, not an owner decision.
+- Nits: the manifest lists `tooth.png` although it is embedded in `close.glb`; the new
+  scripts were formatted at line length 110 (tools/ is outside CI); round critiques live
+  in the report (declared).
+
+Merge waits for the HQ-00 rig's own Gate 2. Gate 3 (owner's choice) is pending.
