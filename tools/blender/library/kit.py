@@ -8,7 +8,7 @@ from pathlib import Path
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "props"))
-from clay import TAU, Sculpture, knead, mix, shade, smooth, tone  # noqa: E402,F401
+from clay import HI, TAU, Sculpture, knead, mix, shade, smooth, tone  # noqa: E402,F401
 
 
 def glaze_since(b, start, value):
@@ -46,6 +46,9 @@ def sheet(b, outline, height, paint, *, centre=(0.0, 0.0), rings=9, segments=36,
     """A low pressed sheet over the ground around `centre`: `outline(a)` is its radius at
     angle a and `height(x, y, t)` its top at fraction t of the way to the rim. The rim folds
     down under the ground so the sheet sits in the island, not on it."""
+    if HI:
+        rings = round(rings * 1.25)
+        segments = round(segments * 1.25)
     cx, cy = centre
     rows = []
     for j in range(rings + 1):
@@ -62,7 +65,7 @@ def sheet(b, outline, height, paint, *, centre=(0.0, 0.0), rings=9, segments=36,
     # Skinned from the rim inwards, so the faces look up.
     rows.reverse()
     start = len(b.points)
-    b.rings(rows, paint, glaze=0.0 if callable(glaze) else glaze)
+    b.rings(rows, paint, glaze=0.0 if callable(glaze) else glaze, separate_base=HI)
     if callable(glaze):
         glaze_since(b, start, glaze)
 

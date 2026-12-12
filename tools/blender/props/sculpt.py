@@ -10,7 +10,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from clay import TAU, Sculpture, clay_material, knead, mix, shade, smooth  # noqa: E402
+from clay import HI, restore_normals, store_normals, TAU, Sculpture, clay_material, knead, mix, shade, smooth  # noqa: E402
 
 
 def fibonacci(count, low=-1.0, high=1.0):
@@ -43,6 +43,8 @@ def apple(name, mat):
 def trunk(b, height, base, top, lean, seed, *, segments=30, grooves=10, bark=("8E6549", "A9805F")):
     """A stout rolled trunk: root toes pressed out at the foot, bark scored with a tool."""
     rng = random.Random(seed)
+    if HI:
+        segments = max(segments, 20)
     phase = rng.uniform(0, TAU)
     toes = [0.75 + 0.5 * rng.random() for _ in range(5)]
     rows, colors = [], []
@@ -233,7 +235,7 @@ def spring(mat):
             paint.append(mix(mix("7F8A5C", "6C7550", 0.5 + 0.5 * knead(p, 5)), "9CAE74", smooth(1.08, 1.3, scale)))
         rows.append(row)
         colors.append(paint)
-    b.rings(rows, colors)
+    b.rings(rows, colors, separate_base=HI)
     # The water is a glazed sheet, clear at the rim and deep blue-green over the source.
     source = Vector((0.1, 0.1, 0))
     basin = [(1.0, 0.05, "95E0D2"), (0.9, 0.054, "6FD3C8"), (0.72, 0.056, "3FB8B6"),
@@ -243,7 +245,7 @@ def spring(mat):
               for k in range(40)] for r, z, _ in basin],
             # The far side of the sheet picks up the sky; the near side shows the bed.
             [[mix(color, "D8F2EA", 0.2 * r * smooth(-0.2, 1.0, math.sin(k * TAU / 40))) for k in range(40)]
-             for r, _, color in basin], glaze=1.0)
+             for r, _, color in basin], glaze=1.0, separate_base=HI)
     # Ripples: thin rolled rings around the source and one broken arc further out.
     for radius, start, end, width in ((0.085, 0, TAU, 0.011), (0.19, -2.9, 1.5, 0.012), (0.32, -2.2, 0.2, 0.011)):
         steps = 30
@@ -336,7 +338,7 @@ def skirt(b, z, radius, height, lobes, phase, offset, seed):
         color = mix(color, "1F4039", 0.45 * valley * smooth(0.3, 0.9, reach))
         return shade(color, 1 + 0.07 * knead(p, 5, seed))
 
-    segments = 4 * lobes
+    segments = (8 if HI else 4) * lobes
     rows = []
     # From the tucked underside out to the hem, then up the cone.
     for r, up, wave in ((0.5, 0.1, 0.05), (1.0, 0.0, 0.17), (0.76, 0.3, 0.1), (0.44, 0.64, 0.04), (0.08, 1.0, 0.0)):
@@ -408,7 +410,7 @@ def cave(mat):
         (0.97, -0.53, 0.93), (0.76, -0.67, 0.77), (0.61, -0.65, 0.64), (0.55, -0.37, 0.52),
         (0.48, -0.08, 0.37), (0.33, 0.14, 0.27), (0.035, 0.28, 0.20),
     ]
-    steps, n = 3, 40
+    steps, n = (4, 64) if HI else (3, 40)
     throat = [(4.4, None), (5.5, "92806E"), (6.5, "5C4A41"), (8.0, "3A3230"), (9.0, "282322"), (10.0, "1C1919")]
 
     def clay(p, up):
@@ -577,11 +579,15 @@ def level(source, suffix, ratio):
     ob.data = source.data.copy()
     ob.name = source.name + suffix
     bpy.context.collection.objects.link(ob)
+    if HI:
+        store_normals(ob.data)
     modifier = ob.modifiers.new("Distance level", "DECIMATE")
     modifier.ratio = ratio
     bpy.context.view_layer.objects.active = ob
     bpy.ops.object.modifier_apply(modifier=modifier.name)
     ob.data.validate()
+    if HI:
+        restore_normals(ob.data)
     return ob
 
 
@@ -627,6 +633,8 @@ def build():
     roots.extend(coast_props(mat))
     for ob in roots:
         mid, far = next(shares for prefix, shares in LEVELS.items() if ob.name.startswith(prefix))
+        if HI and ob.name == "tree_fruit":
+            mid, far = 0.46, 0.19
         if mid:
             level(ob, "_mid", mid)
         far = level(ob, "_map", far)

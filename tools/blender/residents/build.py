@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import struct
 import subprocess
 from pathlib import Path
@@ -34,16 +35,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--blender", required=True, help="Blender 5.2 executable")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--detail", choices=("standard", "hi"), default="standard")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     asset = out / "residents.glb"
     subprocess.run([args.blender, "--background", "--factory-startup", "--threads", "1",
                     "--python-exit-code", "1", "--python", str(HERE / "sculpt.py"),
-                    "--", str(asset)], check=True)
+                    "--", str(asset)],
+                   env={**os.environ, "LI_CLAY_DETAIL": args.detail}, check=True)
     glb = asset.read_bytes()
     triangles, figures = triangle_counts(glb)
-    if max(figures.values()) > 15_000:
+    if max(figures.values()) > (40_000 if args.detail == "hi" else 15_000):
         raise ValueError(f"Resident triangle budget exceeded: {figures}")
     record = [{"file": asset.name, "script": "tools/blender/residents/build.py",
                "sha256": hashlib.sha256(glb).hexdigest(), "triangles": triangles,
