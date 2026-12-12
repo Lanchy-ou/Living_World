@@ -15,7 +15,7 @@ BRASS = "e7ae5c"
 def frame(b):
     b.box((0, 0, 0.106), (3, 2, 0.212), "a98870", 0.017, "stone")
     # The backing sits far enough inside to clear a partly open leaf.
-    b.box((0, 0.223, 0.845), (2.948, 1.515, 1.345), PINE, 0.008, "boards")
+    b.box((0, 0.223, 0.845), (2.944, 1.515, 1.345), PINE, 0.008, "boards")
     for sign in (-1, 1):
         b.box((sign*0.914, -0.736, 0.835), (1.12, 0.478, 1.35), PINE, 0.008, "boards")
     b.box((0, -0.548, 0.78), (0.723, 0.05, 1.16), "35231f")
@@ -85,10 +85,10 @@ def hood(b):
             with b.frame(roll=i*pi/6):
                 b.box((0, -0.058, 0.161), (0.024, 0.028, 0.333), SALT, 0.004, "wood")
         b.panel(arc(0.089, n), -0.081, 0.039, BRASS, 0.005, "metal")
+        for i in range(-3, 4, 1 if b.close else 2):
+            with b.frame(roll=i*pi/8):
+                b.box((0, 0.36, 0.49), (0.019, 0.902, 0.029), "65938a", 0.005, "metal")
         if b.close:
-            for i in range(-3, 4):
-                with b.frame(roll=i*pi/8):
-                    b.box((0, 0.36, 0.49), (0.019, 0.902, 0.029), "65938a", 0.005, "metal")
             for i in range(-4, 5):
                 with b.frame(roll=i*pi/8):
                     with b.frame((0, -0.12, 0.468), tilt=pi/2):
@@ -102,7 +102,7 @@ def porch(b):
     b.box((0, -1.096, 0.158), (0.818, 0.353, 0.107), "dcbb91", 0.014, "stone")
     if b.close:
         b.box((0, -1.411, 0.063), (0.833, 0.015, 0.074), "c4a281", 0.005, "wave")
-    with b.frame((0.318, -1.021, 0.786), turn=-0.61):
+    with b.frame((0.318, -1.021, 0.786), turn=-0.69):
         b.box((-0.316, 0, 0), (0.637, 0.054, 1.154), "84472e", 0.008, "wood")
         if b.close:
             fittings.handle(b)
@@ -149,6 +149,7 @@ def window(b, planted):
     b.box((0, -0.165, -0.389), (0.721, 0.337 if planted else 0.277, 0.082), "b56a4c", 0.009, "wood")
     if b.close:
         fittings.hardware(b)
+        fittings.curtains(b)
     if planted:
         fittings.garden(b)
 

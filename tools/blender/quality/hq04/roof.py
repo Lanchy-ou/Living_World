@@ -3,11 +3,14 @@
 from math import atan, cos, pi, sin
 from random import Random
 
+from mathutils import Vector
+from workshop import linear
+
 CROWN = 2.52
 PITCH = atan(0.94)
 RUN = 1.125 / cos(PITCH)
 WIDTH = 3.19
-SLATES = ("437486", "447887", "457680", "3c7282", "457a85", "4c7c89")
+SLATES = ("417285", "447887", "427281", "3b6c7c", "457a85", "4c7c89")
 DECK = "2d4f5a"
 COPPER = "558782"
 OAK = "714831"
@@ -80,7 +83,31 @@ def courses(b, front):
                                (a, rise), (a, length)]
                     b.plate(outline, 0, lip, tone, min(0.006, a * 0.21), pattern)
                 else:
-                    b.lap(a, length, lip, tone, pattern)
+                    mid_slate(b, a, length, lip, tone, pattern)
+
+
+def mid_slate(b, a, length, lip, tone, pattern):
+    """A clipped face and three downward returns. The deck closes the gaps."""
+    outline = [(-a, length), (-a, 0.026), (-a*0.66, 0), (a*0.66, 0), (a, 0.026), (a, length)]
+    start = len(b.positions)
+    for x, y in outline:
+        b.positions.append(b.transform @ Vector((x, y, lip)))
+    for x, y in outline[1:5]:
+        b.positions.append(b.transform @ Vector((x, y, 0)))
+    rot = b.transform.to_3x3()
+    pigment = linear(tone)
+    b.faces.append(tuple(start+i for i in range(6)))
+    b.panes.append(False)
+    for x, y in outline:
+        b.corners.append((rot @ Vector((0, 0, 1)), pigment, pattern, (0.5+x/(2*a), y/length)))
+    for i in range(1, 4):
+        x, y = outline[i]
+        u, v = outline[i+1]
+        normal = rot @ Vector((v-y, x-u, 0)).normalized()
+        b.faces.append(tuple(start+i+k for k in (5, 6, 1, 0)))
+        b.panes.append(False)
+        for uv in ((0, 0), (1, 0), (1, 1), (0, 1)):
+            b.corners.append((normal, pigment, "edge", uv))
 
 
 def ridge(b):
@@ -93,8 +120,8 @@ def ridge(b):
         arc = [(r*cos(pi*j/n), r*sin(pi*j/n) + 0.015) for j in range(n+1)]
         arc.extend([(-r, -0.042), (r, -0.042)])
         b.panel(arc, y, 0.336, (CLAY, "da7652", "e08459")[i % 3], 0.005)
+        b.panel([(x * 1.062, z * 1.066) for x, z in arc], y - 0.152, 0.041, "eb9669", 0.006)
         if b.close:
-            b.panel([(x * 1.062, z * 1.066) for x, z in arc], y - 0.152, 0.041, "eb9669", 0.006)
             b.panel([(x * 1.023, z * 1.022) for x, z in arc], y - 0.116, 0.012, "bf643f", 0.003)
     for turn in (0, pi):
         with b.frame(turn=turn):

@@ -35,6 +35,19 @@ def hardware(b):
     b.box((0, -0.192, 0.4), (0.657, 0.016, 0.052), "d29566", 0.004, "wave")
 
 
+def curtains(b):
+    # A pair of short linen curtains just behind the putty. Leave the centre clear.
+    for sign in (-1, 1):
+        path = [(0.045, 0.302), (0.066, 0.246), (0.119, 0.173),
+                (0.18, 0.121), (0.16, 0.071), (0.177, 0.052), (0.23, 0.047), (0.23, 0.302)]
+        b.panel([(sign*x, z) for x, z in path], -0.142, 0.012, "ffe8b6", 0.002, "wood")
+        for offset in (0, 0.053):
+            fold = [(0.069+offset, 0.302), (0.129+offset*0.67, 0.188), (0.187, 0.12),
+                    (0.201, 0.12), (0.161+offset*0.61, 0.196), (0.096+offset, 0.302)]
+            b.panel([(sign*x, z) for x, z in fold], -0.149-offset*0.05, 0.009, "efc58d", 0.002, "wood")
+        b.box((sign*0.202, -0.154, 0.117), (0.055, 0.016, 0.022), COPPER, 0.004, "wood")
+
+
 def handle(b):
     """Ring knocker set in a small rosette and the bolt heads on the two straps."""
     for height in (-0.392, 0.39):
@@ -76,9 +89,9 @@ def flower(b, centre, tone, tilt):
 
 
 def garden(b):
-    for i, x in enumerate((-0.209, 0, 0.209)):
-        with b.frame((x, -0.218, -0.348)):
-            high = (0.121, 0.153, 0.124)[i]
+    for i, x in enumerate((-0.204, 0.013, 0.209)):
+        with b.frame((x, (-0.229, -0.212, -0.233)[i], -0.348)):
+            high = (0.13, 0.142, 0.103)[i]
             if b.close:
                 profile = [(0.061, 0), (0.067, 0.016), (0.082, high-0.038), (0.092, high-0.034),
                            (0.093, high-0.009), (0.089, high), (0.075, high), (0.072, high-0.022)]
@@ -93,9 +106,11 @@ def garden(b):
             for j in range(13 if b.close else 7):
                 with b.frame((0, 0, high-0.015), turn=j*2.4, tilt=0.262 + 0.072*j):
                     petal(b, b.rng.uniform(0.075, 0.133), 0.013, b.rng.choice(LEAVES))
-            flower(b, (0.018, 0, high+0.139), ("ffe4ac", "eb6440", "fff0cf")[i], 0.93)
+            flower(b, ((-0.028, 0.025, 0.014)[i], 0, high+(0.151, 0.143, 0.118)[i]),
+                   ("ffe4ac", "eb6440", "fff0cf")[i], 0.93)
             if b.close:
-                flower(b, (-0.037, -0.022, high+0.087), ("ff9545", "ffa742", "ff865a")[i], 1.18)
+                flower(b, ((0.035, -0.037, -0.054)[i], -0.029, high+0.087),
+                       ("ff9545", "ffa742", "ff865a")[i], 1.18)
 
 
 def floats(b):
