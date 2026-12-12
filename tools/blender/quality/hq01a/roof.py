@@ -112,4 +112,18 @@ def roof(b):
         with b.at((0, 0, 0), (0, 0, a)):
             deck(b)
     ridge(b)
+    if b.stage >= 2:
+        # Fold a copper apron over the uppermost course, up each cheek of the stack.
+        with b.at((-.88, 0, 2.50)):
+            for s in (-1, 1):
+                b.box("Upstand", (0, .187 * s, .005), (.403, .021, .161),
+                      "4E6460", "paint", .003)
+                b.box("Skirt", (0, .224 * s, -.077), (.469, .153, .022),
+                      "536B6A", "paint", .004, rot=(-s * PI / 4, 0, 0))
+                b.box("Fold", (0, .279 * s, -.127), (.468, .029, .028),
+                      "768B79", "paint", .005)
+                b.box("Cheek", (.186 * s, 0, .026), (.025, .374, .119),
+                      "4E6460", "paint", .004)
+                b.box("Counterflashing", (0, .19 * s, .082), (.412, .046, .035),
+                      "CD8750", "brass", .006)
 

@@ -35,8 +35,9 @@ def frame(b, half, holes):
                   "B06A3B")
     b.box("Grout", (0, .091, .094), (2 * half - .032, .18, .188), "796554", "stone")
     n = round(half * 5)
-    cuts = [-half] + [-half + 2 * half * j / n + b.rng.uniform(-.07, .07)
-                      for j in range(1, n)] + [half]
+    edge = half + .03 if half == 1.5 else half - .15
+    cuts = [-edge] + [-edge + 2 * edge * j / n + b.rng.uniform(-.07, .07)
+                      for j in range(1, n)] + [edge]
     for a, d in zip(cuts, cuts[1:]):
         h = b.rng.uniform(.183, .199)
         b.box("Beach stone", ((a + d) / 2, .051, h / 2),
@@ -70,24 +71,55 @@ def window(b):
         x = side * .268
         b.box("Casing", (x, -.03, .793), (.058, .122, .692), MILK, "paint")
         b.box("Rail", (0, -.03, .79 + side * .316), (.495, .117, .057), MILK, "paint")
-        b.box("Shutter", (side * .389, -.034, .8), (.163, .064, .681), WASH, "paint")
-        for z in (.554, 1.046):
-            b.box("Batten", (side * .389, -.079, z), (.166, .033, .053), "58A897", "paint")
+        if b.stage >= 3 and b.close:
+            with b.at((side * .393, -.038, .79), (0, side * .011, side * -.118)):
+                shutter(b, side)
+        else:
+            b.box("Shutter", (side * .389, -.034, .8), (.163, .064, .681), WASH, "paint")
+            for z in (.554, 1.046):
+                b.box("Batten", (side * .389, -.079, z), (.166, .033, .053), "58A897", "paint")
     b.box("Mullion", (0, -.045, .79), (.029, .056, .602), MILK, "paint", .004)
     b.box("Transom", (0, -.046, .812), (.489, .06, .031), MILK, "paint", .004)
     b.box("Drip", (0, -.053, 1.161), (.667, .163, .065), OAK)
     b.box("Sill", (0, -.071, .426), (.703, .222, .077), "8B462A", bevel=.012)
+    if b.stage >= 3 and b.close:
+        for s in (-1, 1):
+            b.box("Putty", (.226 * s, -.044, .79), (.023, .061, .57), "D19552", bevel=.004)
+            b.box("Putty", (0, -.041, .79 + s * .273), (.441, .055, .022), "E9BA74", bevel=.004)
+            b.box("Knee", (s * .239, -.067, .351), (.066, .125, .089), OAK)
+            b.disk("Plug", (s * .239, -.134, .357), .013, .009, "C18B56", "pine", n=8)
+        b.box("Apron", (0, -.111, .393), (.612, .088, .047), "AB5A2C", bevel=.009)
+        b.box("Crown", (0, -.062, 1.191), (.692, .183, .027), "BD6B35", bevel=.006)
+
+
+def shutter(b, side):
+    b.box("Back", (0, .013, 0), (.156, .039, .67), "14484A", "paint")
+    for s in (-1, 1):
+        b.box("Stile", (s * .069, -.014, 0), (.029, .052, .678), "34877C", "paint", .005)
+        b.box("Top rail", (0, -.015, s * .304), (.125, .056, .061), WASH, "paint")
+        b.box("Hinge", (-side * .014, -.05, s * .246), (.15, .017, .033), "274049", "paint", .004)
+        b.disk("Pin", (side * .037, -.063, s * .246), .009, .011, METAL, n=8)
+        b.disk("Pintle", (-side * .09, -.052, s * .246), .014, .068, METAL,
+               rot=(0, 0, 0), n=10)
+    for j in range(-4, 5):
+        b.box("Louvre", (0, -.019, j * .058), (.113, .022, .061), "509C87", "paint",
+              .004, rot=(.47, 0, 0))
 
 
 def entrance(b):
     for s in (-1, 1):
         b.box("Jamb", (s * .353, -.02, .704), (.09, .168, 1.349), OAK)
     b.box("Lintel", (0, -.024, 1.351), (.845, .183, .122), OAK)
-    b.box("Leaf", (0, .038, .683), (.60, .065, 1.185), RED, "paint")
-    b.disk("Port trim", (0, -.012, .919), .152, .065, MILK, "paint", .007, n=32)
-    b.disk("Port", (0, -.046, .919), .118, .021, PANE, "glass", n=32)
-    b.disk("Handle", (.206, -.041, .584), .04, .085, METAL, bevel=.01)
-    b.box("Step", (0, -.11, .047), (.85, .317, .094), "CEAF92", "stone", .023)
+    if b.stage < 3:
+        b.box("Leaf", (0, .038, .683), (.60, .065, 1.185), RED, "paint")
+        b.disk("Port trim", (0, -.012, .919), .152, .065, MILK, "paint", .007, n=32)
+        b.disk("Port", (0, -.046, .919), .118, .021, PANE, "glass", n=32)
+        b.disk("Handle", (.206, -.041, .584), .04, .085, METAL, bevel=.01)
+        b.box("Step", (0, -.11, .047), (.85, .317, .094), "CEAF92", "stone", .023)
+    else:
+        from fittings import door
+
+        door(b)
 
 
 def stack(b):
@@ -126,6 +158,10 @@ def build_house(b):
                     window(b)
             if i == 0:
                 entrance(b)
+            if b.stage >= 3:
+                from fittings import dress
+
+                dress(b, i)
     with b.at((-.88, 0, 0)):
         stack(b)
 

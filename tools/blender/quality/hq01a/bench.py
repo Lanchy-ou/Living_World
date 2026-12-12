@@ -96,7 +96,7 @@ def stock(name, verts, faces, bevel, segments, rounded):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     if bevel:
         edges = [e for e in bm.edges if e.calc_face_angle() > .55]
-        bmesh.ops.bevel(bm, geom=edges + bm.verts[:], offset=bevel,
+        bmesh.ops.bevel(bm, geom=edges, offset=bevel,
                         segments=segments, clamp_overlap=True, affect="EDGES")
     bm.normal_update()
     for face in bm.faces:
