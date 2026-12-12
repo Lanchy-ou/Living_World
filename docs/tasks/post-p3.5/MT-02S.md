@@ -156,3 +156,31 @@ owner's signature are pending.
 5. `rework_rounds` — 0 review rounds.
 6. `verification` — Gate 1 results above. Gate 2 and Gate 3 NOT_RUN. No live evaluation.
 7. `open_questions` — Production selection and tuning as above. No unresolved drafting discrepancy.
+
+## Gate 2 (Claude Opus, 2026-12-12)
+
+Reviewed together with the MT-02 Gate 2 follow-up at `7f0997e` (MT-02 `cd783e4`
+merged into this branch). Verdict: **PASS**, no blocking items.
+
+- B1 fixed: the five kit and map preview pages draw again in headless Chrome; the
+  camera reads the elevation range only for relief files; no partial-field cast is left.
+- N1: flat files draw exactly as before. Six Watch frames (Example and Scripted craft,
+  Island, Mid, Close) at `ab579db` and `7f0997e` differ by 0 scene pixels; only the new
+  toolbar button differs.
+- Mutations: camera guard removed, once-per-frame clock for every file, relief shader
+  for every file, plus the six from the first round, all caught.
+- Spec text: every amended sentence matches the code; no new rules or numbers; wording
+  for files without relief reads as before. Twelve traceability rows spot-checked.
+- Checks: backend 1,828 passed, 21 skipped; ruff, format, mypy, lint-imports (14 kept);
+  frontend lint, typecheck, build, test:schema, test 350/350; contract generators clean.
+
+Coordinator follow-ups on the nits:
+- The traceability table pins `6de9b89`. The MT-02 fix later moved the §5.1 playback
+  logic from `PlaybackBar.tsx:24-40` to `frontend/src/replay/clock.ts:44-58`, and
+  `render3d/camera.ts` lines shifted by about three.
+- Added one clause to frontend design §4.1 (feet bullet): on a slope a walking figure
+  also leans with the grade and sways slightly, within the §4.3 bob limit. The reviewer
+  found this motion in the code but not in the spec text.
+- `PlaybackBar` restarting its timer when a new file loads is harmless; no change.
+
+Gate 3 (owner signature on CR-MT-02) is pending.

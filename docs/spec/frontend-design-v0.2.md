@@ -154,8 +154,10 @@ is an optional Debug input (§5.5).
   - On slopes, props and residents' contact shadows follow the ground. When the observer
     enables follow, the camera targets the ground height at the resident's position.
     Watch fits each boot to the surface for standing and walking figures. It animates
-    strides only along chained recorded moves with reduced motion off. Work and lying
-    poses keep their original shapes at ground height.
+    strides only along chained recorded moves with reduced motion off. On a slope such
+    a walking figure also leans with the grade and sways slightly; its vertical motion
+    stays within the §4.3 bob limit. Work and lying poses keep their original shapes at
+    ground height.
   - Debug keeps the flat tile view.
 - Scatter is placed by a seeded hash of the map only, never from a run's paths, so the same
   map always looks the same. It uses the landform kit's temperate pieces (§3.2):
