@@ -115,8 +115,7 @@ topology, materials, draw calls or use of AI. No external images are embedded.
 
 ### AI directing Blender
 
-Both requested X posts are from **@Khazix0918, 12 December 2026 in
-Singapore**. The [Qingming index](https://xzhishu.com/tweets/fc5c2bb8-7062-4e1d-b3c2-fdec99d717ea)
+Both requested X posts are from **@Khazix0918, 12 December 2026**. The [Qingming index](https://xzhishu.com/tweets/fc5c2bb8-7062-4e1d-b3c2-fdec99d717ea)
 shows a December 11 publication label and a December 12 local timestamp.
 I matched the two distinct status targets via the post links on the
 [SoPilot feed](https://sopilot.net/hot-tweets?tweetId=2052204379021963350)
@@ -130,7 +129,7 @@ remain unverified.
 | Open this example | Reported result | Transfer and limit |
 |---|---|---|
 | [Space elevator](https://x.com/Khazix0918/status/2131536108823662964) | An Astra and Blender effects shot, reportedly two hours. | Read the large vertical mass, repeated panel divisions and glints along small edges at different depths. Transfer the hierarchy to gable, rows and tile lips. A short glint needs a flat face beside it. Atmosphere could hide weak joins, so check grey clay first. |
-| [Qingming riverside town](https://x.com/Khazix0918/status/2131535183144996911) | A riverside world based on the Qingming scroll, reportedly three hours with Astra. | Trace the waterfront silhouette through roof groups to planks and tiles. Overlap and dark contact separate close parts while distant planes lose contrast. Test a sheltered threshold and signs of use, then verify them from the side without haze. |
+| [Qingming riverside town](https://x.com/Khazix0918/status/2131535183144996911) | A riverside world based on the Qingming scroll, reportedly three hours with Astra. The caption names Astra only, not Blender. | Trace the waterfront silhouette through roof groups to planks and tiles. Overlap and dark contact separate close parts while distant planes lose contrast. Test a sheltered threshold and signs of use, then verify them from the side without haze. |
 | [BlenderAlchemy, Huang et al.](https://ianhuang0630.github.io/BlenderAlchemyWeb/) | A visual editing loop that proposes and selects Blender changes, including a wood to granite material study, geometry edits and lighting trials. | Judge a surface by its pattern scale and highlights on the same object. Save the rejected version. A material edit that improves stone can flatten the adjacent clay. |
 | [SceneCraft, Hu et al.](https://arxiv.org/abs/2403.01248) | Scene relationships become numerical placement constraints in Blender Python, followed by visual feedback on renders. | Apply this to the stack of wall, frame, hinge and shutter. A shadow line is credible when the parts clear one another from the side. Successful layout alone says little about bevel quality. |
 | [DCC-MCP, Rainroom](https://dcc-mcp.github.io/showcase/cases/rainroom-two-hours/) | A documented Blender workflow with scripted geometry, a lamp, glass, ceramic, geometric droplets, two light states and a second view. The project marks model identity unknown. | Test whether glass edge, reflection and objects behind the pane remain distinct as the light changes. Reopening the scene and changing view is a stronger test of the build than one hero still. This is a tool showcase, with no independent timing comparison. |
@@ -231,6 +230,9 @@ axes before bevel, depth, occlusion, decimation and filtering.
 Multiply each projected dimension by 1,000 and divide by the camera height.
 A crossbar can lose contrast with a small sampling change. There is room
 for a tile repeat even though its **joint** can still be subpixel.
+These are front faces only. Including the top face, the crossbar's visible silhouette at
+Mid is about (0.025 + 0.053) × 0.707 ≈ 3.7 CSS px; including its side, the post is
+about 3.1 CSS px.
 Use the actual Island fit for Map. It varies with the scene and aspect ratio.
 
 1. **Separate distance from mesh loss.** Hold the Mid camera, daylight, grey
@@ -245,7 +247,7 @@ Use the actual Island fit for Map. It varies with the scene and aspect ratio.
    leaves the central 64% of screen height outside its blur kernel. Setting
    strength to zero also bypasses the two-sample offscreen target. For a
    blur-only test, retain the target and pass and set the kernel radius to
-   zero. Compare the same crop in each pair, once centrally and once near
+   zero; this needs a dev override in HQ-02, because the radius is strength × DPR. Compare the same crop in each pair, once centrally and once near
    the band. A sharper centre after bypass alone cannot be attributed to
    band blur. [RQ-01](RQ-01-report.md) and [QX-01](QX-01-report.md) already
    tested depth focus. The new question is how much building detail is lost.
