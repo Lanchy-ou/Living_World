@@ -3,28 +3,20 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { coveLayout, MARGIN, SEED } from "../lands/coveLayout.ts";
 import { inlay } from "../lands/coveSurface.ts";
 import { joined, turnAngle, type Catalogue, type Placement } from "../lands/layout.ts";
-import { distance, type Lod, type Settings } from "./stage.ts";
+import { distance, type Settings } from "./stage.ts";
+import { readModels, type Manifest } from "./manifest.ts";
+import { clayMaterial } from "../../render3d/material.ts";
 import rig from "./rig.json";
 
-interface Manifest {
-  id: string;
-  title: string;
-  approach: string;
-  stops: Record<Lod, { file: string; triangles: number }>;
-}
-export const models: (Manifest & { base: URL })[] = [];
-export function register(files: Record<string, Manifest>) {
-  for (const [path, entry] of Object.entries(files)) {
-    if (models.some(model => model.id === entry.id)) throw Error("Duplicate model id " + entry.id);
-    models.push({ ...entry, base: new URL(path, location.href) });
-  }
-  models.sort((a, b) => a.id.localeCompare(b.id));
+export let models: ReturnType<typeof readModels>;
+export function register(files: Record<string, Manifest>, assets: string[]) {
+  models = readModels(files, assets, location.href);
 }
 
 const loader = new GLTFLoader();
 const load = async (file: string) => (await loader.loadAsync(file)).scene;
 
-async function cove(root: T.Group, clay: T.MeshStandardMaterial, s: Settings) {
+async function cove(root: T.Group, clay: T.MeshStandardMaterial, s: Settings, reference?: T.Group) {
   const { files, lands: terrain, first: roundOne, harbour } = document.body.dataset as Record<string, string>;
   const kitFile = (name: string) => files + name;
   const catalogue = async (name: string) => (await fetch(kitFile(name + ".catalogue.json"))).json() as Promise<Catalogue>;
@@ -35,6 +27,9 @@ async function cove(root: T.Group, clay: T.MeshStandardMaterial, s: Settings) {
   const lot = board.grass.find(p => p.node === "shore_cottage")!;
   const level = (cover: string) => first.covers.find(row => row.cover === cover)!.level;
   const grass = level("grass") - 0.004;
+  // Tag the front reference for the same illuminated panes as the rear lot.
+  // build() moves it back out of the library when placing the house.
+  if (reference) kit.add(reference);
   // inlay only uses the mesh library and the clay shader from the kit stage.
   inlay({ kit, clay } as Parameters<typeof inlay>[0], SEED, s.light === "night");
   const suffix = { close: "", mid: "_mid", map: "_map" }[distance(s.view)];
@@ -73,15 +68,12 @@ async function cove(root: T.Group, clay: T.MeshStandardMaterial, s: Settings) {
   return new T.Vector3(lot.x, grass, lot.z);
 }
 
-async function house(s: Settings) {
-  const model = models.find(m => m.id === s.id);
-  if (!model) throw Error("Unknown candidate " + s.id);
+async function house(s: Settings, model: typeof models[number], clay?: T.MeshStandardMaterial) {
   const lod = s.lod === "auto" ? distance(s.view) : s.lod;
   const stop = model.stops[lod];
   const url = new URL(stop.file, model.base);
   const start = performance.now();
   const response = await fetch(url);
-  if (!response.ok) throw Error("Missing " + url.pathname);
   const bytes = await response.arrayBuffer();
   const { scene } = await loader.parseAsync(bytes, new URL(".", url).href);
   const loadMs = performance.now() - start;
@@ -93,6 +85,7 @@ async function house(s: Settings) {
     if (!(obj instanceof T.Mesh)) return;
     obj.castShadow = obj.receiveShadow = true;
     if (s.mode !== "material") obj.material = grey;
+    else if (clay) obj.material = clay;
     if (s.mode === "wire") {
       const edges = obj.clone(false);
       edges.material = line;
@@ -104,10 +97,14 @@ async function house(s: Settings) {
   return { scene, data: { lod, glbBytes: bytes.byteLength, loadMs, modelTriangles: stop.triangles } };
 }
 
-export async function build(s: Settings, clay?: T.MeshStandardMaterial) {
+export async function build(s: Settings) {
+  const entry = models.find(m => m.id === s.id);
+  if (!entry) throw Error("Unknown candidate " + s.id);
   const root = new T.Group();
-  const [model, residents, origin] = await Promise.all([house(s), load("/clay/residents.glb"),
-    clay ? cove(root, clay, s) : new T.Vector3()]);
+  const reference = entry.watchClay && s.mode === "material";
+  const clay = reference || s.context === "cove" ? clayMaterial() : undefined;
+  const [model, residents] = await Promise.all([house(s, entry, reference ? clay : undefined), load("/clay/residents.glb")]);
+  const origin = s.context === "cove" ? await cove(root, clay!, s, reference ? model.scene : undefined) : new T.Vector3();
   if (s.context === "studio") {
     const floor = new T.Mesh(new T.PlaneGeometry(250, 250),
       new T.MeshStandardMaterial({ color: new T.Color(0.48, 0.445, 0.39), roughness: 0.86 }));
@@ -141,5 +138,5 @@ export async function build(s: Settings, clay?: T.MeshStandardMaterial) {
       (Math.floor(i / cols) - (s.count / cols - 1) / 2) * 3.5).add(origin);
     root.add(copy);
   }
-  return { root, origin, data: model.data };
+  return { root, origin, look: clay?.userData.look, data: model.data };
 }
