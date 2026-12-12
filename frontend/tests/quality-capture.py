@@ -14,6 +14,7 @@ RIG = json.loads((Path(__file__).parents[1] / "src/kits/quality/rig.json").read_
 STOPS = ("close", "mid", "map")
 LIGHTS = ("day", "dusk", "night")
 MODES = ("material", "grey", "wire")
+UNCAPPED_FLAGS = ("--disable-gpu-vsync", "--disable-frame-rate-limit")
 
 
 def show(page, model, **options):
@@ -63,13 +64,18 @@ def grid(page, models):
     """Use one wide framing at every LOD, so the entire grid contributes to every sample."""
     rows = []
     for model, lod, count in product(models, STOPS, (1, 12, 48)):
-        show(page, model, context="studio", mode="material", view="map",
-             light="day", lod=lod, lens=False, count=count)
+        options = dict(context="studio", mode="material", view="map",
+                       light="day", lod=lod, lens=False, count=count)
+        if count == 1:
+            show(page, model, **options)  # Warm each file before its first measured load.
+        show(page, model, **options)
         row = page.evaluate("quality.measure()")
+        row["loadCache"] = "warm (repeat fetch and parse)"
         if (row["cssWidth"], row["cssHeight"], row["width"], row["height"], row["dpr"]) != (
                 1600, 1000, 2000, 1250, 1.25) or row["elapsedMs"] < 6000:
             raise RuntimeError(f"Invalid measurement window {row}")
-        print(model, lod, count, f'{row["fps"]:.1f} fps', flush=True)
+        print(model, lod, count, row["method"], f'{row["frameMs"]:.4f} ms',
+              f'{row["fps"]:.1f} completed fps', flush=True)
         rows.append(row)
     return rows
 
@@ -98,14 +104,19 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     errors = []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="chrome", headless=True,
-                                     args=["--force_high_performance_gpu", "--disable-background-networking"])
+        flags = ["--force_high_performance_gpu", "--disable-background-networking"]
+        if not args.images_only:
+            flags.extend(UNCAPPED_FLAGS)
+        browser = pw.chromium.launch(channel="chrome", headless=True, args=flags)
         page = browser.new_page(viewport={"width": RIG["width"], "height": RIG["height"]},
                                 device_scale_factor=RIG["dpr"], reduced_motion="reduce")
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
         page.goto(args.url.rstrip("/") + "/quality.html?bare=1")
-        page.wait_for_selector('body[data-ready="1"]', timeout=60000)
+        status = page.wait_for_function("['1','error'].includes(document.body.dataset.ready) && document.body.dataset.ready",
+                                        timeout=60000).json_value()
+        if status == "error":
+            raise RuntimeError(page.locator("#message").text_content())
         ids = page.evaluate("quality.ids")
         if args.candidate not in ids:
             parser.error(f"Unknown candidate {args.candidate!r}, available: {ids}")
@@ -116,8 +127,15 @@ def main():
             if not report["rgbSha256"]:
                 parser.error("Copper Cove captures use material at close, mid or map")
         if not args.images_only:
+            # Check our Chrome process's actual launch switches. Keep only the
+            # pacing flags in the report, never the profile or other arguments.
+            session = browser.new_browser_cdp_session()
+            launched = session.send("Browser.getBrowserCommandLine")["arguments"]
+            session.detach()
+            report["timingFlags"] = [arg for arg in UNCAPPED_FLAGS if arg in launched]
+            report["refreshCapped"] = len(report["timingFlags"]) != len(UNCAPPED_FLAGS)
             report["timingStatus"] = "IDLE" if args.idle_gpu else "CONTENDED"
-            print("Timing status", report["timingStatus"], flush=True)
+            print("Timing status", report["timingStatus"], "refresh capped", report["refreshCapped"], flush=True)
             report["measurements"] = grid(page, models)
         browser.close()
     if errors:

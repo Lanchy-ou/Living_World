@@ -30,7 +30,15 @@
     </main>
     <script type="module">
       import { register } from "/src/kits/quality/models.ts";
-      register(import.meta.glob("/specimens/quality/*/manifest.json", { eager: true, import: "default" }));
+      const files = import.meta.glob("/specimens/quality/*/manifest.json", { eager: true, import: "default" });
+      const assets = import.meta.glob("/specimens/quality/*/**/*.glb", { query: "?url" });
+      try {
+        register(files, Object.keys(assets));
+      } catch (error) {
+        document.getElementById("message").textContent = String(error);
+        document.body.dataset.ready = "error";
+        throw error;
+      }
       await import("/src/kits/quality/main.ts");
     </script>
   </body>
