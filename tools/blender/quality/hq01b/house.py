@@ -25,12 +25,20 @@ def panel(m, name, origin, color, depth=.012, u0=0, span=1):
         start = round(u0*(h.shape[1]-1))
         stop = start + round(span*(h.shape[1]-1))+1
         d = h[:, start:stop]
+        if name in ("siding", "shutter", "beam", "stone", "door"):
+            # Keep the procedural chart dense but don't oversample quiet planes.
+            step = 3 if name == "siding" else 2
+            d = d[np.ix_(*[np.r_[0:n-1:step, n-1] for n in d.shape])]
         x, z = grid(name, d.shape[1], d.shape[0])
     else:
         x, z = grid(name, 2, 2)
         d = x*0+depth
     paint = color if m.level == "block" else uv(name, u0*width+x*span, z)
-    m.skin(np.stack((x*span, -d, z), -1) + origin, paint)
+    run = x*span
+    if name == "brick":
+        # The two impresses share a mitre rather than ending at an open corner.
+        run += d * (np.clip((run-.307)/.053, 0, 1)-np.clip(1-run/.053, 0, 1))
+    m.skin(np.stack((run, -d, z), -1) + origin, paint)
 
 
 def arch(m, z, r, border, y, depth, color):
@@ -175,12 +183,14 @@ def shell(m):
             panel(m, "siding", (-1, 0, .196), "EDBC7F", span=2/3)
             panel(m, "stone", (-1, -.025, 0), "A08268", .02, span=2/3)
             m.box((0, -.044, .241), (2.08, .114, .071), OAK, .013)
-            m.skin([[(-1, 0, 1.49), (1, 0, 1.49)], [(-.012, 0, 2.59), (.012, 0, 2.59)]],
+            m.skin([[(-1.119, 0, 1.49), (1.119, 0, 1.49)], [(-.052, 0, 2.59), (.052, 0, 2.59)]],
                    "E9B378")
             m.box((0, -.033, 1.485), (2.11, .14, .127), OAK, .018)
             if not m.far:
                 round_light(m, (0, -.021, 1.888), .22, True)
                 for s in (-1, 1):
+                    m.box((s*.534, -.038, 2.056), (.098, .104, 1.521), OAK, .012,
+                          (0, -s*.823, 0))
                     m.box((s*.617, -.052, 1.675), (.09, .091, .34), OAK, .013,
                           (0, s*.58, 0))
             if side == 1 or m.fine:
@@ -193,7 +203,7 @@ def bow(x):
     return .059*(x/1.61)**2 + .013*np.sin(x*3)
 
 
-def deck(m):
+def deck(m, back):
     # The stretcher stays thick at the verge and bends with the top slab.
     w, length = ROOF
     steps = 29 if m.fine else 7
@@ -206,6 +216,9 @@ def deck(m):
     if m.level == "high":
         u, v = grid("roof")
         relief = m.atlas.height["roof"]
+        if back:
+            sample = np.ix_(*[np.r_[0:n-1:2, n-1] for n in relief.shape])
+            u, v, relief = u[sample], v[sample], relief[sample]
     elif m.far:
         u, v = grid("roof", 7, 2)
         relief = .036
@@ -239,7 +252,7 @@ def roof(m):
     top = 1.493+ROOF[1]*math.sin(PITCH)
     for sign in [1, -1]:
         with m.at((0, -end*sign, 1.493), (PITCH, 0, 0 if sign == 1 else PI)):
-            deck(m)
+            deck(m, sign == -1)
         with m.at((0, -end*sign+.036*sign, 1.34), (0, 0, 0 if sign == 1 else PI)):
             if not m.far:
                 m.box((0, .046, .062), (3.208, .095, .125), OAK, .017)
@@ -247,13 +260,20 @@ def roof(m):
     # Rolled ridge with flattened cuffs and a contrasting clay end grain.
     x = np.linspace(-1.684, 1.684, 35 if m.fine else 12)
     path = [(a, 0, top+bow(a)+.021) for a in x]
-    m.cord(path, .136, "2C5769")
+    m.cord(path, .127, "284858")
     if not m.far:
-        for a in np.linspace(-1.646, 1.646, 11):
+        for i, a in enumerate(np.linspace(-1.646, 1.646, 11)):
             h = top+bow(a)+.021
-            m.cord([(a+t, 0, h) for t in (-.04, -.026, .009, .027)],
-                   [.134, .151, .153, .134], "548D94")
-        with m.at((.816, 0, top+bow(.816)+.155)):
+            if i < 10:
+                run = np.linspace(a, a+.328, 8 if m.fine else 3)
+                color = ("356479", "407789", "3D677D", "377487")[i % 4]
+                m.cord([(t, 0, top+bow(t)+.021) for t in run],
+                       np.linspace(.149, .132, len(run)), color)
+            m.cord([(a+t, 0, h) for t in (-.029, -.016, .012, .025)],
+                   [.135, .16, .16, .14], "589495")
+            if m.fine:
+                m.cord([(a-.012, 0, h), (a-.004, 0, h)], .161, "99B9A4")
+        with m.at((.816, 0, top+bow(.816)+.158)):
             gull(m)
         for s in (-1, 1):
             m.ball((s*1.679, 0, top+bow(s*1.679)+.02), (.036, .125, .125), MILK)
@@ -262,7 +282,19 @@ def roof(m):
 
 def chimney(m):
     with m.at((-.886, 0, 2.397)):
-        m.box((0, 0, .299), (.36, .36, .598), "864736", .018)
+        m.box((0, 0, .299), (.357, .357, .598), "864736", .012)
+        # Fold an apron of verdigris over both pitches, then tuck the turned
+        # edge under the brick. The ridge caps run into its cheeks.
+        for sign in (-1, 1):
+            with m.at((0, 0, 0), (0, 0, 0 if sign == 1 else PI)):
+                m.box((0, -.193, .176), (.476, .314, .062), "284C50", .014, (PITCH, 0, 0))
+                m.box((0, -.206, .201), (.526, .276, .044), "548A80", .012, (PITCH, 0, 0))
+                m.box((0, -.211, .226), (.456, .055, .173), "48776E", .009)
+                m.box((0, -.23, .305), (.471, .042, .039), "9E6940", .008)
+                if m.fine:
+                    for x in (-.172, 0, .172):
+                        m.ball((x, -.25, .305), (.011, .008, .011), GOLD)
+                m.box((.216, -.105, .274), (.041, .286, .129), "436B63", .008, (PITCH, 0, 0))
         for i in range(4):
             with m.at((0, 0, 0), (0, 0, PI/2*i)):
                 panel(m, "brick", (-.18, -.18, 0), TERRA, .02, i/4, .25)
@@ -271,8 +303,16 @@ def chimney(m):
         if m.far:
             m.box((0, 0, .751), (.248, .246, .14), TERRA)
         else:
+            m.box((0, 0, .685), (.446, .446, .023), "AE5C3C", .008)
+            m.lathe([(.16, .697), (.155, .713), (.142, .719)], "693B31")
+            if m.fine:
+                for a in range(4):
+                    with m.at((0, 0, 0), (0, 0, a*PI/2)):
+                        for x in (-.16, -.08, 0, .08, .16):
+                            m.box((x, -.245, .634), (.033, .008, .033), "9B5033", .004, (0, PI/4, 0))
             m.lathe([(.149, .674), (.15, .697), (.126, .728), (.114, .836),
-                     (.141, .843), (.145, .887), (.134, .897), (.089, .897)], "B85031")
+                     (.141, .843), (.145, .887), (.134, .897)], "B85031")
+            m.lathe([(.134, .897), (.11, .902), (.089, .897)], "774034")
             m.lathe([(.089, .897), (.087, .88), (.087, .685), (.001, .685)], "412C2B")
             m.lathe([(.117, .794), (.125, .798), (.125, .816), (.117, .819)], "D87446")
 

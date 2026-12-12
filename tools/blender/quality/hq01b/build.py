@@ -2,11 +2,8 @@
 
 import argparse
 import json
-import math
 from pathlib import Path
-import struct
 import sys
-import zlib
 
 import bpy
 from mathutils import Vector
@@ -14,20 +11,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from clay import Clay
+from game import pack, png
 from house import sculpt
 from stamps import Atlas
-
-
-def chunk(tag, data):
-    return struct.pack(">I", len(data))+tag+data+struct.pack(">I", zlib.crc32(tag+data))
-
-
-def png(data):
-    h, w, _ = data.shape
-    scanlines = np.pad(data[::-1].reshape(h, w*3), ((0, 0), (1, 0)))
-    return (bytes.fromhex("89504E470D0A1A0A")
-            + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
-            + chunk(b"IDAT", zlib.compress(scanlines.tobytes(), 6))+chunk(b"IEND", b""))
 
 
 def material(out):
@@ -111,21 +97,30 @@ def main():
     out = args.out.resolve()
     out.mkdir(exist_ok=True, parents=True)
     atlas = Atlas(args.version, args.levels == ["block"])
+    manifest = dict(id="hq01b", title="Tern House", approach="B · sculpt and bake",
+                    stops={}, textures=[], footprint=[3, 2], anchor="centred, ground y=0, street +Z")
     for level in args.levels:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         model = Clay(level, atlas)
         sculpt(model)
-        for key, image in atlas.maps.items():
-            (out/f"{key}.png").write_bytes(png(image))
         data = np.concatenate(model.vertices)
         tris = np.concatenate(model.tris)
         del model
         print(level, "triangles", len(tris), data[:, :3].min(0), data[:, :3].max(0), flush=True)
+        if level in ("close", "mid", "map"):
+            pack(out, level, data, tris, atlas.maps, manifest)
+            if not args.preview:
+                continue
+        for key, image in atlas.maps.items():
+            (out/f"{key}.png").write_bytes(png(image))
         blender_mesh(data, tris, out, level)
         del data, tris
         bpy.ops.wm.save_as_mainfile(filepath=str(out/f"{level}.blend"), compress=True)
         if args.preview:
             preview(out, level)
+    if len(manifest["stops"]) == 3:
+        (out/"manifest.json").write_text(json.dumps(manifest, indent=2)+"\n",
+                                         encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":

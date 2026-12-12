@@ -41,3 +41,23 @@ stoney flats on the footing, bright rims on the honey panes and a few rubbed
 brass points. Restrict irregularity to thumb pressure, course ends, short comb
 marks and variations in glaze. Keep the larger joinery square. A pair of floats
 and a planted sill tell us someone lives here. No extra scenery on the base.
+
+## Looking at the rig renders
+
+Read the plates left to right. The uncontrolled design sketches stay in scratch.
+The study starts with a [blockout](evidence/HQ-01B/block.webp) under the shared rig.
+
+1. [First cut](evidence/HQ-01B/round1.webp), source `a04f1fc`. At 45 degrees the
+   step, flower box and shutter bars separate. The blue slope no longer reads as
+   ripples. At the chimney, however, the bottom bricks visibly poke through the
+   next tile. The nearest brick ends have open fins. The ridge resembles a pipe
+   and the lower step could still be plastic. The side sketch also showed slivers
+   of daylight under the rake. Extend the gable skin, give the stack a folded
+   apron and mitres, taper the rolls, try a shell impression in the toe.
+2. [Second cut](evidence/HQ-01B/round2.webp). The new flashing covers the clay
+   fragments. The diamond border and little stamped fans work at two different
+   distances. The vertical folded corners still show a notch and the flue is
+   polygonal in its own view. The soft, plain biscuit on the landing does not
+   belong next to all that cut and combed detail. A little of the pressure and
+   grain of the roof should travel down to the door.
+
