@@ -1,0 +1,74 @@
+{
+  "id": "hq04",
+  "title": "Cockle House",
+  "approach": "Hybrid \u00b7 Lapped clay, a copper hood and a shell fanlight",
+  "stops": {
+    "close": {
+      "file": "close.glb",
+      "triangles": 52172
+    },
+    "mid": {
+      "file": "mid.glb",
+      "triangles": 7338
+    },
+    "map": {
+      "file": "map.glb",
+      "triangles": 584
+    }
+  },
+  "textures": [
+    {
+      "file": "close.glb#wash.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "close.glb#press.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "close.glb#orm.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "mid.glb#wash.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "mid.glb#press.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "mid.glb#orm.png",
+      "size": [
+        128,
+        128
+      ],
+      "format": "PNG"
+    }
+  ],
+  "footprint": [
+    3,
+    2
+  ],
+  "anchor": "centred, ground y=0, street +Z"
+}
