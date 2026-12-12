@@ -89,7 +89,7 @@ def mill_wheel(b):
 
 
 def mill(b, row):
-    wing(b, row, paint="516d66", plaster="e1bb84", palette=("a35a41", "aa6845", "b96a49", "b96347"))
+    wing(b, row, paint="516d66", plaster="e1bb84", palette=("b97352", "b87551", "c9825a", "bb7651"))
     with b.frame((1, 0, 0), turn=pi / 2):
         mill_wheel(b)
         b.box((0, -0.578, 0.16), (0.314, 0.196, 0.68), "9a8b76", 0.011, "stone")
@@ -97,9 +97,18 @@ def mill(b, row):
             b.plank((0, -0.574, 0.482), (0.358, 0.208, 0.078), BARK)
             b.bar((-0.416, -0.06, 0.12), (-0.019, -0.412, 0.512), 0.086, OAK)
     if not b.icon:
+        # A millstone relief on the blind upper bay echoes the wheel at the water.
+        with b.frame((-0.5, -1.092, 2.304), tilt=pi / 2):
+            b.disc((0, 0, 0), 0.301, 0.048, TEAL, 28)
+            b.hoop((0, 0, 0.041), 0.261, 0.053, 0.03, "dfbf89", 28, "stone")
+            for i in range(4):
+                with b.frame(turn=pi * i / 4):
+                    b.plank((0, 0, 0.059), (0.047, 0.447, 0.036), "dfbf89")
+            b.disc((0, 0, 0.066), 0.085, 0.041, BARK, 14)
+            b.disc((0, 0, 0.091), 0.044, 0.034, BRASS, 12)
         # Rounded sacks of flour stacked in the dry bay beside the front door.
-        for j, x in enumerate((0.225, 0.543, 0.735)):
-            with b.frame((x, -1.054 + 0.088 * (j % 2), 0)):
+        for j, x in enumerate((0.196, 0.511, 0.826)):
+            with b.frame((x, -1.123 - 0.094 * (j % 2), 0)):
                 b.lathe(
                     (0, 0, 0),
                     [(0.125, 0), (0.169, 0.087), (0.156, 0.244), (0.062, 0.323), (0.091, 0.381)],

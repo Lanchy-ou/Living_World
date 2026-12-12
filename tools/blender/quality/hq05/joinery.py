@@ -170,8 +170,9 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
     w -= yard
     top = row["storeys"] * 1.5
     left = -yard / 2
+    join = {"house_inn": 1, "house_mill": -1}.get(row["node"], 0)
     if b.icon:
-        distant(b, row, w, d, top, left, plaster, paint, palette)
+        distant(b, row, w, d, top, left, plaster, paint, palette, join)
         return
     b.box((left, 0, 0.037), (w - 0.01, d - 0.017, 0.074), "a28368", 0.009, "stone")
     for node, x, y, z, turn in row["modules"]:
@@ -256,11 +257,19 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
                         for k in range(length):
                             with b.frame((k - (length - 1) / 2 - 0.364, -reach, 1.112)):
                                 b.link("bracket", edge_brace)
-    with b.frame((left, 0, 0)):
-        canopy(b, w, d, top, hip=row["roof"] == "hip", straw="thatch" in row["material"], palette=palette)
+    with b.frame((left - 0.107 * join, 0, 0)):
+        canopy(
+            b,
+            w - 0.214 * abs(join),
+            d,
+            top,
+            hip=row["roof"] == "hip",
+            straw="thatch" in row["material"],
+            palette=palette,
+        )
 
 
-def distant(b, row, w, d, top, left, plaster, paint, palette):
+def distant(b, row, w, d, top, left, plaster, paint, palette, join):
     """The body, two opening values and ridge carry the map silhouette."""
     with b.frame((left, 0, 0)):
         b.box(
@@ -271,7 +280,16 @@ def distant(b, row, w, d, top, left, plaster, paint, palette):
                 b.panel([(-d / 2, top), (d / 2, top), (0, top + d / 2)], 0, w - 0.02, plaster)
         if top > 2:
             b.box((0, 0, 1.48), (w + 0.075, d + 0.075, 0.154), OAK)
-        canopy(b, w, d, top, hip=row["roof"] == "hip", straw="thatch" in row["material"], palette=palette)
+        with b.frame((-0.107 * join, 0, 0)):
+            canopy(
+                b,
+                w - 0.214 * abs(join),
+                d,
+                top,
+                hip=row["roof"] == "hip",
+                straw="thatch" in row["material"],
+                palette=palette,
+            )
     for node, x, y, z, turn in row["modules"]:
         with b.frame((x, y, z), turn=radians(turn)):
             if node.endswith(("_door", "_cart", "_bay", "_open")):

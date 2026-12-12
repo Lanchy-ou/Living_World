@@ -239,7 +239,25 @@ def hull(b, row):
             b.cord(top[4:], 0.033, "995137", 8, "wood")
         else:
             b.cord(top, 0.034, "995137", 8, "wood")
-    b.plank((0, 0, 0.039), (1.202, 0.269, 0.078), BARK)
+    # The keel follows the live width at every station, including the raised ends.
+    for j in range(1, len(stations)):
+        x0, w0, _, z0 = stations[j - 1]
+        x1, w1, _, z1 = stations[j]
+        vs = [
+            (x, side * 0.25 * w, h + delta)
+            for x, w, h in ((x0, w0, z0), (x1, w1, z1))
+            for delta in (0, 0.061)
+            for side in (-1, 1)
+        ]
+        fs = [(0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)]
+        b.solid(vs, fs, "94633f", 0, "wood")
+    if not b.icon:
+        for j in range(1, len(stations)):
+            for s in (-1, 1):
+                pts = [at(i, v, s, k) for i in (j - 1, j) for v in (0.053, 0.867) for k in (0.023, 0.036)]
+                b.solid(pts, fs, "b18454", 0, "wood")
+        for j in (-1, 1):
+            b.bar((j * 0.764, 0, 0.168 if j == 1 else 0.133), (j * 0.493, 0, 0.092), 0.055, OAK, 0.196)
     if not b.icon:
         for i in (1, 2, 3, 5, 6, 7):
             x, _, _, z = stations[i]
@@ -252,8 +270,14 @@ def hull(b, row):
                 7,
                 "wood",
             )
-        for i in (-1, 1):
-            b.plank((i * 0.121, 0, 0.089), (0.231, 0.423, 0.047), PINE)
+        for i in range(5):
+            b.plank(
+                ((i - 2) * 0.158, 0, 0.087),
+                (0.151, 0.396, 0.052),
+                b.rng.choice(("bd8758", "d09a64", "b47e4e")),
+            )
+            if b.close:
+                b.disc(((i - 2) * 0.158, 0.153, 0.112), 0.009, 0.006, BRASS, 8)
         b.plank((-0.49, 0, 0.281), (0.165, 0.738, 0.053), "c7975f")
         b.plank((-0.866, 0, 0.286), (0.095, 0.322, 0.235), OAK)
         for x in (0.855, 0.898):
@@ -263,7 +287,11 @@ def hull(b, row):
         if b.close:
             b.cord(
                 [
-                    (-0.38 + 0.092 * cos(i * 0.48), 0.057 + 0.092 * sin(i * 0.48), 0.325 + i * 0.001)
+                    (
+                        -0.492 + (0.028 + i * 0.0017) * cos(i * 0.65),
+                        0.057 + (0.031 + i * 0.0017) * sin(i * 0.65),
+                        0.318 + i * 0.00046,
+                    )
                     for i in range(24)
                 ],
                 0.013,

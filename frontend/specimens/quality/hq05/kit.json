@@ -186,24 +186,24 @@
       "stops": {
         "close": {
           "file": "beached_hull-close.glb",
-          "triangles": 1954,
+          "triangles": 2558,
           "primitives": 1,
-          "bytes": 164296,
-          "sha256": "1254487198a7d96d9b7b84fc63c4d8f6364a3bfee776de08cd2d5ee9a6325cb0"
+          "bytes": 222184,
+          "sha256": "c39cfd5fe1c37f94d9586fe5828a93b7f65a73796941cf037e370fe872612f3e"
         },
         "mid": {
           "file": "beached_hull-mid.glb",
-          "triangles": 990,
+          "triangles": 1326,
           "primitives": 1,
-          "bytes": 106704,
-          "sha256": "a960106c5f5e659dfab271c12631c52af508bc09d8c8ce42f828eae1590b9dd5"
+          "bytes": 146352,
+          "sha256": "d0f2afd0ece06d7acb46fb121e9adb17219d4205b0036b8fe2617b0809a0c136"
         },
         "map": {
           "file": "beached_hull-map.glb",
-          "triangles": 136,
+          "triangles": 172,
           "primitives": 1,
-          "bytes": 8480,
-          "sha256": "1a15eecbf244f9bdc1efb61a2e77ef8f460b92615a50fa33b3bfa7cab4bc9738"
+          "bytes": 11000,
+          "sha256": "9dc0aa5259dfd9738fb21ce738b6105fd41180641b7a34df37564d864c16088d"
         }
       }
     },
@@ -232,24 +232,24 @@
       "stops": {
         "close": {
           "file": "house_inn-close.glb",
-          "triangles": 48656,
+          "triangles": 47592,
           "primitives": 3,
-          "bytes": 3007320,
-          "sha256": "c7de2e76a74b46ce7265e6a92c4e9269548920fe74b2ec2b86ccce4af691b110"
+          "bytes": 2941464,
+          "sha256": "a6424700eb9e3764f6ab72549a23a4208919757a646baf73e2b9925479fe1b70"
         },
         "mid": {
           "file": "house_inn-mid.glb",
-          "triangles": 7986,
+          "triangles": 7854,
           "primitives": 3,
-          "bytes": 828468,
-          "sha256": "e02439296ed99b667213c719c5ecdfd127da9914403f33a4a172c0fd9bce909e"
+          "bytes": 814236,
+          "sha256": "781c1d6f8ee484472c74717f3e79d7b56a617b2629acc2cd1d4423e1fd135988"
         },
         "map": {
           "file": "house_inn-map.glb",
           "triangles": 632,
           "primitives": 2,
           "bytes": 46900,
-          "sha256": "4a8905b47295d15a39ba5d92bc25981a803a81de48019d351b4cd4e199679123"
+          "sha256": "c24fac675f162d449d9aa9a49cab0920b1050e5cd05404f2bd24eac788344080"
         }
       }
     },
@@ -272,24 +272,24 @@
       "stops": {
         "close": {
           "file": "house_mill-close.glb",
-          "triangles": 39148,
+          "triangles": 38740,
           "primitives": 3,
-          "bytes": 2440812,
-          "sha256": "9076ee546c1a3daf695263d6290878fce5725fefec211023757765438bb95e9d"
+          "bytes": 2417756,
+          "sha256": "38dfccdb684898961881f52f76f8dfe2f5f74d456e3c6bc667c54f2da10bae07"
         },
         "mid": {
           "file": "house_mill-mid.glb",
-          "triangles": 6188,
+          "triangles": 6312,
           "primitives": 3,
-          "bytes": 612800,
-          "sha256": "a84202b2dce3c06528e8012c9a2d94c00a8ae49a2665a7347d24f6f088f9ec54"
+          "bytes": 620040,
+          "sha256": "090e9dde07f88070bd49f67c082f0830052af743aae06221830eb92f3b657199"
         },
         "map": {
           "file": "house_mill-map.glb",
           "triangles": 384,
           "primitives": 2,
           "bytes": 26512,
-          "sha256": "27d78af22c217896214ea647f59a1178f4aa61502bc00e410e14cdafcb2365d8"
+          "sha256": "749a29307d5f9f350efa509395bb69529c3108605147f649401cc59497237c96"
         }
       }
     },
