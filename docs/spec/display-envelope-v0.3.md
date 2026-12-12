@@ -223,7 +223,7 @@ between the `build` stance and the standing figure.
 
 ## 7. Versions
 
-**Amended by CR-MT-02 (2026-12-12), pending owner signature**
+**Amended by CR-MT-02 (2026-12-12), signed by the owner 2026-12-12**
 
 Exporters write `"display/0.3"` for every new display projection. Watch reads `"display/0.2"` and
 `"display/0.3"`. Each version is checked against its own schema and its own cross-field

@@ -184,3 +184,10 @@ Coordinator follow-ups on the nits:
 - `PlaybackBar` restarting its timer when a new file loads is harmless; no change.
 
 Gate 3 (owner signature on CR-MT-02) is pending.
+
+## Gate 3 (owner, 2026-12-12)
+
+The owner signed the CR-MT-02 spec text from MT-02S on 2026-12-12 and approved merging
+MT-02 with it. The amendment markers in `display-envelope-v0.3.md` and
+`frontend-design-v0.2.md` now read "signed by the owner 2026-12-12", and the CR-MT-02
+status line in `docs/spec/open-questions.md` is updated. No other spec text changed.
