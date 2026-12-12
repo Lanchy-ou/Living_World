@@ -36,6 +36,21 @@ for (const map of [rows, replay.map.rows, ["C"], ["~"]]) {
   });
 }
 
+test("a flat kit lattice needs no elevation bounds to frame its Mid preview", () => {
+  const focus = { x: 8, z: 8 };
+  const land = [{ x: 0, z: 0 }, focus, { x: 16, z: 16 }];
+  const rig = new MapCamera({ land, width: 16, height: 16, hasRelief: false });
+  rig.resize(960, 600);
+  rig.stop("Mid");
+  rig.focus(focus);
+  const { position, far } = rig.camera;
+  const distance = position.distanceTo(rig.target);
+  assert.ok(Number.isFinite(distance) && distance > 0);
+  assert.ok(Number.isFinite(far) && far > distance);
+  assert.ok(position.toArray().every(Number.isFinite));
+  assert.ok(rig.project(focus.x, 0, focus.z).inside);
+});
+
 test("CV-T13 map alone determines scatter, landmarks and smooth coastline", () => {
   const field = terrainField(rows), repeat = terrainField([...rows]);
   assert.deepEqual(field.scatter, repeat.scatter);
