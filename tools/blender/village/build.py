@@ -43,8 +43,8 @@ def main():
             assert count <= budget, f"{row['node']} at {stop}: {count} triangles, budget {budget}"
     record = [{"file": asset.name, "script": kit.SCRIPT, "sha256": hashlib.sha256(data).hexdigest(),
                "triangles": sum(meshes), "licence": kit.LICENCE}]
-    asset.with_suffix(".record.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf8")
-    asset.with_suffix(".catalogue.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf8")
+    asset.with_suffix(".record.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf8", newline="\n")
+    asset.with_suffix(".catalogue.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":

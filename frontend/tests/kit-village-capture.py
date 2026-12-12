@@ -10,9 +10,14 @@ at their own size; Map is shown at its own size and enlarged four times without 
 
 `--at X,Z` frames the Close rows at a point of the stage instead of the middle of its pieces,
 for a scene wider than the Close stop shows.
+
+For Float line use --only quay quay_repeat --measure. The report samples the actual
+1600 x 1000 stage over 240 animation-frame intervals including one forced shadow draw.
+Each board also gets its own Close daylight WebP before the sheet is labelled.
 """
 import argparse
 from io import BytesIO
+import json
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -24,7 +29,38 @@ HOURS = (("day", 14), ("night", 23))
 PAPER, INK = (255, 249, 235), (40, 34, 28)
 
 
-def frame(page, url, set_id, level, hour, height=None, at=None):
+SAMPLE = """async () => {
+  const { stage, set } = window.villageKit;
+  const canvas = document.querySelector("#stage");
+  const gl = canvas.getContext("webgl2");
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpu = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+  const batches = [];
+  stage.scene.traverseVisible(mesh => {
+    if (mesh.isInstancedMesh && (mesh.name === "net_rack" || mesh.name === "quay_pier"))
+      batches.push({ node: mesh.name, instances: mesh.count, triangles: mesh.geometry.index.count / 3 });
+  });
+  const next = () => new Promise(resolve => requestAnimationFrame(resolve));
+  const start = await next(), firstFrame = stage.stats.frames, intervals = [];
+  let previous = start, peak = 0, peakCalls = 0;
+  stage.invalidateShadows();
+  for (let i = 0; i < 240; i++) {
+    const now = await next();
+    intervals.push(now - previous);
+    previous = now;
+    peak = Math.max(peak, stage.stats.triangles);
+    peakCalls = Math.max(peakCalls, stage.stats.calls);
+  }
+  intervals.sort((a, b) => a - b);
+  const { frames, triangles, calls } = stage.stats;
+  return { set: set.id, level: stage.rig.level, gpu, width: canvas.width, height: canvas.height,
+    dpr: devicePixelRatio, batches, triangles, calls, peak, peakCalls, frames: frames - firstFrame,
+    intervals: intervals.length, medianMs: intervals[120], elapsedMs: previous - start,
+    fps: intervals.length * 1000 / (previous - start) };
+}"""
+
+
+def frame(page, url, set_id, level, hour, height=None, at=None, report=None, out=None):
     params = {"set": set_id, "level": level, "hour": hour, "bare": 1}
     if height:
         params["height"] = height
@@ -32,10 +68,17 @@ def frame(page, url, set_id, level, hour, height=None, at=None):
         params["at"] = f"{at[0]:g},{at[1]:g}"
     page.goto(url + "/kits-village.html?" + urlencode(params))
     page.wait_for_selector("body[data-ready='1']", timeout=60000)
+    if report is not None:
+        sample = page.evaluate(SAMPLE)
+        assert sample["set"] == set_id and sample["level"] == level
+        report[f"{level} {hour}"] = sample
     box = page.evaluate("window.villageKit.box()")
     left, top = max(0, round(box["left"])), max(0, round(box["top"]))
     right, bottom = min(SIZE[0], round(box["right"])), min(SIZE[1], round(box["bottom"]))
     picture = Image.open(BytesIO(page.screenshot())).convert("RGB")
+    if out and set_id in ("quay", "quay_repeat") and level == "Close" and hour == 14:
+        label = "detail" if height else "close"
+        picture.save(out / f"{set_id}-{label}.webp", quality=90, method=6)
     return picture.crop((left, top, right, bottom))
 
 
@@ -49,6 +92,8 @@ def tag(picture, text):
 
 def flow(pictures, width, gap=6):
     """Lay pictures left to right on paper `width` wide, starting a new line when one is full."""
+    # A single Map enlargement can be wider than the usual row.
+    width = max(width, max(picture.width for picture in pictures))
     lines, line, used = [], [], 0
     for picture in pictures:
         if line and used + picture.width > width:
@@ -81,9 +126,11 @@ def main():
     parser.add_argument("--near-only", action="store_true", help="Only the near row, for a quick look")
     parser.add_argument("--gpu", choices=("default", "low-power"), default="low-power",
                         help="low-power selects the integrated adapter, the budget's reference")
+    parser.add_argument("--measure", action="store_true", help="sample 240 intervals at each standard stop")
     parser.add_argument("--quality", type=int, default=82, help="WebP quality of the sheets")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    report = {}
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=args.chrome,
                                              args=["--force_low_power_gpu"] if args.gpu == "low-power" else [])
@@ -101,7 +148,8 @@ def main():
                 continue
             rows = []
             if not args.near_only:
-                shots = {(level, time): frame(page, args.url, name, level, hour)
+                samples = report.setdefault(name, {}) if args.measure else None
+                shots = {(level, time): frame(page, args.url, name, level, hour, report=samples, out=args.out)
                          for level in ("Island", "Mid", "Close") for time, hour in HOURS}
                 far = [shots["Island", time] for time, _ in HOURS]
                 if args.at:
@@ -113,7 +161,7 @@ def main():
                 rows.append(flow(far + [tag(p.resize((p.width * 4, p.height * 4), Image.NEAREST), f"Map x4, {time}")
                                         for p, (time, _) in zip(far, HOURS)], 1500))
             if args.near:
-                rows.append(tag(frame(page, args.url, name, "Close", 14, args.near),
+                rows.append(tag(frame(page, args.url, name, "Close", 14, args.near, out=args.out),
                                 f"Nearer than Close ({args.near:g} tiles high, kit page only), day"))
             width = max(row.width for row in rows)
             rows = [row if row.width == width else flow([row], width) for row in rows]
@@ -128,6 +176,8 @@ def main():
                 y += row.height + 6
             sheet.save(args.out / f"{name}.webp", quality=args.quality, method=6)
         browser.close()
+    if args.measure:
+        (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
     assert not problems, problems
 
 

@@ -21,6 +21,7 @@ _spec.loader.exec_module(town)
 
 import crossings  # noqa: E402
 import market  # noqa: E402
+import quay  # noqa: E402
 import trades  # noqa: E402
 import works  # noqa: E402
 from shapes import Sculpture, merge, placed  # noqa: E402
@@ -59,6 +60,8 @@ def sculpts():
         "trough": (market.trough, market.far_trough),
         "notice_board": (market.notice_board, market.far_notice_board),
         "market_cross": (market.market_cross, market.far_market_cross),
+        "quay_pier": (quay.quay_pier, quay.far_quay_pier),
+        "net_rack": (quay.net_rack, quay.far_net_rack),
     }
 
 
@@ -78,7 +81,15 @@ def build(path):
     def single(node, group, grounded=True):
         sculpt, far = get(node)
         ob = sculpt.finish(node, mat, ground=grounded)
-        town.level(ob, "_mid", min(0.6, 0.95 * kit.BUDGET[group][1] / town.triangles(ob)))
+        if node == "quay_pier":
+            quay.mid_quay_pier().finish(node + "_mid", mat)
+        else:
+            mid = town.level(ob, "_mid", min(0.6, 0.95 * kit.BUDGET[group][1] / town.triangles(ob)))
+            if node == "net_rack":
+                # Restore the four feet to the ground after collapsing the angled legs.
+                for vertex in mid.data.vertices:
+                    if vertex.co.z < 0.04:
+                        vertex.co.z = 0.0
         far.finish(node + "_map", mat, ground=grounded)
 
     def assembled(node, placements, doors=()):

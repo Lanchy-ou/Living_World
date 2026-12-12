@@ -3106,6 +3106,42 @@
     "instancable": true
   },
   {
+    "node": "quay_pier",
+    "group": "street",
+    "part": "rope-lashed pier",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      2,
+      1
+    ],
+    "triangles": {
+      "close": 1490,
+      "mid": 356,
+      "map": 58
+    },
+    "budget": "street",
+    "instancable": true
+  },
+  {
+    "node": "net_rack",
+    "group": "street",
+    "part": "net drying rack",
+    "material": "timber",
+    "stands": "tile",
+    "footprint": [
+      2,
+      1
+    ],
+    "triangles": {
+      "close": 1386,
+      "mid": 373,
+      "map": 54
+    },
+    "budget": "street",
+    "instancable": true
+  },
+  {
     "node": "ford",
     "group": "crossing",
     "part": "ford, stepping stones",

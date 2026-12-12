@@ -107,6 +107,8 @@ STREET = [
     ("trough", "water trough", "stone", "tile", (1, 1)),
     ("notice_board", "notice board", "timber", "tile", (1, 1)),
     ("market_cross", "market cross", "stone", "tile", (1, 1)),
+    ("quay_pier", "rope-lashed pier", "timber", "tile", (2, 1)),
+    ("net_rack", "net drying rack", "timber", "tile", (2, 1)),
 ]
 
 #: The clear openings (x0, x1, z0, z1) of this kit's wall modules that open, in the wall's frame.
