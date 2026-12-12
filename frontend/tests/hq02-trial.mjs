@@ -57,7 +57,7 @@ async function place(stop, tick, view) {
     // Peripheral tests reframe the same still life along the ground-depth axis.
     const focus = view === "face" ? ella.position : house.position;
     const offset = view === "face" ? -.68 * rig.height : view === "roof" ?
-      .65 * rig.height - 2.55 : -1.45;
+      .65 * rig.height - 4.03 : -1.45;
     rig.focus({ x: focus.x + Math.sin(YAW) * offset, z: focus.z + Math.cos(YAW) * offset });
   }
   stage.invalidateShadows();
@@ -87,4 +87,16 @@ async function measure(count) {
   }
   return draws;
 }
-window.trial = { place, measure };
+async function detail() {
+  await place("Close", 36, "main");
+  // Compare the first pan frame with a settled draw at the same destination.
+  rig.pan(48, 0);
+  await frame();
+  const pan = canvas.toDataURL();
+  for (let i = 0; i < 5; ++i) await frame();
+  const still = canvas.toDataURL();
+  rig.focus({ x: 38.5, z: 30.5 });
+  for (let i = 0; i < 5; ++i) await frame();
+  return { pan, still, spring: canvas.toDataURL() };
+}
+window.trial = { place, measure, detail };

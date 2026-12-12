@@ -30,6 +30,18 @@ def photograph(page, path):
     path.write_bytes(base64.b64decode(uri.split(",")[1]))
 
 
+def framebuffer(page):
+    """Compare RGBA directly, independently of Chrome's PNG encoding."""
+    return page.evaluate("""() => new Promise(resolve => requestAnimationFrame(async () => {
+      const g = document.querySelector('.clay-stage canvas').getContext('webgl2');
+      const w = g.drawingBufferWidth, h = g.drawingBufferHeight;
+      const pixels = new Uint8Array(w*h*4);
+      g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,pixels);
+      const hash = await crypto.subtle.digest('SHA-256',pixels);
+      resolve([w,h,g.getError(),Array.from(new Uint8Array(hash))]);
+    }))""")
+
+
 def run(browser, url, case, args):
     high = args.gpu == "high"
     folder = args.out / case
@@ -65,7 +77,12 @@ def run(browser, url, case, args):
         raise RuntimeError(gpu)
     print(case, gpu, flush=True)
     data = dict(gpu=gpu, chrome=browser.version, query=query, warnings=warnings, rows={})
-    for index, stop in enumerate(STOPS):
+    if args.count:
+        data["timingStatus"] = "CONTENDED"
+    if args.detail:
+        for name, uri in page.evaluate("trial.detail()").items():
+            (folder / f"{name}.png").write_bytes(base64.b64decode(uri.split(",")[1]))
+    for index, stop in enumerate([] if args.detail else STOPS):
         if args.app:
             page.locator(".zoom button").nth(index).click()
         for time, tick in TIMES.items():
@@ -80,6 +97,9 @@ def run(browser, url, case, args):
                     page.evaluate("document.fonts.ready")
                     page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
                     row = page.evaluate("document.querySelector('.clay-stage canvas').watchScene")
+                    row["rgba"] = framebuffer(page)
+                    if row["rgba"][2]:
+                        raise RuntimeError(row["rgba"])
                 else:
                     row = page.evaluate("a=>trial.place(...a)", [stop, tick, view])
                     if row["error"]:
@@ -105,7 +125,9 @@ def main():
     parser.add_argument("--gpu", choices=["high", "low"], default="high")
     parser.add_argument("--count", type=int, default=0)
     parser.add_argument("--photos", action="store_true")
+    parser.add_argument("--detail", action="store_true", help="Pan and spring supplement only")
     parser.add_argument("--app", action="store_true", help="Use the production app for parity checks")
+    parser.add_argument("--against", type=Path, help="Production base build, same Chrome process")
     parser.add_argument("--cases", nargs="+", default=CASES)
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(args.dist))) as server:
@@ -113,6 +135,12 @@ def main():
         with sync_playwright() as p:
             flag = "--force_high_performance_gpu" if args.gpu == "high" else "--force_low_power_gpu"
             browser = p.chromium.launch(executable_path=args.chrome, args=[flag, "--enable-gpu"])
+            if args.against:
+                assert args.app
+                with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(args.against))) as other:
+                    Thread(target=other.serve_forever, daemon=True).start()
+                    run(browser, f"http://127.0.0.1:{other.server_port}/", "ref-base", args)
+                    other.shutdown()
             for case in args.cases:
                 run(browser, f"http://127.0.0.1:{server.server_port}/", case, args)
             browser.close()
