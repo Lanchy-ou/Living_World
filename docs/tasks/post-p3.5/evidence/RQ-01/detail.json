@@ -1,0 +1,181 @@
+{
+  "mode": "detail",
+  "chrome": "158.0.8127.108",
+  "gpu": "high",
+  "native": [
+    1,
+    800,
+    600
+  ],
+  "dpr": 1,
+  "viewport": [
+    1600,
+    1000
+  ],
+  "speed": 16,
+  "durationMs": 6000,
+  "variants": {
+    "default": {
+      "query": "",
+      "showcase": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": {
+          "width": 1600,
+          "height": 924,
+          "devicePixelRatio": 1
+        },
+        "tick": 36,
+        "camera": {
+          "x": 16.578813543107536,
+          "y": 0,
+          "z": 13.531041040494923,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": [
+          630,
+          80,
+          1210,
+          760
+        ],
+        "problems": []
+      }
+    },
+    "focus": {
+      "query": "rq-focus",
+      "showcase": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": {
+          "width": 1600,
+          "height": 924,
+          "devicePixelRatio": 1
+        },
+        "tick": 36,
+        "camera": {
+          "x": 16.578813543107536,
+          "y": 0,
+          "z": 13.531041040494923,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": [
+          630,
+          80,
+          1210,
+          760
+        ],
+        "problems": []
+      }
+    },
+    "smaa": {
+      "query": "rq-smaa",
+      "showcase": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": {
+          "width": 1600,
+          "height": 924,
+          "devicePixelRatio": 1
+        },
+        "tick": 36,
+        "camera": {
+          "x": 16.578813543107536,
+          "y": 0,
+          "z": 13.531041040494923,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": [
+          630,
+          80,
+          1210,
+          760
+        ],
+        "problems": []
+      }
+    },
+    "grade": {
+      "query": "rq-grade",
+      "showcase": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": {
+          "width": 1600,
+          "height": 924,
+          "devicePixelRatio": 1
+        },
+        "tick": 36,
+        "camera": {
+          "x": 16.578813543107536,
+          "y": 0,
+          "z": 13.531041040494923,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": [
+          630,
+          80,
+          1210,
+          760
+        ],
+        "problems": []
+      }
+    },
+    "ao": {
+      "query": "rq-ao",
+      "showcase": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": {
+          "width": 1600,
+          "height": 924,
+          "devicePixelRatio": 1
+        },
+        "tick": 36,
+        "camera": {
+          "x": 16.578813543107536,
+          "y": 0,
+          "z": 13.531041040494923,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": [
+          630,
+          80,
+          1210,
+          760
+        ],
+        "problems": []
+      }
+    },
+    "high": {
+      "query": "rq-ground&rq-scatter&rq-forest&rq-light&rq-water&rq-press&rq-clay&rq-air&rq-finish",
+      "showcase": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "buffer": {
+          "width": 1600,
+          "height": 924,
+          "devicePixelRatio": 1
+        },
+        "tick": 36,
+        "camera": {
+          "x": 16.578813543107536,
+          "y": 0,
+          "z": 13.531041040494923,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": [
+          630,
+          80,
+          1210,
+          760
+        ],
+        "problems": []
+      }
+    }
+  }
+}
