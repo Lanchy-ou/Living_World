@@ -1821,6 +1821,7 @@ worlds. The base island and the WAP 0.1 wire shapes stay frozen.
 
 ### CR-MT-02. Display recorded elevation in Watch (2026-12-12)
 
+**Spec text drafted in MT-02S; awaiting owner signature**
 - Owner direction. After MT-01, show the actual mountain surface in 3D and let
   walkers climb and descend along their recorded steps. The flat projection
   in frontend-design-v0.2 sections 2.1 and 4.1 predates the elevation layer.

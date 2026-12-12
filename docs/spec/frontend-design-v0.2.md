@@ -55,9 +55,9 @@ refined in ENV-01, residents in CH-01.
   (ENV-01 measured greyscale medians, woods 92 → beach 218). The spring, the cave mouth and
   every fruit tree, including an empty one, are findable at a glance, by day and at night.
 - **Daylight** follows the recorded clock (§4.6).
-- **No implied rules.** The island top is flat (maps have no heights); the bank at the
-  shoreline is the only relief. Props appear only on terrain where they cannot be mistaken
-  for a resource, obstacle or new terrain (ENV-01 coast props: beach and coastal rock only).
+- **No implied rules.** **Amended by CR-MT-02 (2026-12-12), pending owner signature**. Without relief data the island top is flat
+  and the bank at the shoreline is the only relief. With `terrain/0.1`, Watch draws recorded heights (§4.1). Props appear only
+  on terrain where they cannot be mistaken for a resource, obstacle or new terrain (ENV-01 coast props: beach and coastal rock only).
 
 ### 2.2 Residents
 
@@ -86,11 +86,11 @@ layered above the canvas so they are never blurred or scaled. See ADR 0015.
 
 ### 3.1 Cameras
 
-- **Map camera:** orthographic, fixed pitch 45° and yaw 28°, no rotation (D5). Continuous zoom
-  between the whole island and a close view; named stops Island (fits the island), Mid
-  (15 tiles high) and Close (6.5 tiles high). Pan is clamped so the island stays in view.
-  Zooming at a point keeps that point under the cursor. Follow is opt-in per resident and
-  ends when the observer pans, zooms or changes selection (v0.1 §4 rules).
+- **Map camera:** orthographic, fixed pitch 45° and yaw 28°, no rotation (D5). Continuous zoom between the whole island and
+  a close view; named stops Island (fits the island), Mid (15 tiles high) and Close (6.5 tiles high). Pan is clamped so the
+  island stays in view. Zooming at a point keeps that point under the cursor. Follow is opt-in per resident and ends when
+  the observer pans, zooms or changes selection (v0.1 §4 rules). **Amended by CR-MT-02 (2026-12-12), pending owner signature**.
+  Only **Follow Ella uphill** opens in Close with the camera following Ella. Imports open at Island with follow off, even for the same file.
 - **Portrait camera:** a long-lens perspective view at low pitch for the resident card,
   framing one resident; other residents are hidden in that view.
 - **Lens:** a tilt-shift blur whose strength follows distance: on at Mid and Close, off at
@@ -130,9 +130,13 @@ layered above the canvas so they are never blurred or scaled. See ADR 0015.
 
 ## 4. From recorded data to the scene
 
-Watch reads one portable `display/0.2` file (DE-01 D2): the compatibility island's recorded
-physical projection (D5), public events and dated self-reports. Field names and semantics
-follow `display-envelope-v0.2.md`. Inspection (IA) data is never needed to draw the scene; it
+**Amended by CR-MT-02 (2026-12-12), pending owner signature**
+
+Watch reads one portable file (DE-01 D2) with the recorded physical projection (D5),
+public events and dated self-reports. It accepts `display/0.2`, `display/0.3` or the
+opt-in `terrain/0.1` wrapper around `display/0.3`. Field names and semantics follow
+`display-envelope-v0.2.md` as amended by `display-envelope-v0.3.md` (§7 for versions
+and refusals). Inspection (IA) data is never needed to draw the scene; it
 is an optional Debug input (§5.5).
 
 ### 4.1 Terrain
@@ -140,9 +144,19 @@ is an optional Debug input (§5.5).
 - Map input is validated at import by the envelope: `MapRow` admits only the nine terrain
   symbols and the legend is fixed, so an unknown symbol fails import with a message and the
   previously loaded replay and tick stay (CV-T01). The renderer only sees admitted maps.
-- The island picture is a deterministic function of `map.rows`. At every tile centre the drawn
-  class equals the recorded class; between centres colours blend along smooth contours
-  (ENV-01 rework).
+- **Amended by CR-MT-02 (2026-12-12), pending owner signature**. Without relief the island
+  picture is a deterministic function of `map.rows`. With a validated `terrain/0.1` file,
+  Watch also uses `relief.elevations`. At each land tile centre the ground height is the
+  recorded integer level times 0.42 tile units (provisional display scale). Watch
+  interpolates between centres and fades the relief at the bank, ignoring sea elevations.
+  At every tile centre the drawn class equals the recorded class; between centres colours
+  blend along smooth contours (ENV-01 rework).
+  - On slopes, props and residents' contact shadows follow the ground. When the observer
+    enables follow, the camera targets the ground height at the resident's position.
+    Watch fits each boot to the surface for standing and walking figures. It animates
+    strides only along chained recorded moves with reduced motion off. Work and lying
+    poses keep their original shapes at ground height.
+  - Debug keeps the flat tile view.
 - Scatter is placed by a seeded hash of the map only, never from a run's paths, so the same
   map always looks the same. It uses the landform kit's temperate pieces (§3.2):
   - Woods: a conifer or broadleaf tree on nearly every tile, drawn larger than the kit
@@ -242,6 +256,10 @@ structure, with **UI-02A's typography**. INT-01 is the integration reference.
   agreement and delivery use distinct shapes; close marks fan out with fine lines so each
   stays selectable; selecting a mark seeks to its tick. Watch shows marks only for events up to the current
   tick; Debug shows the whole run's index (D9).
+- **Amended by CR-MT-02 (2026-12-12), pending owner signature**. During `terrain/0.1`
+  playback, Watch advances at most one recorded tick per animation frame. If another
+  tick is already due, it schedules the next tick one interval from that frame.
+  Debug and plain display files keep their interval timer.
 - Opening a panel never resizes the map or moves the camera; selecting a resident never moves
   the camera or pauses playback.
 
