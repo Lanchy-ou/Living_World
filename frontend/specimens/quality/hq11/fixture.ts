@@ -58,6 +58,14 @@ export async function prepare(layout: Layout) {
   if (places.some(p => ["tree_fruit", "spring", "cave"].includes(p.source)) && !library.getObjectByName("tree_fruit")) {
     library.add((await model("/clay/props.glb")).scene);
   }
+  // A separate diagnostic tests all eight sockets, never the stock of a live tree.
+  if (set.subject === "tree_fruit" && new URLSearchParams(location.search).has("fruit")) {
+    const tree = library.getObjectByName("tree_fruit")!;
+    for (const child of tree.children) {
+      child.updateMatrix();
+      places.push({ name: "apple", source: "apple", matrix: child.matrix.clone(), casts: true });
+    }
+  }
   // Let the studio inspect submerged sides. Keep the real bank and water in the village.
   if (set.subject === "ford") {
     root.children[0].position.y -= .16;

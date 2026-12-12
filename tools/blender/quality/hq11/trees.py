@@ -82,9 +82,9 @@ def cheeks(b, v):
         # Broader and lower on the picking side. Leave all eight live sockets clear.
         return [
             (-0.04, 0.016, 1.31, 0.37, 0.357, 0.319),
-            (-0.41, 0.033, 1.006, 0.34, 0.35, 0.30),
+            (-0.41, 0.056, 1.006, 0.34, 0.334, 0.30),
             (0.394, 0.043, 1.014, 0.36, 0.32, 0.315),
-            (0.006, -0.276, 0.992, 0.311, 0.313, 0.294),
+            (0.037, -0.276, 0.977, 0.298, 0.313, 0.288),
             (-0.048, 0.317, 1.061, 0.367, 0.318, 0.296),
         ]
     start = {"a": -0.37, "c": 0.364, "small_a": -0.344, "small_b": 0.274}[v]
@@ -106,7 +106,12 @@ def broadleaf(b, row):
     trunk(b, 0.118 if fruit else 0.087, 0.833, lean)
     lobes = cheeks(b, v)
     if b.icon:
-        cloud(b, (0.01, 0, 1.14), (0.68 if fruit else 0.56, 0.563, 0.476), tones, 7, 1.2, False)
+        # A single ball would hide six of the original fruit slots.
+        if fruit:
+            for i, (x, y, z, w, d, h) in enumerate(lobes):
+                cloud(b, (x, y, z), (w, d, h), tones, 7 if not i else 6, i * 1.462, False)
+        else:
+            cloud(b, (0.01, 0, 1.14), (0.56, 0.563, 0.476), tones, 7, 1.2, False)
         return
     for x, y, z, *_ in lobes[1:]:
         b.cord(
@@ -119,7 +124,7 @@ def broadleaf(b, row):
     start = len(b.faces)
     for i, (x, y, z, w, d, h) in enumerate(lobes):
         cloud(b, (x, y, z), (w, d, h), tones, 13 if b.close else (7 if not i else 6), i * 1.462, b.close)
-        if b.close:
+        if b.close and (not fruit or i not in (1, 3)):
             for j in (-1, 1) if i == 0 else (1,):
                 a = i * 1.571 + 0.47 + j * 0.7
                 r = w * 0.46
@@ -133,7 +138,7 @@ def broadleaf(b, row):
                     False,
                 )
     if b.close:
-        sprays(b, (0, 0, 1.12), 0.139, SHOOTS, 10, start)
+        sprays(b, (0, 0, 1.12), 0.139, SHOOTS, 10, start, fruit)
 
 
 @planted

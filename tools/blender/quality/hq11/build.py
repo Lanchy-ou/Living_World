@@ -11,6 +11,9 @@ from cargo import CARGO, CASKS, CRATES
 from envelope import apples
 from furniture import ARMS, FURNITURE
 from kit import ROOT
+from landmarks import LANDMARKS
+from meadow import FIELD
+from mineral import MINERAL
 from packing import catalogue, socket
 from publish import build
 from roads import ROADS
@@ -28,6 +31,8 @@ if __name__ == "__main__":
             "sockets": apples(),
         }
     }
+    for name in LANDMARKS:
+        extra[name] = {"kit": "props", "node": name, "footprint": [1, 1]}
     extra["ford"] = {
         **rows["ford"],
         "sockets": [socket(f"ford_stone_{i}", [x, y, z, 0]) for i, (x, y, z, _) in enumerate(FORD)],
@@ -57,6 +62,6 @@ if __name__ == "__main__":
         "hq11",
         "Float line",
         "Dressed waterfront, street and island",
-        {**WATER, **CARGO, **FURNITURE, **BOUNDARY, **ROADS, **TREES},
+        {**WATER, **CARGO, **FURNITURE, **BOUNDARY, **ROADS, **TREES, **MINERAL, **FIELD, **LANDMARKS},
         additional=extra,
     )

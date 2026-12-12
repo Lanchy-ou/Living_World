@@ -113,7 +113,17 @@ def ford(b, row):
     for i, (x, y, top, (w, d, h)) in enumerate(FORD):
         bottom = -min(0.16, 2 * h)
         if b.icon:
-            stone(b, (x, y, top), w, d, [(1, bottom), (0.97, 0)], SHALE[i], 5, i, 0.06)
+            # A submerged point beneath the level pentagonal tread.
+            points = [
+                (x + 0.948 * w * cos(j * tau / 5), y + 0.948 * d * sin(j * tau / 5), top) for j in range(5)
+            ]
+            b.solid(
+                [*points, (x, y, top + bottom)],
+                [(0, 1, 2, 3, 4), *((j, (j + 1) % 5, 5) for j in range(5))],
+                SHALE[i],
+                0,
+                "stone",
+            )
             continue
         # Keep the step horizontal. Colour the exposed cap separately from the damp foot.
         stone(
@@ -123,7 +133,7 @@ def ford(b, row):
             d,
             [(0.84, bottom), (1, -0.044), (0.96, -0.018)],
             "696c62",
-            12 if b.close else 6,
+            12 if b.close else 5,
             i,
             0.05,
         )
@@ -134,7 +144,7 @@ def ford(b, row):
             d,
             [(0.97, -0.029), (1, -0.014), (0.878, 0)],
             SHALE[i],
-            12 if b.close else 6,
+            12 if b.close else 5,
             i,
             0.05,
         )
@@ -152,9 +162,6 @@ def ford(b, row):
                     6,
                     j + i,
                 )
-            for u, v in ((0.076, 0.029), (0.055, 0.04)):
-                with b.frame((x + u, y + v, top), turn=i):
-                    b.plank((0, 0, -0.001), (0.026, 0.007, 0.0026), "d2c5af", 0, "stone")
 
 
 WATER = {"quay_pier": pier, "ford": ford}

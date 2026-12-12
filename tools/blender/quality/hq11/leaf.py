@@ -58,7 +58,7 @@ def cloud(b, centre, radii, tones, n, phase, detailed):
     )
 
 
-def sprays(b, source, radius, palette, count, start=0):
+def sprays(b, source, radius, palette, count, start=0, orchard=False):
     """A couple of turned-over leaves along a break in each crown."""
     tree = BVHTree.FromPolygons(b.positions, b.faces[start:])
     for i in range(count):
@@ -66,6 +66,9 @@ def sprays(b, source, radius, palette, count, start=0):
         up = 0.18 + 0.77 * ((0.34 + 0.38 * i) % 1)
         v = Vector((cos(a), sin(a), up)).normalized()
         hit, n, _, _ = tree.ray_cast(Vector(source) + v * 2, -v)
+        # Keep the picking face clear of leaf tips where fruit can appear.
+        if orchard and -0.447 < hit.x < 0.411 and hit.y < -0.106 and 0.921 < hit.z < 1.58:
+            continue
         across = v.cross(Vector((0, 0, 1))).normalized()
         tilt = across.cross(n).normalized()
         for j in (-1, 1):
