@@ -1,0 +1,90 @@
+{
+  "id": "hq09",
+  "title": "The produce shop",
+  "approach": "Town, bridges and recorded structures",
+  "stops": {
+    "close": {
+      "file": "house_shop-close.glb",
+      "triangles": 19852,
+      "primitives": 3,
+      "bytes": 1273384,
+      "sha256": "eded58744680aee6dba0f1b88ab3ab3535bd80b45f01ceab81ce232723ae1611"
+    },
+    "mid": {
+      "file": "house_shop-mid.glb",
+      "triangles": 4576,
+      "primitives": 3,
+      "bytes": 475860,
+      "sha256": "89a0a31f8fc45900593a5e146304ad0743190fb964cf8fff7dcb93b72683f956"
+    },
+    "map": {
+      "file": "house_shop-map.glb",
+      "triangles": 476,
+      "primitives": 2,
+      "bytes": 33796,
+      "sha256": "5d4f2ec01a5ef384c5d08cb288e581677bb4ebb922ba9ae6baadfc83b5fccef7"
+    }
+  },
+  "textures": [
+    {
+      "file": "../hq05/close-orm.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "591e32f34bf72d407b14af2db4e5cfed367c6dc61f36e8872755abbd83732c26"
+    },
+    {
+      "file": "../hq05/close-press.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "0610fc8bac0d5ba98b0f1da1592be98a5146832c6c8ab53f038a4fc16579affb"
+    },
+    {
+      "file": "../hq05/close-wash.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "642241ef9462af2dba043b14b89d1409d77c536d25599693c4c8864d3e5e9f85"
+    },
+    {
+      "file": "../hq05/mid-orm.png",
+      "size": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "sha256": "1a3fbde6affb26955dd41211febe64b5c5099f7f6ecfe66b6aec65244572da06"
+    },
+    {
+      "file": "../hq05/mid-press.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "599789bde77190fa94bb5d20617a84306bee1df0ac50d117594cb9a92a2013b3"
+    },
+    {
+      "file": "../hq05/mid-wash.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "747c91f7de0eb587c5dac79e3f0c1d2e644717ba5ebfdc795a3a0a451601f66f"
+    }
+  ],
+  "footprint": [
+    2,
+    2
+  ],
+  "anchor": "centred, ground y=0, street +Z",
+  "preview": "house_shop"
+}

@@ -1,0 +1,1101 @@
+{
+  "id": "hq09",
+  "script": "tools/blender/quality/hq09/build.py",
+  "seed": 417,
+  "licence": "Project original",
+  "anchor": "centred, ground y=0, street +Z",
+  "textures": [
+    {
+      "file": "../hq05/close-orm.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "591e32f34bf72d407b14af2db4e5cfed367c6dc61f36e8872755abbd83732c26"
+    },
+    {
+      "file": "../hq05/close-press.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "0610fc8bac0d5ba98b0f1da1592be98a5146832c6c8ab53f038a4fc16579affb"
+    },
+    {
+      "file": "../hq05/close-wash.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "642241ef9462af2dba043b14b89d1409d77c536d25599693c4c8864d3e5e9f85"
+    },
+    {
+      "file": "../hq05/mid-orm.png",
+      "size": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "sha256": "1a3fbde6affb26955dd41211febe64b5c5099f7f6ecfe66b6aec65244572da06"
+    },
+    {
+      "file": "../hq05/mid-press.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "599789bde77190fa94bb5d20617a84306bee1df0ac50d117594cb9a92a2013b3"
+    },
+    {
+      "file": "../hq05/mid-wash.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "747c91f7de0eb587c5dac79e3f0c1d2e644717ba5ebfdc795a3a0a451601f66f"
+    }
+  ],
+  "lots": {
+    "house_shop": {
+      "source": "house_shop",
+      "kit": "town",
+      "seed": 3696517656,
+      "footprint": [
+        2,
+        2
+      ],
+      "doors": [
+        [
+          1.0,
+          -0.5,
+          0.0,
+          90
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_shop-close.glb",
+          "triangles": 19852,
+          "primitives": 3,
+          "bytes": 1273384,
+          "sha256": "eded58744680aee6dba0f1b88ab3ab3535bd80b45f01ceab81ce232723ae1611"
+        },
+        "mid": {
+          "file": "house_shop-mid.glb",
+          "triangles": 4576,
+          "primitives": 3,
+          "bytes": 475860,
+          "sha256": "89a0a31f8fc45900593a5e146304ad0743190fb964cf8fff7dcb93b72683f956"
+        },
+        "map": {
+          "file": "house_shop-map.glb",
+          "triangles": 476,
+          "primitives": 2,
+          "bytes": 33796,
+          "sha256": "5d4f2ec01a5ef384c5d08cb288e581677bb4ebb922ba9ae6baadfc83b5fccef7"
+        }
+      }
+    },
+    "house_cottage": {
+      "source": "house_cottage",
+      "kit": "town",
+      "seed": 2705994019,
+      "footprint": [
+        3,
+        2
+      ],
+      "doors": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_cottage-close.glb",
+          "triangles": 36308,
+          "primitives": 3,
+          "bytes": 2572508,
+          "sha256": "dd6fc0a690768bfca70246383ea4e4e29898c27b28e4499386b131c178a611d2"
+        },
+        "mid": {
+          "file": "house_cottage-mid.glb",
+          "triangles": 4972,
+          "primitives": 3,
+          "bytes": 520996,
+          "sha256": "71e49f3c4e37907a9992766dae5cd9129bbc3e289e3aec61888897dd540d7c66"
+        },
+        "map": {
+          "file": "house_cottage-map.glb",
+          "triangles": 344,
+          "primitives": 2,
+          "bytes": 26740,
+          "sha256": "becc9b332970b8e735d5cadd0bfa5036c78422f757ebe3375f0279267928fa6d"
+        }
+      },
+      "sockets": [
+        {
+          "name": "house_cottage_chimney_stone",
+          "translation": [
+            -0.95,
+            2.25,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "house_townhouse": {
+      "source": "house_townhouse",
+      "kit": "town",
+      "seed": 4003578212,
+      "footprint": [
+        3,
+        2
+      ],
+      "doors": [
+        [
+          0.0,
+          -1.0,
+          0.06,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_townhouse-close.glb",
+          "triangles": 49848,
+          "primitives": 3,
+          "bytes": 3161208,
+          "sha256": "02d3118c01e233d90c2dda4131537e09767f7b7ed354b71916d6db794328e3db"
+        },
+        "mid": {
+          "file": "house_townhouse-mid.glb",
+          "triangles": 6674,
+          "primitives": 3,
+          "bytes": 705468,
+          "sha256": "a6cd4f59df14910633ef657fcd3340ccdc5792b04392ba7fa04c737ed8458366"
+        },
+        "map": {
+          "file": "house_townhouse-map.glb",
+          "triangles": 536,
+          "primitives": 2,
+          "bytes": 40192,
+          "sha256": "1ef9bed97d26cb54223d0348494ad4c003dfe5d33d3656380666e7374733dc40"
+        }
+      },
+      "sockets": [
+        {
+          "name": "house_townhouse_chimney_stone",
+          "translation": [
+            0.95,
+            3.75,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "house_workshop": {
+      "source": "house_workshop",
+      "kit": "town",
+      "seed": 1510313241,
+      "footprint": [
+        4,
+        3
+      ],
+      "doors": [
+        [
+          0.5,
+          -1.5,
+          0.0,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_workshop-close.glb",
+          "triangles": 45060,
+          "primitives": 3,
+          "bytes": 3373984,
+          "sha256": "4b40542c2b11c6621482c990fd31199b0ce8bd17c44868666d04644eb1adf246"
+        },
+        "mid": {
+          "file": "house_workshop-mid.glb",
+          "triangles": 6532,
+          "primitives": 3,
+          "bytes": 714508,
+          "sha256": "146b38da3c146f9b389b9f58f178b275f600e22029dd7a6cd27831cb788c7327"
+        },
+        "map": {
+          "file": "house_workshop-map.glb",
+          "triangles": 344,
+          "primitives": 2,
+          "bytes": 26768,
+          "sha256": "665bec35e749b3ce267eb46b8dbeb7c941c12d2ea540d04a2ad092e1a2ef671a"
+        }
+      },
+      "sockets": [
+        {
+          "name": "house_workshop_lean_to",
+          "translation": [
+            2.0,
+            0.0,
+            -0.5
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ]
+    },
+    "stall": {
+      "source": "stall",
+      "kit": "town",
+      "seed": 1220467200,
+      "footprint": [
+        2,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "stall-close.glb",
+          "triangles": 6396,
+          "primitives": 1,
+          "bytes": 393380,
+          "sha256": "b4044951cb2b361617818e6b19a128ade5c63afb9e3b5631d7700ca0b598433f"
+        },
+        "mid": {
+          "file": "stall-mid.glb",
+          "triangles": 1068,
+          "primitives": 1,
+          "bytes": 109176,
+          "sha256": "9d553aae4998930a18391b38e1d3a6fdc2fc8f7d3742c7bb6bc66e4e98eeb25b"
+        },
+        "map": {
+          "file": "stall-map.glb",
+          "triangles": 84,
+          "primitives": 1,
+          "bytes": 7196,
+          "sha256": "a3c60ba12a2797a922bc8aa8d4cd227839d412cffe5c982dd5587763bcf0fb09"
+        }
+      }
+    },
+    "stall_produce": {
+      "source": "stall_produce",
+      "kit": "village",
+      "seed": 2844595641,
+      "footprint": [
+        2,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "stall_produce-close.glb",
+          "triangles": 6428,
+          "primitives": 1,
+          "bytes": 396272,
+          "sha256": "3902846d59a5ef5780bbc0728b7ecd5c1cfcb372220361a8e29426465c4059b4"
+        },
+        "mid": {
+          "file": "stall_produce-mid.glb",
+          "triangles": 1068,
+          "primitives": 1,
+          "bytes": 109188,
+          "sha256": "f32661e7da61fde67e8219457aaaf7ad668874ece939fe958a0fff7d2a381063"
+        },
+        "map": {
+          "file": "stall_produce-map.glb",
+          "triangles": 84,
+          "primitives": 1,
+          "bytes": 7212,
+          "sha256": "430503b27718b1932938239b27d39b3e502a6085ae1b5b90455bd10d8ba243d3"
+        }
+      }
+    },
+    "well": {
+      "source": "well",
+      "kit": "town",
+      "seed": 2020104666,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "well-close.glb",
+          "triangles": 5134,
+          "primitives": 1,
+          "bytes": 354908,
+          "sha256": "af209b4f5a977f96142803cd0942c066157b67cd778cfa69268f20e94af1a541"
+        },
+        "mid": {
+          "file": "well-mid.glb",
+          "triangles": 1050,
+          "primitives": 1,
+          "bytes": 94112,
+          "sha256": "b5e516871d8eee88be48a652beed9cbd668225df0734b9444f5bb641fd17db35"
+        },
+        "map": {
+          "file": "well-map.glb",
+          "triangles": 164,
+          "primitives": 1,
+          "bytes": 7292,
+          "sha256": "761b43f2abaafd6dcdea5c6e628ee6a82afaa9fc7d4859aaf2e2cfb676f81ab2"
+        }
+      }
+    },
+    "trough": {
+      "source": "trough",
+      "kit": "village",
+      "seed": 4206229043,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "trough-close.glb",
+          "triangles": 496,
+          "primitives": 1,
+          "bytes": 35848,
+          "sha256": "774570a8c0ba3eae7e7e28fa89f413e09d0f00e4f4efd6da9b0321bd414d4e94"
+        },
+        "mid": {
+          "file": "trough-mid.glb",
+          "triangles": 72,
+          "primitives": 1,
+          "bytes": 10444,
+          "sha256": "972f0164640cce3700b6faa00681b0faea972485669bb7abec6f50dd42e4d38d"
+        },
+        "map": {
+          "file": "trough-map.glb",
+          "triangles": 72,
+          "primitives": 1,
+          "bytes": 6356,
+          "sha256": "ab9ed615dc9133426b1fca68a49455a7f973471f6c4ab8978908994056dac868"
+        }
+      }
+    },
+    "notice_board": {
+      "source": "notice_board",
+      "kit": "village",
+      "seed": 3004802182,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "notice_board-close.glb",
+          "triangles": 980,
+          "primitives": 1,
+          "bytes": 75980,
+          "sha256": "7fdf3d2eb47897345b81bf39eb874237c0f2a91e77cb36765bc0aed3638826cf"
+        },
+        "mid": {
+          "file": "notice_board-mid.glb",
+          "triangles": 252,
+          "primitives": 1,
+          "bytes": 28032,
+          "sha256": "b641ed599fcb900a3ad813db5e8b0fc05c20728e20592d4b69292b16deeb0f30"
+        },
+        "map": {
+          "file": "notice_board-map.glb",
+          "triangles": 84,
+          "primitives": 1,
+          "bytes": 7232,
+          "sha256": "6eb10c244746b835dc2e3e648bef8c452b48bca92bb8a50ad06a59d19bca1288"
+        }
+      }
+    },
+    "market_cross": {
+      "source": "market_cross",
+      "kit": "village",
+      "seed": 2870965474,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "market_cross-close.glb",
+          "triangles": 784,
+          "primitives": 1,
+          "bytes": 60440,
+          "sha256": "b95c8ec96ae7eea13a854925df77afbeba42a26bca349dbe283c57ba7b10e4d0"
+        },
+        "mid": {
+          "file": "market_cross-mid.glb",
+          "triangles": 304,
+          "primitives": 1,
+          "bytes": 29104,
+          "sha256": "3962551f8c887d18265048acd79f300c6fd2361c9196d1b7e140d68b8f1f4b2c"
+        },
+        "map": {
+          "file": "market_cross-map.glb",
+          "triangles": 200,
+          "primitives": 1,
+          "bytes": 7140,
+          "sha256": "e9ca3a6a5aced1bcaa39d2721734e5e34c155edebf3ea776cbd7e3d3c7436ffb"
+        }
+      }
+    },
+    "crossing_timber_s1": {
+      "source": "crossing_timber_s1",
+      "kit": "village",
+      "seed": 3833585440,
+      "footprint": [
+        3,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "crossing_timber_s1-close.glb",
+          "triangles": 6164,
+          "primitives": 2,
+          "bytes": 365632,
+          "sha256": "49afa61e7f2e5f26bd7d8f73cbeecd066194cc239fe0b293274303e619e820b4"
+        },
+        "mid": {
+          "file": "crossing_timber_s1-mid.glb",
+          "triangles": 708,
+          "primitives": 2,
+          "bytes": 79252,
+          "sha256": "13181cd5f3783ef8da213e08d70f0dbcf8965ef74ff4ba34e1e398022fb40185"
+        },
+        "map": {
+          "file": "crossing_timber_s1-map.glb",
+          "triangles": 276,
+          "primitives": 2,
+          "bytes": 20076,
+          "sha256": "b403bc0708ed1a261d8d44f2e093577740f18e71fd318ffb41d14cc45711f2e3"
+        }
+      },
+      "sockets": [
+        {
+          "name": "crossing_timber_s1_deck_0",
+          "translation": [
+            -1.5,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s1_deck_1",
+          "translation": [
+            -1.45,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s1_deck_2",
+          "translation": [
+            -1.0,
+            0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s1_deck_3",
+          "translation": [
+            1.0,
+            0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s1_deck_4",
+          "translation": [
+            1.45,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s1_deck_5",
+          "translation": [
+            1.5,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "crossing_timber_s2": {
+      "source": "crossing_timber_s2",
+      "kit": "village",
+      "seed": 2768051840,
+      "footprint": [
+        4,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "crossing_timber_s2-close.glb",
+          "triangles": 8024,
+          "primitives": 2,
+          "bytes": 443700,
+          "sha256": "bd1430aee73f26fce9c6f9d36bacfc5ead90ef6cb368bee9953dabbee4c5573d"
+        },
+        "mid": {
+          "file": "crossing_timber_s2-mid.glb",
+          "triangles": 852,
+          "primitives": 2,
+          "bytes": 90844,
+          "sha256": "8d4ecc7d8b47d6dfbdf2ada3da42c4b748bd08fc15997893c093082dbe9baccc"
+        },
+        "map": {
+          "file": "crossing_timber_s2-map.glb",
+          "triangles": 300,
+          "primitives": 2,
+          "bytes": 20340,
+          "sha256": "3372c9180aa020810a1bb021461e3ba49c33d53802e7f2b11e519ddafb914502"
+        }
+      },
+      "sockets": [
+        {
+          "name": "crossing_timber_s2_deck_0",
+          "translation": [
+            -2.0,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s2_deck_1",
+          "translation": [
+            -1.95,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s2_deck_2",
+          "translation": [
+            -1.5,
+            0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s2_deck_3",
+          "translation": [
+            1.5,
+            0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s2_deck_4",
+          "translation": [
+            1.95,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s2_deck_5",
+          "translation": [
+            2.0,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "crossing_timber_s3": {
+      "source": "crossing_timber_s3",
+      "kit": "village",
+      "seed": 2198956327,
+      "footprint": [
+        5,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "crossing_timber_s3-close.glb",
+          "triangles": 9884,
+          "primitives": 2,
+          "bytes": 521324,
+          "sha256": "5d16b570e4ce6a60c96dcf50fff04aa45f995198ac13d0fec63a2cb1d2c0111b"
+        },
+        "mid": {
+          "file": "crossing_timber_s3-mid.glb",
+          "triangles": 996,
+          "primitives": 2,
+          "bytes": 102444,
+          "sha256": "e67dbaea01a8270e977672d03c21d07de551e616637b3c226c210e7fea796fd6"
+        },
+        "map": {
+          "file": "crossing_timber_s3-map.glb",
+          "triangles": 324,
+          "primitives": 2,
+          "bytes": 20612,
+          "sha256": "69fa3bfdbdf1511bdee65a2970c5b5f183a43188549f23ae2940117cc93414f1"
+        }
+      },
+      "sockets": [
+        {
+          "name": "crossing_timber_s3_deck_0",
+          "translation": [
+            -2.5,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s3_deck_1",
+          "translation": [
+            -2.45,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s3_deck_2",
+          "translation": [
+            -2.0,
+            0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s3_deck_3",
+          "translation": [
+            2.0,
+            0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s3_deck_4",
+          "translation": [
+            2.45,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_timber_s3_deck_5",
+          "translation": [
+            2.5,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "crossing_stone_s1": {
+      "source": "crossing_stone_s1",
+      "kit": "village",
+      "seed": 2074165971,
+      "footprint": [
+        3,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "crossing_stone_s1-close.glb",
+          "triangles": 6380,
+          "primitives": 2,
+          "bytes": 460868,
+          "sha256": "db736c517a1f73faa5a6ee12615592f7959bc32f80bc1db4926661edaad41d2e"
+        },
+        "mid": {
+          "file": "crossing_stone_s1-mid.glb",
+          "triangles": 712,
+          "primitives": 2,
+          "bytes": 86460,
+          "sha256": "39c82cd3a5b879fe2ca85a3811e428ade065b8f9fc65703766411ce0bd1938b7"
+        },
+        "map": {
+          "file": "crossing_stone_s1-map.glb",
+          "triangles": 220,
+          "primitives": 2,
+          "bytes": 17560,
+          "sha256": "56d9e8ecd2a610866fbd230ea9708cf1d9b3236ee12c01e98dfd4687811da9cd"
+        }
+      },
+      "sockets": [
+        {
+          "name": "crossing_stone_s1_deck_0",
+          "translation": [
+            -1.5,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_stone_s1_deck_1",
+          "translation": [
+            -0.5,
+            0.44,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_stone_s1_deck_2",
+          "translation": [
+            0.5,
+            0.44,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_stone_s1_deck_3",
+          "translation": [
+            1.5,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "crossing_stone_s2": {
+      "source": "crossing_stone_s2",
+      "kit": "village",
+      "seed": 2963079415,
+      "footprint": [
+        4,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "crossing_stone_s2-close.glb",
+          "triangles": 9312,
+          "primitives": 2,
+          "bytes": 552496,
+          "sha256": "70357a19d9217941848042ef7e5058f26a8ee96f936684f1ea5cd0343528fa8a"
+        },
+        "mid": {
+          "file": "crossing_stone_s2-mid.glb",
+          "triangles": 1028,
+          "primitives": 2,
+          "bytes": 97904,
+          "sha256": "bae3ba41a153ef36f25e1e5edec5ff9581c95b8af884d5f7e47c90f878ab38d5"
+        },
+        "map": {
+          "file": "crossing_stone_s2-map.glb",
+          "triangles": 260,
+          "primitives": 2,
+          "bytes": 17676,
+          "sha256": "d16f8cbe1f193501f93f0a6401851daf35edcd71979eeb6b67452d7b2ae7a7d4"
+        }
+      },
+      "sockets": [
+        {
+          "name": "crossing_stone_s2_deck_0",
+          "translation": [
+            -2.0,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_stone_s2_deck_1",
+          "translation": [
+            -1.0,
+            0.44,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_stone_s2_deck_2",
+          "translation": [
+            1.0,
+            0.44,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_stone_s2_deck_3",
+          "translation": [
+            2.0,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "crossing_stone_s3": {
+      "source": "crossing_stone_s3",
+      "kit": "village",
+      "seed": 4042829134,
+      "footprint": [
+        5,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "crossing_stone_s3-close.glb",
+          "triangles": 12244,
+          "primitives": 2,
+          "bytes": 644132,
+          "sha256": "bfffcf0ea6098327e71d527c4a7acc100b01aa17b12cd8c73b7fc2d44e1de65c"
+        },
+        "mid": {
+          "file": "crossing_stone_s3-mid.glb",
+          "triangles": 1344,
+          "primitives": 2,
+          "bytes": 109356,
+          "sha256": "b282371fb4d769f4536927b40ae9adb8832416426dafb55bd2580cf5ba065ba9"
+        },
+        "map": {
+          "file": "crossing_stone_s3-map.glb",
+          "triangles": 300,
+          "primitives": 2,
+          "bytes": 17796,
+          "sha256": "1ba95d3294aed066548a2eaf020f4ee395fd133a8cb1ca329129c2ba7ebeaa20"
+        }
+      },
+      "sockets": [
+        {
+          "name": "crossing_stone_s3_deck_0",
+          "translation": [
+            -2.5,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_stone_s3_deck_1",
+          "translation": [
+            -1.5,
+            0.44,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_stone_s3_deck_2",
+          "translation": [
+            1.5,
+            0.44,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "crossing_stone_s3_deck_3",
+          "translation": [
+            2.5,
+            0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    }
+  }
+}
