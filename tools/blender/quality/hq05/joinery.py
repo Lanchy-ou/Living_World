@@ -163,6 +163,29 @@ def stack(b, *, stone=True):
     b.disc((0, 0, 0.833), 0.085, 0.017, "3a2d25")
 
 
+def shared_bay(b, node, plaster, paint):
+    """Sink the inn's east windows into deep reveals at the mill's blind wall."""
+    if "gable" in node:
+        b.panel([(-0.995, 0), (0.995, 0), (0, 1.028)], 0.085, 0.158, plaster, 0.003, "clay")
+        return
+    if node.endswith("_window"):
+        # Solid returns on the two jambs. The whole sill fits inside the one-tile bay.
+        for sign in (-1, 1):
+            b.box((sign * 0.426, 0.154, 0.75), (0.146, 0.293, 1.5), plaster, 0.002)
+        b.box((0, 0.264, 0.75), (0.997, 0.052, 1.5), plaster, 0.003)
+        with b.frame((0, 0.236, 0)):
+            sash(b, paint)
+        return
+    stone = node.startswith("wall_stone")
+    b.box(
+        (0, 0.084, 0.75),
+        (0.999, 0.158, 1.5),
+        "b5a084" if stone else plaster,
+        0.004,
+        "stone" if stone else "clay",
+    )
+
+
 def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
     """Original 1.5-tile storeys. Keep all windows and openings on their recorded bays."""
     w, d = row["footprint"]
@@ -176,7 +199,12 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
         return
     b.box((left, 0, 0.037), (w - 0.01, d - 0.017, 0.074), "a28368", 0.009, "stone")
     for node, x, y, z, turn in row["modules"]:
-        with b.frame((x, y, z), turn=radians(turn)):
+        edge = join and x == join * row["footprint"][0] / 2
+        if edge and node.startswith("wall_") and "corner" not in node:
+            with b.frame((x, y, z), turn=radians(turn)):
+                shared_bay(b, node, plaster, paint)
+            continue
+        with b.frame((x - (join * 0.036 if edge else 0), y, z), turn=radians(turn)):
             if node == "steps_stone":
                 steps(b, 0.06)
             elif node == "chimney_stone":
@@ -193,14 +221,12 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
                         0.003,
                         "boards" if wood else "clay",
                     )
-                    if not b.icon:
-                        b.plank((0, -0.034, d * 0.232), (0.108, 0.084, d * 0.478))
-                        for sign in (-1, 1):
-                            b.bar((sign * d * 0.32, -0.028, 0.035), (0, -0.028, d * 0.35), 0.071)
+                    b.plank((0, -0.034, d * 0.232), (0.108, 0.084, d * 0.478))
+                    for sign in (-1, 1):
+                        b.bar((sign * d * 0.32, -0.028, 0.035), (0, -0.028, d * 0.35), 0.071)
                     continue
                 if "corner" in node:
-                    if not b.icon:
-                        b.plank((0.045, 0.045, 0.752), (0.143, 0.143, 1.496))
+                    b.plank((0.045, 0.045, 0.752), (0.143, 0.143, 1.496))
                     continue
                 if node.endswith(("_door", "_cart", "_bay", "_open")):
                     door(b, paint, cart=node.endswith("_cart"), open_bay=node.endswith(("_bay", "_open")))
@@ -226,16 +252,15 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
                                 "stone",
                             )
                             x0 += size
-                if not b.icon:
-                    if not stone:
-                        b.plank((-0.468, -0.012, 0.758), (0.077, 0.092, 1.451))
-                    if b.close and wood:
-                        for i in range(6):
-                            b.plank(
-                                ((i - 2.5) * 0.151, -0.014, 0.752),
-                                (0.146, 0.044, 1.394),
-                                b.rng.choice(("ad805b", "b48561", "b58356")),
-                            )
+                if not stone:
+                    b.plank((-0.457 if join else -0.468, -0.012, 0.758), (0.077, 0.092, 1.451))
+                if b.close and wood:
+                    for i in range(6):
+                        b.plank(
+                            ((i - 2.5) * 0.151, -0.014, 0.752),
+                            (0.146, 0.044, 1.394),
+                            b.rng.choice(("ad805b", "b48561", "b58356")),
+                        )
                 if node.endswith(("_window", "_shutters")):
                     sash(
                         b,
@@ -243,24 +268,27 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
                         shutters=node.endswith("_shutters") or turn == 0,
                         planted=planted and turn == 0 and x > 0 and x < 1 and z == 0,
                     )
-                elif not b.icon and not stone:
+                elif not stone:
                     b.bar((-0.424, -0.046, 0.17), (0.455, -0.046, 1.369), 0.063, OAK, 0.041)
     for level in range(row["storeys"]):
         for side in range(4):
             length, reach = (w, d / 2) if side % 2 == 0 else (d, w / 2)
-            with b.frame((left, 0, level * 1.5), turn=side * pi / 2):
-                b.plank((0, -reach, 1.421), (length + 0.101, 0.137, 0.146), OAK)
-                if not b.icon:
-                    b.plank((0, -reach, 0.122), (length, 0.109, 0.101), BARK)
-                    b.plank((0, -reach - 0.071, 1.383), (length + 0.059, 0.032, 0.035), paint, 0.004)
-                    if side % 2 == 0:
-                        for k in range(length):
-                            with b.frame((k - (length - 1) / 2 - 0.364, -reach, 1.112)):
-                                b.link("bracket", edge_brace)
-    with b.frame((left - 0.107 * join, 0, 0)):
+            if join and side == (1 if join == 1 else 3):
+                reach -= 0.094
+            along = join if side % 2 == 0 else 0
+            cut = 0.059 * abs(along)
+            with b.frame((left - 0.5 * 0.059 * along, 0, level * 1.5), turn=side * pi / 2):
+                b.plank((0, -reach, 1.421), (length + 0.101 - cut, 0.137, 0.146), OAK)
+                b.plank((0, -reach, 0.122), (length - cut, 0.109, 0.101), BARK)
+                b.plank((0, -reach - 0.071, 1.383), (length + 0.059 - cut, 0.032, 0.035), paint, 0.004)
+                if side % 2 == 0:
+                    for k in range(length):
+                        with b.frame((k - (length - 1) / 2 - 0.364, -reach, 1.112)):
+                            b.link("bracket", edge_brace)
+    with b.frame((left - 0.117 * join, 0, 0)):
         canopy(
             b,
-            w - 0.214 * abs(join),
+            w - 0.234 * abs(join),
             d,
             top,
             hip=row["roof"] == "hip",
@@ -279,11 +307,11 @@ def distant(b, row, w, d, top, left, plaster, paint, palette, join):
             with b.frame(turn=pi / 2):
                 b.panel([(-d / 2, top), (d / 2, top), (0, top + d / 2)], 0, w - 0.02, plaster)
         if top > 2:
-            b.box((0, 0, 1.48), (w + 0.075, d + 0.075, 0.154), OAK)
-        with b.frame((-0.107 * join, 0, 0)):
+            b.box((-0.023 * join, 0, 1.48), (w + 0.075 - 0.046 * abs(join), d + 0.075, 0.154), OAK)
+        with b.frame((-0.117 * join, 0, 0)):
             canopy(
                 b,
-                w - 0.214 * abs(join),
+                w - 0.234 * abs(join),
                 d,
                 top,
                 hip=row["roof"] == "hip",
@@ -299,6 +327,8 @@ def distant(b, row, w, d, top, left, plaster, paint, palette, join):
                     BARK if node.endswith(("_open", "_bay")) else paint,
                 )
             elif node.endswith(("_window", "_shutters")):
+                if join and x == join * row["footprint"][0] / 2:
+                    continue
                 b.box((0, -0.041, 0.816), (0.708, 0.098, 0.743), paint)
                 b.box((0, -0.096, 0.816), (0.471, 0.042, 0.558), HONEY, 0, "glass")
             elif node == "chimney_stone":

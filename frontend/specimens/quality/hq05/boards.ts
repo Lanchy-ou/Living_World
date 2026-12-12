@@ -129,12 +129,12 @@ export async function boards() {
     for (const place of places) {
       const { name, source, matrix } = place;
       const detail = !set.focus || lod !== "close" || name === set.focus ? lod : "mid";
-      if (variant === "hq04") {
+      if (variant === "hq04" && name === "shore_cottage") {
         const piece = (await model("/specimens/quality/hq04/" + lod + ".glb")).scene.clone(true);
         piece.traverse(child => { if (child instanceof T.Mesh) child.castShadow = child.receiveShadow = true; });
         piece.applyMatrix4(matrix);
         root.add(piece);
-      } else if (variant !== "original" && kit.catalogue.has(name)) {
+      } else if (variant !== "original" && variant !== "hq04" && kit.catalogue.has(name)) {
         sites.push({ lot: name, matrix, lod: detail });
       } else {
         // Partition terrain for camera culling. Only the foreground meshes cast shadows.

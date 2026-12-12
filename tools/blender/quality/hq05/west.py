@@ -53,8 +53,8 @@ def inn(b, row):
                 bench(b)
     if not b.icon:
         # The upper storey is belted with a narrow green-and-biscuit frieze.
-        b.plank((0, -1.085, 1.537), (4.052, 0.094, 0.117), TEAL)
-        b.plank((0, -1.138, 1.532), (4.017, 0.019, 0.049), BONE, 0.004, "wave")
+        b.plank((-0.018, -1.085, 1.537), (4.016, 0.094, 0.117), TEAL)
+        b.plank((-0.018, -1.138, 1.532), (3.981, 0.019, 0.049), BONE, 0.004, "wave")
         if b.close:
             for i in range(9):
                 b.button(((i - 4) * 0.48, -1.147, 1.534), 0.015)
@@ -188,10 +188,9 @@ def hall(b, row):
                 b.link("hall_column", post)
             elif name == "hall_plate" and not b.icon:
                 b.plank((0, 0, 1.404), (1, 0.158, 0.162), OAK)
-                if not b.icon:
-                    for s in (-1, 1):
-                        b.bar((s * 0.466, 0, 1.053), (s * 0.177, 0, 1.351), 0.09, PINE, 0.088)
-                    b.plank((0, -0.085, 1.426), (0.976, 0.047, 0.056), TEAL, 0.004, "wave")
+                for s in (-1, 1):
+                    b.bar((s * 0.466, 0, 1.053), (s * 0.177, 0, 1.351), 0.09, PINE, 0.088)
+                b.plank((0, -0.085, 1.426), (0.976, 0.047, 0.056), TEAL, 0.004, "wave")
             elif name == "barrels" and not b.icon:
                 for dx in (-0.164, 0.163):
                     with b.frame((dx, 0.29 * dx, 0)):

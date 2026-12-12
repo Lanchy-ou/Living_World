@@ -95,6 +95,11 @@ def check_stop(name, root, lot, stop, files):
                 == (root / f"{stop}-{image['name']}.png").read_bytes()
             )
     xyz = np.concatenate(points)
+    # These two four-tile lots meet at x = -3 in villageScene. Include all linked parts.
+    if name == "house_inn":
+        assert xyz[:, 0].max() < 2, ("east party wall", xyz[:, 0].max())
+    elif name == "house_mill":
+        assert xyz[:, 0].min() > -2, ("west party wall", xyz[:, 0].min())
     return np.r_[xyz.min(axis=0), xyz.max(axis=0)]
 
 

@@ -232,24 +232,24 @@
       "stops": {
         "close": {
           "file": "house_inn-close.glb",
-          "triangles": 47592,
+          "triangles": 47380,
           "primitives": 3,
-          "bytes": 2941464,
-          "sha256": "a6424700eb9e3764f6ab72549a23a4208919757a646baf73e2b9925479fe1b70"
+          "bytes": 2925632,
+          "sha256": "ae9e883341c4f20c6baabc9eab5d4790841052edd9ad8be91ae7dfeafd13fca0"
         },
         "mid": {
           "file": "house_inn-mid.glb",
-          "triangles": 7854,
+          "triangles": 7794,
           "primitives": 3,
-          "bytes": 814236,
-          "sha256": "781c1d6f8ee484472c74717f3e79d7b56a617b2629acc2cd1d4423e1fd135988"
+          "bytes": 807152,
+          "sha256": "f6c5f82bdc21df940b817a0292347149111710b7d230a404a2875ca0113ec1e0"
         },
         "map": {
           "file": "house_inn-map.glb",
-          "triangles": 632,
+          "triangles": 584,
           "primitives": 2,
-          "bytes": 46900,
-          "sha256": "c24fac675f162d449d9aa9a49cab0920b1050e5cd05404f2bd24eac788344080"
+          "bytes": 43544,
+          "sha256": "1722366361b61fea5032d681c91207338cbd82c4be41d5baffb99d1f8434ac28"
         }
       }
     },
@@ -272,24 +272,24 @@
       "stops": {
         "close": {
           "file": "house_mill-close.glb",
-          "triangles": 38740,
+          "triangles": 36792,
           "primitives": 3,
-          "bytes": 2417756,
-          "sha256": "38dfccdb684898961881f52f76f8dfe2f5f74d456e3c6bc667c54f2da10bae07"
+          "bytes": 2285892,
+          "sha256": "0ef91d93845f1ab073ae270c625880c84a8805334772d84b5e1785bf5355f29c"
         },
         "mid": {
           "file": "house_mill-mid.glb",
-          "triangles": 6312,
+          "triangles": 6228,
           "primitives": 3,
-          "bytes": 620040,
-          "sha256": "090e9dde07f88070bd49f67c082f0830052af743aae06221830eb92f3b657199"
+          "bytes": 610120,
+          "sha256": "9b11989cfaf572021e850e5b54d2f2ea16894225741f480cffa6057efe232d66"
         },
         "map": {
           "file": "house_mill-map.glb",
           "triangles": 384,
           "primitives": 2,
           "bytes": 26512,
-          "sha256": "749a29307d5f9f350efa509395bb69529c3108605147f649401cc59497237c96"
+          "sha256": "2f96e8b029aa2fabcf3e155032194aa3486bf18e009681004febb3e68daf0aa8"
         }
       }
     },
