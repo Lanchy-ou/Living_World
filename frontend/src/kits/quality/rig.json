@@ -1,0 +1,17 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "dpr": 1.25,
+  "ella": [2.52, 0, 1.12],
+  "views": {
+    "close":   { "height": 6.5, "yaw": 28, "pitch": 45, "target": [0, 1.12, 0] },
+    "mid":     { "height": 15, "yaw": 28, "pitch": 45, "target": [0, 1.12, 0] },
+    "map":     { "height": 56, "yaw": 28, "pitch": 45, "target": [0, 1.12, 0] },
+    "roof":    { "height": 2.96, "yaw": 14, "pitch": 51, "target": [0, 2.12, 0.53] },
+    "ridge":   { "height": 1.36, "yaw": 47, "pitch": 23, "target": [0.22, 2.55, 0] },
+    "eaves":   { "height": 1.22, "yaw": 33, "pitch": 5, "target": [0.86, 1.4, 1.03] },
+    "window":  { "height": 1.23, "yaw": 16, "pitch": 12, "target": [1, 0.82, 1.05] },
+    "door":    { "height": 1.85, "yaw": -14, "pitch": 11, "target": [0, 0.73, 1.05] },
+    "chimney": { "height": 1.43, "yaw": 25, "pitch": 23, "target": [-0.88, 2.84, 0] }
+  }
+}

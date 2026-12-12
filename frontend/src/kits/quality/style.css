@@ -1,0 +1,37 @@
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/nunito/latin-700.css";
+
+* { box-sizing: border-box }
+body { background: #172925; color: #fff6e1; margin: 0 auto; padding: 20px 3vw; max-width: 1940px; font: 700 14px Nunito, sans-serif }
+header, main, #switch { display: flex; align-items: center; gap: 22px }
+header { margin-bottom: 20px; flex-wrap: wrap }
+header > div:first-child { margin-right: auto }
+h1, h2 { margin: 4px 0 0; font: 500 30px Fraunces, serif }
+h2 { font-size: 23px; margin-bottom: 20px }
+small, label { display: grid; gap: 5px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: #afc6b9 }
+#switch { gap: 3px; background: #0e1c1a; border-radius: 10px; padding: 4px }
+button, select { cursor: pointer; padding: 9px 12px; border: 1px solid #48635c; border-radius: 7px; font: 700 14px Nunito, sans-serif; background: #213a35; color: #fff6e1 }
+select { width: 100%; min-width: 0 }
+button { border: 0; background: transparent; padding: 9px 22px }
+button[aria-pressed=true] { background: #f1bb84; color: #1c2a25 }
+button:disabled { opacity: .45; cursor: default }
+main { align-items: flex-start }
+.viewer { position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 12px; background: #233833 }
+canvas { display: block; width: 100%; aspect-ratio: 8/5 }
+#caption, output { position: absolute; left: 14px; border-radius: 6px; background: #142622eb; padding: 9px 13px; white-space: pre-line }
+#caption { top: 14px }
+output { bottom: 14px; font: 12px/1.55 monospace; max-width: calc(100% - 28px) }
+.hidden :is(output, #caption), output:empty { display: none }
+aside { width: 255px; padding: 16px 0 }
+#controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px 10px }
+#controls label:first-child { grid-column: 1/-1 }
+#message { color: #f1bb84; overflow-wrap: anywhere }
+footer { border-top: 1px solid #41564e; padding-top: 14px; font-size: 13px; color: #afc6b9; line-height: 2 }
+kbd { border: 1px solid #48635c; border-radius: 4px; padding: 1px 5px }
+@media(max-width: 950px) {
+  main { display: block }
+  aside { width: auto }
+  #controls { grid-template-columns: repeat(auto-fit,minmax(116px,1fr)) }
+  #controls label:first-child { grid-column: auto }
+  output { font-size: 10px }
+}
