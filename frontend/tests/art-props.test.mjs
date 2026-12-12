@@ -102,10 +102,14 @@ test("ART-02 the sea depth field is level with the bank near land and grows offs
 });
 
 test("ART-02 the ground and figure materials share the look of the stage's clay", () => {
-  const clay = clayMaterial(), sheet = groundMaterial(clay, Array(7).fill([1, 1, 1])), figure = figureMaterial(clay);
+  const pigments = Array(7).fill([1, 1, 1]);
+  const clay = clayMaterial(), sheet = groundMaterial(clay, pigments, false), figure = figureMaterial(clay);
+  const ridge = groundMaterial(clay, pigments, true);
+  assert.ok(!("CLAY_RELIEF" in sheet.defines));
+  assert.ok("CLAY_RELIEF" in ridge.defines);
   assert.equal(sheet.userData.look, clay.userData.look);
   assert.equal(figure.userData.look, clay.userData.look);
   assert.equal(new Set([clay, sheet, figure].map(m => m.customProgramCacheKey())).size, 3);
   for (const key of ["stamp", "sky", "graze", "dents", "prints"]) assert.ok(key in clay.userData.look);
-  sheet.dispose(); figure.dispose(); clay.dispose();
+  ridge.dispose(); sheet.dispose(); figure.dispose(); clay.dispose();
 });

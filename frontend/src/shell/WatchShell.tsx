@@ -31,6 +31,8 @@ interface Props {
   onDebug: () => void;
   onFile: (file: File) => void;
   onExample: () => void;
+  onMountain: () => void;
+  followExample: boolean;
   refusal: { error: ReplayError; fileName: string | null } | null;
   onDismiss: () => void;
 }
@@ -53,6 +55,13 @@ export default function WatchShell(props: Props) {
   }
   const [opened, setScene] = useState<WatchScene | undefined>(undefined);
   const scene = opened?.bundle === bundle ? opened : undefined;
+  const { followExample } = props;
+  useEffect(() => {
+    if (scene && followExample) {
+      scene.stage.rig.stop("Close");
+      scene.follow("ella");
+    }
+  }, [scene, followExample]);
   const [camera, setCamera] = useState<{ level: Distance; followId: string | null }>({ level: "Island", followId: null });
   useEffect(() => scene?.onLayout(({ level, followId }) =>
     setCamera(now => now.level === level && now.followId === followId ? now : { level, followId })), [scene]);
@@ -111,7 +120,7 @@ export default function WatchShell(props: Props) {
               <Glyph name="back" />{copy.backToIsland}
             </button>
           )}
-          <LoadControls onFile={onFile} onExample={onExample} fileName={fileName} language={language} />
+          <LoadControls onMountain={props.onMountain} onFile={onFile} onExample={onExample} fileName={fileName} language={language} />
           <div className="switch" role="group" aria-label={copy.viewerMode}>
             <button type="button" aria-pressed="true"><Glyph name="eye" />{copy.watch}</button>
             <button type="button" aria-pressed="false" onClick={onDebug}><Glyph name="debug" />{copy.debug}</button>

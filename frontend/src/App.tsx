@@ -14,7 +14,7 @@ import { Roster } from "./panels/Roster.tsx";
 import { residentSprite } from "./render/assets/residentArt.ts";
 import { MapCanvas } from "./render/MapCanvas.tsx";
 import { SpriteCanvas } from "./render/SpriteCanvas.tsx";
-import { exampleFile, getValidator } from "./replay/loader.ts";
+import { exampleFile, getValidator, mountainExampleFile } from "./replay/loader.ts";
 import { ReplayStore } from "./replay/store.ts";
 import type { ReplayError, WorldEvent } from "./replay/types.ts";
 import { useReplayState } from "./replay/useStore.ts";
@@ -39,6 +39,7 @@ export default function App() {
   // The interface language is display state (frontend-design-v0.2 §7). Debug stays English.
   const [language, setLanguage] = useState<Language>(defaultLanguage);
   const { bundle, fileName } = useReplayState(store);
+  const [followExample, setFollowExample] = useState(false);
   const [error, setError] = useState<{ error: ReplayError; fileName: string | null } | null>(null);
   // Which on-demand detail view is open, if any. Display state only.
   const [drawer, setDrawer] = useState<InfoDrawerTab | null>(null);
@@ -50,7 +51,9 @@ export default function App() {
   const [replayLoad] = useState(() =>
     createReplayWithSource(
       (text) => getValidator().validateText(text),
-      (nextBundle, name, bytes) => {
+      (nextBundle, name, bytes, source) => {
+        // Only the explicit guided example opts into follow, never a file with the same name.
+        setFollowExample(source === mountainExampleFile);
         setError(null);
         inspectionImport.reset();
         setReportLink(null);
@@ -159,8 +162,9 @@ export default function App() {
         {!debug ? (
           <Suspense fallback={<p role="status" className="watch-opening">{messages[language].openingIsland}</p>}>
             <WatchShell
-              store={store} language={language} onLanguage={setLanguage} onDebug={() => setMode("Debug")}
+              store={store} language={language} onLanguage={setLanguage} onDebug={() => { setFollowExample(false); setMode("Debug"); }}
               onFile={onFile} onExample={() => void replayLoad.file(exampleFile)}
+              onMountain={() => void replayLoad.file(mountainExampleFile)} followExample={followExample}
               refusal={error} onDismiss={() => setError(null)}
             />
           </Suspense>

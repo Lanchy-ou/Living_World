@@ -1,5 +1,5 @@
 // Validate the physical DTOs and display/0.2 and display/0.3 joins at the file boundary.
-import { compareUtf8, formatEventId, mapHashOf } from "./canon.ts";
+import { compareUtf8, formatEventId, mapHashOf, sha256Hex } from "./canon.ts";
 import type { Terms } from "../api/generated/display-v3.ts";
 import { frameEntities } from "./types.ts";
 import type { EntityRow, ReplayBundle, ReplayError, WorldEvent } from "./types.ts";
@@ -65,6 +65,15 @@ function checkMap(b: ReplayBundle): void {
 function checkMapHash(b: ReplayBundle): void {
   if (b.map_hash !== mapHashOf(b.map.rows))
     throw new RuleError("map_hash", "does not match rows joined with LF plus a final LF");
+  if (b.terrain) {
+    const { elevations, stamina_per_level } = b.terrain.relief;
+    if (elevations.length !== b.map.height || elevations.some(row => row.length !== b.map.width))
+      throw new RuleError("relief", "elevation dimensions must match the display map");
+    // The engine hashes compact JSON with sorted keys, independent of file member order.
+    const identity = { base: b.map_hash, relief: { elevations, stamina_per_level } };
+    if (b.terrain.map_hash !== sha256Hex(JSON.stringify(identity)))
+      throw new RuleError("map_hash", "differs from the base map and relief");
+  }
 }
 
 function checkDeclaredResidents(b: ReplayBundle): void {

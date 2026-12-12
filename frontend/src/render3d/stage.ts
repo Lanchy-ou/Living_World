@@ -37,9 +37,9 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   const scene = new THREE.Scene();
   const sky = new THREE.Color();
   scene.background = sky;
-  const field = terrainField(bundle.map.rows);
+  const field = terrainField(bundle.map.rows, bundle.terrain?.relief.elevations);
   const rig = new MapCamera(field);
-  const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments);
+  const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments, field.hasRelief);
   const look = clay.userData.look;
   const ground = buildGround(field, sheet), water = buildWater(field, look);
   const props = makeProps(library, kit, field, bundle.frames[0], clay, overlay, wording);
@@ -141,10 +141,11 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
       water.tick(tick * bundle.clock.tick_minutes / 5);
       shadowKey = "";
     }
-    fitShadow();
     if (!playing) interpolate = false;
     const clock = motionClock(tick, now - tickStart, speed, interpolate);
     for (const update of subscribers) update(clock);
+    // Follow may have moved the camera up the slope in this frame.
+    fitShadow();
     if (props.setView(rig)) renderer.shadowMap.needsUpdate = true;
     look.dents.value = THREE.MathUtils.clamp((rig.pxPerTile - 12) / 60, 0.15, 1);
     look.prints.value = THREE.MathUtils.clamp((rig.pxPerTile - 75) / 45, 0, 1);

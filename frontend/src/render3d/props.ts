@@ -103,7 +103,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
       obj.scale.setScalar(p.scale);
       obj.rotation.y = p.angle;
       obj.updateMatrix();
-      return { x: p.x, z: p.z, matrix: obj.matrix, bounds: detail.boundingBox!.clone().applyMatrix4(obj.matrix) };
+      return { x: p.x, y: obj.position.y, z: p.z, matrix: obj.matrix, bounds: detail.boundingBox!.clone().applyMatrix4(obj.matrix) };
     });
     const mesh = new THREE.InstancedMesh(scatterShape(kind, level), clay, instances.length);
     mesh.receiveShadow = true;
@@ -121,7 +121,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
   });
   type Box = { side: number; far: number; near: number };
   /** The frame's centre, the ground a drawn piece can show in, and the wider ground a shadow can fall from. */
-  type View = { x: number; z: number; drawn: Box; cast: Box };
+  type View = { x: number; y: number; z: number; drawn: Box; cast: Box };
   let view: View | undefined, viewKey = "";
   /**
    * Draw the instances that no displayed body covers and, with a view, that it can show.
@@ -131,12 +131,14 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     const drawn: THREE.Matrix4[] = [], cast: THREE.Matrix4[] = [];
     const within = (box: Box, across: number, toward: number) =>
       Math.abs(across) <= box.side && toward >= -box.far && toward <= box.near;
-    b.instances.forEach(({x, z, matrix}, i) => {
+    b.instances.forEach(({x, y, z, matrix}, i) => {
       if (b.hidden.has(i)) return;
       if (!view) { drawn.push(matrix); return; }
       const dx = x - view.x, dz = z - view.z, across = cos * dx - sin * dz, toward = sin * dx + cos * dz;
-      if (within(view.drawn, across, toward)) drawn.push(matrix);
-      else if (within(view.cast, across, toward)) cast.push(matrix);
+      // A high hillside can project above a nearer tile at the same ground-plane depth.
+      const projected = field.hasRelief ? toward - y + view.y : toward;
+      if (within(view.drawn, across, projected)) drawn.push(matrix);
+      else if (within(view.cast, across, projected)) cast.push(matrix);
     });
     [...drawn, ...cast].forEach((matrix, i) => b.mesh.setMatrixAt(i, matrix));
     b.mesh.count = drawn.length;
@@ -255,15 +257,15 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
      */
     setView(rig: MapCamera) {
       const step = (n: number) => Math.round(n * 2) / 2;
-      const x = step(rig.target.x), z = step(rig.target.z);
-      const key = [rig.level, x, z, rig.height, rig.camera.right].join();
+      const x = step(rig.target.x), y = step(rig.target.y), z = step(rig.target.z);
+      const key = [rig.level, x, y, z, rig.height, rig.camera.right].join();
       if (key === viewKey) return false;
       viewKey = key;
       // A drawn piece shows from under the frame's lower edge as far as the tallest tree
       // reaches up (2.9 tiles as placed), and from past the other edges by a crown's reach
       // (0.9); the centre's half-tile step adds a quarter. Shadows fall from further off.
       const depth = rig.height * Math.SQRT2 / 2;
-      show(levels[rig.level], rig.level === "Island" ? undefined : { x, z,
+      show(levels[rig.level], rig.level === "Island" ? undefined : { x, y, z,
         drawn: { side: rig.camera.right + 1.2, far: depth + 1.2, near: depth + 3.2 },
         cast: { side: rig.camera.right + 2.5, far: depth + 2.5, near: depth + 3.5 } });
       return true;

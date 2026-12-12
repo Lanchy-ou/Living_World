@@ -10,6 +10,8 @@ import type {
   ResidentFrame as WireResidentFrame,
 } from "../api/generated/display-v3.ts";
 
+import type { TerrainReplay } from "../api/generated/terrain-v1.ts";
+
 export type DeepReadonly<T> = T extends object
   ? { readonly [Key in keyof T]: DeepReadonly<T[Key]> }
   : T;
@@ -18,8 +20,9 @@ export type ReplayVersion = WireReplayV2["replay_schema_version"] | WireReplayV3
 
 type WireDisplayFrame = Omit<WireFrameV3, "entities"> & { entities?: WireFrameV3["entities"] };
 
-/** A validated bundle of either version, unchanged from the file. */
+/** A validated display, with any matching terrain envelope attached at import. */
 export type WireReplayBundle = Omit<WireReplayV3, "replay_schema_version" | "frames"> & {
+  terrain?: Omit<TerrainReplay, "display">;
   replay_schema_version: ReplayVersion;
   frames: [WireDisplayFrame, ...WireDisplayFrame[]];
 };

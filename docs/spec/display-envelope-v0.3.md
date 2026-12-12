@@ -223,12 +223,29 @@ between the `build` stance and the standing figure.
 
 ## 7. Versions
 
-Exporters write `"display/0.3"` for every new export. Watch reads `"display/0.2"` and
+**Amended by CR-MT-02 (2026-12-12), signed by the owner 2026-12-12**
+
+Exporters write `"display/0.3"` for every new display projection. Watch reads `"display/0.2"` and
 `"display/0.3"`. Each version is checked against its own schema and its own cross-field
 rules. A 0.2 file has no `entities` member, and its residents are `model` or `rule`. The
 bundled `compat-v1` example stays a 0.2 file.
 
-Refusal messages:
+Watch also reads an opt-in file with `terrain_schema_version` set to `"terrain/0.1"`.
+Its `display` member is an unchanged `display/0.3` projection, including the hash of
+the map rows joined by LF with a final LF. Its `relief` holds a map-sized grid of
+signed safe integers (`elevations`) and a positive safe integer (`stamina_per_level`).
+The outer `map_hash` is the engine's SHA-256 of a compact JSON object with sorted
+keys, where `base` is `display.map_hash` and `relief` contains both the grid and the rate.
+
+If the top-level `terrain_schema_version` member is present, Watch checks the whole
+file against the terrain schema before checking the display and relief together.
+An unsupported terrain version or other schema failure reports
+"The file is not a valid ReplayBundle (…)" with the first error. Once the schema
+passes, a grid size mismatch reports a `relief` cross-field error and a mismatch in
+either hash reports a `map_hash` cross-field error. Watch shows the error and
+refuses the whole file.
+
+Without `terrain_schema_version`, the replay version refusal messages are unchanged:
 
 - A missing or non-string version still reports "Missing or invalid replay version."
 - Version `"0.1"` still reports "This replay uses the retired 0.1 display format. Open it

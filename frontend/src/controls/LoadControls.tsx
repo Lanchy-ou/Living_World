@@ -6,11 +6,12 @@ import { Icon } from "./icons.tsx";
 interface Props {
   onFile: (file: File) => void;
   onExample: () => void;
+  onMountain?: () => void;
   fileName: string | null;
   language: Language;
 }
 
-export function LoadControls({ onFile, onExample, fileName, language }: Props) {
+export function LoadControls({ onFile, onExample, onMountain, fileName, language }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const copy = messages[language];
   return (
@@ -47,6 +48,11 @@ export function LoadControls({ onFile, onExample, fileName, language }: Props) {
       >
         {copy.craftExample}
       </button>
+      {onMountain && (
+        <button type="button" className="text-button" onClick={onMountain} title={copy.mountainExampleTitle}>
+          {copy.mountainExample}
+        </button>
+      )}
     </section>
   );
 }

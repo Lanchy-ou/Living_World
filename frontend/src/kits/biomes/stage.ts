@@ -6,7 +6,6 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MapCamera } from "../../render3d/camera.ts";
 import { daylight, lensStrength, type Distance } from "../../render3d/description.ts";
-import type { TerrainField } from "../../render3d/field.ts";
 import { makeLens } from "../../render3d/lens.ts";
 import { clayMaterial, figureMaterial } from "../../render3d/material.ts";
 import { turnAngle, type Placement } from "./layout.ts";
@@ -60,7 +59,7 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
   // The camera keeps a land point in view, so the ground gives it a lattice of them.
   const land: { x: number; z: number }[] = [], pitch = Math.max(1, Math.ceil(Math.max(options.width, options.depth) / 64));
   for (let z = 0; z <= options.depth; z += pitch) for (let x = 0; x <= options.width; x += pitch) land.push({ x, z });
-  const rig = new MapCamera({ land, width: options.width, height: options.depth } as unknown as TerrainField);
+  const rig = new MapCamera({ land, width: options.width, height: options.depth, hasRelief: false });
   const clay = clayMaterial(), look = clay.userData.look;
   const lens = makeLens();
   const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight();
