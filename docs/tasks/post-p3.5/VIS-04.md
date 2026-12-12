@@ -146,3 +146,33 @@ depletion states? None of those behaviours is part of this card.
    card, PR CI, independent Gate 2 and owner acceptance. No paid calls.
 7. `open_questions` — Visual acceptance and the three potential world
    interactions above. No production promotion, PR or merge.
+
+## Gate 2 review (Claude Opus, independent reviewer, 2026-12-12)
+
+**Verdict: PASS.** Reviewed `0fe2640` (implementation `c969a97`) against main `69a9ea8`.
+The reviewer did not write this work.
+
+| Command (review worktree at `0fe2640`) | Exit | Result |
+| --- | --- | --- |
+| `pnpm --dir frontend install --frozen-lockfile` | 0 | |
+| `lint` / `typecheck` / `build` | 0 / 0 / 0 | the 5 known generated-file warnings; no kit names in `dist/` |
+| `run test:schema` / `run test` | 0 / 0 | 17 + 3 + 4; 304/304 (16 lands tests, 3 new) |
+| `python tools/blender/lands/test_build.py -v` | 0 | 2 tests |
+
+- Scope: 23 files, all in the card's allowed list; nothing in production, renderer,
+  backend, specs, generated files or the lockfile; no `runs/` files or secrets.
+- Independent comparison with main's `lands.glb`: all 1,413 old nodes byte-identical
+  (transforms, indices, attribute streams, the one shared material); exactly 9 new nodes.
+- Budgets from the GLB indices: `cover_tidepool_a` 392/112/24 (ground 400/120/24),
+  `seastack_a` 2,756/718/40 and `kelp_a` 2,941/719/40 (scatter 3,000/800/45). Record
+  total 310,276 is correct; the GLB SHA-256 matches the record.
+- Pieces carry no node transforms, rest at Y = 0, pool anchored at the tile corner;
+  placement seeded through `noise()`, no `Math.random`.
+- Mutation checks: removing the sand check in `pressPool` and moving a pool onto a beach
+  edge each fail one kit test; restored and clean.
+
+Nits (not blocking): the page's coast view list is not covered by a node test
+(`frontend/src/kits/lands/main.ts:19-22`, the same gap ART-08 had); `pressPool` silently
+skips a non-sand corner (`coast.ts:30`, tested); the capture script's `--stops` skip also
+applies to the desert and wetland sheets; the pool profiles key on literal resolutions
+14, 7 and 3 (`tools/blender/lands/coast.py:31-41`).
