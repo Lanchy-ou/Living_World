@@ -2,6 +2,7 @@
 // version's generated schema, then its cross-field rules. The file is never repaired or modified.
 import Ajv2020 from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv/dist/2020.js";
+import type { TerrainReplay } from "../api/generated/terrain-v1.ts";
 import { checkCrossField } from "./crossField.ts";
 import type { LoadResult, ReplayError, ReplayVersion, WireReplayBundle } from "./types.ts";
 
@@ -17,21 +18,29 @@ const fail = (error: ReplayError): LoadResult => ({ ok: false, error });
 /** The generated standalone schema of each version Watch reads. */
 export type ReplaySchemas = Readonly<Record<ReplayVersion, object>>;
 
-export function createReplayValidator(schemas: ReplaySchemas): ReplayValidator {
+// Separate instances keep each generated schema's local definitions independent.
+function compile<T>(schema: object): ValidateFunction<T> {
+  const ajv = new Ajv2020({ strict: true, inlineRefs: false, allErrors: false });
+  // Pydantic emits discriminator mappings as annotations. oneOf validates each variant.
+  ajv.addKeyword("discriminator");
+  return ajv.compile<T>(schema);
+}
+
+export function createReplayValidator(schemas: ReplaySchemas, terrainSchema?: object): ReplayValidator {
   const roots = new Map<unknown, ValidateFunction>();
   for (const [version, schema] of Object.entries(schemas)) {
-    // One Ajv instance per version: both schemas use the same local $defs names.
-    const ajv = new Ajv2020({ strict: true, inlineRefs: false, allErrors: false });
-    // Pydantic emits discriminator mappings as annotations. oneOf validates each variant.
-    ajv.addKeyword("discriminator");
-    roots.set(version, ajv.compile(schema));
+    roots.set(version, compile(schema));
   }
+  // The terrain envelope embeds the complete 0.3 display schema. Compile it only on demand.
+  let terrainRoot: ValidateFunction<TerrainReplay> | undefined;
   function validateValue(value: unknown): LoadResult {
-    const version =
-      typeof value === "object" && value !== null
-        ? (value as Record<string, unknown>)["replay_schema_version"]
-        : undefined;
-    const root = roots.get(version);
+    const file = typeof value === "object" && value !== null ? value as Record<string, unknown> : undefined;
+    const version = file?.replay_schema_version;
+    const isTerrain = file !== undefined && "terrain_schema_version" in file;
+    if (isTerrain && terrainSchema && !terrainRoot) {
+      terrainRoot = compile<TerrainReplay>(terrainSchema);
+    }
+    const root = isTerrain ? terrainRoot : roots.get(version);
     if (root === undefined) {
       const message =
         typeof version !== "string"
@@ -52,7 +61,13 @@ export function createReplayValidator(schemas: ReplaySchemas): ReplayValidator {
         details,
       });
     }
-    const bundle = value as WireReplayBundle;
+    let bundle: WireReplayBundle;
+    if (isTerrain) {
+      const { display, ...terrain } = value as TerrainReplay;
+      bundle = { ...display, terrain };
+    } else {
+      bundle = value as WireReplayBundle;
+    }
     const crossField = checkCrossField(bundle);
     if (crossField !== null) return fail(crossField);
     return { ok: true, bundle };

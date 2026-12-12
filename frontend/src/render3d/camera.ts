@@ -20,19 +20,21 @@ export class MapCamera {
   private readonly centre: Vector3;
   private readonly bounds;
   private readonly distance: number;
-  private readonly land: readonly Point[];
+  private readonly land: readonly (Point & { y: number })[];
+  private readonly lift: (x: number, z: number) => number;
 
   constructor(field: TerrainField) {
-    this.land = field.land;
+    this.lift = field.hasRelief ? field.groundY : () => 0;
+    this.land = field.land.map(({ x, z }) => ({ x, y: this.lift(x, z), z }));
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
     let left = Infinity, rightEdge = -Infinity, near = -Infinity, far = Infinity;
-    // Frame land, including models above the flat sheet. An all-water replay fits its map.
-    const points = field.land.length ? field.land :
-      [{ x: 0.5, z: 0.5 }, { x: field.width - 0.5, z: field.height - 0.5 }];
-    for (const {x, z} of points) {
+    // At 45 degrees a unit of elevation shifts the projected depth by one tile.
+    const points = this.land.length ? this.land :
+      [{ x: 0.5, y: 0, z: 0.5 }, { x: field.width - 0.5, y: 0, z: field.height - 0.5 }];
+    for (const {x, y, z} of points) {
       minX = Math.min(minX, x); maxX = Math.max(maxX, x);
       minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
-      const u = cos * x - sin * z, v = sin * x + cos * z;
+      const u = cos * x - sin * z, v = sin * x + cos * z - y;
       left = Math.min(left, u); rightEdge = Math.max(rightEdge, u);
       near = Math.max(near, v); far = Math.min(far, v);
     }
@@ -40,7 +42,7 @@ export class MapCamera {
       worldH: (near - far + 3.4) * pitch };
     this.centre = right.clone().multiplyScalar((left + rightEdge) / 2)
       .addScaledVector(back, (near + far) / 2 - 0.65);
-    this.distance = Math.hypot(field.width, field.height) + 32;
+    this.distance = Math.hypot(field.width, field.height) + Math.max(Math.abs(field.minY), Math.abs(field.maxY)) + 32;
     this.camera.near = 0.1;
     this.camera.far = this.distance * 3;
   }
@@ -83,7 +85,7 @@ export class MapCamera {
     let best = Infinity, shiftU = 0, shiftV = 0;
     for (const p of this.land) {
       const x = p.x - this.target.x, z = p.z - this.target.z;
-      const u = cos * x - sin * z, v = (sin * x + cos * z) * pitch;
+      const u = cos * x - sin * z, v = (sin * x + cos * z - p.y + this.target.y) * pitch;
       const du = u - MathUtils.clamp(u, -halfW, halfW);
       const dv = v - MathUtils.clamp(v, -halfH, halfH);
       if (du === 0 && dv === 0) return;
@@ -115,7 +117,11 @@ export class MapCamera {
 
   follow(id: string, position: Point) {
     if (id !== this.followId) return;
-    this.target.set(position.x, 0, position.z);
+    this.focus(position);
+  }
+
+  focus(position: Point) {
+    this.target.set(position.x, this.lift(position.x, position.z), position.z);
     this.clamp();
     this.apply();
   }

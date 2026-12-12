@@ -1816,3 +1816,18 @@ worlds. The base island and the WAP 0.1 wire shapes stay frozen.
   is priced as level grass until the physical attempt. The demonstration rate
   of 40 per uphill level is provisional. Normal move_to costs and the original
   snapshot encoding remain in force without an elevation layer.
+
+### CR-MT-02. Display recorded elevation in Watch (2026-12-12)
+
+- Owner direction. After MT-01, show the actual mountain surface in 3D and let
+  walkers climb and descend along their recorded steps. The flat projection
+  in frontend-design-v0.2 sections 2.1 and 4.1 predates the elevation layer.
+- Decision for this task. Keep the two existing display formats and their LF
+  row hashes intact. An opt-in terrain/0.1 file encloses an unchanged 0.3
+  projection, the actual elevation and rate data, and the engine's combined
+  map hash. Validate them together before Watch opens the scene. Debug
+  continues to display the tile grid. No new intent, cost or agent input.
+- Provisional presentation. Each level rises 0.42 tile units. This is a
+  reversible display scale. Only the explicit Follow Ella uphill action opens
+  in Close with follow enabled. Imported files retain the Island opening
+  under section 3.1. Production relief selection and tuning are open.

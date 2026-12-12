@@ -2,6 +2,7 @@
 // The text is parsed and checked as-is; it is never repaired or written back.
 import v2SchemaText from "../api/generated/display-v2.schema.json?raw";
 import v3SchemaText from "../api/generated/display-v3.schema.json?raw";
+import terrainSchemaText from "../api/generated/terrain-v1.schema.json?raw";
 import type { ReplayValidator } from "./validate.ts";
 import { createReplayValidator } from "./validate.ts";
 
@@ -11,7 +12,7 @@ export function getValidator(): ReplayValidator {
   validator ??= createReplayValidator({
     "display/0.2": JSON.parse(v2SchemaText) as object,
     "display/0.3": JSON.parse(v3SchemaText) as object,
-  });
+  }, JSON.parse(terrainSchemaText) as object);
   return validator;
 }
 
@@ -45,6 +46,9 @@ export const CRAFT_EXAMPLE_NAME = "craft-scripted.json (scripted craft run, no m
 export const CRAFT_EXAMPLE_URL = `${import.meta.env.BASE_URL}examples/craft-scripted.json`;
 
 export const craftExampleFile = bundledExample(CRAFT_EXAMPLE_NAME, CRAFT_EXAMPLE_URL);
+
+export const mountainExampleFile = bundledExample("spring-ridge.json",
+  `${import.meta.env.BASE_URL}examples/spring-ridge.json`);
 
 /**
  * A bundled example as a File for the picker's path. That path reads only the name and
