@@ -119,7 +119,7 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
    * of all its pieces and, for a culled layer, their places and how far (in tiles, on the
    * screen) a piece may reach beyond its place.
    */
-  interface Layer { mesh: THREE.InstancedMesh; node: string; matrices: Float32Array; places?: Float32Array; reach: [number, number] }
+  interface Layer { mesh: THREE.InstancedMesh; node: string; matrices: Float32Array; places?: Float32Array; reach: [number, number]; rise: number }
   const layers: Layer[] = [];
   const shape = (node: string, level: Distance) =>
     (kit.getObjectByName(node + suffix[level]) as THREE.Mesh | undefined)?.geometry;
@@ -127,9 +127,10 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
   /**
    * Draw placements as instances: one InstancedMesh per node, all with the one clay
    * material. With `cull`, each frame draws only the pieces in view: a large field then
-   * costs what the camera sees, in one draw call per node in view.
+   * costs what the camera sees, in one draw call per node in view. A stage that lifts
+   * ground vertices in its shader supplies the maximum rise above the flat mesh.
    */
-  function instances(placements: readonly Placement[], cast: boolean, cull = false) {
+  function instances(placements: readonly Placement[], cast: boolean, cull = false, rise = 0) {
     const groups = new Map<string, Placement[]>();
     for (const piece of placements) {
       const group = groups.get(piece.node);
@@ -148,7 +149,7 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
       // A culled layer is tested piece by piece below; the others by their bounding sphere.
       mesh.frustumCulled = !cull;
       mesh.computeBoundingSphere();
-      layers.push({ mesh, node, matrices: Float32Array.from(mesh.instanceMatrix.array),
+      layers.push({ mesh, node, rise, matrices: Float32Array.from(mesh.instanceMatrix.array),
         places: cull ? Float32Array.from(group.flatMap(piece => [piece.x, piece.z])) : undefined,
         // What stands on the ground rises up the screen, and its shadow falls beside it.
         reach: cast ? [2.2, 2.6] : [0.9, 0.9] });
@@ -166,15 +167,19 @@ export async function openKitStage(canvas: HTMLCanvasElement, options: StageOpti
     if (key === viewKey) return;
     viewKey = key;
     const e = seen.multiplyMatrices(rig.camera.projectionMatrix, rig.camera.matrixWorldInverse).elements;
-    for (const { mesh, matrices, places, reach } of layers) {
+    for (const { mesh, matrices, places, reach, rise } of layers) {
       if (!places) continue;
       const wide = 1 + reach[0] / rig.camera.right, tall = 1 + reach[1] / rig.camera.top;
+      // Raising a surface can bring it into frame from below. Project the full
+      // interval from the original ground plane to its highest displaced point.
+      const below = -tall - e[5] * rise;
       const target = mesh.instanceMatrix.array;
       let count = 0;
       for (let i = 0; i < places.length / 2; i++) {
         const x = places[2 * i], z = places[2 * i + 1];
         // The camera is orthographic: the place on the screen is linear in (x, z).
-        if (Math.abs(e[0] * x + e[8] * z + e[12]) > wide || Math.abs(e[1] * x + e[9] * z + e[13]) > tall) continue;
+        const vertical = e[1] * x + e[9] * z + e[13];
+        if (Math.abs(e[0] * x + e[8] * z + e[12]) > wide || vertical > tall || vertical < below) continue;
         target.set(matrices.subarray(16 * i, 16 * i + 16), 16 * count++);
       }
       mesh.count = count;

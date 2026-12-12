@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Fern Falls · Living Island</title>
+    <style>
+      #sample { pointer-events: auto; margin-top: 9px; }
+      #sample label { display: flex; gap: 10px; align-items: center; }
+      #point { cursor: pointer; accent-color: #f0bb85; width: 160px; }
+      #sample button { color: #ffdda8; padding: 3px 9px; background: #ffffff14; }
+      #sample button:hover { background: #ffffff31; }
+      #sample output { font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body data-files="specimens/clay/" data-first="biomes" data-lands="lands">
+    <canvas id="stage" aria-label="Fern Falls clay diorama. Drag to pan and use the wheel to zoom."></canvas>
+    <header>
+      <div class="imprint"><span class="mark" aria-hidden="true"></span>Living Island <small>Art studies</small></div>
+      <nav aria-label="View">
+        <select id="place" aria-label="Viewpoint">
+          <option value="valley">The valley</option>
+          <option value="trail">Mountain trail</option>
+          <option value="ridge">Snow ridge</option>
+          <option value="falls">Waterfall</option>
+          <option value="grove">Forest floor</option>
+          <option value="bend">River bend</option>
+        </select>
+        <div role="group" aria-label="Distance">
+          <button data-stop="Wide">Wide</button><button data-stop="Close">Close</button><button data-stop="Mid">Mid</button><button data-stop="Map">Map</button>
+        </div>
+        <div role="group" aria-label="Light">
+          <button data-hour="14">Day</button><button data-hour="23">Night</button>
+        </div>
+        <button id="surface" aria-pressed="true">Ground detail</button>
+      </nav>
+    </header>
+    <aside>
+      <small>Highlands &nbsp; / &nbsp; Non-replay</small>
+      <h1>Fern Falls</h1>
+      <p id="caption" aria-live="polite">Loading clay…</p>
+      <div id="sample" hidden>
+        <label>Step <output for="point" id="reading"></output>
+          <input id="point" type="range" min="0" value="0" aria-label="Trail position">
+        </label>
+        <button data-step="0">Foot</button>
+        <button data-step="8">Bend 1</button>
+        <button data-step="16">Bend 2</button>
+        <button data-step="23">Lookout</button>
+      </div>
+    </aside>
+    <script type="module" src="/src/kits/lands/valley.ts"></script>
+  </body>
+</html>

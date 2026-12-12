@@ -1,4 +1,4 @@
-"""What the second landform kit holds: desert, wetland and coast. Shared by the sculpt (inside
+"""What the second landform kit holds: desert, wetland, coast and valley. Shared by the sculpt (inside
 Blender) and the build (host Python), so node names and catalogue rows cannot drift apart.
 
 The kit follows the first landform kit (`../biomes/`) in everything a viewer or a map
@@ -31,7 +31,7 @@ LICENCE = "project original"
 #: states them: scatter at Map 45, a tree with a crown 70 (owner, 2026-12-09).
 BUDGET = BIOMES.BUDGET
 #: The scatter kinds on the tree line. Every one has a crown; the kit has no bare tree.
-BUDGET_OF = {"palm": "tree", "willow": "tree", "alder": "tree"}
+BUDGET_OF = {"palm": "tree", "willow": "tree", "alder": "tree", "firspire": "tree"}
 
 #: Ground covers: (cover, landform). Their look is in `ground.LOOKS`.
 COVERS = [
@@ -131,6 +131,21 @@ def pieces():
     for kind in ("seastack", "kelp", "reef", "marram", "shells"):
         yield scatter_node(kind, "a"), {"group": "scatter", "kind": kind, "landform": "coast",
                                        "variant": "a", "footprint": [1, 1], "stands_on": "sand"}
+
+    # Fern Falls uses the first kit's terrain and the same budgets as the coast.
+    for kind, stands in {
+        "firspire": "forest, grass",
+        "bracken": "forest, grass",
+        "toadstools": "forest, grass",
+        "crag": "grass",
+        "ledge": "grass, bank",
+        "scree": "grass, bank",
+        "cascade": "water",
+        "riffle": "water",
+        "iris": "bank, grass",
+    }.items():
+        yield scatter_node(kind, "a"), {"group": "scatter", "kind": kind, "landform": "valley",
+                                       "variant": "a", "footprint": [1, 1], "stands_on": stands}
 
 
 def cover_rows():

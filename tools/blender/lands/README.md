@@ -1,7 +1,8 @@
 # Landform kit, round 2 (`lands.glb`)
 
 Desert and wetland have ground covers, edges and scatter. Tideline and the
-small shore scatter set add six decorations on sand. The kit is available through
+small shore scatter set add six decorations on sand. Fern Falls adds nine forest, mountain and river
+pieces on the temperate terrain. The kit is available through
 `frontend/kits-lands.html` during development. No production module reads it.
 
 ```sh
@@ -123,3 +124,33 @@ ribs or stems. All three fit a single tile and use the existing scatter budget.
 Use the same Vite server and capture script with `--landforms coast --sheets scatter --measure`
 to record the three day and night pairs. The scatter sheet is for scale and
 lighting. Performance in a populated board needs its own measurement.
+
+## Fern Falls and Mountain Trail (VIS-11)
+
+Use `/kits-lands.html?landform=valley&view=scatter` for all nine pieces on
+the table and `/kits-valley.html` for the assembled study. The development
+server is `pnpm --dir frontend dev`. The [task card](../../../docs/tasks/post-p3.5/VIS-11.md)
+links each Blender plate and the two boards.
+
+| Module | Exports |
+| --- | --- |
+| `canopy.py` | `firspire_a`, `bracken_a`, `toadstools_a` |
+| `ridge.py` | `crag_a`, `ledge_a`, `scree_a` |
+| `brook.py` | `cascade_a`, `riffle_a`, `iris_a` |
+
+All three modules use the shared clay sculpt and supply their own distance
+copies. A ledge supports a tree at local height 0.65 at its centre. The
+waterfall faces +Z after export. The river, banks and soil are first-kit
+tiles with continuous relief on this board. The peak remains a separate
+rock sculpture.
+
+Choose **Mountain trail** or use `/kits-valley.html?place=trail`. Drag
+**Step** through the scale positions, or choose **Close** to centre the
+camera on the figure as the sample changes. The example path is from a
+synthetic 2D fixture. It carries no navigation or stamina rule. Neither
+page reads a replay or sends commands.
+
+Run the usual `build.py` command above. With the development server running,
+use `python frontend/tests/kit-lands-capture.py --chrome <browser> --url <server> --out <scratch> --landforms valley --sheets scatter --measure`
+for the standalone sheet. Replace `--landforms valley --sheets scatter`
+with `--valley` for both assembled studies and the raised-ground visibility check.
