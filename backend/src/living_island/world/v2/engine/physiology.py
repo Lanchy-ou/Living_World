@@ -116,8 +116,9 @@ def _metabolism(ctx: TickContext, actor_id: str, awake: bool) -> None:
     if config.stamina is not None:
         if awake:
             _adjust(needs, specs, "stamina", -config.stamina.awake_decay)
-        if ctx.activity[actor_id].tiles_traversed:
-            _adjust(needs, specs, "stamina", -config.stamina.movement_cost)
+        activity = ctx.activity[actor_id]
+        if activity.tiles_traversed:
+            _adjust(needs, specs, "stamina", -(config.stamina.movement_cost + activity.climb_cost))
     if config.health is not None:
         if any(
             needs[key] == specs[key].minimum

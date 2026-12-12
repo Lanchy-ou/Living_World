@@ -529,6 +529,7 @@ def progress_action(
     state = ctx.state
     command = action.command
     steps = 0
+    climb_cost = 0
     done = action.due_tick == ctx.tick
     fixed = action.pending_failure is not None or action.pending_settlement is not None
     if not fixed:
@@ -539,7 +540,7 @@ def progress_action(
                 action.pending_stop = "EXHAUSTED"
                 done = True
             else:
-                steps, done = kernel.progress_movement(
+                steps, climb_cost, done = kernel.progress_movement(
                     state,
                     actor,
                     route,
@@ -558,7 +559,7 @@ def progress_action(
             action.elapsed_ticks += 1
         if prior != settle.progress_word(action):
             ctx.progress_reports.setdefault(actor.id, set()).add(action.intent.intent_id)
-    ctx.activity[actor.id] = TickActivity(action.intent.action, steps)
+    ctx.activity[actor.id] = TickActivity(action.intent.action, steps, climb_cost)
     if not done:
         ctx.writer.emit(
             "action_progressed",

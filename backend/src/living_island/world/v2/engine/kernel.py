@@ -132,12 +132,30 @@ def start_movement(
     actor: Resident,
     command: Move,
 ) -> Route | FailureCode:
+    # Both the planner and the physiology stop checks depend on the kernel.
+    from .navigation import economical_path
+    from .physiology import need_band
+
     if exhausted(state, pack, actor.id):
         return "EXHAUSTED"
-    route = path(
-        state.static_map, state.explored_tiles_by_resident[actor.id], actor.position, command.target
-    )
-    if isinstance(route, Route) and route.steps and state.static_map.cost(route.steps[0]) is None:
+    smap = state.static_map
+    explored = state.explored_tiles_by_resident[actor.id]
+    stamina = pack.physiology.stamina
+    if (
+        smap.relief is not None
+        and stamina is not None
+        and need_band(pack, "stamina", state.needs[actor.id]["stamina"]) in ("low", "critical")
+    ):
+        route = economical_path(
+            smap,
+            explored,
+            actor.position,
+            command.target,
+            stamina.awake_decay + stamina.movement_cost,
+        )
+    else:
+        route = path(smap, explored, actor.position, command.target)
+    if isinstance(route, Route) and route.steps and smap.cost(route.steps[0]) is None:
         return "PATH_BLOCKED"
     return route
 
@@ -149,9 +167,10 @@ def progress_movement(
     action: ActiveAction,
     writer: EventWriter,
     observe: Callable[[Coord, int], None],
-) -> tuple[int, bool]:
+) -> tuple[int, int, bool]:
     budget = state.static_map.walk_budget
     steps = 0
+    climb_cost = 0
     before = actor.position
     for step in route.steps[route.cursor :]:
         cost = state.static_map.cost(step)
@@ -163,6 +182,7 @@ def progress_movement(
         old = actor.position
         actor.position = step
         budget -= cost
+        climb_cost += state.static_map.climb_cost(old, step)
         route.cursor += 1
         steps += 1
         writer.emit(
@@ -180,7 +200,8 @@ def progress_movement(
         action.state_delta = [
             StateDelta(path=f"/residents/{actor.id}/position", before=origin, after=actor.position)
         ]
-    return steps, action.pending_stop is not None or route.cursor == len(route.steps)
+    done = action.pending_stop is not None or route.cursor == len(route.steps)
+    return steps, climb_cost, done
 
 
 def inventory_room(

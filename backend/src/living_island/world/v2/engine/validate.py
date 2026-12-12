@@ -25,6 +25,7 @@ from ..protocol import (
 from ..rules import Pack
 from ..rules.schema import Table, integer
 from .ids import MASK
+from .relief import Relief
 from .state import (
     Act,
     BoundIntent,
@@ -61,6 +62,7 @@ class MapConfig(ProtocolModel):
     step_costs: dict[Terrain, PositiveInt]
     walk_budget: PositiveInt
     opaque_terrains: frozenset[Terrain]
+    relief: Relief | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def validate_map(self) -> "MapConfig":
@@ -70,6 +72,8 @@ class MapConfig(ProtocolModel):
             or any(len(row) != len(self.rows[0]) for row in self.rows)
         ):
             raise ValueError("terrain rows must form a nonempty rectangle")
+        if self.relief is not None:
+            self.relief.validate_shape(self.rows)
         if {"sea", "rock", "spring"} & self.step_costs.keys():
             raise ValueError("impassable terrain cannot have a movement cost")
         if "grass" not in self.step_costs or max(self.step_costs.values()) > self.walk_budget:
@@ -160,6 +164,7 @@ class WorldSetup(ProtocolModel):
             dict(self.terrain.step_costs),
             self.terrain.walk_budget,
             self.terrain.opaque_terrains,
+            self.terrain.relief,
         )
 
     def world_clock(self) -> Clock:

@@ -1784,3 +1784,35 @@ than cost does:
 
 Also for M15: use `leo` (profile `bold`) and `hana` (profile `maker`), whose clay figures
 CH-02 and CH-03 built, in place of LR-04's `iris` and `noah`.
+
+## CR-MT-01: Mountain travel on an elevation layer
+
+2026-12-12. The owner requested mountain travel, resident choice between a climb
+and a detour, and slope-dependent stamina. This change is scoped to opt-in v2
+worlds. The base island and the WAP 0.1 wire shapes stay frozen.
+
+- Current rule. World rules §4.2 and §5, world engine §4 and §9 and WAP §4 use
+  explored-tile Dijkstra, terrain entry units and one movement charge per
+  moving tick. No elevation is bound to the map.
+- Requested rule. Bind a rectangular integer elevation field to the static map.
+  Each entered uphill edge consumes its positive elevation difference times a
+  map-supplied stamina rate in phase 5, in addition to the normal moving tick.
+  Level and downhill edges never refund stamina. Keep cardinal steps, rock,
+  water, frontier, visibility and the phase 6 exhaustion boundary unchanged.
+- Impact. The overlay must contribute to map identity, snapshot and replay.
+  Only the resident's own explored surface and perceived needs can guide route
+  choice. There is no model call or viewer inference. The sample rate is a
+  tunable content value. Old runs must reproduce their original bytes.
+- Options. A resident can favor short paths while fit and economical paths when
+  tired, or always minimize expected walking stamina. A separate route command
+  would require a new protocol and a migration for every consumer.
+- Recommendation. Use the existing stamina bands and an automatic resident
+  navigator for move_to. Compare actual climbing charges and ordinary movement
+  ticks when conserving energy. Keep the wire target and old map costs intact.
+- Owner disposition (2026-12-12). Approved short routes when fit, and whole-trip
+  comparison when tired with a detour only for a strict stamina saving. MT-01
+  applies this at the start of each walk. Low and critical use the economical
+  route. Moderate, good and strong keep the existing path. An unknown frontier
+  is priced as level grass until the physical attempt. The demonstration rate
+  of 40 per uphill level is provisional. Normal move_to costs and the original
+  snapshot encoding remain in force without an elevation layer.
