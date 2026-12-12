@@ -1,0 +1,74 @@
+{
+  "id": "hq01c",
+  "title": "Mackerel House",
+  "approach": "C \u00b7 Painted clay, cut slate and enamelled joinery",
+  "stops": {
+    "close": {
+      "file": "close.glb",
+      "triangles": 46452
+    },
+    "mid": {
+      "file": "mid.glb",
+      "triangles": 6692
+    },
+    "map": {
+      "file": "map.glb",
+      "triangles": 540
+    }
+  },
+  "textures": [
+    {
+      "file": "close.glb#wash.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "close.glb#cut.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "close.glb#drag.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "mid.glb#wash.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "mid.glb#cut.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "mid.glb#drag.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG"
+    }
+  ],
+  "footprint": [
+    3,
+    2
+  ],
+  "anchor": "centred, ground y=0, street +Z"
+}
