@@ -1,0 +1,90 @@
+{
+  "id": "hq05",
+  "title": "Cockle House · shared kit",
+  "approach": "Seafront pilot and west bank",
+  "stops": {
+    "close": {
+      "file": "shore_cottage-close.glb",
+      "triangles": 52172,
+      "primitives": 2,
+      "bytes": 3293732,
+      "sha256": "9c7f871b25d9e9081883fd8e1eb53bf49627895709719f4241475bb42e85140e"
+    },
+    "mid": {
+      "file": "shore_cottage-mid.glb",
+      "triangles": 7338,
+      "primitives": 2,
+      "bytes": 726300,
+      "sha256": "5e75611c76013ebbdfe0c5ce06c1e72b741b64c838ab4f1276f6a7df83a54aee"
+    },
+    "map": {
+      "file": "shore_cottage-map.glb",
+      "triangles": 584,
+      "primitives": 2,
+      "bytes": 42296,
+      "sha256": "19016dd224387ef24e824002d8177068fc3a3051b160bd6f276b691c164c78a1"
+    }
+  },
+  "textures": [
+    {
+      "file": "../hq05/close-orm.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "591e32f34bf72d407b14af2db4e5cfed367c6dc61f36e8872755abbd83732c26"
+    },
+    {
+      "file": "../hq05/close-press.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "0610fc8bac0d5ba98b0f1da1592be98a5146832c6c8ab53f038a4fc16579affb"
+    },
+    {
+      "file": "../hq05/close-wash.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "642241ef9462af2dba043b14b89d1409d77c536d25599693c4c8864d3e5e9f85"
+    },
+    {
+      "file": "../hq05/mid-orm.png",
+      "size": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "sha256": "1a3fbde6affb26955dd41211febe64b5c5099f7f6ecfe66b6aec65244572da06"
+    },
+    {
+      "file": "../hq05/mid-press.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "599789bde77190fa94bb5d20617a84306bee1df0ac50d117594cb9a92a2013b3"
+    },
+    {
+      "file": "../hq05/mid-wash.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "747c91f7de0eb587c5dac79e3f0c1d2e644717ba5ebfdc795a3a0a451601f66f"
+    }
+  ],
+  "footprint": [
+    3,
+    2
+  ],
+  "anchor": "centred, ground y=0, street +Z",
+  "preview": "shore_cottage"
+}
