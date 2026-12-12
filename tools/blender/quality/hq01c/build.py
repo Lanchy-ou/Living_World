@@ -22,9 +22,11 @@ def export(stop, out, scratch, seed):
     directory.mkdir(parents=True, exist_ok=True)
     for mat in slip.materials(stop, directory, seed):
         obj.data.materials.append(mat)
+    triangles = obj.modifiers.new("Keep tangents across cut corners", 'TRIANGULATE')
+    triangles.keep_custom_normals = True
     path = out / f"{stop}.glb"
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_vertex_color="ACTIVE",
-                              export_animations=False, export_tangents=stop != "map")
+                              export_apply=True, export_animations=False, export_tangents=stop != "map")
     data = path.read_bytes()
     doc = json.loads(data[20:20 + int.from_bytes(data[12:16], 'little')])
     prims = doc["meshes"][0]["primitives"]

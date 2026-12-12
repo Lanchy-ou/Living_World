@@ -55,12 +55,12 @@ class Bench:
             bm.faces.new([points[i] for i in f])
         bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
         bm.normal_update()
-        if self.icon:
+        if self.icon or (not self.close and radius < 0.014):
             radius = 0
         if radius:
             edges = [e for e in bm.edges if e.calc_face_angle() > 0.57]
-            bmesh.ops.bevel(bm, geom=edges, offset=radius, segments=2 if self.close else 1,
-                            affect='EDGES', clamp_overlap=True)
+            bmesh.ops.bevel(bm, geom=[*bm.verts, *edges], offset=radius, profile=0.5,
+                            segments=2 if self.close else 1, affect='EDGES', clamp_overlap=True)
             bm.normal_update()
 
         bm.verts.index_update()

@@ -1,8 +1,8 @@
 """Cut slates, the half-round ridge, framing and fittings."""
 
-from math import atan, cos, pi, sin, sqrt, tau
+from math import atan, cos, pi, sin, sqrt
 
-from house import BISQUE, CORAL, CREAM, FIR, GILT, HOOD, INK, LAMP, LEAD, MAIN, MINT, OIL, SLATE, STACK
+from house import BISQUE, CREAM, FIR, GILT, HOOD, INK, LAMP, LEAD, MINT, OIL, STACK
 
 SEA = ("32668a", "326f8c", "3a8298", "4398a2", "528f9e")
 STONE = ("c58467", "dea27b", "ac6857", "be7862", "de9172")
@@ -39,7 +39,7 @@ def slope(b, size, side):
         for i in range(columns + row % 2):
             lo = max(-half + 0.048, -half + (i - (row % 2) / 2) * width)
             hi = min(half - 0.048, -half + (i + 1 - (row % 2) / 2) * width)
-            if front and foot < -0.85 and max(abs(lo), abs(hi)) <= 0.42:
+            if front and foot < -1.12 and max(abs(lo), abs(hi)) <= 0.42:
                 continue
             if front and foot < -1.28:
                 if lo < 0:
@@ -67,7 +67,7 @@ def slope(b, size, side):
 
 def ridge(b, size):
     small = size == HOOD
-    half = size[1] + 0.078
+    half = size[1] + (0.015 if small else 0.078)
     r = 0.092 if small else 0.146
     count = 4 if small else 10
     step = 2 * half / count
@@ -123,7 +123,7 @@ def timbers(b, side):
 
 def window(b, side, x):
     b.box((0, -0.044, 0), (0.634, 0.115, 0.776), INK, 0.021, "wood")
-    b.box((0, -0.102, 0), (0.486, 0.037, 0.576), LAMP, 0.012, "glass")
+    b.box((0, -0.102, 0), (0.497, 0.037, 0.615), LAMP, 0.012, "glass")
     for sign in (-1, 1):
         b.box((sign * 0.267, -0.12, 0), (0.071, 0.13, 0.656), CREAM, 0.012, "wood")
         b.box((0, -0.109, sign * 0.332), (0.63, 0.157, 0.074), CREAM, 0.009, "wood")
@@ -131,9 +131,26 @@ def window(b, side, x):
             b.box((0, 0, 0), (0.163, 0.076, 0.706), OIL, 0.014, "wood")
             for z in (-0.246, 0.246):
                 b.box((0, -0.043, z), (0.177, 0.044, 0.056), MINT, 0.007, "wood")
+                if b.close:
+                    for u in (-0.056, 0.056):
+                        tack(b, u, -0.062, z)
+            if b.close:
+                for u in (-0.038, 0.038):
+                    b.box((u, -0.035, 0), (0.072, 0.021, 0.679), "328478", 0.005, "wood")
+                b.panel([(-0.043, 0), (0, 0.074), (0.043, 0), (0, -0.074)],
+                        -0.049, 0.012, MINT, 0.004)
     b.box((0, -0.14, 0), (0.033, 0.045, 0.58), CREAM, 0.006, "wood")
     b.box((0, -0.14, 0.024), (0.48, 0.049, 0.036), CREAM, 0.006, "wood")
     b.box((0, -0.116, -0.37), (0.736, 0.237, 0.093), FIR, 0.013, "wood")
+    if b.close:
+        b.box((0, -0.113, 0.377), (0.677, 0.215, 0.041), FIR, 0.007, "wood")
+        for sign in (-1, 1):
+            b.box((sign * 0.22, -0.112, -0.452), (0.068, 0.149, 0.09), FIR, 0.012, "wood")
+
+
+def tack(b, x, y, z):
+    with b.frame((x, y, z), tilt=pi / 2):
+        b.lathe((0, 0, 0), [(0.012, 0), (0.012, 0.008), (0.008, 0.013)], GILT, "metal", 8)
 
 
 def door(b):
@@ -146,7 +163,14 @@ def door(b):
         b.box(((i - 2) * 0.109, -0.16, 0.651), (0.107, 0.059, 1.071),
               ("bd382a", "d84129", "e54c30")[i % 3], 0.006, "wood")
     for z in (0.32, 0.984):
-        b.box((-0.157, -0.201, z), (0.241, 0.04, 0.046), LEAD, 0.006, "metal")
+        b.box((-0.157, -0.201, z), (0.241, 0.04, 0.054), LEAD, 0.006, "metal")
+        if b.close:
+            b.box((-0.28, -0.217, z), (0.045, 0.059, 0.096), LEAD, 0.016, "metal")
+            for x in (-0.219, -0.082):
+                tack(b, x, -0.219, z)
+    b.box((0.169, -0.197, 0.621), (0.094, 0.03, 0.193), LEAD, 0.014, "metal")
+    if b.close:
+        tack(b, 0.169, -0.21, 0.555)
     with b.frame((0.169, -0.185, 0.657), tilt=pi / 2):
         b.lathe((0, 0, 0), [(0.053, 0), (0.047, 0.018), (0.031, 0.033),
                             (0.044, 0.063), (0.021, 0.085)], GILT, "metal")
