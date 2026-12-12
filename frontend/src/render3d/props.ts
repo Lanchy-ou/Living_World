@@ -3,6 +3,7 @@ import type { DisplayFrame } from "../replay/types.ts";
 import { describeFrame } from "./description.ts";
 import { YAW, type TerrainField } from "./field.ts";
 import type { MapCamera } from "./camera.ts";
+import { CASTERS, makePropBatches } from "./instances.ts";
 
 type Frame = ReturnType<typeof describeFrame>;
 type Label = { node: HTMLSpanElement; anchor: THREE.Vector3; size?: { width: number; height: number } };
@@ -22,7 +23,7 @@ const levels = { Island: "_map", Mid: "_mid", Close: "" } as const;
  * shadow is soft, and the shadow pass is drawn again whenever a figure moves, so it would
  * otherwise cost as much as the scatter itself.
  */
-export const CASTERS = 1;
+export { CASTERS };
 const cos = Math.cos(YAW), sin = Math.sin(YAW);
 
 export function disposeLibrary(library: THREE.Object3D) {
@@ -46,8 +47,9 @@ export function disposeLibrary(library: THREE.Object3D) {
  * and the scatter from `kit` (island.glb, pieces of the landform kit).
  */
 export function makeProps(library: THREE.Group, kit: THREE.Group, field: TerrainField, first: DisplayFrame,
-  clay: THREE.Material, overlay: HTMLElement, wording: QuantityLabels) {
+  clay: THREE.Material, overlay: HTMLElement, wording: QuantityLabels, instancing = false) {
   const root = new THREE.Group();
+  const models = makePropBatches(root, instancing);
   const specimen = (name: string) => library.getObjectByName(name) as THREE.Mesh;
   const piece = (name: string) => kit.getObjectByName(name) as THREE.Mesh;
   let level: Level = "_map";
@@ -71,7 +73,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     placed.add(model);
     model.position.set(x, field.sample(x, z).y, z);
     model.scale.setScalar(scale);
-    root.add(model);
+    models.source.add(model);
     return model;
   }
   function label(x: number, y: number, z: number): Label {
@@ -146,9 +148,12 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     b.mesh.instanceMatrix.needsUpdate = true;
   }
   function show(next: Level, nextView: View | undefined) {
-    level = next;
+    if (level !== next) {
+      level = next;
+      placed.forEach(dress);
+      models.sync();
+    }
     view = nextView;
-    placed.forEach(dress);
     for (const b of batches) {
       b.mesh.geometry = scatterShape(b.kind, level);
       fill(b);
@@ -165,6 +170,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     badge.size = undefined;
   }
   function update(frame: Frame) {
+    const stockChanged = frame.trees.some((tree, i) => tree.stock !== shown?.trees[i].stock);
     shown = frame;
     frame.trees.forEach((tree, i) => {
       const {apples, badge} = trees[i];
@@ -173,7 +179,10 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
       badge.node.setAttribute("aria-label", wording.stock(tree.id, tree.stock));
     });
     const key = JSON.stringify([frame.piles, frame.canteen]);
-    if (key === previousItems) return;
+    if (key === previousItems) {
+      if (stockChanged) models.sync();
+      return;
+    }
     previousItems = key;
     items.forEach(item => { item.removeFromParent(); placed.delete(item); });
     badges.forEach(b => b.node.remove());
@@ -198,6 +207,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
       items.push(place("canteen", x, z));
       groundBadge(x, z, wording.canteen(servings));
     }
+    models.sync();
   }
   let clear: readonly ScreenBox[] = [], panels: readonly ScreenBox[] = [];
   const touching = (a: ScreenBox, b: ScreenBox) =>
@@ -288,6 +298,7 @@ export function makeProps(library: THREE.Group, kit: THREE.Group, field: Terrain
     /** How many scatter pieces are hidden under residents now. */
     faded: () => batches.reduce((sum, b) => sum + b.hidden.size, 0),
     dispose() {
+      models.dispose();
       batches.forEach(b => { b.mesh.dispose(); b.caster.dispose(); });
       badges.forEach(b => b.node.remove());
       trees.forEach(t => t.badge.node.remove());

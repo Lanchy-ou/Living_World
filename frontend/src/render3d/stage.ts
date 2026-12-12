@@ -15,6 +15,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   bundle: ReplayBundle, signal: AbortSignal, wording: QuantityLabels) {
   const query = new URLSearchParams(location.search);
   const options = readRenderOptions(query);
+  const instancing = query.get("instancing") === "on";
   // Landmarks and ground items come from the props; the scatter is the island's kit pieces.
   const files = ["clay/props.glb", "clay/island.glb"].map(path => new GLTFLoader().loadAsync(import.meta.env.BASE_URL + path));
   let library: THREE.Group, kit: THREE.Group;
@@ -25,7 +26,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     throw error;
   }
   const discard = () => { disposeLibrary(library); disposeLibrary(kit); };
-  const study = import.meta.env.DEV && !options.high && [...query.keys()].some(key => key.startsWith("hq-"))
+  const study = import.meta.env.DEV && !options.high && !instancing && [...query.keys()].some(key => key.startsWith("hq-"))
     ? await import("./hq/study.ts").then(m => m.experiment(query)).catch(error => {
       discard();
       throw error;
@@ -51,7 +52,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   const sheet = groundMaterial(clay, coverPigments, field.hasRelief);
   const look = clay.userData.look;
   const ground = buildGround(field, sheet), water = buildWater(field, look);
-  const props = makeProps(library, kit, field, bundle.frames[0], clay, overlay, wording);
+  const props = makeProps(library, kit, field, bundle.frames[0], clay, overlay, wording, instancing);
   const lens = makeLens(options.samples);
   if (import.meta.env.DEV && study?.post) lens.configure?.(study.post);
   const hemi = new THREE.HemisphereLight(), fill = new THREE.DirectionalLight();
@@ -196,7 +197,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     water.texture.dispose(); water.mesh.geometry.dispose(); water.mesh.material.dispose();
     sun.shadow.dispose(); lens.dispose(); renderer.dispose();
   }, {once: true});
-  return { rig, field, scene, stats, clay,
+  return { rig, field, scene, stats, clay, instancing,
     onFrame(fn: (clock: FrameClock) => void) {
       subscribers.add(fn);
       return () => subscribers.delete(fn);

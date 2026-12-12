@@ -97,7 +97,8 @@ export async function openWatch(canvas: HTMLCanvasElement, overlay: HTMLElement,
     roster: bundle.residents.map(({ id }, i) => ({ id, design: designs[i] })), work,
   });
   const entities = starter && catalogue &&
-    makeEntityLayer({ library: starter.library, catalogue, clay: stage.clay, field: stage.field });
+    makeEntityLayer({ library: starter.library, catalogue, clay: stage.clay, field: stage.field,
+      instancing: stage.instancing });
   stage.scene.add(figures.root);
   if (entities) stage.scene.add(entities.root);
   const { rig } = stage;
