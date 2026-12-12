@@ -162,3 +162,31 @@ unless a later production task is explicitly approved.
    atlas benchmark, any paid run and Step 2.
 7. `open_questions` — Owner selection, the four decisions in the table and per-piece
    prerequisites. No PR or merge in this task.
+
+## Gate 2 review (Claude Opus, independent reviewer, 2026-12-12)
+
+**Verdict: PASS.** Reviewed `3da80b6` (proposal at `c81629d`, Handoff on top) against
+main `69a9ea8`. The reviewer did not write this work.
+
+- Scope: 20 files, the two documents and 18 WebPs under `evidence/VIS-01/`; no whitespace
+  errors.
+- Links: all 7 relative links in the card and all 42 in the proposal resolve, anchors
+  included; no evidence file is unreferenced.
+- Evidence: 18 valid WebPs, 2,093,520 bytes in total, largest 388,202 bytes.
+- Honesty: every possible world interaction is framed as an owner question. Spot checks
+  match their sources: the sunring and tidedial counts, the quay ceilings against plan §3,
+  the four LR-04 bookmarks and the 55 probing ticks against the LR-04 export, digests and
+  root counts against LR-04, ACC-01 and FE-02.
+- The Handoff has all seven required fields.
+
+Nits (not blocking):
+- `VIS-01.md` names no command or board for the stress-sweep timings it disclaims.
+- The `result_commit` field names `c81629d`; the reviewed tip is `3da80b6` (explained in the text).
+- `VIS-01-proposal.md`: "The tide never moves." describes the static study, not the world;
+  read as "the study has no tide".
+- The `m:ella:87` / store version 95 claim comes from a local ACC-01 archive and was not
+  re-verified.
+- The explorers were gpt-6.3-astra, which is the owner's executor choice since 2026-12-12.
+
+Merged as a docs-only proposal. The owner's selection from it (VIS-04, VIS-07, then VIS-10
+and VIS-11) was made outside this card; each of those has its own card and review.
