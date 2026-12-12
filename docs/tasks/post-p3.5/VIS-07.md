@@ -77,3 +77,98 @@ at least 60 fps.
 batches. The ordinary frame took 305,009 triangles and the shadow redraw
 took 374,033. The dense board omits Hana. Her presence in the small board
 accounts for much of its higher cost at Map. These are static kit samples.
+
+## Handoff
+
+### What changed
+
+The village kit has 43 entries and 129 mesh nodes. The
+[record](../../../frontend/specimens/clay/village.record.json) counts
+112,191 triangles across the library. Two new street pieces share the
+kit's clay, pigment and glaze. The harbour uses one instanced batch per
+piece type, even for the paired sections on the small board. Neither
+piece defines a crossing, an entrance, a resource or a resident action.
+
+### Commands and results
+
+The following final checks exited 0 in `F:\p35-w1\vis07\Living_World`.
+`DEEPSEEK_API_KEY` was unset and `LIVING_WORLD_TMP=F:\li-tmp`. Here
+`$s` denotes `F:\li-tmp\VIS-07-float-line`, `$blender` is
+`E:\Tools\blender-5.2.5-windows-x64\blender.exe` and `$chrome` is
+`C:\Program Files\Google\Chrome\Application\chrome.exe`.
+
+- `python tools/blender/village/build.py --blender $blender --out <dir>`
+  ran with `$s/first`, `$s/second`, then `frontend/specimens/clay`.
+  Each of the three output files matched byte for byte across these builds.
+  The final GLB SHA-256 is
+  `35c4ea070479efe53516c8e7daeb8306d83bb837ebe7a5e9f4ab4852078fdc20`.
+- The scratch comparison `python $s/verify.py village first second`
+  checked the records, GLB indices and attributes against the catalogue.
+  All 41 earlier rows, all 123 old mesh nodes with transforms, index and
+  vertex streams, and the single material matched the baseline.
+  `python $s/join-check.py` measured the deck sections, Map net and Hana.
+  `node $s/compare.mjs village` matched 22 original layout outputs, including
+  the seed 1, 9, 89 and 1024 village scenes, the market and all crossings.
+  All 24 outputs including both new boards repeated exactly.
+- Blender 5.2.5 LTS ran `--background --factory-startup --python-exit-code 1
+  --python $s/bench.py -- $s/first/village.glb quay_pier net_rack`.
+  The same command with `$s/joint.py` and `quay_pier` instanced the same
+  geometry twice at two-tile spacing. `python $s/plates.py plates` and
+  `python $s/pair-plate.py join` assembled the WebP plates.
+- `pnpm --dir frontend install --frozen-lockfile --offline`, then the
+  same prefix with `lint`, `typecheck`, `build`, `run test:schema` and
+  `run test`, all passed. Schema checks passed 17 + 3 + 4. The full suite
+  passed 305/305, including all 15 village tests. The latter also passed
+  separately with `node --test frontend/tests/kit-village.test.mjs`.
+  Coverage includes all four quarter turns at all stops, the deck end
+  profiles, grounding, the weighted hem beside Hana, density and existing
+  sets. Lint reported five existing warnings in generated files. Vite
+  reported its existing chunk size warning.
+- On the local Vite server, ran
+  `python frontend/tests/kit-village-capture.py --url http://127.0.0.1:5317 --chrome $chrome --out $s/captures --only quay quay_repeat --measure --quality 74`.
+  The first dense WebP exceeded 600,000 bytes. After widening the row to fit the enlarged Map view, the same script with
+  `--out $s/repeat --only quay_repeat --quality 60` produced the 550,730-byte
+  sheet. All seven WebPs are under 600,000 bytes. Timing uses the original
+  run. `python $s/metrics.py captures` checked the adapter, viewport,
+  240 rendered frames per observation, instance counts, per-mesh counts,
+  shadow peaks and fps against the targets for all 12 observations.
+- `python $s/controls.py village quay` tested the village menu, harbour,
+  camera, night, Map and return to the original village in Chrome.
+  `python $s/watch-check.py` scanned the production output and loaded
+  `showcase-day1` in Chinese and `craft-scripted` in English at tick 1
+  across all Watch stops. Neither replay requested any kit data. There
+  were no page or console errors. `python $s/dist-check.py` compared
+  the 1,242 production files in each of VIS-04 and VIS-07 to the unchanged
+  frontend built for VIS-01. All paths and SHA-256 digests matched.
+  `git diff --cached --check` passed.
+
+### Deviations
+
+**The first build refused the pier at Mid** with 536 triangles against a
+400 limit. Its floats still used the Close tessellation. Giving the Mid
+floats fewer segments and bands reduced the complete Mid pier to 356.
+The same builder accepted it without any change to the budget. Explicit LF
+output for the two JSON files also removes a Windows checkout difference.
+All final evidence is from the accepted geometry. Scratch files remain
+under `$s`.
+
+### Open questions
+
+Should a future pack ever describe a walkable pier with recorded entrances
+or a drying net with item states? Both would need a separate owner decision.
+The kit contains only the static art.
+
+### Required fields
+
+1. `base_commit` / `result_commit` — `69a9ea808356b145ef6e62a2cb7c25f71c58781e` /
+   `58578af84efb4ad92c29b9f9b9895f12afa046b9`. The next commit adds this handoff.
+2. `status` — `READY_FOR_REVIEW`. Independent Gate 2 belongs to the coordinator.
+3. `scope_changed` — No. The owner selected the coast and harbour cards.
+4. `human_interventions` — 0 during implementation after selection.
+5. `rework_rounds` — 0 external review rounds. One rejected Mid sculpt was
+   simplified before acceptance by the builder.
+6. `verification` — Gate 1 passed as above, including 305 frontend tests and
+   24 schema checks. `NOT_RUN` for backend and contract jobs on this frontend
+   and asset card, PR CI, independent Gate 2 and owner acceptance. No paid calls.
+7. `open_questions` — Visual acceptance and possible future crossing and
+   drying rules. No production promotion, PR or merge.
