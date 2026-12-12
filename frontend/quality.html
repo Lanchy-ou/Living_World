@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Shore cottage · Comparison studio</title>
+  </head>
+  <body>
+    <header>
+      <div><small>Living Island &nbsp; / &nbsp; Art study &nbsp; 01</small><h1>Shore cottage</h1></div>
+      <div id="switch">
+        <button id="reference" type="button">Baseline</button>
+        <button id="candidate" type="button">Candidate</button>
+      </div>
+      <label>Compare with<select id="model"></select></label>
+    </header>
+    <main>
+      <div class="viewer">
+        <canvas aria-label="Fixed camera study"></canvas>
+        <div id="caption"></div>
+        <output id="stats"></output>
+      </div>
+      <aside>
+        <h2>Inspection</h2>
+        <div id="controls"></div>
+        <p id="message" role="status"></p>
+        <footer>Press <kbd>Space</kbd> to switch models.<br>Press <kbd>H</kbd> to hide the overlay.</footer>
+      </aside>
+    </main>
+    <script type="module" src="/src/kits/quality/main.ts"></script>
+  </body>
+</html>

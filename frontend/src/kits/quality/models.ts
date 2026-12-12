@@ -1,0 +1,137 @@
+import * as T from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { coveLayout, MARGIN, SEED } from "../lands/coveLayout.ts";
+import { inlay } from "../lands/coveSurface.ts";
+import { joined, turnAngle, type Catalogue, type Placement } from "../lands/layout.ts";
+import type { KitStage } from "../biomes/stage.ts";
+import { distance, type Lod, type Settings } from "./stage.ts";
+import rig from "./rig.json";
+
+interface Manifest {
+  id: string;
+  title: string;
+  approach: string;
+  stops: Record<Lod, { file: string; triangles: number }>;
+}
+const files = import.meta.glob<Manifest>("../../../specimens/quality/*/manifest.json", {
+  eager: true, import: "default",
+});
+export const models = Object.entries(files).map(([path, entry]) => ({
+  ...entry, base: new URL(path, import.meta.url),
+})).sort((a, b) => a.id.localeCompare(b.id));
+
+const loader = new GLTFLoader();
+const load = async (file: string) => (await loader.loadAsync(file)).scene;
+
+async function cove(root: T.Group, clay: T.MeshStandardMaterial, s: Settings) {
+  const kitFile = (name: string) => "/specimens/clay/" + name;
+  const catalogue = async (name: string) => (await fetch(kitFile(name + ".catalogue.json"))).json() as Promise<Catalogue>;
+  const [lands, first, kit, biomes, port] = await Promise.all([catalogue("lands"), catalogue("biomes"),
+    load(kitFile("lands.glb")), load(kitFile("biomes.glb")), load(kitFile("village.glb"))]);
+  kit.add(...biomes.children, ...port.children);
+  const board = coveLayout(joined(lands, first));
+  const lot = board.grass.find(p => p.node === "shore_cottage")!;
+  const level = (cover: string) => first.covers.find(row => row.cover === cover)!.level;
+  const grass = level("grass") - 0.004;
+  // inlay only uses the mesh library and the clay shader from the kit stage.
+  inlay({ kit, clay } as KitStage, SEED, s.light === "night");
+  const suffix = { close: "", mid: "_mid", map: "_map" }[distance(s.view)];
+  function layer(places: Placement[], y: number, cast: boolean) {
+    const groups = new Map<string, Placement[]>();
+    for (const p of places) {
+      if (!groups.has(p.node)) groups.set(p.node, []);
+      groups.get(p.node)!.push(p);
+    }
+    for (const [node, batch] of groups) {
+      const source = (kit.getObjectByName(node + suffix) ?? kit.getObjectByName(node)) as T.Mesh;
+      const mesh = new T.InstancedMesh(source.geometry, clay, batch.length);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = true;
+      batch.forEach(({ x, z, turn, scale }, i) => {
+        mesh.setMatrixAt(i, new T.Matrix4().makeRotationY(turnAngle(turn))
+          .scale(new T.Vector3().setScalar(scale)).setPosition(x, y, z));
+      });
+      root.add(mesh);
+    }
+  }
+  layer(board.ground, 0, false);
+  layer(board.grass.filter(p => p !== lot), grass, true);
+  layer(board.reef, level("shallows") - 0.004, true);
+  layer(board.sand, level("sand") - 0.005, true);
+  if (s.light === "night") {
+    for (const piece of board.grass) {
+      const tower = piece.node === "harbour_beacon";
+      if (!tower && piece.node !== "shore_cottage") continue;
+      const lamp = new T.PointLight(0xffb45f, tower ? 3.6 : 2.3, tower ? 4.5 : 3.6);
+      const angle = turnAngle(piece.turn), reach = tower ? 0.86 : 1.53;
+      lamp.position.set(piece.x + reach * Math.sin(angle), tower ? 3.34 : 1.02, piece.z + reach * Math.cos(angle));
+      root.add(lamp);
+    }
+  }
+  return new T.Vector3(lot.x, grass, lot.z);
+}
+
+async function house(s: Settings) {
+  const model = models.find(m => m.id === s.id);
+  if (!model) throw Error("Unknown candidate " + s.id);
+  const lod = s.lod === "auto" ? distance(s.view) : s.lod;
+  const stop = model.stops[lod];
+  const url = new URL(stop.file, model.base);
+  const start = performance.now();
+  const response = await fetch(url);
+  if (!response.ok) throw Error("Missing " + url.pathname);
+  const bytes = await response.arrayBuffer();
+  const { scene } = await loader.parseAsync(bytes, new URL(".", url).href);
+  const loadMs = performance.now() - start;
+  const grey = new T.MeshStandardMaterial({ color: new T.Color(0.52, 0.52, 0.52),
+    roughness: 0.86, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  const line = new T.MeshBasicMaterial({ color: 0x223040, wireframe: true });
+  const wires: [T.Mesh, T.Mesh][] = [];
+  scene.traverse(obj => {
+    if (!(obj instanceof T.Mesh)) return;
+    obj.castShadow = obj.receiveShadow = true;
+    if (s.mode !== "material") obj.material = grey;
+    if (s.mode === "wire") {
+      const edges = obj.clone(false);
+      edges.material = line;
+      edges.castShadow = edges.receiveShadow = false;
+      wires.push([obj, edges]);
+    }
+  });
+  for (const [mesh, edges] of wires) mesh.parent!.add(edges);
+  return { scene, data: { lod, glbBytes: bytes.byteLength, loadMs, modelTriangles: stop.triangles } };
+}
+
+export async function build(s: Settings, clay: T.MeshStandardMaterial) {
+  const root = new T.Group();
+  const [model, residents, origin] = await Promise.all([house(s), load("/clay/residents.glb"),
+    s.context === "cove" ? cove(root, clay, s) : new T.Vector3()]);
+  if (s.context === "studio") {
+    const floor = new T.Mesh(new T.PlaneGeometry(250, 250),
+      new T.MeshStandardMaterial({ color: new T.Color(0.48, 0.445, 0.39), roughness: 0.86 }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.001;
+    floor.receiveShadow = true;
+    root.add(floor);
+  }
+  function resident(id: string, at: T.Vector3) {
+    const person = residents.getObjectByName(id)!;
+    person.position.copy(at);
+    person.traverse(node => {
+      if (node.name.endsWith("-canteen")) node.visible = false;
+      if (node instanceof T.Mesh && !node.name.endsWith("-face")) node.castShadow = node.receiveShadow = true;
+    });
+    root.add(person);
+  }
+  resident("ella", new T.Vector3().fromArray(rig.ella).add(origin));
+  if (s.context === "cove") resident("hana", new T.Vector3(MARGIN + 10.59, 0, MARGIN + 10.65));
+  const cols = s.count === 1 ? 1 : s.count === 12 ? 4 : 8;
+  for (let i = 0; i < s.count; i++) {
+    const copy = new T.Group();
+    copy.add(i ? model.scene.clone(true) : model.scene);
+    copy.position.set((i % cols - (cols - 1) / 2) * 4, 0,
+      (Math.floor(i / cols) - (s.count / cols - 1) / 2) * 3.5).add(origin);
+    root.add(copy);
+  }
+  return { root, origin, data: model.data };
+}
