@@ -17,8 +17,8 @@ from PIL import Image
 def inspect(data, name):
     magic, version, length, n, kind = struct.unpack_from("<4sIII4s", data)
     assert (magic, version, length, kind) == (b"glTF", 2, len(data), b"JSON")
-    doc = json.loads(data[20:20 + n])
-    binary = memoryview(data)[28 + n:]
+    doc = json.loads(data[20 : 20 + n])
+    binary = memoryview(data)[28 + n :]
     assert struct.unpack_from("<I4s", data, 20 + n) == (len(binary), b"BIN\0")
     assert len(doc["nodes"]) == 1 and set(doc["nodes"][0]) == {"mesh", "name"}
     assert len(doc["meshes"]) == 1 and len(doc["meshes"][0]["primitives"]) == 2
@@ -43,8 +43,8 @@ def inspect(data, name):
             image.load()
             images[name + "#" + item["name"] + ".png"] = (image.format, list(image.size))
 
-    texels = sum(w*h for _, (w, h) in images.values())
-    assert texels*4*4/3 <= 4*1024**2
+    texels = sum(w * h for _, (w, h) in images.values())
+    assert texels * 4 * 4 / 3 <= 4 * 1024**2
     if images:
         body, glass = doc["materials"]
         pbr = body["pbrMetallicRoughness"]

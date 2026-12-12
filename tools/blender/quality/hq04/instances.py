@@ -6,7 +6,6 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-
 PROBE = r"""
 async id => {
   // Reuse Vite's loaded modules, including its versioned URL for Three.js.
@@ -145,12 +144,15 @@ def main():
     errors = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
-            channel="chrome", headless=True,
+            channel="chrome",
+            headless=True,
             args=["--force_high_performance_gpu", "--disable-background-networking"],
         )
         try:
             page = browser.new_page(
-                viewport={"width": 1600, "height": 1000}, device_scale_factor=1.25, reduced_motion="reduce",
+                viewport={"width": 1600, "height": 1000},
+                device_scale_factor=1.25,
+                reduced_motion="reduce",
             )
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)

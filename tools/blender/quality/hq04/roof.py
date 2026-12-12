@@ -23,7 +23,7 @@ def pitch(b):
         with b.frame((0, 0, CROWN), turn=0 if front else pi, tilt=PITCH):
             if b.icon:
                 for j in range(7):
-                    with b.frame((0, -RUN + j*RUN/7, 0.019), tilt=-0.124):
+                    with b.frame((0, -RUN + j * RUN / 7, 0.019), tilt=-0.124):
                         b.box((0, 0.112, 0), (3.32, 0.235, 0.077), "406c79")
                 continue
             # Deck and underside of the boxed eave. Leave room for the hood.
@@ -78,9 +78,17 @@ def courses(b, front):
                     # A shallow scallop leaves a wide shoulder for a dark side joint.
                     rise = cutter.uniform(0.028, 0.041)
                     toe = cutter.uniform(-0.24, 0.24)
-                    outline = [(-a, length), (-a, rise), (-0.88*a, rise*0.51), (-0.59*a, 0.006),
-                               (toe*a, 0), (0.59*a, 0.006), (0.88*a, rise*0.51),
-                               (a, rise), (a, length)]
+                    outline = [
+                        (-a, length),
+                        (-a, rise),
+                        (-0.88 * a, rise * 0.51),
+                        (-0.59 * a, 0.006),
+                        (toe * a, 0),
+                        (0.59 * a, 0.006),
+                        (0.88 * a, rise * 0.51),
+                        (a, rise),
+                        (a, length),
+                    ]
                     b.plate(outline, 0, lip, tone, min(0.006, a * 0.21), pattern)
                 else:
                     mid_slate(b, a, length, lip, tone, pattern)
@@ -88,7 +96,7 @@ def courses(b, front):
 
 def mid_slate(b, a, length, lip, tone, pattern):
     """A clipped face and three downward returns. The deck closes the gaps."""
-    outline = [(-a, length), (-a, 0.026), (-a*0.66, 0), (a*0.66, 0), (a, 0.026), (a, length)]
+    outline = [(-a, length), (-a, 0.026), (-a * 0.66, 0), (a * 0.66, 0), (a, 0.026), (a, length)]
     start = len(b.positions)
     for x, y in outline:
         b.positions.append(b.transform @ Vector((x, y, lip)))
@@ -96,15 +104,15 @@ def mid_slate(b, a, length, lip, tone, pattern):
         b.positions.append(b.transform @ Vector((x, y, 0)))
     rot = b.transform.to_3x3()
     pigment = linear(tone)
-    b.faces.append(tuple(start+i for i in range(6)))
+    b.faces.append(tuple(start + i for i in range(6)))
     b.panes.append(False)
     for x, y in outline:
-        b.corners.append((rot @ Vector((0, 0, 1)), pigment, pattern, (0.5+x/(2*a), y/length)))
+        b.corners.append((rot @ Vector((0, 0, 1)), pigment, pattern, (0.5 + x / (2 * a), y / length)))
     for i in range(1, 4):
         x, y = outline[i]
-        u, v = outline[i+1]
-        normal = rot @ Vector((v-y, x-u, 0)).normalized()
-        b.faces.append(tuple(start+i+k for k in (5, 6, 1, 0)))
+        u, v = outline[i + 1]
+        normal = rot @ Vector((v - y, x - u, 0)).normalized()
+        b.faces.append(tuple(start + i + k for k in (5, 6, 1, 0)))
         b.panes.append(False)
         for uv in ((0, 0), (1, 0), (1, 1), (0, 1)):
             b.corners.append((normal, pigment, "edge", uv))
@@ -117,22 +125,24 @@ def ridge(b):
         if 0.68 < y < 1:
             continue
         r = 0.143
-        arc = [(r*cos(pi*j/n), r*sin(pi*j/n) + 0.015) for j in range(n+1)]
+        arc = [(r * cos(pi * j / n), r * sin(pi * j / n) + 0.015) for j in range(n + 1)]
         arc.extend([(-r, -0.042), (r, -0.042)])
         b.panel(arc, y, 0.336, (CLAY, "da7652", "e08459")[i % 3], 0.005)
         b.panel([(x * 1.062, z * 1.066) for x, z in arc], y - 0.152, 0.041, "eb9669", 0.006)
         if b.close:
             b.panel([(x * 1.023, z * 1.022) for x, z in arc], y - 0.116, 0.012, "bf643f", 0.003)
     for turn in (0, pi):
-        with b.frame(turn=turn):
-            with b.frame((0, -1.701, 0.044), tilt=pi/2):
-                b.lathe((0, 0, 0), [(0.082, -0.012), (0.079, 0.016), (0.064, 0.02)],
-                        "b5583a", sides=20)
-                if b.close:
-                    for i in range(5):
-                        with b.frame(turn=(i-2)*0.48):
-                            b.lathe((0, 0.03, 0.022), [(0.01, -0.008), (0.012, 0.005),
-                                                        (0.008, 0.014)], "efae73", sides=9)
+        with b.frame(turn=turn), b.frame((0, -1.701, 0.044), tilt=pi / 2):
+            b.lathe((0, 0, 0), [(0.082, -0.012), (0.079, 0.016), (0.064, 0.02)], "b5583a", sides=20)
+            if b.close:
+                for i in range(5):
+                    with b.frame(turn=(i - 2) * 0.48):
+                        b.lathe(
+                            (0, 0.03, 0.022),
+                            [(0.01, -0.008), (0.012, 0.005), (0.008, 0.014)],
+                            "efae73",
+                            sides=9,
+                        )
 
 
 def stack(b):
@@ -152,16 +162,40 @@ def stack(b):
             for j in range(4):
                 for corner in range(4):
                     with b.frame(turn=corner * pi / 2):
-                        bond = ((-0.1, 0.18), (0.085, 0.18)) if j%2 else ((-0.05, 0.286), (0.139, 0.084))
+                        bond = ((-0.1, 0.18), (0.085, 0.18)) if j % 2 else ((-0.05, 0.286), (0.139, 0.084))
                         for x, width in bond:
-                            b.box((x, -0.184, 0.45 + j*0.086), (width, 0.043, 0.083),
-                                  b.rng.choice(("eac9a4", "d7b697", "f2d6b9")), 0.007, "stone")
+                            b.box(
+                                (x, -0.184, 0.45 + j * 0.086),
+                                (width, 0.043, 0.083),
+                                b.rng.choice(("eac9a4", "d7b697", "f2d6b9")),
+                                0.007,
+                                "stone",
+                            )
             for z in (0.863, 0.954):
-                b.lathe((0, 0, z), [(0.105, -0.01), (0.12, -0.006), (0.121, 0.004),
-                                     (0.105, 0.009)], "df8050", sides=32, closed=True)
-        pot = [(0.13, 0), (0.132, 0.026), (0.11, 0.05), (0.109, 0.137),
-               (0.132, 0.151), (0.129, 0.185), (0.116, 0.193), (0.086, 0.193),
-               (0.077, 0.178), (0.079, 0)]
-        b.lathe((0, 0, 0.819), pot if b.close else [(0.12, 0), (0.12, 0.19), (0.08, 0.19), (0.08, 0)],
-                "c46c4b", sides=28, closed=True)
+                b.lathe(
+                    (0, 0, z),
+                    [(0.105, -0.01), (0.12, -0.006), (0.121, 0.004), (0.105, 0.009)],
+                    "df8050",
+                    sides=32,
+                    closed=True,
+                )
+        pot = [
+            (0.13, 0),
+            (0.132, 0.026),
+            (0.11, 0.05),
+            (0.109, 0.137),
+            (0.132, 0.151),
+            (0.129, 0.185),
+            (0.116, 0.193),
+            (0.086, 0.193),
+            (0.077, 0.178),
+            (0.079, 0),
+        ]
+        b.lathe(
+            (0, 0, 0.819),
+            pot if b.close else [(0.12, 0), (0.12, 0.19), (0.08, 0.19), (0.08, 0)],
+            "c46c4b",
+            sides=28,
+            closed=True,
+        )
         b.lathe((0, 0, 0.837), [(0.084, 0), (0.084, 0.01)], "2f2220", sides=18)

@@ -9,11 +9,10 @@ import bpy
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "hq01c"), str(HERE.parent / "hq01b")]
-from workshop import Bench
-
 import cottage
 import kiln
 import roof
+from workshop import Bench
 
 
 def make(stop, seed, out, scratch):
@@ -28,13 +27,19 @@ def make(stop, seed, out, scratch):
         obj.data.materials.append(material)
     if bench.icon:
         obj.data.uv_layers.remove(obj.data.uv_layers.active)
-    cut = obj.modifiers.new("Fix bevel diagonals before tangent generation", 'TRIANGULATE')
+    cut = obj.modifiers.new("Fix bevel diagonals before tangent generation", "TRIANGULATE")
     cut.keep_custom_normals = True
     path = out / f"{stop}.glb"
-    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_vertex_color="ACTIVE",
-                              export_apply=True, export_animations=False, export_tangents=not bench.icon)
+    bpy.ops.export_scene.gltf(
+        filepath=str(path),
+        export_format="GLB",
+        export_vertex_color="ACTIVE",
+        export_apply=True,
+        export_animations=False,
+        export_tangents=not bench.icon,
+    )
     data = path.read_bytes()
-    doc = json.loads(data[20:20 + int.from_bytes(data[12:16], 'little')])
+    doc = json.loads(data[20 : 20 + int.from_bytes(data[12:16], "little")])
     triangles = sum(doc["accessors"][p["indices"]]["count"] for p in doc["meshes"][0]["primitives"]) // 3
     print(stop, triangles, "triangles,", len(data), "bytes")
     return {"file": path.name, "triangles": triangles}
@@ -45,11 +50,12 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=417)
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "id": "hq04", "title": "Cockle House",
+        "id": "hq04",
+        "title": "Cockle House",
         "approach": "Hybrid · Lapped clay, a copper hood and a shell fanlight",
         "stops": {stop: make(stop, args.seed, out, args.scratch.resolve()) for stop in kiln.SIZES},
         "textures": kiln.textures(),
