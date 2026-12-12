@@ -967,6 +967,501 @@
           "sha256": "a6bb9c927b546d07a58faa19f70698d8cad3ed216e62582be97a27aaf864559e"
         }
       }
+    },
+    "broadleaf_a": {
+      "source": "broadleaf_a",
+      "kit": "biomes",
+      "seed": 631689680,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "broadleaf_a-close.glb",
+          "triangles": 1556,
+          "primitives": 1,
+          "bytes": 127092,
+          "sha256": "2ce4853340cfff88201f8a0c80d72422f1729e16985a1157543e99875056307d"
+        },
+        "mid": {
+          "file": "broadleaf_a-mid.glb",
+          "triangles": 288,
+          "primitives": 1,
+          "bytes": 25440,
+          "sha256": "cbc5d0c951e8aab81551c52dfaa716753f60f616afd5b35a00588e780b50768e"
+        },
+        "map": {
+          "file": "broadleaf_a-map.glb",
+          "triangles": 64,
+          "primitives": 1,
+          "bytes": 2872,
+          "sha256": "092d5530b8dd2ea81ae70f8894b0d62dea05b18ee70be56e40fc23883de1e416"
+        }
+      }
+    },
+    "broadleaf_c": {
+      "source": "broadleaf_c",
+      "kit": "biomes",
+      "seed": 2861867161,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "broadleaf_c-close.glb",
+          "triangles": 1556,
+          "primitives": 1,
+          "bytes": 127092,
+          "sha256": "298e1486f932dcfb90a214a2aeb4070ee58dfaa1f3cc74cc85a3148a180d8856"
+        },
+        "mid": {
+          "file": "broadleaf_c-mid.glb",
+          "triangles": 288,
+          "primitives": 1,
+          "bytes": 25324,
+          "sha256": "c77ff8c2ea950b205b20209e97adc094a5e783917d3b63d329ad674492baa1c6"
+        },
+        "map": {
+          "file": "broadleaf_c-map.glb",
+          "triangles": 64,
+          "primitives": 1,
+          "bytes": 2872,
+          "sha256": "d51ee48f21391954faebde228b77a10815515086f20063619a528d8f719b252f"
+        }
+      }
+    },
+    "broadleaf_small_a": {
+      "source": "broadleaf_small_a",
+      "kit": "biomes",
+      "seed": 3980749765,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "broadleaf_small_a-close.glb",
+          "triangles": 1556,
+          "primitives": 1,
+          "bytes": 127104,
+          "sha256": "917d267bd89e03231f334184ed7f4194d57dcfeca537aace34be3e00d02e65d5"
+        },
+        "mid": {
+          "file": "broadleaf_small_a-mid.glb",
+          "triangles": 288,
+          "primitives": 1,
+          "bytes": 25340,
+          "sha256": "1957e1649d50ef96b2204c02e5e0962a5720e0253f39d658e66cac410bffd44f"
+        },
+        "map": {
+          "file": "broadleaf_small_a-map.glb",
+          "triangles": 64,
+          "primitives": 1,
+          "bytes": 2888,
+          "sha256": "a66453868dd443787a9b2c1fed76bfe78e6352e5a65c3f033f8b216d0a2f22fb"
+        }
+      }
+    },
+    "broadleaf_small_b": {
+      "source": "broadleaf_small_b",
+      "kit": "biomes",
+      "seed": 2284283861,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "broadleaf_small_b-close.glb",
+          "triangles": 1556,
+          "primitives": 1,
+          "bytes": 127104,
+          "sha256": "d04e5f6dacde783bfb916cd2cd39b5934a26cf876d013501012d14abcae89a2a"
+        },
+        "mid": {
+          "file": "broadleaf_small_b-mid.glb",
+          "triangles": 288,
+          "primitives": 1,
+          "bytes": 25116,
+          "sha256": "392ecd583d26cde00da4a45cdbbeedbeb58bbc2c63ebd983865a1626720218c0"
+        },
+        "map": {
+          "file": "broadleaf_small_b-map.glb",
+          "triangles": 64,
+          "primitives": 1,
+          "bytes": 2888,
+          "sha256": "b4e61d71211feea4994059ad7ad3266977f318b220f04da38add1d74fbfe5c7a"
+        }
+      }
+    },
+    "bush_a": {
+      "source": "bush_a",
+      "kit": "biomes",
+      "seed": 815130539,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "bush_a-close.glb",
+          "triangles": 724,
+          "primitives": 1,
+          "bytes": 57796,
+          "sha256": "d6f5d5d036b1de7b0603ebaac0fd66f56c78ced1acbf2e5b1cdc610e8e13afd9"
+        },
+        "mid": {
+          "file": "bush_a-mid.glb",
+          "triangles": 130,
+          "primitives": 1,
+          "bytes": 13112,
+          "sha256": "fa39f99faecb904ce13ad2e09779051452f36d65f364c06db0c1b6e5824652f3"
+        },
+        "map": {
+          "file": "bush_a-map.glb",
+          "triangles": 32,
+          "primitives": 1,
+          "bytes": 2096,
+          "sha256": "9e6109f56f4f6dc30392f44306e73003377d3e7e59dacd98cd8f2e7787a9c4b8"
+        }
+      }
+    },
+    "bush_b": {
+      "source": "bush_b",
+      "kit": "biomes",
+      "seed": 2081029557,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "bush_b-close.glb",
+          "triangles": 724,
+          "primitives": 1,
+          "bytes": 57628,
+          "sha256": "ee187b4bdab5030039ed3d1513a91d000be9ffbbf308e83f6cbae6ec09f89fab"
+        },
+        "mid": {
+          "file": "bush_b-mid.glb",
+          "triangles": 130,
+          "primitives": 1,
+          "bytes": 13112,
+          "sha256": "32a1936b5a2f43c744d3846c16ad43467becc3a4ba9974e97643a3e6ef6e297b"
+        },
+        "map": {
+          "file": "bush_b-map.glb",
+          "triangles": 32,
+          "primitives": 1,
+          "bytes": 2096,
+          "sha256": "ef98783053ba05806bc8b433a27774970b750b2382d5fa5d9045603aa4f2bb28"
+        }
+      }
+    },
+    "bush_c": {
+      "source": "bush_c",
+      "kit": "biomes",
+      "seed": 3062786219,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "bush_c-close.glb",
+          "triangles": 932,
+          "primitives": 1,
+          "bytes": 75624,
+          "sha256": "9718a90039c4eb6ba4f3b837a9919d6f2929b8f0f819593d0bcf571d551e7094"
+        },
+        "mid": {
+          "file": "bush_c-mid.glb",
+          "triangles": 210,
+          "primitives": 1,
+          "bytes": 20932,
+          "sha256": "85d829433d1768ac3d2a9636c3b4a55faf33233581a9c7bbece2749d8531bc09"
+        },
+        "map": {
+          "file": "bush_c-map.glb",
+          "triangles": 32,
+          "primitives": 1,
+          "bytes": 2096,
+          "sha256": "0f4bb3ff00f0a0fdeb065828ea02fa2300ab89f156e9f6f8feaf0b571010493b"
+        }
+      }
+    },
+    "conifer_a": {
+      "source": "conifer_a",
+      "kit": "biomes",
+      "seed": 1184840856,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "conifer_a-close.glb",
+          "triangles": 1664,
+          "primitives": 1,
+          "bytes": 111436,
+          "sha256": "38f43c6d45a8f5df32a272fff90bb2079e168f1e64ca4a19476eb8e7f856afb0"
+        },
+        "mid": {
+          "file": "conifer_a-mid.glb",
+          "triangles": 356,
+          "primitives": 1,
+          "bytes": 23880,
+          "sha256": "bc4cd7d4526de0cd79a48ce76e619c9ce40730c2ee39ab36e1f158330a0c8f15"
+        },
+        "map": {
+          "file": "conifer_a-map.glb",
+          "triangles": 52,
+          "primitives": 1,
+          "bytes": 2668,
+          "sha256": "a2c8740153684d50ea0973431da5901c5384be687942023ace568f267996959f"
+        }
+      }
+    },
+    "conifer_b": {
+      "source": "conifer_b",
+      "kit": "biomes",
+      "seed": 2473424102,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "conifer_b-close.glb",
+          "triangles": 1664,
+          "primitives": 1,
+          "bytes": 111828,
+          "sha256": "07415f31c71d80f11068b46337c72d34af8ac72ecb19502a403481dab9326397"
+        },
+        "mid": {
+          "file": "conifer_b-mid.glb",
+          "triangles": 356,
+          "primitives": 1,
+          "bytes": 23828,
+          "sha256": "7c53e0c0b20f2da93ee27f57ea7c035036c2b7923dbd05cea8a3d41cd793a0b2"
+        },
+        "map": {
+          "file": "conifer_b-map.glb",
+          "triangles": 52,
+          "primitives": 1,
+          "bytes": 2668,
+          "sha256": "bc7ffdb79c7db4b25abe919de10c4e3662aefa3d1ca1099eaf948f1535bea2d5"
+        }
+      }
+    },
+    "conifer_c": {
+      "source": "conifer_c",
+      "kit": "biomes",
+      "seed": 2225011995,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "conifer_c-close.glb",
+          "triangles": 1664,
+          "primitives": 1,
+          "bytes": 111384,
+          "sha256": "becf3617e2779ea65841eada9388c067dc6debe5a90465581940d14f133f51a0"
+        },
+        "mid": {
+          "file": "conifer_c-mid.glb",
+          "triangles": 356,
+          "primitives": 1,
+          "bytes": 23604,
+          "sha256": "ea49815a934e9d26d28b5bdb898bdad0c6ffd803d30cbfc7e5f0a379993f5172"
+        },
+        "map": {
+          "file": "conifer_c-map.glb",
+          "triangles": 52,
+          "primitives": 1,
+          "bytes": 2668,
+          "sha256": "78cbfa509d59c140a58b72318f638e4d080a3280fbd2a43c1fbc06326f998015"
+        }
+      }
+    },
+    "conifer_small_a": {
+      "source": "conifer_small_a",
+      "kit": "biomes",
+      "seed": 1334989178,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "conifer_small_a-close.glb",
+          "triangles": 1664,
+          "primitives": 1,
+          "bytes": 111672,
+          "sha256": "57f58f45a46a4c393e2592f316e9901f3134c58516b7376b78db23d40ac96678"
+        },
+        "mid": {
+          "file": "conifer_small_a-mid.glb",
+          "triangles": 356,
+          "primitives": 1,
+          "bytes": 23948,
+          "sha256": "6f487847034b50ec0e08eae15ae988978c34f492512654705fe3325b8fc225d1"
+        },
+        "map": {
+          "file": "conifer_small_a-map.glb",
+          "triangles": 52,
+          "primitives": 1,
+          "bytes": 2680,
+          "sha256": "a36950bc64aed4089cb028e23e96e3863ee713992f65fd6bcd3d400d75e60c3b"
+        }
+      }
+    },
+    "conifer_small_b": {
+      "source": "conifer_small_b",
+      "kit": "biomes",
+      "seed": 876276279,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "conifer_small_b-close.glb",
+          "triangles": 1664,
+          "primitives": 1,
+          "bytes": 111620,
+          "sha256": "e8d19e496569f63e007da431e58713acfbae69f3b5da572367ace5fc0072a38c"
+        },
+        "mid": {
+          "file": "conifer_small_b-mid.glb",
+          "triangles": 356,
+          "primitives": 1,
+          "bytes": 23672,
+          "sha256": "d73b86a91120f52ca5fb1f6d4282e89113f4eb96263f607f0c5e6f4fcfeda990"
+        },
+        "map": {
+          "file": "conifer_small_b-map.glb",
+          "triangles": 52,
+          "primitives": 1,
+          "bytes": 2684,
+          "sha256": "3a3485d53626fb53fd94ce80e8225357669322b71ddeeb27aa6c287cfbb3f8da"
+        }
+      }
+    },
+    "tree_fruit": {
+      "source": "tree_fruit",
+      "kit": "props",
+      "seed": 999919711,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "tree_fruit-close.glb",
+          "triangles": 1556,
+          "primitives": 1,
+          "bytes": 128192,
+          "sha256": "f49c3bfac89c0fddb4be13a36ec666075023e13125ddfbb79fd9e162d5db0f59"
+        },
+        "mid": {
+          "file": "tree_fruit-mid.glb",
+          "triangles": 288,
+          "primitives": 1,
+          "bytes": 25976,
+          "sha256": "a73233bb3f2127882b17e084735ef7298b3b24d9a8098182ef4d420c11199d0c"
+        },
+        "map": {
+          "file": "tree_fruit-map.glb",
+          "triangles": 64,
+          "primitives": 1,
+          "bytes": 3636,
+          "sha256": "d36dcc7d04fdf67b4d9250ffcbf8664d7b8efadf62864550250645cfdb515c25"
+        }
+      },
+      "sockets": [
+        {
+          "name": "apple_0",
+          "translation": [
+            -0.26412150263786316,
+            1.0959010124206543,
+            0.273336797952652
+          ]
+        },
+        {
+          "name": "apple_1",
+          "translation": [
+            -0.14085420966148376,
+            1.3481614589691162,
+            0.31183168292045593
+          ]
+        },
+        {
+          "name": "apple_2",
+          "translation": [
+            -0.045264456421136856,
+            1.0346598625183105,
+            0.6273119449615479
+          ]
+        },
+        {
+          "name": "apple_3",
+          "translation": [
+            0.09519794583320618,
+            1.2993700504302979,
+            0.3352835774421692
+          ]
+        },
+        {
+          "name": "apple_4",
+          "translation": [
+            0.3080359995365143,
+            1.0796369314193726,
+            0.43668219447135925
+          ]
+        },
+        {
+          "name": "apple_5",
+          "translation": [
+            0.2703222334384918,
+            1.4153848886489868,
+            0.18370242416858673
+          ]
+        },
+        {
+          "name": "apple_6",
+          "translation": [
+            0.573559582233429,
+            1.2079514265060425,
+            0.16636082530021667
+          ]
+        },
+        {
+          "name": "apple_7",
+          "translation": [
+            0.46001291275024414,
+            1.334153413772583,
+            -0.028029553592205048
+          ]
+        }
+      ]
     }
   }
 }

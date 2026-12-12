@@ -8,16 +8,26 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "hq05"), str(HERE.parents[1] / "vil
 
 from boundary import BOUNDARY
 from cargo import CARGO, CASKS, CRATES
+from envelope import apples
 from furniture import ARMS, FURNITURE
 from kit import ROOT
 from packing import catalogue, socket
 from publish import build
 from roads import ROADS
+from trees import TREES
 from water import FORD, WATER
 
 if __name__ == "__main__":
     rows = catalogue(ROOT)
-    extra = {}
+    extra = {
+        "tree_fruit": {
+            "kit": "props",
+            "node": "tree_fruit",
+            "variant": "fruit",
+            "footprint": [1, 1],
+            "sockets": apples(),
+        }
+    }
     extra["ford"] = {
         **rows["ford"],
         "sockets": [socket(f"ford_stone_{i}", [x, y, z, 0]) for i, (x, y, z, _) in enumerate(FORD)],
@@ -47,6 +57,6 @@ if __name__ == "__main__":
         "hq11",
         "Float line",
         "Dressed waterfront, street and island",
-        {**WATER, **CARGO, **FURNITURE, **BOUNDARY, **ROADS},
+        {**WATER, **CARGO, **FURNITURE, **BOUNDARY, **ROADS, **TREES},
         additional=extra,
     )
