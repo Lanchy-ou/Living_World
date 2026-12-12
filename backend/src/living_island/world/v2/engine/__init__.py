@@ -1,5 +1,6 @@
 """Deterministic v2 world state, initialization and boundary execution."""
 
+from .relief import Relief
 from .tick import TickResult, World, initialize
 from .validate import (
     ClockConfig,
@@ -16,6 +17,7 @@ __all__ = [
     "CueSetup",
     "DialogueConfig",
     "MapConfig",
+    "Relief",
     "ResidentSetup",
     "SensesConfig",
     "TickResult",

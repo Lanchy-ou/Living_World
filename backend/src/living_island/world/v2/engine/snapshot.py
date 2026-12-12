@@ -11,7 +11,7 @@ from pydantic import BaseModel, TypeAdapter
 from ..protocol import check_delivery_identity
 from ..rules import Pack
 from ..rules.schema import canonical_json_bytes
-from .state import Library, WorldState
+from .state import Library, StaticMap, WorldState
 from .validate import EnginePack
 
 if TYPE_CHECKING:
@@ -30,6 +30,9 @@ def _set_order(value: object) -> tuple[int, int | bytes]:
 def _snapshot_value(value: object) -> object:
     if is_dataclass(value):
         row = {entry.name: getattr(value, entry.name) for entry in fields(value)}
+        if isinstance(value, StaticMap) and value.relief is None:
+            # Keep existing flat-map snapshots byte-identical.
+            del row["relief"]
         if isinstance(value, Library):
             # Preserve validation order for additions that depend on an earlier rule.
             row["added_rules"] = tuple(value.added_rules.items())
@@ -66,6 +69,8 @@ def restore_snapshot(data: bytes, pack: Pack) -> World:
     from .tick import World, prepare_rules
 
     state = _STATE.validate_json(data, strict=True)
+    if state.static_map.relief is not None:
+        state.static_map.relief.validate_shape(state.static_map.rows)
     library = state.library
     if library.vocabulary_hash != pack.vocabulary_hash:
         raise ValueError("snapshot vocabulary hash differs from loaded content")

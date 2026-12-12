@@ -28,6 +28,7 @@ from ..protocol import (
 )
 from ..rules import Rule
 from .ids import EntityCounter
+from .relief import Relief
 
 type PropertyValues = dict[str, int | bool]
 type AwarenessKind = Literal["awake", "asleep", "unconscious"]
@@ -347,6 +348,7 @@ class StaticMap:
     step_costs: dict[Terrain, int]
     walk_budget: int
     opaque_terrains: frozenset[Terrain]
+    relief: Relief | None = None
 
     @property
     def width(self) -> int:
@@ -363,6 +365,13 @@ class StaticMap:
 
     def cost(self, point: Coord) -> int | None:
         return self.step_costs.get(self.terrain(point))
+
+    def climb_cost(self, origin: Coord, destination: Coord) -> int:
+        if self.relief is None:
+            return 0
+        elevations = self.relief.elevations
+        rise = elevations[destination.y][destination.x] - elevations[origin.y][origin.x]
+        return max(0, rise) * self.relief.stamina_per_level
 
 
 @dataclass(frozen=True)
@@ -496,3 +505,4 @@ class BoundTurn:
 class TickActivity:
     action: Action | None
     tiles_traversed: int
+    climb_cost: int = 0

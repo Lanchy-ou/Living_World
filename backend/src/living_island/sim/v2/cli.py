@@ -29,7 +29,7 @@ from living_island.sim.equivalence.v2_extract import (
 from living_island.world.content import EffectiveConfig
 from living_island.world.protocol import TERRAIN_BY_SYMBOL
 from living_island.world.space import OPAQUE_SYMBOLS
-from living_island.world.v2.engine import World, initialize
+from living_island.world.v2.engine import Relief, World, initialize
 from living_island.world.v2.engine.validate import (
     ClockConfig,
     CueSetup,
@@ -41,6 +41,7 @@ from living_island.world.v2.engine.validate import (
 )
 from living_island.world.v2.protocol import Coord, Terrain
 from living_island.world.v2.rules import load_vocabulary
+from living_island.world.v2.rules.schema import content_hash
 
 from .compat.bridge import LegacyBridge
 from .compat.config import BoundCompatPack, load_compat_pack
@@ -139,19 +140,30 @@ class DigestJournal(PacketJournal):
 
 
 def build_world_setup(
-    bound: BoundCompatPack, config: EffectiveConfig, *, pack_ids: tuple[str, ...]
+    bound: BoundCompatPack,
+    config: EffectiveConfig,
+    *,
+    pack_ids: tuple[str, ...],
+    relief: Relief | None = None,
 ) -> WorldSetup:
     """Translate the registered island and the active pack IDs into an engine setup."""
     perception = config.perception
+    map_hash = bound.manifest.map_sha256
+    run_id = config.meta.run_id
+    if relief is not None:
+        # Keep the pinned base map intact. Bind both elevation and the rate to this run.
+        map_hash = content_hash({"base": map_hash, "relief": relief.model_dump(mode="json")})
+        run_id = f"{run_id}-relief-{map_hash}"
     return WorldSetup(
         world_id=config.meta.world_id,
-        run_id=config.meta.run_id,
+        run_id=run_id,
         seed=config.meta.seed,
         config_hash=bound.manifest.effective_config_sha256,
-        map_hash=bound.manifest.map_sha256,
+        map_hash=map_hash,
         static_map_ref=config.map.layout_file,
         pack_ids=pack_ids,
         terrain=MapConfig(
+            relief=relief,
             rows=tuple(
                 tuple(TERRAIN_BY_SYMBOL[symbol] for symbol in row) for row in bound.map_rows
             ),

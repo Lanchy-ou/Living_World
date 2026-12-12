@@ -6,7 +6,7 @@ from pathlib import Path
 from living_island.sim.v2.cli import build_world_setup
 from living_island.sim.v2.compat import CompatManifest, load_compat_pack
 from living_island.world.content import EffectiveConfig
-from living_island.world.v2.engine import WorldSetup
+from living_island.world.v2.engine import Relief, WorldSetup
 from living_island.world.v2.rules import Pack, Vocabulary, load_pack
 
 
@@ -24,6 +24,7 @@ def load_starter_pack(
     *,
     map_path: Path | None = None,
     seed: int | None = None,
+    relief_path: Path | None = None,
 ) -> StarterScenario:
     """Bind the base once to admitted bytes, then validate the overlay on those values."""
     base = load_compat_pack(
@@ -31,5 +32,6 @@ def load_starter_pack(
     )
     pack = load_pack(directory, vocabulary, bindings=base.bindings)
     config = EffectiveConfig.model_validate(base.config)
-    setup = build_world_setup(base, config, pack_ids=pack.pack_ids)
+    relief = None if relief_path is None else Relief.model_validate_json(relief_path.read_bytes())
+    setup = build_world_setup(base, config, pack_ids=pack.pack_ids, relief=relief)
     return StarterScenario(pack, setup, base.manifest)
