@@ -270,3 +270,40 @@ owner and engine decisions. The art grants no traversal of rock.
    PR CI, independent Gate 2 and owner acceptance.
 7. `open_questions` — Art approval and the semantics of future terrain.
    No production promotion, PR or merge.
+
+## Gate 2 review (Claude Opus, independent reviewer, 2026-12-12)
+
+**Verdict: PASS.** Reviewed `481d778`, a clean merge of VIS-10 (`7c36e53`, Gate 2 PASS,
+since merged as #112) into the executor's result `286d94b`; `git diff 2beedf3 286d94b`
+equals `git diff 7c36e53 481d778`. The reviewer did not write this work.
+
+| Command (review worktree at `481d778`) | Exit | Result |
+| --- | --- | --- |
+| `pnpm --dir frontend install --frozen-lockfile` | 0 | |
+| `lint` / `typecheck` / `build` | 0 / 0 / 0 | 5 existing warnings in generated files; no kit names or kit GLBs in `dist/` |
+| `run test:schema` / `run test` | 0 / 0 | 17 + 3 + 4; 324/324 |
+| `python tools/blender/lands/test_build.py -v` | 0 | 2/2 |
+
+- Scope: 47 files, all in the card's allowed list; no production, `render3d/`, backend,
+  spec, ADR, lockfile or generated files; other cards unchanged; no other kit GLB changed.
+- Additivity, scripted: lands nodes 1,431 → 1,458 with every old node byte-equal; catalogue
+  rows 477 → 486 with the first 477 an exact prefix; record SHA-256 matches the GLB; the
+  index sum 338,991 equals the record total. All nine new pieces have `_mid`/`_map`
+  copies, minimum Y 0, fit in ±0.5 tile and meet plan §3 (fir 1,844/770/60 on the tree line,
+  the rest at most 2,816/800/45).
+- Deterministic (seeded `noise()`, no `Math.random` or clock reads). The `biomes/stage.ts`
+  culling change keeps old bounds for every other board (default rise 0).
+- Mutation checks: lowering the trail alpha (`valleyMarks.ts:94`) fails the trail test;
+  removing `firspire` from the tree line fails the budget-line test.
+- Evidence: 24 WebPs, 2,485,604 bytes, largest 225,592; two viewed and confirmed as real
+  captures; the card's numbers match the committed JSON.
+
+Nits (not blocking): the rise-aware culling in `biomes/stage.ts:175-182` has no node test
+(only the capture sweep covers it); `kit-lands.test.mjs:497,519,522` uses a bare `477`;
+`valleySurface.ts:28` patches the page's own clay material instance at runtime.
+
+**For the owner:** `docs/plans/asset-expansion-plan-v0.1.md` §2 item 6 says this round
+makes no relief ("flat first"). VIS-11 shows relief on its dev page only (labelled
+non-replay; Watch and the world are unchanged), and its Deviations section does not
+name §2 item 6. Relief in the real world is MT-01/MT-02's job, which waits for your
+spec sign-off.
