@@ -38,3 +38,21 @@ export function playbackBeat(startMs: number, ticksPerSecond: number) {
     return true;
   };
 }
+
+type Scheduler = Pick<Window, "performance" | "requestAnimationFrame" | "cancelAnimationFrame" | "setInterval" | "clearInterval">;
+
+/** Only terrain Watch needs to prevent two ticks between paints from hiding a recorded walk. */
+export function startPlaybackClock(scheduler: Scheduler, mode: "watch" | "debug", bundle: ReplayBundle | null,
+  speed: number, tick: () => void) {
+  if (mode === "watch" && bundle?.terrain !== undefined) {
+    const due = playbackBeat(scheduler.performance.now(), speed);
+    function frame(now: number) {
+      id = scheduler.requestAnimationFrame(frame);
+      if (due(now)) tick();
+    }
+    let id = scheduler.requestAnimationFrame(frame);
+    return () => scheduler.cancelAnimationFrame(id);
+  }
+  const id = scheduler.setInterval(tick, 1000 / speed);
+  return () => scheduler.clearInterval(id);
+}

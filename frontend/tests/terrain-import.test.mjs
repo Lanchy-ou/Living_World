@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { playbackBeat } from "../src/replay/clock.ts";
+import { playbackBeat, startPlaybackClock } from "../src/replay/clock.ts";
 import { createReplayWithSource } from "../src/p3/loadState.ts";
 import { example, schema, schemaV3 } from "./lib/env.mjs";
 import { createReplayValidator } from "../src/replay/validate.ts";
@@ -89,6 +89,30 @@ test("opening the guided example is distinguishable from importing the same byte
   await Promise.all([load.file(guided), load.file(picked)]);
   assert.deepEqual(seen, [true, false, false]);
 });
+
+for (const [file, bundle] of [
+  ["display/0.2", example()], ["display/0.3", ridge.display], ["terrain/0.1", validator.validateValue(ridge).bundle],
+]) for (const mode of ["debug", "watch"]) {
+  const byFrame = file === "terrain/0.1" && mode === "watch";
+  test(`${mode} plays ${file} using ${byFrame ? "animation frames" : "an interval"}`, () => {
+    const calls = [];
+    let fire, ticks = 0;
+    const scheduler = {
+      performance: { now: () => 0 },
+      requestAnimationFrame(callback) { fire = callback; return calls.push("frame"); },
+      cancelAnimationFrame(id) { calls.push(["cancel", id]); },
+      setInterval(callback, ms) { fire = callback; return calls.push(["interval", ms]); },
+      clearInterval(id) { calls.push(["clear", id]); },
+    };
+    const stop = startPlaybackClock(scheduler, mode, bundle, 4, () => ticks++);
+    fire(250);
+    stop();
+    assert.equal(ticks, 1);
+    assert.deepEqual(calls, byFrame
+      ? ["frame", "frame", ["cancel", 2]]
+      : [["interval", 250], ["clear", 1]]);
+  });
+}
 
 test("mountain playback preserves the selected cadence without skipping a walk after a blocked paint", () => {
   const due = playbackBeat(0, 16);

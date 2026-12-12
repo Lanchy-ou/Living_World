@@ -7,6 +7,9 @@ const direction = new Vector3(sin * pitch, pitch, cos * pitch);
 const right = new Vector3(cos, 0, -sin);
 const back = new Vector3(sin, 0, cos);
 
+type CameraField = Pick<TerrainField, "width" | "height" | "land"> &
+  ({ hasRelief: false } | Pick<TerrainField, "hasRelief" | "groundY" | "minY" | "maxY">);
+
 /** World-to-stage coordinates use CSS pixels, independent of the backing-store DPR. */
 export class MapCamera {
   readonly camera = new OrthographicCamera();
@@ -23,7 +26,7 @@ export class MapCamera {
   private readonly land: readonly (Point & { y: number })[];
   private readonly lift: (x: number, z: number) => number;
 
-  constructor(field: TerrainField) {
+  constructor(field: CameraField) {
     this.lift = field.hasRelief ? field.groundY : () => 0;
     this.land = field.land.map(({ x, z }) => ({ x, y: this.lift(x, z), z }));
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
@@ -42,7 +45,8 @@ export class MapCamera {
       worldH: (near - far + 3.4) * pitch };
     this.centre = right.clone().multiplyScalar((left + rightEdge) / 2)
       .addScaledVector(back, (near + far) / 2 - 0.65);
-    this.distance = Math.hypot(field.width, field.height) + Math.max(Math.abs(field.minY), Math.abs(field.maxY)) + 32;
+    const rise = field.hasRelief ? Math.max(Math.abs(field.minY), Math.abs(field.maxY)) : 0;
+    this.distance = Math.hypot(field.width, field.height) + rise + 32;
     this.camera.near = 0.1;
     this.camera.far = this.distance * 3;
   }
