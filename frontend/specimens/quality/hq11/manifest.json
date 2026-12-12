@@ -1,0 +1,90 @@
+{
+  "id": "hq11",
+  "title": "Float line",
+  "approach": "Dressed waterfront, street and island",
+  "stops": {
+    "close": {
+      "file": "quay_pier-close.glb",
+      "triangles": 7396,
+      "primitives": 2,
+      "bytes": 486432,
+      "sha256": "7f59422dedebe278d73e4c063d134f66f8e9ebfbf7e429e79fb7a8f1cbbd52c6"
+    },
+    "mid": {
+      "file": "quay_pier-mid.glb",
+      "triangles": 1132,
+      "primitives": 2,
+      "bytes": 90904,
+      "sha256": "7c94e7ba3aa560dc754ffb63656205d0fa54f5069676ca37ee8486adea21237b"
+    },
+    "map": {
+      "file": "quay_pier-map.glb",
+      "triangles": 146,
+      "primitives": 1,
+      "bytes": 10324,
+      "sha256": "9b86faa050b83438f027961c3f313bfb7b617dc29c9e66e7d02e7c419eff76c7"
+    }
+  },
+  "textures": [
+    {
+      "file": "../hq05/close-orm.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "591e32f34bf72d407b14af2db4e5cfed367c6dc61f36e8872755abbd83732c26"
+    },
+    {
+      "file": "../hq05/close-press.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "0610fc8bac0d5ba98b0f1da1592be98a5146832c6c8ab53f038a4fc16579affb"
+    },
+    {
+      "file": "../hq05/close-wash.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "642241ef9462af2dba043b14b89d1409d77c536d25599693c4c8864d3e5e9f85"
+    },
+    {
+      "file": "../hq05/mid-orm.png",
+      "size": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "sha256": "1a3fbde6affb26955dd41211febe64b5c5099f7f6ecfe66b6aec65244572da06"
+    },
+    {
+      "file": "../hq05/mid-press.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "599789bde77190fa94bb5d20617a84306bee1df0ac50d117594cb9a92a2013b3"
+    },
+    {
+      "file": "../hq05/mid-wash.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "747c91f7de0eb587c5dac79e3f0c1d2e644717ba5ebfdc795a3a0a451601f66f"
+    }
+  ],
+  "footprint": [
+    2,
+    1
+  ],
+  "anchor": "centred, ground y=0, street +Z",
+  "preview": "quay_pier"
+}
