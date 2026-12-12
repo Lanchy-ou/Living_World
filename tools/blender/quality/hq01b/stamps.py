@@ -78,6 +78,44 @@ def scales(x, y, version):
     return h, tint(rgb("192D42"), blue*coat[..., None], ink), .64+.10*brush-.08*hand
 
 
+def glass(x, y):
+    """Honey under a translucent-looking slip, with a reserved highlight."""
+    u, v = x/.238, y/.287
+    # A dragged thumb leaves a ridge of thicker amber next to the putty.
+    rim = smooth(.0, .092, np.minimum.reduce([u, 1-u, v, 1-v]))
+    glow = np.exp(-3*((u-.48)**2+(v-.17)**2))
+    hi = np.exp(-((u-.19+.12*v)/.035)**2 - ((v-.75)/.21)**4)
+    fleck = np.exp(-((u-.134)/.036)**2 - ((v-.455)/.032)**2)
+    slip = tint(rgb("E88D36"), rgb("FFF3AB"), glow)
+    warm = tint(rgb("9B4725"), slip, .42+.58*rim)
+    h = .006*rim+.004*np.sin(u*np.pi)*np.sin(v*np.pi)+.0005*comb(x, y)
+    return h, tint(warm, rgb("FFFBD7"), hi+fleck), .42-.085*glow
+
+
+def roll(x, y):
+    """Throwing lines and a double collar on a curved section of ridge."""
+    a = x+.0011*np.sin(44*y)+.0015*np.sin(89*y+2*x)
+    cut = np.exp(-((a-.047)/.004)**2) + np.exp(-((a-.063)/.003)**2)
+    tooth = comb(x*.61, y*.37)
+    h = .003*tooth-.0022*cut+.0009*np.cos(a*253)
+    slip = tint(rgb("2A526C"), rgb("488691"), .44+.15*tooth+.28*np.sin(10*y+.22))
+    return h, tint(slip, rgb("122E45"), cut*.63), .61+.055*tooth
+
+
+def tread(x, y):
+    # Score a repeating wave, then rub it thin where feet turn in the middle.
+    pressure = .46+.54*smooth(.08, .32, abs(x-.56))
+    wave = np.sin(2*np.pi*x/.14)
+    line = np.exp(-((y-.056-.013*wave)/.004)**2)
+    lip = np.exp(-((y-.026)/.004)**2) + np.exp(-((y-.086)/.004)**2)
+    mark = (line+.64*lip)*pressure
+    grain = comb(x*1.8, y*1.3)
+    rock = tint(rgb("B68965"), rgb("E1C39E"), .55+.29*grain+.1*comb(y, x))
+    edge = smooth(0, .018, np.minimum.reduce([x, 1.12-x, y, .222-y]))
+    h = (.009 + .0013*grain - .004*mark)*edge
+    return h, tint(rock, rgb("774638"), mark), .79-.05*grain
+
+
 def boards(x, y, kind):
     width, pitch, dark, light, seam = {
         "siding": (3, 3/19, "D49459", "FFE4AC", "844829"),
@@ -136,6 +174,9 @@ CHARTS = {
     "stone": ((1280, 1136, 768, 160), (3, .24)),
     "shutter": ((1280, 1296, 160, 608), (.17, .72)),
     "beam": ((0, 1392, 1280, 96), (3.2, .16)),
+    "glass": ((1456, 1632, 224, 256), (.238, .287)),
+    "roll": ((1696, 1504, 336, 528), (.328, .53)),
+    "tread": ((1456, 1312, 592, 160), (1.12, .222)),
 }
 
 
@@ -165,12 +206,20 @@ class Atlas:
             x, y = grid(name)
             if name == "roof":
                 height, color, rough = scales(x, y, version)
+            elif name == "roll":
+                height, color, rough = roll(x, y)
+            elif name == "glass":
+                height, color, rough = glass(x, y)
+            elif name == "tread":
+                height, color, rough = tread(x, y)
             elif name in ("stone", "brick"):
                 height, color, rough = stones(x, y, name == "brick")
             else:
                 height, color, rough = boards(x, y, name)
             tooth = rng.standard_normal(x.shape, dtype=np.float32)
-            height = height + .00019*tooth
+            height = height + (.00005 if name == "glass" else .00019)*tooth
+            if name == "brick":
+                height[:, -1] = height[:, 0]
             self.height[name] = height
             n, ao, k = bake(height, width, length, None)
             # Pigment collects in incisions. AO stays separate from colour.

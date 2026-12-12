@@ -114,7 +114,7 @@ class Clay:
 
     def lathe(self, profile, colour):
         r, z = np.array(profile).T
-        t = np.linspace(0, TAU, self.res+1)
+        t = np.linspace(0, TAU, self.res*(3 if self.fine else 2)+1)
         points = np.stack((np.outer(r, np.cos(t)), np.outer(r, np.sin(t)),
                            np.broadcast_to(z[:, None], (len(z), len(t)))), -1)
         v = np.gradient(points, axis=0)

@@ -1,0 +1,98 @@
+{
+  "id": "hq01b",
+  "title": "Tern House",
+  "approach": "B \u00b7 sculpt and bake",
+  "stops": {
+    "close": {
+      "file": "close.glb",
+      "triangles": 65742
+    },
+    "mid": {
+      "file": "mid.glb",
+      "triangles": 9294
+    },
+    "map": {
+      "file": "map.glb",
+      "triangles": 1228
+    }
+  },
+  "textures": [
+    {
+      "file": "close-slip.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "close-normal.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "close-orm.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "mid-slip.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "mid-normal.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "mid-orm.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "map-slip.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "map-normal.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG"
+    },
+    {
+      "file": "map-orm.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG"
+    }
+  ],
+  "footprint": [
+    3,
+    2
+  ],
+  "anchor": "centred, ground y=0, street +Z"
+}

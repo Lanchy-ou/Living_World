@@ -25,7 +25,7 @@ def panel(m, name, origin, color, depth=.012, u0=0, span=1):
         start = round(u0*(h.shape[1]-1))
         stop = start + round(span*(h.shape[1]-1))+1
         d = h[:, start:stop]
-        if name in ("siding", "shutter", "beam", "stone", "door"):
+        if name in ("siding", "shutter", "beam", "stone", "door", "glass"):
             # Keep the procedural chart dense but don't oversample quiet planes.
             step = 3 if name == "siding" else 2
             d = d[np.ix_(*[np.r_[0:n-1:step, n-1] for n in d.shape])]
@@ -58,9 +58,13 @@ def arch(m, z, r, border, y, depth, color):
 
 def round_light(m, pos, r, crossed):
     with m.at(pos):
-        for y, k, color in [(0, 1.14, SHADOW), (-.019, 1, MILK), (-.041, .86, OAK),
-                            (-.048, .75, "FFCD67")]:
-            m.ball((0, y, 0), (k*r, .038, k*r), color)
+        # Turn the concentric seats on a common axis. Intersecting flattened
+        # spheres made an unintended scallop in the glass at inspection scale.
+        with m.at((0, 0, 0), (PI/2, 0, 0)):
+            m.lathe([(1.12*r, -.024), (1.14*r, .016), (1.06*r, .033), (.93*r, .033)], SHADOW)
+            m.lathe([(1.04*r, .03), (r, .066), (.85*r, .068), (.8*r, .057)], MILK)
+            m.lathe([(.83*r, .066), (.72*r, .069), (.69*r, .056)], OAK)
+            m.lathe([(.72*r, .056), (.65*r, .065), (.40*r, .076), (.0001, .08)], "FFCD67")
         if m.fine:
             arc = np.linspace(0, 2*PI, 41)
             m.cord([(r*.91*math.cos(t), -.069, r*.91*math.sin(t)) for t in arc],
@@ -72,7 +76,7 @@ def round_light(m, pos, r, crossed):
             for i in range(8):
                 t = i*PI/4
                 m.ball((r*.92*math.cos(t), -.081, r*.92*math.sin(t)), (.007,)*3, OAK)
-            m.ball((-.034, -.086, .034), (.028, .005, .013), "FFF2B6", (0, -.62, 0))
+            m.ball((-.034, -.076, .034), (.028, .006, .013), "FFF2B6", (0, -.62, 0))
 
 
 def window(m, planted=False):
@@ -82,11 +86,10 @@ def window(m, planted=False):
         m.box((0, -.111, .83), (.52, .039, .64), "FFCD67")
     else:
         for side in (-1, 1):
-            for k, color in [(.672, "FFE495"), (.973, "FFCD67")]:
+            for k in [.672, .973]:
                 x = side*.128
-                m.box((x, -.112, k), (.239, .041, .29), color, .017)
-                if m.fine:
-                    m.box((x-.086, -.135, k+.076), (.016, .006, .084), "FFF3BE", .002)
+                m.box((x, -.105, k), (.248, .036, .302), "784225", .008)
+                panel(m, "glass", (x-.119, -.124, k-.1435), "FFCD67", .008)
             m.box((.276*side, -.126, .825), (.052, .088, .69), MILK, .009)
         for z in [.499, 1.151]:
             m.box((0, -.126, z), (.558, .09, .056), MILK, .009)
@@ -97,7 +100,8 @@ def window(m, planted=False):
         with m.at((.404*side, -.067, .815), (0, side*.017, side*-.11)):
             m.box((0, 0, 0), (.179, .066, .73), OIL, .012)
             if not m.far:
-                panel(m, "shutter", (-.085, -.032, -.36), JADE)
+                with m.at((0, 0, 0), (0, PI if side == -1 else 0, 0)):
+                    panel(m, "shutter", (-.085, -.032, -.36), JADE)
                 for z in [-.26, .26]:
                     m.box((0, -.052, z), (.177, .037, .061), JADE, .008)
                     if m.fine:
@@ -142,6 +146,11 @@ def door(m):
     if not m.far:
         round_light(m, (0, -.17, .948), .147, False)
         m.box((0, -.129, 1.352), (.121, .215, .148), "E0AD71", .016)
+        if m.fine:
+            # A moulded five-lobed cockle, repeated in negative in the roof.
+            for t in np.linspace(-1.05, 1.05, 5):
+                m.ball((.032*math.sin(t), -.241, 1.329+.032*math.cos(t)),
+                       (.012, .009, .035), MILK, (0, t, 0))
         for z in [.304, .78]:
             m.box((-.229, -.164, z), (.185, .027, .05), SHADOW, .008)
             if m.fine:
@@ -157,6 +166,11 @@ def door(m):
     m.box((0, -.16, .05), (1.012, .484, .10), "967059", .022)
     m.box((0, -.164, .109), (.957, .462, .06), "CBA57D", .019)
     m.box((0, -.454, .034), (1.135, .24, .068), "AA876E", .021)
+    if not m.far:
+        with m.at((0, -.565, .067), (-PI/2, 0, 0)):
+            panel(m, "tread", (-.56, 0, 0), "BA966E", .008)
+        for side in (-1, 1):
+            m.box((.42*side, -.387, .109), (.014, .024, .048), "8B5B46", .006)
 
 
 def shell(m):
@@ -234,9 +248,20 @@ def deck(m, back):
         v, relief = (np.stack(arr) for arr in zip(*rows))
         u = np.broadcast_to(line, v.shape)
     coords = np.stack((u-w/2, v, bow(u-w/2)+relief), -1)
-    m.skin(coords, BLUE if m.level == "block" else uv("roof", u, v))
-    m.skin([np.stack((x, x*0, bow(x)-.02), -1), coords[0, np.linspace(
-        0, coords.shape[1]-1, steps, dtype=int)]], "24465D")
+    if m.level == "high":
+        m.skin(coords, uv("roof", u, v))
+    else:
+        # The normal atlas already carries the lip slope. Supply the smooth
+        # underlying slab frame so the raised strips do not light it twice.
+        n = np.zeros_like(coords)
+        x = coords[..., 0]
+        n[..., 0] = -.118*x/1.61**2-.039*np.cos(3*x)
+        n[..., 2] = 1
+        m.skin(coords, BLUE if m.level == "block" else uv("roof", u, v),
+               n/np.linalg.norm(n, axis=-1, keepdims=True))
+    foot = coords[0].copy()
+    foot[:, 2] = bow(foot[:, 0])-.02
+    m.skin([foot, coords[0]], "24465D")
     for s in [-1, 1]:
         m.box((s*1.603, length/2, .006), (.119, length+.088, .206), "7F4930", .021)
         m.box((s*1.619, length/2, .106), (.118, length+.111, .093), "2E6273", .024)
@@ -245,6 +270,23 @@ def deck(m, back):
     if not m.far:
         for x in np.linspace(-1.398, 1.398, 9):
             m.box((x, .168, -.142+bow(x)), (.093, .40, .093), OAK, .012)
+
+
+def collar(m, a, top):
+    """Unroll the top of the clay tube into one mould. Back it with a solid core."""
+    if m.level == "high":
+        # A repeat has two curved tool strokes. Quarter density is enough
+        # around the circumference, with closer sampling across the ridges.
+        d = m.atlas.height["roll"][::4, ::2]
+        u, v = grid("roll", d.shape[1], d.shape[0])
+    else:
+        u, v = grid("roll", 6 if m.fine else 2, 13 if m.fine else 7)
+        d = 0
+    angle = PI+.35-(PI+.70)*v/.53
+    r = .149 - .017*u/.328 + d
+    x = a+u
+    points = np.stack((x, r*np.cos(angle), top+bow(x)+.021+r*np.sin(angle)), -1)
+    m.skin(points, uv("roll", u, v))
 
 
 def roof(m):
@@ -265,10 +307,7 @@ def roof(m):
         for i, a in enumerate(np.linspace(-1.646, 1.646, 11)):
             h = top+bow(a)+.021
             if i < 10:
-                run = np.linspace(a, a+.328, 8 if m.fine else 3)
-                color = ("356479", "407789", "3D677D", "377487")[i % 4]
-                m.cord([(t, 0, top+bow(t)+.021) for t in run],
-                       np.linspace(.149, .132, len(run)), color)
+                collar(m, a, top)
             m.cord([(a+t, 0, h) for t in (-.029, -.016, .012, .025)],
                    [.135, .16, .16, .14], "589495")
             if m.fine:
@@ -294,7 +333,7 @@ def chimney(m):
                 if m.fine:
                     for x in (-.172, 0, .172):
                         m.ball((x, -.25, .305), (.011, .008, .011), GOLD)
-                m.box((.216, -.105, .274), (.041, .286, .129), "436B63", .008, (PITCH, 0, 0))
+                m.box((.216, -.098, .279), (.041, .237, .108), "436B63", .008, (PITCH, 0, 0))
         for i in range(4):
             with m.at((0, 0, 0), (0, 0, PI/2*i)):
                 panel(m, "brick", (-.18, -.18, 0), TERRA, .02, i/4, .25)
@@ -304,7 +343,7 @@ def chimney(m):
             m.box((0, 0, .751), (.248, .246, .14), TERRA)
         else:
             m.box((0, 0, .685), (.446, .446, .023), "AE5C3C", .008)
-            m.lathe([(.16, .697), (.155, .713), (.142, .719)], "693B31")
+            m.lathe([(.16, .691), (.155, .704), (.136, .711)], "693B31")
             if m.fine:
                 for a in range(4):
                     with m.at((0, 0, 0), (0, 0, a*PI/2)):
