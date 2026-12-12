@@ -30,7 +30,7 @@ def linear(hex_colour, gain=1):
 
 
 @lru_cache(None)
-def finish(name):
+def finish(name, weathered):
     roughness, metal, depth = FINISH[name]
     material = bpy.data.materials.new(name)
     material.use_nodes = True
@@ -46,6 +46,43 @@ def finish(name):
 
     link = tree.links.new
     colour = node("ObjectInfo", -720, 480).outputs["Color"]
+    if weathered and name != "glass":
+        # Real-world texture scale. Linked tiles pick up different portions of the dust.
+        point = node("NewGeometry", -1550, 70).outputs["Position"]
+        if name == "pine":
+            point = node("TexCoord", -1550, 40).outputs["Object"]
+            grain = node("VectorMath", -1320, 100)
+            grain.operation = "MULTIPLY"
+            grain.inputs[1].default_value = (2.7, 2.7, .42)
+            link(point, grain.inputs[0])
+            point = grain.outputs[0]
+
+        def fleck(scale, y):
+            noise = node("TexNoise", -1090, y)
+            noise.inputs["Scale"].default_value = scale
+            noise.inputs["Detail"].default_value = 2.5
+            noise.inputs["Roughness"].default_value = .68
+            link(point, noise.inputs["Vector"])
+            return noise.outputs["Fac"]
+
+        def wash(base, signal, strength, y):
+            blend = node("MixRGB", -455, y)
+            blend.blend_type = "OVERLAY"
+            blend.inputs[0].default_value = strength
+            link(base, blend.inputs[1])
+            link(signal, blend.inputs[2])
+            return blend.outputs[0]
+
+        broad = fleck(12, 290)
+        fine = fleck(172, -60)
+        wash_strength = {"slip": .59, "stone": .54, "paint": .30, "brass": .23, "pine": .65}
+        colour = wash(colour, broad, wash_strength[name], 390)
+        colour = wash(colour, fine, .42, 90)
+        bump = node("Bump", -221, -187)
+        bump.inputs["Distance"].default_value = depth
+        bump.inputs["Strength"].default_value = .46
+        link(fine, bump.inputs["Height"])
+        link(bump.outputs[0], bsdf.inputs["Normal"])
     link(colour, bsdf.inputs["Base Color"])
     if name == "glass":
         link(colour, bsdf.inputs["Emission Color"])
@@ -79,7 +116,7 @@ def loft(rings, close=True):
             faces.append((a, b, b + n, a + n))
     if close:
         faces.extend((tuple(reversed(range(n))), tuple(range(k + n, k + 2 * n))))
-    return sum(rings, []), faces
+    return [point for ring in rings for point in ring], faces
 
 
 def lathe(profile, steps=20):
@@ -87,7 +124,7 @@ def lathe(profile, steps=20):
                   for i in range(steps)] for r, z in profile])
 
 
-def stock(name, verts, faces, bevel, segments, rounded):
+def stock(name, verts, faces, bevel, segments, rounded, profile):
     """Cut a master once, rolling edges and weighting normals toward broad faces."""
     bm = bmesh.new()
     points = [bm.verts.new(v) for v in verts]
@@ -97,7 +134,7 @@ def stock(name, verts, faces, bevel, segments, rounded):
     if bevel:
         edges = [e for e in bm.edges if e.calc_face_angle() > .55]
         bmesh.ops.bevel(bm, geom=edges, offset=bevel,
-                        segments=segments, clamp_overlap=True, affect="EDGES")
+                        segments=segments, profile=profile, clamp_overlap=True, affect="EDGES")
     bm.normal_update()
     for face in bm.faces:
         face.smooth = bool(bevel or rounded)
@@ -142,8 +179,9 @@ class Bench:
             bevel = 0
         key = (tuple(map(tuple, verts)), tuple(faces), bevel, segments, rounded, material)
         if key not in self.library:
-            mesh = stock(name, verts, faces, bevel, segments, rounded)
-            mesh.materials.append(finish(material))
+            mesh = stock(name, verts, faces, bevel, segments, rounded,
+                         .5 if self.stage >= 4 else 0)
+            mesh.materials.append(finish(material, self.stage >= 5))
             self.library[key] = mesh
         obj = bpy.data.objects.new(name, self.library[key])
         self.house.objects.link(obj)

@@ -1,9 +1,10 @@
 """A sawn frame with infill boards cut around the openings."""
 
+import itertools
 import random
 
 from bench import PI, lathe, solid
-from roof import BONE, OAK, roof
+from roof import OAK, roof
 
 PINE = ("CC884C", "D89A5E", "D89557", "D5915A", "DAA368")
 ASH = ("CFAF8E", "BF9D82", "DFBF9A", "B99075", "CAB393")
@@ -20,7 +21,7 @@ def frame(b, half, holes):
     b.box("Sole", (0, .015, .229), (2 * half - .118, .11, .081), OAK)
     b.box("Plate", (0, .022, 1.425), (2 * half - .105, .139, .129), OAK)
     edges = [-half + .056] + [x + j * w for x, w, _ in holes for j in (-1, 1)] + [half - .056]
-    for i, (left, right) in enumerate(zip(edges, edges[1:])):
+    for i, (left, right) in enumerate(itertools.pairwise(edges)):
         top = 1.385 if i % 2 == 0 else holes[i // 2][2]
         if top <= .26:
             continue
@@ -38,7 +39,7 @@ def frame(b, half, holes):
     edge = half + .03 if half == 1.5 else half - .15
     cuts = [-edge] + [-edge + 2 * edge * j / n + b.rng.uniform(-.07, .07)
                       for j in range(1, n)] + [edge]
-    for a, d in zip(cuts, cuts[1:]):
+    for a, d in itertools.pairwise(cuts):
         h = b.rng.uniform(.183, .199)
         b.box("Beach stone", ((a + d) / 2, .051, h / 2),
               (d - a - .008, b.rng.uniform(.158, .191), h),

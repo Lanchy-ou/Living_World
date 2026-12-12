@@ -1,5 +1,6 @@
 """A lapped roof, built from the eave up. Coordinates on each deck are in-plane."""
 
+import itertools
 from math import cos, sin
 
 from bench import PI, solid
@@ -48,7 +49,7 @@ def course(b, row):
         b.part("Course", (0, y, 0), (strip, faces), "397483", "slip",
                gain=rng.uniform(.93, 1.10))
         return
-    for left, right in zip(cuts, cuts[1:]):
+    for left, right in itertools.pairwise(cuts):
         x = (left + right) / 2
         pigment = rng.choice(SLATES)
         offset = rng.uniform(-.006, .006)
