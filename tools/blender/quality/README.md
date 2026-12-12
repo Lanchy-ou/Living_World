@@ -123,3 +123,9 @@ and the lossless runtime folder to
 This keeps the full 2000 × 1250 frame, at WebP quality 82 (76 in the Cove), and
 adds lossless 480 × 360 centre crops for the day material roof, window and door.
 For pixel comparisons use the crops or the original lossless sets.
+
+For the extra lossless LOD sheet, render the single GLBs into three folders
+under the same `--out`, using `--task close`, `--task mid` and `--task map`.
+Use EEVEE material by day with the four cameras `--view roof eaves window door`.
+Give that output root to `evidence.py` as `--forced PATH`. Each row uses one
+camera, with the same 1040 × 700 native pixels across Close, Mid and Map.

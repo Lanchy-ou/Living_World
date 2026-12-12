@@ -12,6 +12,24 @@ SIZE = (round(RIG["width"] * RIG["dpr"]), round(RIG["height"] * RIG["dpr"]))
 STOPS = ("close", "mid", "map")
 
 
+def centre(image, width=480, height=360):
+    x, y = SIZE[0] // 2, SIZE[1] // 2
+    return image.crop((x - width // 2, y - height // 2, x + width // 2, y + height // 2))
+
+
+def lod_sheet(folder):
+    """One variable per row. Keep native pixels and the same crop across all columns."""
+    details = ("roof", "eaves", "window", "door")
+    width, height, gap = 1040, 700, 12
+    size = ((width + gap) * len(STOPS) - gap, (height + gap) * len(details) - gap)
+    sheet = Image.new("RGB", size, "#172925")
+    for i, lod in enumerate(STOPS):
+        for j, view in enumerate(details):
+            with Image.open(folder / lod / f"eevee-material-{view}-day.png") as image:
+                sheet.paste(centre(image, width, height), ((width + gap) * i, (height + gap) * j))
+    return sheet
+
+
 def frames(blender, runtime):
     for engine, mode, view, light in product(
         ["eevee", "cycles", "three", "cove"], ["material", "grey", "wire"],
@@ -40,6 +58,7 @@ def main():
     parser.add_argument("--blender", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--forced", type=Path, help="folder of forced close, mid and map PNG sets")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     total = 0
@@ -47,12 +66,16 @@ def main():
         dest = args.out / f"{name}.webp"
         image.save(dest, quality=76 if engine == "cove" else 82, method=4)
         total += dest.stat().st_size
-        if engine != "cove" and name.endswith(("-material-roof-day", "-material-window-day",
-                                               "-material-door-day")):
+        if engine != "cove" and name.endswith(
+            ("-material-roof-day", "-material-window-day", "-material-door-day")
+        ):
             lossless = args.out / f"{name}-crop.webp"
-            x, y = SIZE[0] // 2, SIZE[1] // 2
-            image.crop((x - 240, y - 180, x + 240, y + 180)).save(lossless, lossless=True)
+            centre(image).save(lossless, lossless=True)
             total += lossless.stat().st_size
+    if args.forced:
+        sheet = args.out / "lod-crops-day.webp"
+        lod_sheet(args.forced).save(sheet, lossless=True)
+        total += sheet.stat().st_size
     print(f"Frames and crops: {total:,} bytes")
     if total > 15_000_000:
         raise SystemExit("Over evidence budget")
