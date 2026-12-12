@@ -388,12 +388,13 @@ test("ART-08 the kit stays out of the scene and out of the production build", ()
   }
 });
 
-test("VIS-04 only appends the three coast rows and keeps existing choices and seeds", () => {
+test("VIS-04 keeps the first three coast rows and existing choices and seeds", () => {
   const old = { ...catalogue, pieces: rows.filter(row => row.landform !== "coast") };
   // SHA of the parsed ART-08 catalogue at 69a9ea8, before the three study rows.
   assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),
     "da58fa840304df4d5a7c66cc985552ca78a004f3471a4e915ab911a427d95397");
-  assert.deepEqual(rows.slice(old.pieces.length).map(row => row.node), ["cover_tidepool_a", "seastack_a", "kelp_a"]);
+  assert.deepEqual(rows.slice(old.pieces.length, old.pieces.length + 3).map(row => row.node),
+    ["cover_tidepool_a", "seastack_a", "kelp_a"]);
   const before = joined(old, first.catalogue);
   for (const landform of landforms) {
     assert.deepEqual(sampleMap(landform, 16, SEEDS.map[landform], both), sampleMap(landform, 16, SEEDS.map[landform], before));
@@ -480,6 +481,35 @@ test("VIS-04 seeded shore and dense repeat use only sand interiors, with no map 
       const cost = p => byNode.get(p.node).triangles[stop];
       const sum = pieces => pieces.reduce((n, p) => n + cost(p), 0);
       assert.ok(sum(map.ground) + 2 * sum(map.scatter) + 1 <= 400000, stop);
+    }
+  }
+});
+
+test("VIS-10 keeps every Tideline row and board while adding only three decorative scatter kinds", () => {
+  const baseline = { ...catalogue, pieces: rows.slice(0, 474) };
+  // Full parsed lands catalogue from VIS-04, including the coast swatch and scatter.
+  assert.equal(createHash("sha256").update(JSON.stringify(baseline)).digest("hex"),
+    "e26feb379877d8940b24c238341a7913f16222a6b934281274ae0462cff0930a");
+  for (const repeat of [false, true]) {
+    assert.deepEqual(coastSample(repeat, SHORE_SEED, both), coastSample(repeat, SHORE_SEED, joined(baseline, first.catalogue)));
+  }
+  const added = rows.slice(baseline.pieces.length);
+  assert.deepEqual(added.map(row => row.node), ["reef_a", "marram_a", "shells_a"]);
+  const sheet = pieceSheet(catalogue, "scatter", "coast");
+  assert.equal(sheet.pieces.length, 5);
+  for (const row of added) {
+    assert.equal(row.landform, "coast");
+    assert.equal(row.group, "scatter");
+    assert.equal(row.stands_on, "sand");
+    assert.equal(sheet.pieces.filter(p => p.node === row.node).length, 1);
+    for (const [stop, suffix] of Object.entries(stops)) {
+      const { attributes } = lands.primitive(row.node + suffix);
+      const points = lands.values(attributes.POSITION);
+      const pigment = lands.values(attributes.COLOR_0);
+      assert.ok(new Set(pigment.map(rgb => rgb.join())).size > 1, row.node + suffix);
+      assert.equal(points.length, pigment.length);
+      assert.equal(points.length, lands.values(attributes._GLAZE).length);
+      assert.ok(row.triangles[stop] <= { close: 1100, mid: 300, map: 36 }[stop], row.node + suffix);
     }
   }
 });

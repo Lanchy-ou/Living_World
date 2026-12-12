@@ -99,6 +99,17 @@ MODULES = [
     ("hall_post", "market hall post", "timber", "corner", (0, 0)),
     ("hall_plate", "market hall wall plate", "timber", "edge", (1, 0)),
     ("floor_flags", "flagstone floor", "stone", "tile", (1, 1)),
+    ("wall_board_window", "wall with shuttered pane", "board", "edge", (1, 0)),
+    ("wall_board_gable_s2", "wall of boards, short gable", "board", "plate", (2, 0)),
+    ("roof_slate_slope_s2", "blue tile slope", "tile", "roof", (1, 1)),
+    ("roof_slate_gable_s2_l", "blue tile slope, left verge", "tile", "roof", (1, 1)),
+    ("roof_slate_gable_s2_r", "blue tile slope, right verge", "tile", "roof", (1, 1)),
+    ("beacon_foot", "tower foot", "stone", "tile", (2, 2)),
+    ("beacon_entry", "arched entrance", "stone", "tile", (2, 2)),
+    ("beacon_shaft", "banded shaft", "stone", "plate", (2, 2)),
+    ("beacon_gallery", "lantern gallery", "timber", "plate", (2, 2)),
+    ("beacon_lantern", "amber lantern", "glass", "plate", (1, 1)),
+    ("beacon_cap", "copper canopy", "copper", "roof", (2, 2)),
 ]
 
 #: Street pieces: (node, part, material, where it stands, footprint), held to the street line.
@@ -109,6 +120,7 @@ STREET = [
     ("market_cross", "market cross", "stone", "tile", (1, 1)),
     ("quay_pier", "rope-lashed pier", "timber", "tile", (2, 1)),
     ("net_rack", "net drying rack", "timber", "tile", (2, 1)),
+    ("beached_hull", "beached hull", "timber", "tile", (2, 1)),
 ]
 
 #: The clear openings (x0, x1, z0, z1) of this kit's wall modules that open, in the wall's frame.
@@ -158,11 +170,19 @@ HOUSES = {
             "extras": [("inn_sign", 0.0, -1.0, 0.0, 0), ("bench", -1.5, -1.2, 0.0, 0), ("bench", 1.5, -1.2, 0.0, 0)]},
     "market_hall": {"footprint": (3, 2), "hall": True, "walls": ("timber",), "roof": "tile", "hip": True,
                     "extras": [("crates", -0.8, 0.35, 0.05, 10), ("barrels", 0.85, 0.4, 0.05, 0)]},
+    "lighthouse": {"node": "harbour_beacon", "footprint": (2, 2), "walls": ("stone", "stone"),
+                   "roof": "copper", "shape": "cone",
+                   "stack": [("beacon_foot", 0.0), ("beacon_entry", 0.0), ("beacon_shaft", 1.4),
+                             ("beacon_gallery", 2.55), ("beacon_lantern", 2.765), ("beacon_cap", 3.52)],
+                   "doors": [(0.0, -0.90, 0.0, 0)]},
+    "fisher cottage": {"node": "shore_cottage", "footprint": (3, 2), "walls": ("board",), "roof": "tile",
+                       "sides": [(("window", "door", "window"), ("window", ""), ("", "window", ""), ("", ""))],
+                       "chimneys": (-0.88,), "blue_tiles": True},
 }
 
 
 def house_node(name):
-    return "house_" + name
+    return HOUSES[name].get("node", "house_" + name)
 
 
 def rows(triangles, plans, crossings, measures):
@@ -191,7 +211,7 @@ def rows(triangles, plans, crossings, measures):
     for name, spec in HOUSES.items():
         row = piece("house", "house", house_node(name), name, "+".join((*spec["walls"], spec["roof"])), "tile",
                     spec["footprint"])
-        row.update(storeys=len(spec["walls"]), roof="hip" if spec.get("hip") else "gable",
+        row.update(storeys=len(spec["walls"]), roof=spec.get("shape", "hip" if spec.get("hip") else "gable"),
                    modules=placements(plans[name][0]), doors=[[round(v, 6) for v in door] for door in plans[name][1]])
         if spec.get("yard"):
             row.update(yard=spec["yard"], river=spec.get("river", False))

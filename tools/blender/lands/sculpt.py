@@ -15,6 +15,7 @@ import catalogue  # noqa: E402
 import coast  # noqa: E402
 import ground  # noqa: E402
 import scatter  # noqa: E402
+import strand  # noqa: E402
 from clay import clay_material  # noqa: E402
 
 #: Share of the budget a distance copy aims at; the decimation then steps down until the
@@ -66,6 +67,10 @@ def build(path, only=None):
         if row["kind"] == "tidepool":
             for suffix, cells in ground.B.RESOLUTION.items():
                 coast.pool(node + suffix, mat, cells)
+        elif row["kind"] in strand.SCULPTS:
+            # Keep broad silhouettes by drawing each distance with fewer layers.
+            for suffix in catalogue.STOPS.values():
+                strand.SCULPTS[row["kind"]](suffix).finish(node + suffix, mat, depth=0.9)
         elif row["landform"] == "coast":
             make = {"seastack": coast.stack, "kelp": coast.rosette}[row["kind"]]
             ob = make().finish(node, mat, depth=0.9)

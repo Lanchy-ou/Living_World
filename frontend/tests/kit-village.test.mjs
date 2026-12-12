@@ -364,7 +364,7 @@ test("ART-09 town.glb and every other committed file of the kits are unchanged",
   }
 });
 
-test("ART-09 only the village kit page reads the village kit, and the production build leaves it out", () => {
+test("ART-09 only development pages read the village kit, and production leaves it out", () => {
   const sources = [];
   const walk = dir => {
     for (const entry of readdirSync(new URL(dir, frontend), { withFileTypes: true })) {
@@ -380,6 +380,7 @@ test("ART-09 only the village kit page reads the village kit, and the production
   const page = read("kits-village.html").toString();
   assert.match(page, /data-files="specimens\/clay\/"/);
   assert.match(page, /data-village="village"/);
+  assert.match(read("kits-cove.html").toString(), /data-harbour="village"/);
   assert.ok(!read("index.html").toString().includes("kits"));
   assert.ok(!/kits|rollupOptions|input/.test(read("vite.config.ts").toString()));
   assert.ok(!existsSync(new URL("public/clay/village.glb", frontend)));
@@ -489,4 +490,82 @@ test("VIS-07 Float line repeats deterministically outside the existing market an
     for (const tile of [x - 1, x]) occupied.add(`${tile},${y - 0.5}`);
   }
   assert.equal(occupied.size, 12 * 8);
+});
+
+const harbour = ["harbour_beacon", "shore_cottage", "beached_hull"];
+const harbourParts = ["beacon_foot", "beacon_entry", "beacon_shaft", "beacon_gallery", "beacon_lantern", "beacon_cap",
+  "wall_board_window", "wall_board_gable_s2", "roof_slate_slope_s2", "roof_slate_gable_s2_l", "roof_slate_gable_s2_r"];
+
+test("VIS-10A the harbour adds two assembled buildings and a static shell, all grounded at every distance", () => {
+  const [tower, cottage, shell] = harbour.map(row);
+  assert.deepEqual([tower, cottage, shell].map(part => part.footprint), [[2, 2], [3, 2], [2, 1]]);
+  assert.deepEqual([tower, cottage, shell].map(part => part.group), ["house", "house", "street"]);
+  assert.deepEqual(tower.doors, [[0, -0.9, 0, 0]]);
+  assert.deepEqual(cottage.doors, [[0, -1, 0, 0]]);
+  assert.deepEqual(Object.keys(shell).sort(),
+    ["budget", "footprint", "group", "instancable", "material", "node", "part", "stands", "triangles"]);
+  const used = new Set([...tower.modules, ...cottage.modules].map(([name]) => name));
+  for (const part of harbourParts) {
+    assert.equal(row(part).group, "module");
+    assert.ok(used.has(part), part);
+  }
+  for (const name of [...harbour, ...harbourParts]) {
+    for (const [, suffix] of stops) {
+      const node = name + suffix;
+      const [{ attributes, material }] = primitives(node);
+      assert.equal(material, 0);
+      for (const channel of ["_GLAZE", "COLOR_0"]) {
+        assert.equal(gltf.accessors[attributes[channel]].count, gltf.accessors[attributes.POSITION].count, node);
+      }
+      assert.equal(box(village, node)[1][0], 0, node);
+    }
+  }
+});
+
+test("VIS-10A the lighthouse keeps two distinct red bands and warm lantern panes after simplification", () => {
+  for (const [, suffix] of stops) {
+    const node = "harbour_beacon" + suffix;
+    const [{ attributes }] = primitives(node);
+    const xyz = numbers(attributes.POSITION), pigment = numbers(attributes.COLOR_0);
+    // Check both flanks. A red lintel alone cannot stand in for the painted tower.
+    for (const side of [-1, 1]) {
+      const red = [], amber = [];
+      for (let i = 0; i < xyz.length; i += 3) {
+        const x = side * xyz[i], h = xyz[i + 1];
+        const r = pigment[i], g = pigment[i + 1], b = pigment[i + 2];
+        if (x > 0.56 && r > 0.4 && r > 4 * g && r > 4 * b) red.push(h);
+        if (x > 0.25 && h > 2.88 && h < 3.52 && r > 0.45 && g > 0.15 && g > 1.5 * b) amber.push(h);
+      }
+      assert.ok(red.some(h => h > 0.42 && h < 1), node);
+      assert.ok(red.some(h => h > 1.75 && h < 2.24), node);
+      assert.ok(!red.some(h => h > 1.02 && h < 1.7), node);
+      assert.ok(amber.some(h => h > 3), node);
+    }
+  }
+});
+
+test("VIS-10A the beached hull keeps its open well below both sides and its raised prow", () => {
+  for (const [, suffix] of stops) {
+    const node = "beached_hull" + suffix;
+    const [along, , across] = box(village, node);
+    assert.ok(along[0] >= -1 && along[1] <= 1 && across[0] >= -0.5 && across[1] <= 0.5);
+    const shape = piece(node);
+    const top = (x, y) => cast(shape, 2, x, y).at(-1);
+    const well = top(0.012, 0);
+    assert.ok(well < 0.16, node);
+    for (const y of [-0.35, 0.35]) assert.ok(top(0.012, y) > well + 0.1, node);
+    assert.ok(top(0.89, 0) > well + 0.18, node);
+  }
+});
+
+test("VIS-10A harbour sheets leave the seeded village and Float line layouts unchanged", () => {
+  const additions = new Set([...harbour, ...harbourParts]);
+  const prior = { ...kits, village: rows.filter(item => !additions.has(item.node)) };
+  const current = kitSets(kits), original = kitSets(prior);
+  for (const sheet of original.filter(set => set.id !== "harbour")) {
+    assert.deepEqual(current.find(set => set.id === sheet.id), sheet);
+  }
+  assert.deepEqual(board("harbour").pieces.map(item => item.node), harbour);
+  assert.deepEqual(board("harbour"), board("harbour"));
+  for (const seed of [1, 9]) assert.deepEqual(sceneSet(kits, seed), sceneSet(prior, seed));
 });

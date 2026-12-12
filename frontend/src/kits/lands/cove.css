@@ -1,0 +1,36 @@
+@import "@fontsource/nunito/latin-700.css";
+@import "@fontsource/fraunces/latin-600.css";
+:root { font: 700 15px Nunito, sans-serif; color: #173a39; background: #467d80; }
+body { margin: 0; }
+#stage { display: block; width: 100%; height: 100dvh; touch-action: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+header, .imprint, nav, nav div { display: flex; align-items: center; }
+header, aside { position: absolute; left: 24px; border-radius: 12px; box-shadow: 0 4px 14px #20333124; }
+header { top: 20px; right: 24px; padding: 9px 12px 9px 22px; gap: 10px; background: #fff9ed; justify-content: space-between; }
+nav { gap: 12px; flex-wrap: wrap; }
+nav div { gap: 2px; padding: 3px; background: #ebe7da; border-radius: 9px; }
+button, select { color: inherit; background: none; font: inherit; border-radius: 7px; border: 0; padding: 7px 13px; cursor: pointer; }
+select, #surface { border: 1px solid #c9c6b8; }
+button:hover, select:hover { background: #e1dccb; }
+button[aria-pressed="true"] { color: #fff9e9; background: #21504e; }
+#surface[aria-pressed="true"] { color: #fff; background: #a3482b; border-color: #a3482b; }
+button:focus-visible, select:focus-visible { outline: 3px solid #e99539; outline-offset: 2px; }
+.imprint { font: 600 22px Fraunces, serif; white-space: nowrap; }
+.mark { width: 13px; height: 13px; border: 2px solid #b76236; transform: rotate(45deg); margin-right: 14px;
+  box-shadow: inset 0 0 0 3px #fff9ed; background: #b76236; }
+small { font: 700 11px Nunito, sans-serif; text-transform: uppercase; letter-spacing: .16em; }
+.imprint small { margin-left: 17px; color: #9c4e29; }
+aside { bottom: 24px; background: #15393af2; color: #fff9ed; padding: 17px 24px; pointer-events: none; }
+aside small { color: #f0bb85; }
+h1 { font: 600 38px Fraunces, serif; margin: 3px 0; letter-spacing: -.035em; }
+p { font-size: 13px; margin: 0; }
+[data-bare="1"] header, [data-bare="1"] aside { display: none; }
+@media (max-width: 1080px) { .imprint small { display: none; } }
+@media (max-width: 910px) {
+  .imprint { display: none; }
+  header { left: 10px; top: 10px; right: 10px; justify-content: center; padding: 7px; }
+  nav { gap: 5px; justify-content: center; font-size: 13px; }
+  button, select { padding: 7px 9px; }
+  aside { left: 10px; bottom: 10px; padding: 9px 13px; }
+  h1 { font-size: 26px; }
+}

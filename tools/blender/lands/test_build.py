@@ -14,6 +14,9 @@ class TestCoastBudgets(unittest.TestCase):
             "cover_tidepool_a": (400, 120, 24),
             "seastack_a": (3000, 800, 45),
             "kelp_a": (3000, 800, 45),
+            "reef_a": (3000, 800, 45),
+            "marram_a": (3000, 800, 45),
+            "shells_a": (3000, 800, 45),
         }
         measured = {
             node + suffix: limit

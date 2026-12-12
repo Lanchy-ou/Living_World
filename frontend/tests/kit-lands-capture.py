@@ -1,5 +1,8 @@
 """Capture evidence sheets of the desert, wetland and coast kit from the dev-only kit page.
 
+Use --cove --measure for Copper Cove, the joined coast and harbour board.
+It includes pixel-matched ground comparisons and a day/night sheet.
+
 Requires Playwright, Pillow and Chrome. Start the dev server first:
 `pnpm --dir frontend exec vite --host 127.0.0.1 --port 5241 --strictPort` (pass another port with `--url`).
 
@@ -89,6 +92,66 @@ SAMPLE = """async () => {
 }"""
 
 
+def cove(page, args, report):
+    """The connected diorama, plus matching crops with the same light and camera."""
+    def visit(stop, hour, place="harbour"):
+        query = urlencode(dict(stop=stop, hour=hour, place=place, bare=1))
+        page.goto(args.url + "/kits-cove.html?" + query)
+        page.wait_for_selector("body[data-ready='1']", timeout=60000)
+        page.wait_for_function("document.querySelector('canvas').dataset.level === "
+                               "(kit.stop === 'Map' ? 'Island' : kit.stop)")
+        page.wait_for_timeout(250)
+
+    def photo():
+        return Image.open(BytesIO(page.screenshot())).convert("RGB")
+
+    def sample(name, slot):
+        if args.measure:
+            report.setdefault(name, {})[slot] = page.evaluate(SAMPLE)
+
+    def save(picture, name):
+        picture.save(args.out / f"{name}.webp", quality=args.quality, method=6)
+
+    rows = []
+    for stop in ("Close", "Mid", "Map"):
+        pair = []
+        for time, hour in HOURS:
+            visit(stop, hour)
+            sample("cove", f"{stop} {time}")
+            photo_at_stop = photo()
+            if stop == "Mid":
+                save(photo_at_stop, f"cove-{time}")
+            pair.append(tag(photo_at_stop.resize((800, 500), Image.LANCZOS), f"{stop}, {time} (half size)"))
+        rows.append(beside(pair))
+    save(stack(rows), "cove-stops")
+
+    # Measure every close preset as well. A retained light or camera change
+    # would invalidate a comparison. Toggle just the surface on the live page.
+    for place in ("beach", "garden", "lantern"):
+        for time, hour in HOURS:
+            visit("Close", hour, place)
+            sample(f"cove-{place}", f"Close {time}")
+            if time != "day":
+                continue
+            marked = photo()
+            save(marked, f"cove-{place}")
+            if place == "lantern":
+                continue
+            page.evaluate("kit.setDetail(false)")
+            page.wait_for_timeout(200)
+            sample("plain", place)
+            plain = photo()
+            page.evaluate("kit.setDetail(true)")
+            page.wait_for_timeout(200)
+            assert photo().tobytes() == marked.tobytes(), place
+            assert plain.tobytes() != marked.tobytes(), place
+            if args.measure:
+                assert report["plain"][place]["triangles"] == report[f"cove-{place}"]["Close day"]["triangles"]
+            box = (400, 310, 1200, 970) if place == "garden" else (210, 306, 1010, 966)
+            save(beside([tag(plain.crop(box), "Original clay"), tag(marked.crop(box), "Ground detail")]),
+                 f"ground-{place}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--chrome", required=True)
@@ -101,6 +164,7 @@ def main():
                         help="low-power selects the integrated adapter, the budget's reference")
     parser.add_argument("--quality", type=int, default=80, help="WebP quality of the sheets")
     parser.add_argument("--measure", action="store_true", help="measure 240 frames per static view")
+    parser.add_argument("--cove", action="store_true", help="capture the joined coast and harbour and compare surfaces")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     kept = args.out / "report.json"
@@ -113,7 +177,9 @@ def main():
         problems = []
         page.on("pageerror", lambda e: problems.append(str(e)))
         page.on("console", lambda m: problems.append(m.text) if m.type == "error" else None)
-        for landform in args.landforms:
+        if args.cove:
+            cove(page, args, report)
+        for landform in ([] if args.cove else args.landforms):
             sheets = COAST_SHEETS if landform == "coast" else SHEETS
             for suffix, view, stops, labelled in sheets:
                 if wanted is not None and suffix not in wanted:
