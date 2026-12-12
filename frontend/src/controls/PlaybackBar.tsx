@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { messages, type Language } from "../i18n/watch.ts";
-import { clockAt, isNight, playbackBeat } from "../replay/clock.ts";
+import { clockAt, isNight, startPlaybackClock } from "../replay/clock.ts";
 import { SPEEDS, lastTick } from "../replay/store.ts";
 import type { ReplayState, ReplayStore, Speed } from "../replay/store.ts";
 import { useReplayState } from "../replay/useStore.ts";
@@ -18,26 +18,13 @@ interface Props { store: ReplayStore; mode: "watch" | "debug"; language: Languag
  * agreements and deliveries up to the current tick; Debug marks the whole run (D9).
  */
 export function PlaybackBar(props: Props) {
-  const { store } = props;
+  const { store, mode } = props;
   const state = useReplayState(store);
-  const { playing, speed } = state;
-  const mountainWalk = props.mode === "watch" && state.bundle?.terrain !== undefined;
+  const { bundle, playing, speed } = state;
   useEffect(() => {
     if (!playing) return;
-    if (mountainWalk) {
-      // Avoid two timer callbacks between paints dropping an entire recorded walk.
-      const due = playbackBeat(performance.now(), speed);
-      let id: number;
-      function frame(now: number) {
-        id = requestAnimationFrame(frame);
-        if (due(now)) store.tickPlayback();
-      }
-      id = requestAnimationFrame(frame);
-      return () => cancelAnimationFrame(id);
-    }
-    const id = window.setInterval(() => store.tickPlayback(), 1000 / speed);
-    return () => window.clearInterval(id);
-  }, [mountainWalk, playing, speed, store]);
+    return startPlaybackClock(window, mode, bundle, speed, () => store.tickPlayback());
+  }, [mode, bundle, playing, speed, store]);
   return <PlaybackView {...props} state={state} />;
 }
 
