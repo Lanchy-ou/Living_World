@@ -388,3 +388,105 @@ test("ART-09 only the village kit page reads the village kit, and the production
     assert.deepEqual(built.filter(name => /village|kits/.test(name)), []);
   }
 });
+
+// VIS-07. Rotate the exported triangle soup and its placement together. On the
+// catalogue axes the deck runs along x and the foot of the piece is z = 0.
+function quarter(x, y, turn) {
+  return [[x, y], [-y, x], [-x, -y], [y, -x]][turn];
+}
+
+function rotated(node, turn, dx = 0, dy = 0) {
+  const src = mesh(node), soup = [];
+  for (let i = 0; i < src.length; i += 3) {
+    soup.push(...quarter(src[i] + dx, src[i + 1] + dy, turn), src[i + 2]);
+  }
+  return { soup, bins: new Map() };
+}
+
+const board = id => kitSets(kits).find(set => set.id === id).pieces[0].board;
+
+test("VIS-07 both street pieces sit on their 2 x 1 footprints at all stops and turns", () => {
+  for (const name of ["quay_pier", "net_rack"]) {
+    const entry = row(name);
+    assert.equal(entry.group, "street");
+    assert.equal(entry.instancable, true);
+    assert.deepEqual(entry.footprint, [2, 1]);
+    assert.deepEqual(Object.keys(entry).sort(),
+      ["budget", "footprint", "group", "instancable", "material", "node", "part", "stands", "triangles"]);
+    for (const [, suffix] of stops) {
+      const node = name + suffix;
+      const [{ attributes, material }] = primitives(node);
+      assert.equal(material, 0);
+      for (const channel of ["COLOR_0", "_GLAZE"]) {
+        assert.equal(gltf.accessors[attributes[channel]].count, gltf.accessors[attributes.POSITION].count, node);
+      }
+      const glaze = numbers(attributes._GLAZE);
+      if (!suffix) assert.ok(glaze.some(value => value > 0), node);
+      for (let turn = 0; turn < 4; turn++) {
+        const { soup } = rotated(node, turn), [w, d] = turn % 2 ? [1, 2] : [2, 1];
+        const feet = new Set();
+        for (let i = 0; i < soup.length; i += 3) {
+          const x = soup[i], y = soup[i + 1], z = soup[i + 2];
+          assert.ok(Math.abs(x) <= w / 2 && Math.abs(y) <= d / 2 && z >= 0, node);
+          if (z === 0) feet.add(`${Math.sign(x)},${Math.sign(y)}`);
+        }
+        assert.equal(feet.size, 4, node);
+      }
+    }
+  }
+});
+
+test("VIS-07 both sides of the join have a continuous, matching deck profile at every turn", () => {
+  const [a, b] = board("quay").pieces.filter(item => item.node === "quay_pier");
+  assert.equal(b.x - a.x, row(a.node).footprint[0]);
+  assert.deepEqual([a.y, a.z, a.turn], [b.y, b.z, b.turn]);
+  for (const [, suffix] of stops) for (let turn = 0; turn < 4; turn++) {
+    const node = a.node + suffix;
+    const left = rotated(node, turn, a.x, a.y), right = rotated(node, turn, b.x, b.y);
+    for (const y of samples(-0.44, 0.44, 0.02)) {
+      const [u, v] = quarter((a.x + b.x) / 2, a.y + y, turn);
+      const l = cast(left, 2, u, v).at(-1), r = cast(right, 2, u, v).at(-1);
+      assert.ok(l > 0.2 && Math.abs(l - r) < 1e-6, `${node} turn ${turn}, y ${y}`);
+    }
+  }
+});
+
+test("VIS-07 the hanging hem stays visible beside Hana, including the Map copy", () => {
+  const { pieces, residents: [hana] } = board("quay");
+  const rack = pieces.find(item => item.node === "net_rack");
+  assert.equal(hana.asset, "hana");
+  const [bodyX, bodyY, bodyZ] = box(residents, "hana-clay");
+  const radius = Math.hypot(...[bodyX, bodyZ].map(([lo, hi]) => Math.max(-lo, hi)));
+  for (const [, suffix] of stops) {
+    const node = rack.node + suffix, [x, z] = box(village, node);
+    assert.ok(rack.x + x[1] < hana.x - radius && z[1] > bodyY[1], node);
+    const points = mesh(node);
+    const hem = (lo, hi) => {
+      const heights = [];
+      for (let i = 0; i < points.length; i += 3) {
+        if (lo <= points[i] && points[i] <= hi) heights.push(points[i + 2]);
+      }
+      assert.ok(heights.length > 0, node);
+      return Math.min(...heights);
+    };
+    const middle = hem(-0.2, 0.2);
+    assert.ok(middle > 0 && middle + 0.15 < Math.min(hem(-0.7, -0.48), hem(0.48, 0.7)), node);
+  }
+});
+
+test("VIS-07 Float line repeats deterministically outside the existing market and crossing sheets", () => {
+  const fresh = new Set(["net_rack", "quay_pier"]);
+  const previous = { ...kits, village: rows.filter(entry => !fresh.has(entry.node)) };
+  const previousSets = input => kitSets(input).filter(set => !["quay", "quay_repeat"].includes(set.id));
+  assert.deepEqual(previousSets(kits), previousSets(previous));
+  for (const seed of [1, 9]) assert.deepEqual(sceneSet(kits, seed), sceneSet(previous, seed));
+  assert.deepEqual(board("quay"), board("quay"));
+  const repeat = board("quay_repeat"), occupied = new Set();
+  assert.deepEqual(repeat, board("quay_repeat"));
+  for (const name of fresh) assert.equal(repeat.pieces.filter(item => item.node === name).length, 24);
+  for (const { x, y, node, z } of repeat.pieces) {
+    assert.equal(z, land.covers.find(c => c.cover === (node === "net_rack" ? "grass" : "water")).level);
+    for (const tile of [x - 1, x]) occupied.add(`${tile},${y - 0.5}`);
+  }
+  assert.equal(occupied.size, 12 * 8);
+});

@@ -7,7 +7,7 @@ import type { ReplayStore } from "../../replay/store.ts";
 import type { ReplayBundle } from "../../replay/types.ts";
 import { groundOf, riverCovers } from "./ground.ts";
 import type { LandCatalogue } from "./rows.ts";
-import type { KitSet, Placed } from "./sets.ts";
+import { floatLine, type KitSet, type Placed } from "./sets.ts";
 
 /** `height` (tiles) overrides the stop's frame; `piece` centres the view on one piece of the
  * sheet, and `at` on a point of the first piece, in tiles on the catalogue's axes. */
@@ -82,14 +82,37 @@ export async function openVillage(canvas: HTMLCanvasElement, overlay: HTMLElemen
     mesh.rotation.y = turn * Math.PI / 180;
     return mesh;
   }
+  /** The two new street pieces repeat across the waterline. Each node has one draw
+   * batch per board, including the two sections of the joined pier. */
+  function fillBoard(ground: THREE.Group, pieces: Placed[]) {
+    const batches = new Map<string, Placed[]>();
+    for (const item of pieces) {
+      if (floatLine(item.node)) {
+        if (!batches.has(item.node)) batches.set(item.node, []);
+        batches.get(item.node)!.push(item);
+      } else ground.add(placed(item));
+    }
+    for (const [name, items] of batches) {
+      const from = scenes.village;
+      const mesh = new THREE.InstancedMesh(shape(from, name)!, clay, items.length);
+      mesh.name = name;
+      mesh.castShadow = mesh.receiveShadow = true;
+      items.forEach(({ x, y, z, turn }, i) => {
+        mesh.setMatrixAt(i, new THREE.Matrix4().makeRotationY(turn * Math.PI / 180).setPosition(x, z, -y));
+      });
+      levelled.push({ mesh, from, name });
+      ground.add(mesh);
+    }
+  }
   /** The corners of a piece's box in the world, measured in the piece's own frame. */
   function corners(ground: THREE.Group) {
     ground.updateWorldMatrix(true, true);
     const local = new THREE.Box3(), inverse = ground.matrixWorld.clone().invert(), part = new THREE.Box3();
     ground.traverse(node => {
       if (!(node instanceof THREE.Mesh) || !node.visible) return;
-      node.geometry.computeBoundingBox();
-      local.union(part.copy(node.geometry.boundingBox!).applyMatrix4(inverse.clone().multiply(node.matrixWorld)));
+      const bounds = node instanceof THREE.InstancedMesh ? node : node.geometry;
+      bounds.computeBoundingBox();
+      local.union(part.copy(bounds.boundingBox!).applyMatrix4(inverse.clone().multiply(node.matrixWorld)));
     });
     const { min, max } = local;
     return [min.x, max.x].flatMap(x => [min.y, max.y].flatMap(y => [min.z, max.z].map(z =>
@@ -116,7 +139,7 @@ export async function openVillage(canvas: HTMLCanvasElement, overlay: HTMLElemen
         });
         break;
       case "board":
-        for (const item of piece.board.pieces) ground.add(placed(item));
+        fillBoard(ground, piece.board.pieces);
         for (const { asset, x, y, z, turn } of piece.board.residents) {
           const body = resident(asset, turn);
           body.position.set(x, z, -y);
@@ -173,7 +196,10 @@ export async function openVillage(canvas: HTMLCanvasElement, overlay: HTMLElemen
   stage.onFrame(() => {
     if (rig.level === shown) return;
     shown = rig.level;
-    for (const { mesh, from, name } of levelled) mesh.geometry = shape(from, name + suffix[shown]) ?? shape(from, name)!;
+    for (const { mesh, from, name } of levelled) {
+      mesh.geometry = shape(from, name + suffix[shown]) ?? shape(from, name)!;
+      if (mesh instanceof THREE.InstancedMesh) mesh.computeBoundingSphere();
+    }
     for (const { mesh, node } of tiles) {
       mesh.geometry = shape(scenes.land, node + suffix[shown]) ?? shape(scenes.land, node)!;
       mesh.computeBoundingSphere();
