@@ -192,3 +192,13 @@ Verdict: **PASS**, no blocking items. Reviewed at `4920649`.
 
 Merge waits for the HQ-00 rig's own Gate 2, since this branch carries that code.
 Gate 3 (owner's aesthetic choice) is pending.
+
+### Merge note (coordinator, 2026-12-13)
+
+This branch now carries the fixed HQ-00 rig (Gate 2 PASS at `c3df133`). The Three.js
+pairs in this task's evidence were captured before that fix, when the baseline subject was
+drawn with its glTF material instead of Watch's `clayMaterial()`. Their baseline halves
+look plainer than Watch, so surface comparisons are overstated. Geometry, silhouette and
+roof structure comparisons are unaffected. The HQ-00 Handoff ("Gate 2 fixes") lists the
+affected images. The owner chose the hybrid direction (HQ-04), which re-captures against
+the fixed baseline.
