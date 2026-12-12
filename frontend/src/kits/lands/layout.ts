@@ -379,7 +379,7 @@ const GAP = 1.5;
  * Every piece of one group and landform alone on a sheet: one line per kind (two cover
  * kinds share a line), variants left to right, `GAP` tiles apart, as on the first kit's page.
  */
-export function pieceSheet(catalogue: Catalogue, group: CatalogueRow["group"], landform: Landform) {
+export function pieceSheet(catalogue: Catalogue, group: CatalogueRow["group"], landform: Landform | "coast") {
   const rows = catalogue.pieces.filter(row => row.group === group && row.landform === landform);
   const kinds = [...new Set(rows.map(row => row.kind))];
   const perLine = group === "cover" ? 2 : 1, lineGap = group === "scatter" ? 2.4 : GAP;

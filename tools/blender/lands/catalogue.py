@@ -1,4 +1,4 @@
-"""What the second landform kit holds: desert and wetland. Shared by the sculpt (inside
+"""What the second landform kit holds: desert, wetland and coast. Shared by the sculpt (inside
 Blender) and the build (host Python), so node names and catalogue rows cannot drift apart.
 
 The kit follows the first landform kit (`../biomes/`) in everything a viewer or a map
@@ -123,6 +123,14 @@ def pieces():
         for variant in variants:
             yield scatter_node(kind, variant), {"group": "scatter", "kind": kind, "landform": landform,
                                                 "variant": variant, "footprint": [1, 1], "stands_on": stands}
+
+    # A pool substitutes for an interior sand swatch in the coast composition alone.
+    # It has no ground class or edges of its own. Keep the old swatch sets intact.
+    yield cover_node("tidepool", "a"), {"group": "cover", "kind": "tidepool", "landform": "coast",
+                                       "variant": "a", "footprint": [1, 1]}
+    for kind in ("seastack", "kelp"):
+        yield scatter_node(kind, "a"), {"group": "scatter", "kind": kind, "landform": "coast",
+                                       "variant": "a", "footprint": [1, 1], "stands_on": "sand"}
 
 
 def cover_rows():

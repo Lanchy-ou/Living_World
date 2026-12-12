@@ -1,4 +1,4 @@
-"""Capture evidence sheets of the desert and wetland kit from the dev-only kit page.
+"""Capture evidence sheets of the desert, wetland and coast kit from the dev-only kit page.
 
 Requires Playwright, Pillow and Chrome. Start the dev server first:
 `pnpm --dir frontend exec vite --host 127.0.0.1 --port 5241 --strictPort` (pass another port with `--url`).
@@ -13,7 +13,8 @@ frame to the next over 240 frames, and the graphics adapter. Chrome runs headles
 frames are not held to a visible window, but they still follow the display's refresh.
 
 `--sheets` captures some sheets only (names without the landform, and `stress`); `--stops`
-limits the stops of those sheets.
+limits the stops of those sheets. For Tideline use --landforms coast --sheets map repeat.
+With --measure, record 240 frame intervals at each stop, including a shadow redraw.
 """
 import argparse
 from io import BytesIO
@@ -32,6 +33,10 @@ SHEETS = (("map", "map", ("Close", "Mid", "Map"), False), ("meet", "meet", ("Clo
           ("covers", "cover", ("Close", "Mid", "Map"), True), ("covers_unlabelled", "cover", ("Mid",), False),
           ("edge_pieces", "edge", ("Mid",), True), ("edge_cases", "edges", ("Close", "Mid", "Map"), False),
           ("scatter", "scatter", ("Close", "Mid", "Map"), True), ("scatter_unlabelled", "scatter", ("Mid",), False))
+COAST_SHEETS = (("map", "map", ("Close", "Mid", "Map"), False),
+                ("repeat", "repeat", ("Close", "Mid", "Map"), False),
+                ("covers", "cover", ("Close", "Mid", "Map"), True),
+                ("scatter", "scatter", ("Close", "Mid", "Map"), True))
 STRESS = ("Field", "Map", "Mid", "Close")
 
 
@@ -61,6 +66,29 @@ def beside(pictures, gap=6):
     return out
 
 
+# Read the renderer after the stage has drawn each frame. Its normal counts and
+# its count including shadow triangles are separate. Request one fresh shadow
+# map during the sample even if nothing has moved since the first settled draw.
+SAMPLE = """async () => {
+  const { stage, view, landform, seed, stop } = kit;
+  const next = () => new Promise(resolve => requestAnimationFrame(resolve));
+  const start = await next(), intervals = [];
+  let previous = start, peak = 0;
+  stage.renderer.shadowMap.needsUpdate = true;
+  for (let i = 0; i < 240; i++) {
+    const now = await next();
+    intervals.push(now - previous);
+    previous = now;
+    peak = Math.max(peak, stage.renderer.info.render.triangles);
+  }
+  const { triangles, shadowTriangles, calls } = stage.stats;
+  intervals.sort((a,b) => a - b);
+  return { view, landform, seed, stop, gpu: stage.gpu, width: innerWidth, height: innerHeight,
+    dpr: devicePixelRatio, triangles, shadowTriangles, peak, calls, frames: intervals.length,
+    medianMs: intervals[120], elapsedMs: previous - start, fps: 240000 / (previous - start) };
+}"""
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--chrome", required=True)
@@ -72,6 +100,7 @@ def main():
     parser.add_argument("--gpu", choices=("default", "low-power"), default="low-power",
                         help="low-power selects the integrated adapter, the budget's reference")
     parser.add_argument("--quality", type=int, default=80, help="WebP quality of the sheets")
+    parser.add_argument("--measure", action="store_true", help="measure 240 frames per static view")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     kept = args.out / "report.json"
@@ -85,8 +114,11 @@ def main():
         page.on("pageerror", lambda e: problems.append(str(e)))
         page.on("console", lambda m: problems.append(m.text) if m.type == "error" else None)
         for landform in args.landforms:
-            for suffix, view, stops, labelled in SHEETS:
+            sheets = COAST_SHEETS if landform == "coast" else SHEETS
+            for suffix, view, stops, labelled in sheets:
                 if wanted is not None and suffix not in wanted:
+                    continue
+                if args.stops and not set(stops).intersection(args.stops):
                     continue
                 name = f"{landform}_{suffix}"
                 rows, report[name] = [], {}
@@ -99,9 +131,11 @@ def main():
                         page.goto(args.url + "/kits-lands.html?" + urlencode(query))
                         page.wait_for_selector("body[data-ready='1']", timeout=60000)
                         page.wait_for_timeout(250)
-                        picture = Image.open(BytesIO(page.screenshot())).convert("RGB")
-                        report[name][f"{stop} {time}"] = page.evaluate(
+                        report[name][f"{stop} {time}"] = page.evaluate(SAMPLE if args.measure else
                             "({ triangles: kit.stage.stats.triangles, calls: kit.stage.stats.calls })")
+                        picture = Image.open(BytesIO(page.screenshot())).convert("RGB")
+                        if name == "coast_map" and stop == "Close" and time == "day":
+                            picture.save(args.out / "tideline.webp", quality=args.quality, method=6)
                         if stop == "Map":
                             # The far stop is small on a kit sheet: crop to the ground and show it again enlarged.
                             box = page.evaluate("kit.box()")
@@ -115,7 +149,7 @@ def main():
                 head = Image.new("RGB", (max(row.width for row in rows), 22), PAPER)
                 ImageDraw.Draw(head).text((6, 4), name if not labelled else f"{name} (labels are node names)", fill=INK)
                 stack([head] + rows).save(args.out / f"{name}.webp", quality=args.quality, method=6)
-            if wanted is not None and "stress" not in wanted:
+            if landform == "coast" or (wanted is not None and "stress" not in wanted):
                 continue
             frames, report[f"{landform}_stress"] = [], {}
             for stop in STRESS:

@@ -12,6 +12,7 @@ import bpy
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "props")]
 import catalogue  # noqa: E402
+import coast  # noqa: E402
 import ground  # noqa: E402
 import scatter  # noqa: E402
 from clay import clay_material  # noqa: E402
@@ -62,7 +63,22 @@ def build(path, only=None):
     for node, row in catalogue.pieces():
         if only and row["group"] not in only and row["kind"] not in only:
             continue
-        if row["group"] == "cover":
+        if row["kind"] == "tidepool":
+            for suffix, cells in ground.B.RESOLUTION.items():
+                coast.pool(node + suffix, mat, cells)
+        elif row["landform"] == "coast":
+            make = {"seastack": coast.stack, "kelp": coast.rosette}[row["kind"]]
+            ob = make().finish(node, mat, depth=0.9)
+            budget = catalogue.BUDGET[catalogue.budget(row)]
+            mid = within(ob, "_mid", min(budget["mid"], int(MID * triangles(ob))))
+            # Decimation moves the bottom ring of the stack. Seat it back on the sand.
+            for vertex in mid.data.vertices:
+                if vertex.co.z < .004:
+                    vertex.co.z = 0
+            mid.data.update()
+            # A new far silhouette keeps the fork and fan at 40 triangles each.
+            make(far=True).finish(node + "_map", mat, depth=0.9)
+        elif row["group"] == "cover":
             ground.build_piece(node, lambda cells: ground.swatch(row["kind"], row["variant"], cells), mat)
         elif row["group"] == "edge":
             first, second = row["covers"]
