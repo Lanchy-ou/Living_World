@@ -48,13 +48,28 @@ def timber(b, row):
         )
         if b.icon or dx < 0.1:
             continue
+        # Preserve the deck height at the lip of each plank run, even within a seam.
+        for u, v in ((0, 0.007 / dx), (1 - 0.007 / dx, 1)):
+            surface(
+                b,
+                (x + u * dx, z + u * (high - z)),
+                (x + v * dx, z + v * (high - z)),
+                0,
+                0.85,
+                0.022,
+                PINE,
+                "wood",
+            )
         n = round(dx * (8 if b.close else 5))
         for i in range(n):
 
             def point(u, x=x, z=z, dx=dx, dz=high - z):
                 return x + u * dx, z + u * dz
 
-            left, right = point((i + 0.021) / n), point((i + 0.979) / n)
+            left, right = (
+                point(0.009 / dx if i == 0 else (i + 0.021) / n),
+                point(1 - 0.009 / dx if i == n - 1 else (i + 0.979) / n),
+            )
             surface(
                 b,
                 left,
@@ -72,20 +87,20 @@ def timber(b, row):
                     b.disc((px, y, pz - 0.004), 0.009, 0.007, "635842", 8)
         for y in (-0.266, 0.266):
             b.bar((x, y, z - 0.096), (end, y, high - 0.096), 0.109, "81553b", 0.086)
-    # The original clear width of 0.74 lies between the posts at ±0.40.
+    # The original clear width of 0.74 lies between the inside faces of the lashings.
     for i in range(span + 1):
         x = i - span / 2
         for sign in (-1, 1):
-            with b.frame((x, sign * 0.4, 0)):
+            with b.frame((x, sign * 0.422, 0)):
                 b.link("bridge_picket", upright)
             if b.close and i < span:
-                b.button((x, sign * 0.434, 0.216), 0.016)
+                b.button((x, sign * 0.456, 0.216), 0.016)
         if not b.icon:
             b.plank((x, 0, 0.055), (0.133, 0.949, 0.096), BARK)
             for sign in (-1, 1):
-                b.bar((x, sign * 0.048, -0.049), (x, sign * 0.376, 0.157), 0.058, PINE)
+                b.bar((x, sign * 0.048, -0.049), (x, sign * 0.408, 0.157), 0.058, PINE)
     for side in (-1, 1):
-        y = side * 0.4
+        y = side * 0.422
         path = [
             (deck[0][0] + 0.077, 0.37),
             (deck[2][0], 0.619),
@@ -170,11 +185,24 @@ def stone(b, row):
         recess = 0.012 if b.close else 0
         surface(b, (x, z - recess), (end, high - recess), 0, 0.992, 0.061, "b59d7f", "stone")
         if b.close:
+            # Flush nosing where the paving changes pitch. Flush at both banks too.
+            for u, v in ((0, 0.008 / (end - x)), (1 - 0.008 / (end - x), 1)):
+                surface(
+                    b,
+                    (x + u * (end - x), z + u * (high - z)),
+                    (x + v * (end - x), z + v * (high - z)),
+                    0,
+                    0.78,
+                    0.023,
+                    STONES[3],
+                    "stone",
+                )
             # Flags meet at the walking surface, while the grout below catches the shade.
             for j in range(3):
-                sections = round((end - x) * 3) + (j % 2)
+                sections = 4 * round(end - x) + 1 if j == 1 else round((end - x) * 3)
                 for i in range(sections):
-                    start, finish = (i + 0.017) / sections, (i + 0.983) / sections
+                    start = 0.01 / (end - x) if i == 0 else (i + 0.017) / sections
+                    finish = 1 - 0.01 / (end - x) if i == sections - 1 else (i + 0.983) / sections
                     surface(
                         b,
                         (x + start * (end - x), z + (high - z) * start),

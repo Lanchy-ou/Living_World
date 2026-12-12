@@ -7,9 +7,10 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "hq05")]
 from bridges import CROSSINGS
 from kit import ROOT
-from packing import catalogue, socket
+from packing import catalogue, decode, socket
 from publish import build
 from square import MARKET
+from starter import STRUCTURES
 from township import cottage, shop, townhouse, workshop
 
 TOWN = {
@@ -36,10 +37,23 @@ if __name__ == "__main__":
             **row,
             "sockets": [socket(f"{name}_deck_{i}", [x, 0, z, 0]) for i, (x, z) in enumerate(row["deck"])],
         }
+    library, _ = decode((ROOT / "frontend/public/clay/library.glb").read_bytes())
+    beds = [
+        n
+        for n in library["nodes"]
+        if n["name"].startswith("structure_shelter_built_sleepers_") and "_slot_" in n["name"]
+    ]
+    for name in STRUCTURES:
+        extra[name] = {
+            "node": name,
+            "kit": "library",
+            "footprint": [1, 1],
+            "sockets": beds if name == "structure_shelter_built" else [],
+        }
     build(
         "hq09",
         "The produce shop",
         "Town, bridges and recorded structures",
-        {**TOWN, **MARKET, **CROSSINGS},
+        {**TOWN, **MARKET, **CROSSINGS, **STRUCTURES},
         additional=extra,
     )

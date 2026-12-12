@@ -479,24 +479,24 @@
       "stops": {
         "close": {
           "file": "crossing_timber_s1-close.glb",
-          "triangles": 6164,
+          "triangles": 6236,
           "primitives": 2,
-          "bytes": 365632,
-          "sha256": "49afa61e7f2e5f26bd7d8f73cbeecd066194cc239fe0b293274303e619e820b4"
+          "bytes": 374124,
+          "sha256": "c27152b2fc2c267cf76a3b3a415b8953172c6e74fa078d3bb34947b2b2830dcf"
         },
         "mid": {
           "file": "crossing_timber_s1-mid.glb",
-          "triangles": 708,
+          "triangles": 780,
           "primitives": 2,
-          "bytes": 79252,
-          "sha256": "13181cd5f3783ef8da213e08d70f0dbcf8965ef74ff4ba34e1e398022fb40185"
+          "bytes": 87744,
+          "sha256": "189b860c78862c8afe7aeeb45a6184747836bd99ee8bb04db850cc068c524ad0"
         },
         "map": {
           "file": "crossing_timber_s1-map.glb",
           "triangles": 276,
           "primitives": 2,
-          "bytes": 20076,
-          "sha256": "b403bc0708ed1a261d8d44f2e093577740f18e71fd318ffb41d14cc45711f2e3"
+          "bytes": 20072,
+          "sha256": "86bb9696bc79a0d203fec4c25681c7ba358cf8d251ac85ad5669d264d0da542c"
         }
       },
       "sockets": [
@@ -598,24 +598,24 @@
       "stops": {
         "close": {
           "file": "crossing_timber_s2-close.glb",
-          "triangles": 8024,
+          "triangles": 8096,
           "primitives": 2,
-          "bytes": 443700,
-          "sha256": "bd1430aee73f26fce9c6f9d36bacfc5ead90ef6cb368bee9953dabbee4c5573d"
+          "bytes": 452188,
+          "sha256": "7f694a30c32908e1ae4b65b72463f1f371cf76d8375e3725ffb36ff382d7580b"
         },
         "mid": {
           "file": "crossing_timber_s2-mid.glb",
-          "triangles": 852,
+          "triangles": 924,
           "primitives": 2,
-          "bytes": 90844,
-          "sha256": "8d4ecc7d8b47d6dfbdf2ada3da42c4b748bd08fc15997893c093082dbe9baccc"
+          "bytes": 99336,
+          "sha256": "07b76f1e0f9e55ca50d346413bca2293c90875d8eb191480e969102f22d22cf3"
         },
         "map": {
           "file": "crossing_timber_s2-map.glb",
           "triangles": 300,
           "primitives": 2,
-          "bytes": 20340,
-          "sha256": "3372c9180aa020810a1bb021461e3ba49c33d53802e7f2b11e519ddafb914502"
+          "bytes": 20336,
+          "sha256": "acc0b8fdfa39eb374deb467f03c8ce2ef142bf594361978fed2149fe4f135d9a"
         }
       },
       "sockets": [
@@ -717,24 +717,24 @@
       "stops": {
         "close": {
           "file": "crossing_timber_s3-close.glb",
-          "triangles": 9884,
+          "triangles": 9956,
           "primitives": 2,
-          "bytes": 521324,
-          "sha256": "5d16b570e4ce6a60c96dcf50fff04aa45f995198ac13d0fec63a2cb1d2c0111b"
+          "bytes": 529812,
+          "sha256": "865aaeb8b4942e18a49d98ecd8854f91bd9097e2da3b674bf3cc144b8ed884c8"
         },
         "mid": {
           "file": "crossing_timber_s3-mid.glb",
-          "triangles": 996,
+          "triangles": 1068,
           "primitives": 2,
-          "bytes": 102444,
-          "sha256": "e67dbaea01a8270e977672d03c21d07de551e616637b3c226c210e7fea796fd6"
+          "bytes": 110936,
+          "sha256": "d9524148633932b2e50f72927b3b00ed6adb7aa8893d4efd547b59c857116b73"
         },
         "map": {
           "file": "crossing_timber_s3-map.glb",
           "triangles": 324,
           "primitives": 2,
-          "bytes": 20612,
-          "sha256": "69fa3bfdbdf1511bdee65a2970c5b5f183a43188549f23ae2940117cc93414f1"
+          "bytes": 20604,
+          "sha256": "4a7e57eba2f704646bf9ae626cd272d5d6db8c14e82d3f0905678ac1e7353d5a"
         }
       },
       "sockets": [
@@ -836,10 +836,10 @@
       "stops": {
         "close": {
           "file": "crossing_stone_s1-close.glb",
-          "triangles": 6380,
+          "triangles": 6584,
           "primitives": 2,
-          "bytes": 460868,
-          "sha256": "db736c517a1f73faa5a6ee12615592f7959bc32f80bc1db4926661edaad41d2e"
+          "bytes": 478668,
+          "sha256": "6c2c8a8d509f941099847b11e3ddc3e3bce96ad2d018d2fde91f9551686850b7"
         },
         "mid": {
           "file": "crossing_stone_s1-mid.glb",
@@ -927,10 +927,10 @@
       "stops": {
         "close": {
           "file": "crossing_stone_s2-close.glb",
-          "triangles": 9312,
+          "triangles": 9560,
           "primitives": 2,
-          "bytes": 552496,
-          "sha256": "70357a19d9217941848042ef7e5058f26a8ee96f936684f1ea5cd0343528fa8a"
+          "bytes": 573248,
+          "sha256": "27d4ba9b2f13a6b2657040bf1f4a4f2301fd6a98a8be2088bbfd75c630550613"
         },
         "mid": {
           "file": "crossing_stone_s2-mid.glb",
@@ -1018,10 +1018,10 @@
       "stops": {
         "close": {
           "file": "crossing_stone_s3-close.glb",
-          "triangles": 12244,
+          "triangles": 12536,
           "primitives": 2,
-          "bytes": 644132,
-          "sha256": "bfffcf0ea6098327e71d527c4a7acc100b01aa17b12cd8c73b7fc2d44e1de65c"
+          "bytes": 667836,
+          "sha256": "4c47fc08c77915216b3be8d5e80107ceb1fa487c90fb1428a74e9ed53104d6f5"
         },
         "mid": {
           "file": "crossing_stone_s3-mid.glb",
@@ -1093,6 +1093,358 @@
             0.0,
             0,
             1.0
+          ]
+        }
+      ]
+    },
+    "structure_campfire_burning": {
+      "source": "structure_campfire_burning",
+      "kit": "library",
+      "seed": 4279934645,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "structure_campfire_burning-close.glb",
+          "triangles": 3416,
+          "primitives": 2,
+          "bytes": 255576,
+          "sha256": "edd7e2f84ece39f2747d6f05008825affdf6ff2da776a4148cd6ad782bfae64c"
+        },
+        "mid": {
+          "file": "structure_campfire_burning-mid.glb",
+          "triangles": 1112,
+          "primitives": 2,
+          "bytes": 102792,
+          "sha256": "6a103ee53269709a2869c420a3e383699d5453a18c702d8746bd4f55f074f177"
+        },
+        "map": {
+          "file": "structure_campfire_burning-map.glb",
+          "triangles": 268,
+          "primitives": 2,
+          "bytes": 15336,
+          "sha256": "1428e2e30f7a99be1077784f20488d9cd74b470ff220213a49b1e88401bac8a8"
+        }
+      },
+      "sockets": []
+    },
+    "structure_campfire_embers": {
+      "source": "structure_campfire_embers",
+      "kit": "library",
+      "seed": 1941058029,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "structure_campfire_embers-close.glb",
+          "triangles": 1682,
+          "primitives": 2,
+          "bytes": 142232,
+          "sha256": "72f6fd825cc35ff2072f801f8a6e42f3999474b55d4e1d32f450e64fb165ba70"
+        },
+        "mid": {
+          "file": "structure_campfire_embers-mid.glb",
+          "triangles": 704,
+          "primitives": 2,
+          "bytes": 70204,
+          "sha256": "6e2c28916af2d80b3e32f73558894e85a0c1bf2ed700e2cab9da3f1d3ec97676"
+        },
+        "map": {
+          "file": "structure_campfire_embers-map.glb",
+          "triangles": 164,
+          "primitives": 2,
+          "bytes": 12268,
+          "sha256": "628389439c1e8cfc5b6c96b10f97a28f63bb320d9487a1442aae1b0279636386"
+        }
+      },
+      "sockets": []
+    },
+    "structure_campfire_out": {
+      "source": "structure_campfire_out",
+      "kit": "library",
+      "seed": 2434673742,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "structure_campfire_out-close.glb",
+          "triangles": 1366,
+          "primitives": 1,
+          "bytes": 113824,
+          "sha256": "7dbb54a5ea2563557e45dfd24c36bb085913a5281b38b513fdcb8b33b708b7b2"
+        },
+        "mid": {
+          "file": "structure_campfire_out-mid.glb",
+          "triangles": 580,
+          "primitives": 1,
+          "bytes": 54884,
+          "sha256": "e6f01d9577a42ba1b3ae12b677d4dabb1e5a504b018b5b6919221d34a9fad935"
+        },
+        "map": {
+          "file": "structure_campfire_out-map.glb",
+          "triangles": 120,
+          "primitives": 1,
+          "bytes": 9196,
+          "sha256": "fa003f55a2624c598073a21fc0e4f4a3c35cce039672fae2a7de1706bbf244a3"
+        }
+      },
+      "sockets": []
+    },
+    "structure_shelter_site_marked": {
+      "source": "structure_shelter_site_marked",
+      "kit": "library",
+      "seed": 1731037733,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "structure_shelter_site_marked-close.glb",
+          "triangles": 1968,
+          "primitives": 1,
+          "bytes": 157996,
+          "sha256": "0d4b78fbe2814c4d2a56c4e93031190977457467c5d8fc502c85011bef3f18a4"
+        },
+        "mid": {
+          "file": "structure_shelter_site_marked-mid.glb",
+          "triangles": 528,
+          "primitives": 1,
+          "bytes": 59852,
+          "sha256": "698527770718e5eac1491d343ff9bf55a4e3ede058f94b86ed4876d3cf66e003"
+        },
+        "map": {
+          "file": "structure_shelter_site_marked-map.glb",
+          "triangles": 224,
+          "primitives": 1,
+          "bytes": 12712,
+          "sha256": "a2be0e656371f8ceb9fe4e700d0ab5fae124cfbb6c868eaf6765c8d47951dab4"
+        }
+      },
+      "sockets": []
+    },
+    "structure_shelter_site_stocked": {
+      "source": "structure_shelter_site_stocked",
+      "kit": "library",
+      "seed": 1504194689,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "structure_shelter_site_stocked-close.glb",
+          "triangles": 5532,
+          "primitives": 1,
+          "bytes": 389944,
+          "sha256": "0f5c4f3db0f53c1060f2a6c6907f70ee09d4c087dce529951804e84e92aec278"
+        },
+        "mid": {
+          "file": "structure_shelter_site_stocked-mid.glb",
+          "triangles": 1170,
+          "primitives": 1,
+          "bytes": 114000,
+          "sha256": "6cebdea5006e7a37ea15c263ede645118bab7db1bc06562ef03e4bf9802b0572"
+        },
+        "map": {
+          "file": "structure_shelter_site_stocked-map.glb",
+          "triangles": 376,
+          "primitives": 1,
+          "bytes": 20672,
+          "sha256": "95e72c472407c41ee506faaf7a6696ccd74b5a4b68da043de41dd54db8502a24"
+        }
+      },
+      "sockets": []
+    },
+    "structure_shelter_site_worked": {
+      "source": "structure_shelter_site_worked",
+      "kit": "library",
+      "seed": 148556797,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "structure_shelter_site_worked-close.glb",
+          "triangles": 5260,
+          "primitives": 1,
+          "bytes": 367028,
+          "sha256": "8fd2b5f5d4f176f8ba1070f3faf7b31d8b9a38a84bee5fcfd6b289d119a00bdc"
+        },
+        "mid": {
+          "file": "structure_shelter_site_worked-mid.glb",
+          "triangles": 1082,
+          "primitives": 1,
+          "bytes": 105836,
+          "sha256": "76439a0955059e59769cf6e1867dcf8d0fcf8090dd68f375bc46dfb5082c889f"
+        },
+        "map": {
+          "file": "structure_shelter_site_worked-map.glb",
+          "triangles": 200,
+          "primitives": 1,
+          "bytes": 12680,
+          "sha256": "8e90a9538bc44a856eb4bba625fb0f375fba5f4aacc1fe6e6cf6be32642bb68d"
+        }
+      },
+      "sockets": []
+    },
+    "structure_shelter_site_nearly_done": {
+      "source": "structure_shelter_site_nearly_done",
+      "kit": "library",
+      "seed": 691033422,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "structure_shelter_site_nearly_done-close.glb",
+          "triangles": 9932,
+          "primitives": 1,
+          "bytes": 713944,
+          "sha256": "41d2df4652c210694aef536c4823ea2c6bb3d7fd6f6b09f5726def90950a2cf7"
+        },
+        "mid": {
+          "file": "structure_shelter_site_nearly_done-mid.glb",
+          "triangles": 1640,
+          "primitives": 1,
+          "bytes": 145148,
+          "sha256": "8f89a7dbd5d662dcabada1b858f7b6b7c49bb266a880b18c2d89e261c39f61df"
+        },
+        "map": {
+          "file": "structure_shelter_site_nearly_done-map.glb",
+          "triangles": 214,
+          "primitives": 1,
+          "bytes": 13320,
+          "sha256": "fcf607195257ad67e773c6d5c916c64ad958f7950d7759d76a678fe6d921f859"
+        }
+      },
+      "sockets": []
+    },
+    "structure_shelter_built": {
+      "source": "structure_shelter_built",
+      "kit": "library",
+      "seed": 4142000172,
+      "footprint": [
+        1,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "structure_shelter_built-close.glb",
+          "triangles": 12828,
+          "primitives": 1,
+          "bytes": 916012,
+          "sha256": "591a910d980cf888b61ca3671eb19bf81553f8445f98495907e8ae675011a7bb"
+        },
+        "mid": {
+          "file": "structure_shelter_built-mid.glb",
+          "triangles": 2084,
+          "primitives": 1,
+          "bytes": 172080,
+          "sha256": "ef347a0f6b2e168ad9b7b8020b146e2f91afc042b011d5984720fdf28b0f4055"
+        },
+        "map": {
+          "file": "structure_shelter_built-map.glb",
+          "triangles": 190,
+          "primitives": 1,
+          "bytes": 12304,
+          "sha256": "c8186eb0c1aff88fd870e7556de0e4107a6a89289cfb7e812506f249538e6bef"
+        }
+      },
+      "sockets": [
+        {
+          "name": "structure_shelter_built_sleepers_1_slot_0",
+          "rotation": [
+            0,
+            0.7071068286895752,
+            0,
+            0.7071068286895752
+          ]
+        },
+        {
+          "name": "structure_shelter_built_sleepers_2_slot_0",
+          "rotation": [
+            0,
+            0.7071068286895752,
+            0,
+            0.7071068286895752
+          ],
+          "translation": [
+            0,
+            0,
+            0.20000000298023224
+          ]
+        },
+        {
+          "name": "structure_shelter_built_sleepers_2_slot_1",
+          "rotation": [
+            0,
+            -0.7071068286895752,
+            0,
+            0.7071068286895752
+          ],
+          "translation": [
+            0,
+            0,
+            -0.23999999463558197
+          ]
+        },
+        {
+          "name": "structure_shelter_built_sleepers_3_slot_0",
+          "rotation": [
+            0,
+            0.7071068286895752,
+            0,
+            0.7071068286895752
+          ],
+          "translation": [
+            0,
+            0,
+            0.27000001072883606
+          ]
+        },
+        {
+          "name": "structure_shelter_built_sleepers_3_slot_1",
+          "rotation": [
+            0,
+            -0.7071068286895752,
+            0,
+            0.7071068286895752
+          ],
+          "translation": [
+            0,
+            0,
+            -0.019999999552965164
+          ]
+        },
+        {
+          "name": "structure_shelter_built_sleepers_3_slot_2",
+          "rotation": [
+            0,
+            0.7071068286895752,
+            0,
+            0.7071068286895752
+          ],
+          "translation": [
+            0,
+            0,
+            -0.3100000023841858
           ]
         }
       ]
