@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { playbackBeat } from "../src/replay/clock.ts";
 import { createReplayWithSource } from "../src/p3/loadState.ts";
 import { example, schema, schemaV3 } from "./lib/env.mjs";
 import { createReplayValidator } from "../src/replay/validate.ts";
@@ -87,4 +88,20 @@ test("opening the guided example is distinguishable from importing the same byte
   await load.file(picked);
   await Promise.all([load.file(guided), load.file(picked)]);
   assert.deepEqual(seen, [true, false, false]);
+});
+
+test("mountain playback preserves the selected cadence without skipping a walk after a blocked paint", () => {
+  const due = playbackBeat(0, 16);
+  assert.equal(due(60), false);
+  assert.equal(due(68), true);
+  assert.equal(due(125), true);
+  assert.equal(due(400), true);
+  assert.equal(due(401), false);
+  assert.equal(due(462.5), true);
+  for (const speed of [1, 2, 4, 8, 16]) {
+    const beat = playbackBeat(0, speed);
+    let ticks = 0;
+    for (let frame = 0; frame <= 360; frame++) if (beat(frame * 1000 / 60)) ticks++;
+    assert.equal(ticks, speed * 6);
+  }
 });

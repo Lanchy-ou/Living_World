@@ -112,3 +112,20 @@ test("a broken record slides without a stride, and historical maps keep the old 
   slide.figures.dispose();
   flat.figures.dispose();
 });
+
+test("only articulated vertices are uploaded, even after multiple strides outside the view", () => {
+  const { show, figures, clay } = walk();
+  show(.375);
+  show(.625);
+  const expected = [];
+  for (let i = 0; i < original.count; i++) {
+    if (original.getY(i) < .25 && original.getX(i) !== 0) expected.push(i);
+  }
+  for (const name of ["position", "normal"]) {
+    const attribute = clay.geometry.getAttribute(name);
+    assert.equal(attribute.usage, THREE.DynamicDrawUsage);
+    assert.deepEqual(attribute.updateRanges.flatMap(({ start, count }) =>
+      Array.from({ length: count / 3 }, (_, i) => start / 3 + i)), expected);
+  }
+  figures.dispose();
+});

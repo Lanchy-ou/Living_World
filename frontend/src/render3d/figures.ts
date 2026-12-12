@@ -231,7 +231,8 @@ export function makeFigures({ library, apple, clay, field, roster, work }: Figur
       for (const view of views) {
         const f = byId.get(view.id)!;
         shown.add(view.id);
-        const { x, z } = view.position, ground = field.sample(x, z).y;
+        const { x, z } = view.position;
+        const ground = field.hasRelief ? field.groundY(x, z) : field.sample(x, z).y;
         const lying = view.pose === "sleeping" || view.pose === "dead";
         f.outer.position.set(x, ground, z);
         f.outer.rotation.y = view.yaw;

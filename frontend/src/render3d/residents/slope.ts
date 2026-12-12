@@ -32,7 +32,11 @@ export function slopePose(body: THREE.Object3D, contact: THREE.Mesh, field: Grou
   const mesh = body.getObjectByName(body.name + "-clay") as THREE.Mesh;
   const rest = mesh.geometry;
   const shape = rest.clone();
-  const position = shape.getAttribute("position"), normal = shape.getAttribute("normal");
+  // The resident builder emits separate, tightly packed xyz buffers.
+  const position = shape.getAttribute("position") as THREE.BufferAttribute;
+  const normal = shape.getAttribute("normal") as THREE.BufferAttribute;
+  const moving = [position, normal];
+  for (const attribute of moving) attribute.setUsage(THREE.DynamicDrawUsage);
   const vertices = rest.getAttribute("position"), normals = rest.getAttribute("normal");
   const boots = [-1, 1].map(side => {
     const sole: THREE.Vector3[] = [], centre = new THREE.Vector3();
@@ -51,6 +55,14 @@ export function slopePose(body: THREE.Object3D, contact: THREE.Mesh, field: Grou
     centre.divideScalar(sole.length);
     return { side, sole, centre, leg };
   });
+  // Each boot occupies a short run in the sculpt. Leave the torso and hair on the GPU.
+  const spans: { start: number; count: number }[] = [];
+  const indices = boots.flatMap(boot => boot.leg.map(v => v.i)).sort((a, b) => a - b);
+  for (const i of indices) {
+    const last = spans.at(-1);
+    if (last && last.start + last.count === 3 * i) last.count += 3;
+    else spans.push({ start: 3 * i, count: 3 });
+  }
   // A curved contact patch follows the triangles even at a ridge or a change of grade.
   const patch = new THREE.PlaneGeometry(2, 2, 4, 4).rotateX(-Math.PI / 2);
   contact.geometry = patch;
@@ -117,7 +129,12 @@ export function slopePose(body: THREE.Object3D, contact: THREE.Mesh, field: Grou
         normal.setXYZ(i, p.x, p.y, p.z);
       }
     }
-    position.needsUpdate = normal.needsUpdate = true;
+    for (const attribute of moving) {
+      // Offscreen figures can take several steps between actual GPU uploads.
+      attribute.clearUpdateRanges();
+      for (const { start, count } of spans) attribute.addUpdateRange(start, count);
+      attribute.needsUpdate = true;
+    }
     return { lean, sway, stride: stride ? -stride.support * lift : 0 };
   }
 

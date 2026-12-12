@@ -1,4 +1,4 @@
-// Display-only clock arithmetic (replay-frontend §4.2, World Rules §1.3). Integers in, integers out.
+// Display-only clock arithmetic (replay-frontend §4.2, World Rules §1.3).
 import type { ReplayBundle } from "./types.ts";
 
 type Clock = ReplayBundle["clock"];
@@ -24,4 +24,17 @@ export function clockAt(tick: number, clock: Clock): ClockReadout {
 export function isNight(tick: number, clock: Clock): boolean {
   const ofDay = (clock.start_hour * 60 + tick * clock.tick_minutes) % 1440;
   return !(clock.day_start_hour * 60 <= ofDay && ofDay < clock.day_end_hour * 60);
+}
+
+/** One beat per paint at most. Preserve the cadence across ordinary frame jitter,
+ * but do not fast-forward through a backlog when a suspended tab is shown again. */
+export function playbackBeat(startMs: number, ticksPerSecond: number) {
+  const period = 1000 / ticksPerSecond;
+  let next = startMs + period;
+  return (nowMs: number) => {
+    if (nowMs < next) return false;
+    next += period;
+    if (next <= nowMs) next = nowMs + period;
+    return true;
+  };
 }
