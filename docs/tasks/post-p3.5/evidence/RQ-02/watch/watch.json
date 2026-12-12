@@ -1,0 +1,1312 @@
+{
+  "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "stage": {
+    "x": 0,
+    "y": 0,
+    "width": 1600,
+    "height": 924
+  },
+  "shots": {
+    "fruit": {
+      "Close": {
+        "camera": {
+          "x": 17.50322800401483,
+          "y": 0,
+          "z": 13.501482153174557,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 225,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 54889,
+        "maxChannelDelta": 211
+      },
+      "Mid": {
+        "camera": {
+          "x": 17.48887952701736,
+          "y": 0,
+          "z": 13.495243876529084,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 273,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 62857,
+        "maxChannelDelta": 208
+      },
+      "label": "Fruit tree",
+      "tick": 36,
+      "tile": [
+        17,
+        13
+      ],
+      "file": "fruit.webp",
+      "bytes": 371104
+    },
+    "woods": {
+      "Close": {
+        "camera": {
+          "x": 42.49675173049863,
+          "y": 0,
+          "z": 47.50122201085876,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 240,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 123079,
+        "maxChannelDelta": 160
+      },
+      "Mid": {
+        "camera": {
+          "x": 42.49805911652903,
+          "y": 0,
+          "z": 47.49445983135276,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 280,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 125257,
+        "maxChannelDelta": 156
+      },
+      "label": "Broadleaf and conifer crowns",
+      "tick": 36,
+      "tile": [
+        42,
+        47
+      ],
+      "file": "woods.webp",
+      "bytes": 555748
+    },
+    "rocks": {
+      "Close": {
+        "camera": {
+          "x": 26.500178924645716,
+          "y": 0,
+          "z": 27.50037672452689,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 511,
+          "y": 234,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 25540,
+        "maxChannelDelta": 155
+      },
+      "Mid": {
+        "camera": {
+          "x": 26.49982338155867,
+          "y": 0,
+          "z": 27.5031659258637,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 548,
+          "y": 277,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 19187,
+        "maxChannelDelta": 189
+      },
+      "label": "Boulders, pebbles, grass and flowers",
+      "tick": 36,
+      "tile": [
+        26,
+        27
+      ],
+      "file": "rocks.webp",
+      "bytes": 375362
+    },
+    "cave": {
+      "Close": {
+        "camera": {
+          "x": 13.501159280261328,
+          "y": 0,
+          "z": 32.49663002174011,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 636,
+          "y": 310,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 36637,
+        "maxChannelDelta": 169
+      },
+      "Mid": {
+        "camera": {
+          "x": 13.490044243448477,
+          "y": 0,
+          "z": 32.49647296162396,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 602,
+          "y": 310,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 10514,
+        "maxChannelDelta": 158
+      },
+      "label": "Cave and damp moss",
+      "tick": 36,
+      "tile": [
+        13,
+        32
+      ],
+      "file": "cave.webp",
+      "bytes": 343596
+    },
+    "spring": {
+      "Close": {
+        "camera": {
+          "x": 38.49789760093031,
+          "y": 0,
+          "z": 30.49550464974251,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 514,
+          "y": 298,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 21455,
+        "maxChannelDelta": 155
+      },
+      "Mid": {
+        "camera": {
+          "x": 38.50352742467394,
+          "y": 0,
+          "z": 30.507245435129114,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 549,
+          "y": 305,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [],
+        "changedPixels": 15701,
+        "maxChannelDelta": 169
+      },
+      "label": "Spring and clay bank",
+      "tick": 1,
+      "tile": [
+        38,
+        30
+      ],
+      "file": "spring.webp",
+      "bytes": 355494
+    },
+    "ella": {
+      "Close": {
+        "camera": {
+          "x": 29.49975786007549,
+          "y": 0,
+          "z": 25.499848020592154,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 230,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 25353,
+        "maxChannelDelta": 180
+      },
+      "Mid": {
+        "camera": {
+          "x": 29.49509106340897,
+          "y": 0,
+          "z": 25.494528933223208,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 275,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 39011,
+        "maxChannelDelta": 187
+      },
+      "label": "Ella",
+      "tick": 0,
+      "tile": [
+        29,
+        25
+      ],
+      "file": "ella.webp",
+      "bytes": 400236
+    },
+    "mia": {
+      "Close": {
+        "camera": {
+          "x": 36.49830821390245,
+          "y": 0,
+          "z": 43.502087145465616,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 230,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 25801,
+        "maxChannelDelta": 178
+      },
+      "Mid": {
+        "camera": {
+          "x": 36.49891196984793,
+          "y": 0,
+          "z": 43.50783315275778,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 275,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 55424,
+        "maxChannelDelta": 171
+      },
+      "label": "Mia",
+      "tick": 0,
+      "tile": [
+        36,
+        43
+      ],
+      "file": "mia.webp",
+      "bytes": 405812
+    },
+    "ryan": {
+      "Close": {
+        "camera": {
+          "x": 13.501159280261328,
+          "y": 0,
+          "z": 32.49663002174012,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 270,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ryan",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 30430,
+        "maxChannelDelta": 169
+      },
+      "Mid": {
+        "camera": {
+          "x": 13.490044243448487,
+          "y": 0,
+          "z": 32.49647296162395,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 293,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ryan",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 9332,
+        "maxChannelDelta": 158
+      },
+      "label": "Ryan with canteen",
+      "tick": 0,
+      "tile": [
+        13,
+        32
+      ],
+      "file": "ryan.webp",
+      "bytes": 341826
+    },
+    "flint": {
+      "Close": {
+        "camera": {
+          "x": 29.49975786007549,
+          "y": 0,
+          "z": 25.49984802059216,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 506,
+          "y": 216,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "gather",
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 24157,
+        "maxChannelDelta": 180
+      },
+      "Mid": {
+        "camera": {
+          "x": 29.495091063408974,
+          "y": 0,
+          "z": 25.494528933223204,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 546,
+          "y": 269,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "gather",
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 39093,
+        "maxChannelDelta": 187
+      },
+      "label": "Ella gathering flint",
+      "tick": 1,
+      "tile": [
+        29,
+        25
+      ],
+      "file": "flint.webp",
+      "bytes": 402208
+    },
+    "vines": {
+      "Close": {
+        "camera": {
+          "x": 36.49830821390245,
+          "y": 0,
+          "z": 43.50208714546562,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 536,
+          "y": 332,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "mia",
+            "stance": "gather",
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 57838,
+        "maxChannelDelta": 178
+      },
+      "Mid": {
+        "camera": {
+          "x": 36.49891196984794,
+          "y": 0,
+          "z": 43.50783315275778,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 559,
+          "y": 320,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "mia",
+            "stance": "gather",
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 71916,
+        "maxChannelDelta": 171
+      },
+      "label": "Mia gathering vines",
+      "tick": 7,
+      "tile": [
+        36,
+        43
+      ],
+      "file": "vines.webp",
+      "bytes": 446252
+    },
+    "stone": {
+      "Close": {
+        "camera": {
+          "x": 37.50091529105503,
+          "y": 0,
+          "z": 29.504518448526746,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 216,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "strike",
+            "lying": false,
+            "holds": [
+              "item_stone",
+              "item_flint_nodule"
+            ],
+            "item": null
+          }
+        ],
+        "changedPixels": 18092,
+        "maxChannelDelta": 131
+      },
+      "Mid": {
+        "camera": {
+          "x": 37.50927840122183,
+          "y": 0,
+          "z": 29.501805141122396,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 269,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "strike",
+            "lying": false,
+            "holds": [
+              "item_stone",
+              "item_flint_nodule"
+            ],
+            "item": null
+          }
+        ],
+        "changedPixels": 14645,
+        "maxChannelDelta": 168
+      },
+      "label": "Ella striking by the stone outcrop",
+      "tick": 11,
+      "tile": [
+        37,
+        29
+      ],
+      "file": "stone.webp",
+      "bytes": 358434
+    },
+    "grass": {
+      "Close": {
+        "camera": {
+          "x": 30.500221874437955,
+          "y": 0,
+          "z": 35.502856143441164,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 606,
+          "y": 225,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ryan",
+            "stance": "gather",
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 9399,
+        "maxChannelDelta": 116
+      },
+      "Mid": {
+        "camera": {
+          "x": 30.491847580137435,
+          "y": 0,
+          "z": 35.49517477465862,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 589,
+          "y": 273,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ryan",
+            "stance": "gather",
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 9806,
+        "maxChannelDelta": 159
+      },
+      "label": "Ryan gathering grass",
+      "tick": 11,
+      "tile": [
+        30,
+        35
+      ],
+      "file": "grass.webp",
+      "bytes": 324238
+    },
+    "deadwood": {
+      "Close": {
+        "camera": {
+          "x": 46.49893774308099,
+          "y": 0,
+          "z": 31.503124609985154,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 681,
+          "y": 308,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "gather",
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 45771,
+        "maxChannelDelta": 153
+      },
+      "Mid": {
+        "camera": {
+          "x": 46.50013779888279,
+          "y": 0,
+          "z": 31.507686840444922,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 622,
+          "y": 309,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "gather",
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 60900,
+        "maxChannelDelta": 155
+      },
+      "label": "Ella gathering deadwood",
+      "tick": 17,
+      "tile": [
+        46,
+        31
+      ],
+      "file": "deadwood.webp",
+      "bytes": 403034
+    },
+    "combine": {
+      "Close": {
+        "camera": {
+          "x": 38.49742313496976,
+          "y": 0,
+          "z": 31.498550318681886,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 232,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "combine",
+            "lying": false,
+            "holds": [
+              "item_cord_grass"
+            ],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 26271,
+        "maxChannelDelta": 152
+      },
+      "Mid": {
+        "camera": {
+          "x": 38.497423134969765,
+          "y": 0,
+          "z": 31.49855031868187,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 276,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "combine",
+            "lying": false,
+            "holds": [
+              "item_cord_grass"
+            ],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 16204,
+        "maxChannelDelta": 169
+      },
+      "label": "Ella combining materials",
+      "tick": 37,
+      "tile": [
+        38,
+        31
+      ],
+      "file": "combine.webp",
+      "bytes": 382136
+    },
+    "light": {
+      "Close": {
+        "camera": {
+          "x": 38.49742313496976,
+          "y": 0,
+          "z": 31.498550318681886,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 246,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "light",
+            "lying": false,
+            "holds": [
+              "item_branch"
+            ],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          },
+          {
+            "id": "ryan",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 28549,
+        "maxChannelDelta": 152
+      },
+      "Mid": {
+        "camera": {
+          "x": 38.497423134969765,
+          "y": 0,
+          "z": 31.49855031868187,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 282,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "light",
+            "lying": false,
+            "holds": [
+              "item_branch"
+            ],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          },
+          {
+            "id": "ryan",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 16469,
+        "maxChannelDelta": 144
+      },
+      "label": "Ella lighting a fire",
+      "tick": 78,
+      "tile": [
+        38,
+        31
+      ],
+      "file": "light.webp",
+      "bytes": 388522
+    },
+    "build": {
+      "Close": {
+        "camera": {
+          "x": 38.49742313496976,
+          "y": 0,
+          "z": 31.498550318681886,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 278,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "build",
+            "lying": false,
+            "holds": [
+              "item_branch",
+              "item_cord_grass"
+            ],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          },
+          {
+            "id": "ryan",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 33640,
+        "maxChannelDelta": 227
+      },
+      "Mid": {
+        "camera": {
+          "x": 38.497423134969765,
+          "y": 0,
+          "z": 31.49855031868187,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 576,
+          "y": 296,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "build",
+            "lying": false,
+            "holds": [
+              "item_branch",
+              "item_cord_grass"
+            ],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          },
+          {
+            "id": "ryan",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 17439,
+        "maxChannelDelta": 161
+      },
+      "label": "Ella building at night",
+      "tick": 92,
+      "tile": [
+        38,
+        31
+      ],
+      "file": "build.webp",
+      "bytes": 422278
+    },
+    "team": {
+      "Close": {
+        "camera": {
+          "x": 38.49742313496976,
+          "y": 0,
+          "z": 31.498550318681886,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 618,
+          "y": 305,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "build",
+            "lying": false,
+            "holds": [
+              "item_branch",
+              "item_cord_grass"
+            ],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": "build",
+            "lying": false,
+            "holds": [
+              "item_branch",
+              "item_cord_grass"
+            ],
+            "item": null
+          },
+          {
+            "id": "ryan",
+            "stance": "build",
+            "lying": false,
+            "holds": [
+              "item_branch",
+              "item_cord_grass"
+            ],
+            "item": null
+          }
+        ],
+        "changedPixels": 30749,
+        "maxChannelDelta": 137
+      },
+      "Mid": {
+        "camera": {
+          "x": 38.497423134969765,
+          "y": 0,
+          "z": 31.49855031868187,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 594,
+          "y": 308,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": "build",
+            "lying": false,
+            "holds": [
+              "item_branch",
+              "item_cord_grass"
+            ],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": "build",
+            "lying": false,
+            "holds": [
+              "item_branch",
+              "item_cord_grass"
+            ],
+            "item": null
+          },
+          {
+            "id": "ryan",
+            "stance": "build",
+            "lying": false,
+            "holds": [
+              "item_branch",
+              "item_cord_grass"
+            ],
+            "item": null
+          }
+        ],
+        "changedPixels": 15578,
+        "maxChannelDelta": 95
+      },
+      "label": "Joint work at the shelter site",
+      "tick": 104,
+      "tile": [
+        38,
+        31
+      ],
+      "file": "team.webp",
+      "bytes": 397086
+    },
+    "shelter": {
+      "Close": {
+        "camera": {
+          "x": 38.49742313496976,
+          "y": 0,
+          "z": 31.498550318681886,
+          "height": 6.5,
+          "level": "Close",
+          "followId": null
+        },
+        "crop": {
+          "x": 616,
+          "y": 275,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 142.15384615384616,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": null,
+            "lying": true,
+            "holds": [],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          },
+          {
+            "id": "ryan",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 40581,
+        "maxChannelDelta": 241
+      },
+      "Mid": {
+        "camera": {
+          "x": 38.497423134969765,
+          "y": 0,
+          "z": 31.49855031868187,
+          "height": 15,
+          "level": "Mid",
+          "followId": null
+        },
+        "crop": {
+          "x": 593,
+          "y": 295,
+          "width": 448,
+          "height": 304
+        },
+        "pixelsPerTile": 61.6,
+        "residentsWithHeadsInCrop": [
+          {
+            "id": "ella",
+            "stance": null,
+            "lying": true,
+            "holds": [],
+            "item": null
+          },
+          {
+            "id": "mia",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          },
+          {
+            "id": "ryan",
+            "stance": null,
+            "lying": false,
+            "holds": [],
+            "item": null
+          }
+        ],
+        "changedPixels": 16838,
+        "maxChannelDelta": 84
+      },
+      "label": "Ella sleeping under the shelter",
+      "tick": 121,
+      "tile": [
+        38,
+        31
+      ],
+      "file": "shelter.webp",
+      "bytes": 382834
+    }
+  },
+  "replay": "craft-scripted.json",
+  "replaySha256": "f9a27bb915bb68719455cdc905bcdc8953edfed3e2a3af54000305eb1ef5af1b",
+  "chrome": "158.0.8127.108",
+  "viewport": [
+    1600,
+    1000
+  ],
+  "devicePixelRatio": 1,
+  "lossless": true,
+  "responseSha256": {
+    "standard": {
+      "island.glb": "6dcbab9d81039e8956caac1107252d8be9186a9aea3b489bf51fe64143187cfe",
+      "library.glb": "b9efdf12dc45cad5d68466912d9a6c60f8c331c10545cc7e5f1334aaf6d1bf82",
+      "library.record.json": "7eaa5f2d2e75868b5d5f58f399a4c1a69ca34eb0950b4b228076764e4439c0b0",
+      "poses.glb": "01483e6cb5e37cfd214487823830fc0614dd71c3917b564cf1df028a62568eda",
+      "poses.record.json": "910b28933ae057061971ee5dbd50f9a8b27ebe06373eec945cbd480acd4dd99f",
+      "props.glb": "e0a61606f0e85d1336464db62ae01b90b8d4995d1c55760dcca6de1c9afcef42",
+      "residents.glb": "ed02be5ad04975d2f5cc1a7792142a27f8b97a54d94e468cd1212bea786a0bce"
+    },
+    "hi": {
+      "island.glb": "34eb011aa90ade96c0cbf1f51f5124c1de3ed48e3d902f720e0daac71afde73e",
+      "library.glb": "b3bc4e97c1c38dc964ed0bd80716edd7a33612e6a02e5a56a285cbfa9fac88a1",
+      "library.record.json": "16cee4d7916f70b325d7c69283b39095225fb01c2bc41aad21d9b840bfc357a0",
+      "poses.glb": "f43372298f923fac31b65394f1cadc120e9a341c3a4a29dd798dcba42f76cc13",
+      "poses.record.json": "83f476016e43e9c0ef085f679c6ec923c20bd9d7d849ca6c2c4c3cbf23503bde",
+      "props.glb": "8dc89c42e434c474f1410f1462a720f0d9ff289e88ceeedd4e866d571e4c60cb",
+      "residents.glb": "ac588d4a7f6a3b62c66c74096e3644a3b8d84953b63c3ceccc2aa0da94bf3a0f"
+    }
+  }
+}

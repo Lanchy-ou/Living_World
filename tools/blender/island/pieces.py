@@ -31,6 +31,19 @@ KINDS = [
 #: 654. The Close and Map copies are the kit's.
 MID_CAP = {"broadleaf": 500, "conifer": 500}
 
+# The study keeps a separate ceiling per stop. Foliage is repeated hundreds of
+# times. Spend most of the extra geometry on the silhouettes above the understory.
+HI = {
+    "broadleaf": dict(close=3900, mid=1500, map=390),
+    "conifer": dict(close=3800, mid=1450, map=360),
+    "bush": dict(close=2200, mid=850, map=210),
+    "boulder": dict(close=2800, mid=1100, map=230),
+    "rocks": dict(close=1800, mid=680, map=130),
+    "flowers": dict(close=2200, mid=1450, map=120),
+    "tallgrass": dict(close=1550, mid=650, map=90),
+    "reeds": dict(close=1550, mid=900, map=90),
+}
+
 STOPS = {"close": "", "mid": "_mid", "map": "_map"}
 
 

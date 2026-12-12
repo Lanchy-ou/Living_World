@@ -9,6 +9,9 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "props"))
+from clay import HI, restore_normals, soften_pigment, store_normals  # noqa: E402
+
 PAINT = HERE / "paint"
 HEAD_SIZE = 1.0  # Uniform scale about the chin, including hair, ears and paint.
 
@@ -104,6 +107,8 @@ class Sculpt:
             self.faces.append(tuple(reversed(range(end - n, end))))
 
     def loft(self, sections, color, *, n=20, exponent=1):
+        if HI and n < 48:  # The cheek and face decal share their angular grid.
+            n = round(n * 1.4)
         rings = []
         for y, x, d, rx, rd in sections:
             ring = []
@@ -116,8 +121,9 @@ class Sculpt:
 
     def oval(self, x, d, y, rx, rd, ry, color, *, lean=0, sweep=0, n=18):
         sections = []
-        for j in range(9):
-            a = .035 + (math.pi - .07) * j / 8
+        steps = 12 if HI else 8
+        for j in range(steps + 1):
+            a = .035 + (math.pi - .07) * j / steps
             h, r = -math.cos(a), math.sin(a)
             sections.append((y + ry * h, x + lean * h, d + sweep * h, rx * r, rd * r))
         self.loft(sections, color, n=n)
@@ -136,14 +142,18 @@ class Sculpt:
             tangent = normal.orthogonal().normalized()
             bitangent = normal.cross(tangent)
             shade = 0
-            for i in range(10):
-                h = (i + .5) / 10
+            rays = 20 if HI else 10
+            for i in range(rays):
+                h = (i + .5) / rays
                 a = i * 2.399963
                 direction = normal * h + (tangent * math.cos(a) + bitangent * math.sin(a)) * math.sqrt(1 - h * h)
                 distance = bvh.ray_cast(v.co + normal * .001, direction, .12)[3]
                 if distance is not None:
-                    shade += (1 - distance / .12) / 10
+                    shade += (1 - distance / .12) / rays
             dst.color = (*[v * (1 - k * shade) for v, k in zip(rgb, (.45, .53, .58))], 1)
+        if HI:
+            soften_pigment(mesh)
+            mesh.attributes.new(name="_glaze", type="FLOAT", domain="POINT")
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.collection.objects.link(obj)
         obj.parent = root
@@ -277,7 +287,8 @@ def clothes(s, name, shirt):
     return torso
 
 
-ANGLES = [math.tau * i / 24 for i in range(24)]
+SEGMENTS = 32 if HI else 24
+ANGLES = [math.tau * i / SEGMENTS for i in range(SEGMENTS)]
 
 
 def head(s, name):
@@ -288,6 +299,15 @@ def head(s, name):
     sections = []
     for h, width, depth, center in SKULL:
         sections.append((chin - half + h * half, 0, center, rx * width, rd * depth))
+    if HI:
+        # Interpolating subdivision of the jaw profile. Use the very same
+        # sections for the face paint so it cannot intersect the new cheeks.
+        dense = [sections[0]]
+        for i, (b, c) in enumerate(zip(sections, sections[1:])):
+            a, d = sections[max(0, i - 1)], sections[min(len(sections) - 1, i + 2)]
+            dense.append(tuple((9 * (v + w) - u - x) / 16 for u, v, w, x in zip(a, b, c, d)))
+            dense.append(c)
+        sections = dense
     s.loft(sections, p["skin"], n=48, exponent=.85)
     ear_y = chin - (62 if name == "ryan" else 52)
     for side in [-1, 1]:
@@ -306,8 +326,9 @@ def crop_hair(s, name):
             (34, 72), (51, 107), (65, 132), (80, 147), (101, 184),
             (120, 211), (150, 217), (180, 202)]
     rings = []
-    for j in range(15):
-        t = j / 14
+    steps = 24 if HI else 14
+    for j in range(steps + 1):
+        t = j / steps
         row = []
         for k in range(60):
             a = math.tau * k / 60
@@ -340,6 +361,8 @@ def interpolate(points, value):
 
 def strand(s, knots, outward, color, n=12):
     """Pinched, swept clay lock. Knots give center, half-width and relief."""
+    if HI:
+        n = round(1.5 * n)
     path = []
     for i in range(len(knots) - 1):
         p0, p1 = knots[max(0, i - 1)], knots[i]
@@ -480,6 +503,8 @@ def cap(s, edge, lift, color, n=48, m=10):
     half = p["skull"][2]
     mid = p["chin"] - half
     rings = []
+    if HI:
+        m *= 2
     for j in range(m + 2):
         row = []
         for k in range(n):
@@ -495,6 +520,8 @@ def cap(s, edge, lift, color, n=48, m=10):
 def dome(s, edge, color, top, radius, wide, deep, n=48, m=12):
     """Full hair volume: a rounded shell from the crown to a hairline, lip turned in."""
     rings = []
+    if HI:
+        m *= 2
     for j in range(m + 1):
         row = []
         for k in range(n):
@@ -741,7 +768,9 @@ def fuse_curls(s, root, clay):
     bpy.ops.object.modifier_apply(modifier=smooth.name)
     decimate = hair.modifiers.new("Curl surface", "DECIMATE")
     hair.data.calc_loop_triangles()
-    decimate.ratio = min(1, 4400 / len(hair.data.loop_triangles))
+    if HI:
+        store_normals(hair.data)
+    decimate.ratio = min(1, (9000 if HI else 4400) / len(hair.data.loop_triangles))
     bpy.ops.object.modifier_apply(modifier=decimate.name)
     # Voxelization replaces the original point attributes.
     mesh = hair.data
@@ -750,6 +779,10 @@ def fuse_curls(s, root, clay):
         colors = mesh.color_attributes.new(name="Pigment", type="FLOAT_COLOR", domain="POINT")
     for poly in mesh.polygons:
         poly.use_smooth = True
+    if HI:
+        restore_normals(mesh)
+        if "_glaze" not in mesh.attributes:
+            mesh.attributes.new(name="_glaze", type="FLOAT", domain="POINT")
     rgb = linear(s.p["hair"])
     for item in colors.data:
         item.color = (*rgb, 1)
@@ -889,7 +922,7 @@ def build(output):
             face_decal(s, name, made["sections"], root)
 
     bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB",
-                              export_yup=True, export_animations=False)
+                              export_yup=True, export_animations=False, export_attributes=HI)
 
 
 if __name__ == "__main__":
