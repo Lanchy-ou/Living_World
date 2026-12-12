@@ -3,8 +3,9 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { DENSITY, EDGE_PATTERN, OPEN, PALMS, SEEDS, STRESS_SEED, STRESS_SIZE, TREES, coverMap, edgePatches, joined, meetMap,
+import { DENSITY, EDGE_PATTERN, OPEN, PALMS, SEEDS, STRESS_SEED, STRESS_SIZE, TREES, coverMap, edgePatches, groundIn, joined, meetMap,
   meetSample, pairsIn, pieceSheet, sampleMap, scatterOf, stressField, turnMask } from "../src/kits/lands/layout.ts";
+import { SHORE_SEED, coastSample, pressPool } from "../src/kits/lands/coast.ts";
 import { DENSITY as FIRST_DENSITY } from "../src/kits/biomes/layout.ts";
 
 const frontend = new URL("../", import.meta.url);
@@ -80,7 +81,7 @@ test("ART-08 every piece has a catalogue row, three stops and one shared materia
   for (const row of rows) {
     assert.equal(row.instancable, true);
     assert.deepEqual(row.footprint, [1, 1]);
-    assert.ok(landforms.includes(row.landform));
+    assert.ok([...landforms, "coast", "valley"].includes(row.landform));
     assert.equal(row.anchor, row.group === "scatter" ? "ground contact" : "tile corner");
     for (const [stop, suffix] of Object.entries(stops)) {
       assert.equal(gltf.meshes[nodes.get(row.node + suffix).mesh].primitives.length, 1);
@@ -102,7 +103,7 @@ test("ART-08 every catalogue row is within the budgets of the expansion plan §3
     scatter: { close: 3000, mid: 800, map: 45 }, tree: { close: 3000, mid: 800, map: 70 },
     "bare tree": { close: 3000, mid: 800, map: 110 }, ground: { close: 400, mid: 120, map: 24 },
   };
-  const lines = { palm: "tree", willow: "tree", alder: "tree" };
+  const lines = { palm: "tree", willow: "tree", alder: "tree", firspire: "tree" };
   assert.deepEqual(catalogue.budgets, budgets);
   for (const row of rows) {
     assert.equal(row.budget, row.group === "scatter" ? lines[row.kind] ?? "scatter" : "ground", row.node);
@@ -362,6 +363,10 @@ test("ART-08 every piece has a view on the kit page", () => {
   for (const landform of landforms) for (const group of ["cover", "edge", "scatter"]) {
     for (const piece of pieceSheet(catalogue, group, landform).pieces) shown.add(piece.node);
   }
+  for (const group of ["cover", "scatter"]) {
+    for (const piece of pieceSheet(catalogue, group, "coast").pieces) shown.add(piece.node);
+  }
+  for (const piece of pieceSheet(catalogue, "scatter", "valley").pieces) shown.add(piece.node);
   assert.deepEqual(shown, new Set(rows.map(row => row.node)));
 });
 
@@ -381,5 +386,155 @@ test("ART-08 the kit stays out of the scene and out of the production build", ()
   if (existsSync(dist)) {
     const built = readdirSync(dist, { recursive: true }).map(String);
     assert.deepEqual(built.filter(name => /lands|kits/.test(name)), []);
+  }
+});
+
+test("VIS-04 keeps the first three coast rows and existing choices and seeds", () => {
+  const old = { ...catalogue, pieces: rows.filter(row => landforms.includes(row.landform)) };
+  // SHA of the parsed ART-08 catalogue at 69a9ea8, before the three study rows.
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),
+    "da58fa840304df4d5a7c66cc985552ca78a004f3471a4e915ab911a427d95397");
+  assert.deepEqual(rows.slice(old.pieces.length, old.pieces.length + 3).map(row => row.node),
+    ["cover_tidepool_a", "seastack_a", "kelp_a"]);
+  const before = joined(old, first.catalogue);
+  for (const landform of landforms) {
+    assert.deepEqual(sampleMap(landform, 16, SEEDS.map[landform], both), sampleMap(landform, 16, SEEDS.map[landform], before));
+    assert.deepEqual(meetSample(landform, 16, SEEDS.meet[landform], both), meetSample(landform, 16, SEEDS.meet[landform], before));
+  }
+  for (const row of rows.filter(row => row.landform === "coast")) {
+    for (const suffix of Object.values(stops)) {
+      const node = row.node + suffix;
+      const { attributes } = lands.primitive(node);
+      const positions = lands.values(attributes.POSITION);
+      const foot = Math.min(...positions.map(p => p[1]));
+      assert.ok(positions.every(([x, , z]) => Math.max(Math.abs(x), Math.abs(z)) <= 0.5), node);
+      if (row.group === "scatter") {
+        assert.equal(row.stands_on, "sand");
+        assert.equal(foot, 0, node);
+      } else {
+        const sand = first.catalogue.covers.find(cover => cover.cover === "sand");
+        assert.ok(foot < sand.level, node);
+        assert.ok(lands.values(attributes._GLAZE).some(([v]) => v === 1), node);
+      }
+    }
+  }
+});
+
+test("VIS-04 all turns of the pool fit the sand swatches and both shoreline directions at each stop", () => {
+  // Place the pool just inland, with the beach opening to the west and then to
+  // the east. Compare the actual GLB borders in world order on all four sides.
+  for (const strip of [["shallows", "sand", "sand", "sand"], ["sand", "sand", "sand", "shallows"]]) {
+    const { pieces } = groundIn([strip, strip, strip, strip], SHORE_SEED, both);
+    const middle = 2 * 5 + 2;
+    for (const piece of pieces) {
+      if (byNode.get(piece.node).kind === "sand") continue;
+      const original = { ...piece };
+      pressPool(piece, 1);
+      assert.deepEqual(piece, original);
+    }
+    for (let turn = 0; turn < 4; turn++) {
+      const pool = { ...pieces[middle] };
+      pressPool(pool, turn);
+      assert.equal(pool.node, "cover_tidepool_a");
+      assert.equal(pool.turn, turn);
+      for (const suffix of Object.values(stops)) {
+        const profiles = borders(lands, pool.node + suffix);
+        for (const [side, step] of [-5, 1, 5, -1].entries()) {
+          const other = pieces[middle + step];
+          const mine = profiles[(side + 4 - pool.turn) % 4];
+          const theirs = borders(first, other.node + suffix)[(side + 6 - other.turn) % 4].reverse();
+          assert.equal(mine.length, theirs.length);
+          mine.forEach((values, i) => values.forEach((value, k) => {
+            const opposite = k === 0 ? 1 - theirs[i][k] : theirs[i][k];
+            assert.ok(Math.abs(value - opposite) < (k === 6 ? 0.01 : 1e-4),
+              `turn ${turn} side ${side} at ${other.node}${suffix}`);
+          }));
+        }
+      }
+    }
+  }
+});
+
+test("VIS-04 seeded shore and dense repeat use only sand interiors, with no map symbols or pickups", () => {
+  for (const repeat of [false, true]) {
+    const map = coastSample(repeat, SHORE_SEED, both);
+    assert.deepEqual(map, coastSample(repeat, SHORE_SEED, both));
+    assert.notDeepEqual(map.ground, coastSample(repeat, SHORE_SEED + 1, both).ground);
+    assert.equal(map.undrawn, 0);
+    assert.equal(map.ground.length, 17 * 17);
+    assert.deepEqual(new Set(map.covers.flat()), new Set(["sand", "shallows"]));
+    agree(map.ground, 17, "coast");
+    const pools = map.ground.filter(p => p.node === "cover_tidepool_a");
+    assert.equal(pools.length, repeat ? 12 : 4);
+    if (repeat) assert.deepEqual(new Set(pools.map(p => p.turn)), new Set([0, 1, 2, 3]));
+    for (const { x, z } of pools) {
+      for (const i of [x - 1, x]) for (const j of [z - 1, z]) assert.equal(map.covers[j][i], "sand");
+    }
+    for (const piece of map.scatter) {
+      assert.equal(byNode.get(piece.node).group, "scatter");
+      assert.equal(map.covers[Math.floor(piece.z)][Math.floor(piece.x)], "sand");
+    }
+    assert.equal(map.scatter.filter(p => p.node === "seastack_a").length, repeat ? 12 : 8);
+    assert.equal(map.scatter.filter(p => p.node === "kelp_a").length, repeat ? 36 : 22);
+    // A conservative upper bound counts even offscreen instances, every
+    // shadow caster twice, and the lens's full-screen triangle.
+    for (const stop of Object.keys(stops)) {
+      const cost = p => byNode.get(p.node).triangles[stop];
+      const sum = pieces => pieces.reduce((n, p) => n + cost(p), 0);
+      assert.ok(sum(map.ground) + 2 * sum(map.scatter) + 1 <= 400000, stop);
+    }
+  }
+});
+
+test("VIS-10 keeps every Tideline row and board while adding only three decorative scatter kinds", () => {
+  const baseline = { ...catalogue, pieces: rows.slice(0, 474) };
+  // Full parsed lands catalogue from VIS-04, including the coast swatch and scatter.
+  assert.equal(createHash("sha256").update(JSON.stringify(baseline)).digest("hex"),
+    "e26feb379877d8940b24c238341a7913f16222a6b934281274ae0462cff0930a");
+  for (const repeat of [false, true]) {
+    assert.deepEqual(coastSample(repeat, SHORE_SEED, both), coastSample(repeat, SHORE_SEED, joined(baseline, first.catalogue)));
+  }
+  const added = rows.slice(baseline.pieces.length, 477);
+  assert.deepEqual(added.map(row => row.node), ["reef_a", "marram_a", "shells_a"]);
+  const sheet = pieceSheet(catalogue, "scatter", "coast");
+  assert.equal(sheet.pieces.length, 5);
+  for (const row of added) {
+    assert.equal(row.landform, "coast");
+    assert.equal(row.group, "scatter");
+    assert.equal(row.stands_on, "sand");
+    assert.equal(sheet.pieces.filter(p => p.node === row.node).length, 1);
+    for (const [stop, suffix] of Object.entries(stops)) {
+      const { attributes } = lands.primitive(row.node + suffix);
+      const points = lands.values(attributes.POSITION);
+      const pigment = lands.values(attributes.COLOR_0);
+      assert.ok(new Set(pigment.map(rgb => rgb.join())).size > 1, row.node + suffix);
+      assert.equal(points.length, pigment.length);
+      assert.equal(points.length, lands.values(attributes._GLAZE).length);
+      assert.ok(row.triangles[stop] <= { close: 1100, mid: 300, map: 36 }[stop], row.node + suffix);
+    }
+  }
+});
+
+test("VIS-11 preserves the complete VIS-10 catalogue and adds nine grounded valley pieces", () => {
+  const old = { ...catalogue, pieces: rows.slice(0, 477) };
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),
+    "3aac87a0962a8d7e1654a6c19a1988715b492e97867bba23773981520201b971");
+  const added = rows.slice(477);
+  assert.deepEqual(added.map(row => row.kind),
+    ["firspire", "bracken", "toadstools", "crag", "ledge", "scree", "cascade", "riffle", "iris"]);
+  const sheet = pieceSheet(catalogue, "scatter", "valley");
+  assert.deepEqual(sheet.pieces.map(piece => piece.node), added.map(row => row.node));
+  for (const row of added) {
+    assert.equal(row.landform, "valley");
+    assert.equal(row.group, "scatter");
+    for (const suffix of Object.values(stops)) {
+      const { attributes } = lands.primitive(row.node + suffix);
+      const points = lands.values(attributes.POSITION);
+      const pigment = lands.values(attributes.COLOR_0);
+      assert.ok(Math.min(...points.map(p => p[1])) === 0, row.node + suffix);
+      assert.ok(new Set(pigment.map(rgb => rgb.join())).size > 1, row.node + suffix);
+      assert.equal(points.length, pigment.length);
+      assert.equal(points.length, lands.values(attributes._GLAZE).length);
+    }
   }
 });

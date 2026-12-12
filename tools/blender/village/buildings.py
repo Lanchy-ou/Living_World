@@ -50,6 +50,8 @@ def hall(spec):
 
 def plan(spec):
     """Placements (node, x, y, z, turn in degrees) and the doorways (x, y, z, turn)."""
+    if "stack" in spec:
+        return [(node, 0.0, 0.0, z, 0) for node, z in spec["stack"]], spec["doors"]
     if spec.get("hall"):
         return hall(spec)
     yard = spec.get("yard", 0)
@@ -75,7 +77,10 @@ def plan(spec):
     if not spec.get("hip"):
         for side, turn in ((1, 90), (-1, 270)):
             out.append((f"wall_{spec['walls'][-1]}_gable_s{d}", side * w / 2, 0.0, top, turn))
-    out += roof(w, d, spec["roof"], top, spec.get("hip", False))
+    for node, x, y, z, turn in roof(w, d, spec["roof"], top, spec.get("hip", False)):
+        if spec.get("blue_tiles") and not node.startswith("roof_tile_ridge"):
+            node = node.replace("roof_tile_", "roof_slate_")
+        out.append((node, x, y, z, turn))
     for x in spec.get("chimneys", ()):
         out.append(("chimney_stone", x, 0.0, top + d / 2 - CHIMNEY_SINK, 0))
     out += spec.get("extras", [])

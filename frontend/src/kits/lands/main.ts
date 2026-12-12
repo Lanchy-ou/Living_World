@@ -1,10 +1,11 @@
-// The desert and wetland kit page: a development page, served by `vite` and not linked from
+// The desert, wetland, coast and valley kit page: a development page, served by `vite` and not linked from
 // the app. The production build has one entry, index.html, and never includes it; the kits'
 // files it reads sit outside public/, so the build does not copy them either. kits-lands.html
 // names their folder and files (`data-files`, `data-lands`, `data-first`): no module under
 // src/ names the dev-only files. The kit is a library, not a scene: nothing here is drawn in Watch.
 import { SEEDS, STRESS_SEED, edgePatches, joined, meetSample, pieceSheet, sampleMap, stressField, type Catalogue, type Landform,
   type Placement } from "./layout.ts";
+import { coastSample, SHORE_SEED } from "./coast.ts";
 import { openLandsStage, type Stop } from "./stage.ts";
 
 const query = new URLSearchParams(location.search);
@@ -13,18 +14,25 @@ const read = async (name: string) => await (await fetch(import.meta.env.BASE_URL
 const [lands, first] = await Promise.all([read(landsName), read(firstName)]);
 /** Both kits: a link edge or a temperate sample draws the first kit's swatches and scatter. */
 const both = joined(lands, first);
-const views = [["map", "Sample map, 16 x 16"], ["meet", "Meeting temperate land, 16 x 16"],
+const selected = query.get("landform");
+const landform: Landform | "coast" | "valley" = selected === "wetland" || selected === "coast" || selected === "valley" ? selected : "desert";
+const views = landform === "valley" ? [["scatter", "Fern Falls, each alone"]] as const : landform === "coast" ? [
+  ["map", "Tideline, 16 x 16"], ["repeat", "Dense repeat, 16 x 16"],
+  ["cover", "Thumbprint pool"], ["scatter", "Coastal scatter, each alone"],
+] as const : [["map", "Sample map, 16 x 16"], ["meet", "Meeting temperate land, 16 x 16"],
   ["cover", "Ground covers, each alone"], ["edge", "Edge pieces, each alone"], ["edges", "Edge cases, assembled"],
   ["scatter", "Scatter, each alone"], ["stress", "Stress field, 256 x 256"]] as const;
 type View = typeof views[number][0];
-const view: View = views.find(([id]) => id === query.get("view"))?.[0] ?? "map";
-const landform: Landform = query.get("landform") === "wetland" ? "wetland" : "desert";
+const view: View = views.find(([id]) => id === query.get("view"))?.[0] ?? views[0][0];
 // The stress field has a fourth stop, drawn back until all of it is in view.
 const stops: Stop[] = view === "stress" ? ["Field", "Map", "Mid", "Close"] : ["Map", "Mid", "Close"];
-const stop = stops.find(name => name === query.get("stop")) ?? "Mid";
+const stop = stops.find(name => name === query.get("stop")) ?? (landform === "coast" ? "Close" : "Mid");
 const hour = Number(query.get("hour") ?? 14);
 /** Seeds of the sample maps; `?seed=` shows another. */
-const seed = Number(query.get("seed") ?? (view === "stress" ? STRESS_SEED : view === "meet" ? SEEDS.meet[landform] : SEEDS.map[landform]));
+const defaultSeed = landform === "valley" || landform === "coast" ? SHORE_SEED : view === "stress" ? STRESS_SEED
+  : view === "meet" ? SEEDS.meet[landform] : SEEDS.map[landform];
+const seed = Number(query.get("seed") ?? defaultSeed);
+document.body.dataset.landform = landform;
 document.body.dataset.bare = query.get("bare") ?? "0";
 
 const go = (change: Record<string, string>) => {
@@ -43,7 +51,7 @@ function buttons(host: string, choices: [string, string][], current: string, key
     document.querySelector(host)!.append(button);
   }
 }
-buttons("#landforms", [["Desert", "desert"], ["Wetland", "wetland"]], landform, "landform");
+buttons("#landforms", [["Desert", "desert"], ["Wetland", "wetland"], ["Coast", "coast"], ["Valley", "valley"]], landform, "landform");
 buttons("#stops", stops.map(name => [name, name]), stop, "stop");
 buttons("#hours", [["Day", "14"], ["Night", "23"]], String(hour), "hour");
 
@@ -53,7 +61,20 @@ let labels: { text: string; x: number; z: number }[] = [];
 let stand: { x: number; z: number } | undefined;
 /** The stress field's size and densities, for the capture script's report. */
 let field: { tiles: number; ground: number; scatter: number; perTile: { trees: number; scatter: number } } | undefined;
-if (view === "map" || view === "meet") {
+const sheetGroup = view === "cover" || view === "edge" || view === "scatter" ? view : undefined;
+if (landform === "valley" || sheetGroup) {
+  const group = sheetGroup ?? "scatter";
+  const sheet = pieceSheet(lands, group, landform);
+  ({ width, depth } = sheet);
+  if (group === "scatter") standing = sheet.pieces; else ground = sheet.pieces;
+  labels = sheet.pieces.map(piece => ({ text: piece.label, x: piece.x, z: piece.z + 0.6 }));
+  note = `${sheet.pieces.length} pieces at the ${stop} stop`;
+} else if (landform === "coast") {
+  const shore = coastSample(view === "repeat", seed, both);
+  ({ ground, scatter: standing, size: width } = shore);
+  depth = width;
+  note = "Tideline · Decorative kit only · Seed " + seed + " · " + standing.length + " scatter";
+} else if (view === "map" || view === "meet") {
   const map = view === "map" ? sampleMap(landform, 16, seed, both) : meetSample(landform, 16, seed, both);
   ({ ground, scatter: standing, stand } = map);
   note = `${landform} ${view === "map" ? "sample" : "meeting temperate land"}, seed ${seed}: ${ground.length} ground pieces, `
@@ -66,17 +87,11 @@ if (view === "map" || view === "meet") {
   note = `${landform} field, ${filled.size} x ${filled.size} tiles, seed ${seed}: ${ground.length.toLocaleString("en")} ground pieces, `
     + `${standing.length.toLocaleString("en")} scatter (${filled.perTile.trees.toFixed(3)} trees and `
     + `${filled.perTile.scatter.toFixed(3)} scatter per tile)`;
-} else if (view === "edges") {
+} else {
   const patches = edgePatches(both, landform, seed);
   ({ pieces: ground, width, depth } = patches);
   ({ labels } = patches);
   note = `${patches.pairs.length} pairs, every shape at every turn`;
-} else {
-  const sheet = pieceSheet(lands, view, landform);
-  ({ width, depth } = sheet);
-  if (view === "scatter") standing = sheet.pieces; else ground = sheet.pieces;
-  labels = sheet.pieces.map(piece => ({ text: piece.label, x: piece.x, z: piece.z + 0.6 }));
-  note = `${sheet.pieces.length} pieces at the ${stop} stop`;
 }
 const focus = query.has("at") ? { x: Number(query.get("at")!.split(",")[0]), z: Number(query.get("at")!.split(",")[1]) }
   : stand ?? { x: width / 2, z: depth / 2 };
@@ -103,7 +118,11 @@ if (view === "scatter") {
 }
 // A lone ground piece is a loose sheet and casts its own shadow; assembled ground does not.
 stage.instances(ground, view === "cover" || view === "edge", vast);
-stage.instances(standing, true, vast);
+const scatterLayer = stage.instances(standing, true, vast);
+if (landform === "coast" && (view === "map" || view === "repeat")) {
+  // Bury the feet just below the first kit's sand, including its small surface dents.
+  scatterLayer.position.y = first.covers.find(cover => cover.cover === "sand")!.level - 0.006;
+}
 // Pieces shown alone lie on a plain table: loose ground sheets a little above it.
 if (view === "cover" || view === "edge") stage.table(width, depth, -0.11);
 if (view === "scatter") stage.table(width, depth, 0);
@@ -139,6 +158,6 @@ stage.onFrame(() => {
   // Eight frames after everything is placed: the stop's meshes and the shadow map are drawn.
   if (++settled === 8) document.body.dataset.ready = "1";
 });
-Object.assign(window, { kit: { stage, catalogue: lands, view, landform, stop, width, depth, measure, field,
+Object.assign(window, { kit: { stage, catalogue: lands, view, landform, stop, seed, width, depth, measure, field,
   /** The canvas box of the whole ground, with room for what stands on it. */
   box: () => stage.box(0, 0, width, depth, view === "cover" || view === "edge" || view === "edges" ? 0.1 : 1.9) } });

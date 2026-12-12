@@ -24,7 +24,7 @@ export interface VillageRow {
   /** A wall module's clear opening: [x0, x1, z0, z1] in the wall's frame. */
   opening?: [number, number, number, number];
   storeys?: number;
-  roof?: "gable" | "hip";
+  roof?: "gable" | "hip" | "cone";
   /** Modules of either kit, as placed. */
   modules?: Placement[];
   doors?: Door[];

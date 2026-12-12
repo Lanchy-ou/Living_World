@@ -1,0 +1,1328 @@
+[
+  {
+    "file": "library.glb",
+    "script": "tools/blender/library/build.py",
+    "sha256": "b3bc4e97c1c38dc964ed0bd80716edd7a33612e6a02e5a56a285cbfa9fac88a1",
+    "triangles": 216694,
+    "licence": "project original",
+    "specimens": [
+      {
+        "node": "deposit_clay_bank_full",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "clay_bank",
+        "holds": "clay_lump",
+        "material": "clay",
+        "instances": [
+          "clay_bank_01"
+        ],
+        "terrain": "grass",
+        "regrows": false,
+        "state": "full",
+        "when": "store.count == capacity",
+        "triangles": {
+          "close": 4520,
+          "mid": 2033,
+          "map": 631
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_clay_bank_partial",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "clay_bank",
+        "holds": "clay_lump",
+        "material": "clay",
+        "instances": [
+          "clay_bank_01"
+        ],
+        "terrain": "grass",
+        "regrows": false,
+        "state": "partial",
+        "when": "0 < store.count < capacity",
+        "triangles": {
+          "close": 3748,
+          "mid": 1686,
+          "map": 524
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_clay_bank_empty",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "clay_bank",
+        "holds": "clay_lump",
+        "material": "clay",
+        "instances": [
+          "clay_bank_01"
+        ],
+        "terrain": "grass",
+        "regrows": false,
+        "state": "empty",
+        "when": "store.count == 0",
+        "triangles": {
+          "close": 3356,
+          "mid": 1510,
+          "map": 468
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_grass_patch_full",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "grass_patch",
+        "holds": "grass_tuft",
+        "material": "grass",
+        "instances": [
+          "grass_patch_01",
+          "grass_patch_02"
+        ],
+        "terrain": "grass",
+        "regrows": true,
+        "state": "full",
+        "when": "store.count == capacity",
+        "triangles": {
+          "close": 5976,
+          "mid": 2689,
+          "map": 835
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_grass_patch_partial",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "grass_patch",
+        "holds": "grass_tuft",
+        "material": "grass",
+        "instances": [
+          "grass_patch_01",
+          "grass_patch_02"
+        ],
+        "terrain": "grass",
+        "regrows": true,
+        "state": "partial",
+        "when": "0 < store.count < capacity",
+        "triangles": {
+          "close": 5184,
+          "mid": 2332,
+          "map": 724
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_grass_patch_empty",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "grass_patch",
+        "holds": "grass_tuft",
+        "material": "grass",
+        "instances": [
+          "grass_patch_01",
+          "grass_patch_02"
+        ],
+        "terrain": "grass",
+        "regrows": true,
+        "state": "empty",
+        "when": "store.count == 0",
+        "triangles": {
+          "close": 5118,
+          "mid": 2302,
+          "map": 715
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_stone_outcrop_full",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "stone_outcrop",
+        "holds": "stone",
+        "material": "stone",
+        "instances": [
+          "stone_outcrop_01"
+        ],
+        "terrain": "grass",
+        "regrows": false,
+        "state": "full",
+        "when": "store.count == capacity",
+        "triangles": {
+          "close": 6016,
+          "mid": 2706,
+          "map": 841
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_stone_outcrop_partial",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "stone_outcrop",
+        "holds": "stone",
+        "material": "stone",
+        "instances": [
+          "stone_outcrop_01"
+        ],
+        "terrain": "grass",
+        "regrows": false,
+        "state": "partial",
+        "when": "0 < store.count < capacity",
+        "triangles": {
+          "close": 4000,
+          "mid": 1800,
+          "map": 559
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_stone_outcrop_empty",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "stone_outcrop",
+        "holds": "stone",
+        "material": "stone",
+        "instances": [
+          "stone_outcrop_01"
+        ],
+        "terrain": "grass",
+        "regrows": false,
+        "state": "empty",
+        "when": "store.count == 0",
+        "triangles": {
+          "close": 2738,
+          "mid": 1232,
+          "map": 382
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_flint_scatter_full",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "flint_scatter",
+        "holds": "flint_nodule",
+        "material": "flint",
+        "instances": [
+          "flint_scatter_01",
+          "flint_scatter_02"
+        ],
+        "terrain": "grass",
+        "regrows": false,
+        "state": "full",
+        "when": "store.count == capacity",
+        "triangles": {
+          "close": 9156,
+          "mid": 4119,
+          "map": 1280
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_flint_scatter_partial",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "flint_scatter",
+        "holds": "flint_nodule",
+        "material": "flint",
+        "instances": [
+          "flint_scatter_01",
+          "flint_scatter_02"
+        ],
+        "terrain": "grass",
+        "regrows": false,
+        "state": "partial",
+        "when": "0 < store.count < capacity",
+        "triangles": {
+          "close": 5576,
+          "mid": 2508,
+          "map": 780
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_flint_scatter_empty",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "flint_scatter",
+        "holds": "flint_nodule",
+        "material": "flint",
+        "instances": [
+          "flint_scatter_01",
+          "flint_scatter_02"
+        ],
+        "terrain": "grass",
+        "regrows": false,
+        "state": "empty",
+        "when": "store.count == 0",
+        "triangles": {
+          "close": 3084,
+          "mid": 1386,
+          "map": 430
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_deadwood_full",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "deadwood",
+        "holds": "branch",
+        "material": "wood",
+        "instances": [
+          "deadwood_01",
+          "deadwood_02"
+        ],
+        "terrain": "woods",
+        "regrows": true,
+        "state": "full",
+        "when": "store.count == capacity",
+        "triangles": {
+          "close": 4190,
+          "mid": 1884,
+          "map": 586
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_deadwood_partial",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "deadwood",
+        "holds": "branch",
+        "material": "wood",
+        "instances": [
+          "deadwood_01",
+          "deadwood_02"
+        ],
+        "terrain": "woods",
+        "regrows": true,
+        "state": "partial",
+        "when": "0 < store.count < capacity",
+        "triangles": {
+          "close": 1998,
+          "mid": 898,
+          "map": 278
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_deadwood_empty",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "deadwood",
+        "holds": "branch",
+        "material": "wood",
+        "instances": [
+          "deadwood_01",
+          "deadwood_02"
+        ],
+        "terrain": "woods",
+        "regrows": true,
+        "state": "empty",
+        "when": "store.count == 0",
+        "triangles": {
+          "close": 1184,
+          "mid": 532,
+          "map": 164
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_vine_tangle_full",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "vine_tangle",
+        "holds": "vine",
+        "material": "vine",
+        "instances": [
+          "vine_tangle_01",
+          "vine_tangle_02"
+        ],
+        "terrain": "woods",
+        "regrows": false,
+        "state": "full",
+        "when": "store.count == capacity",
+        "triangles": {
+          "close": 7018,
+          "mid": 3158,
+          "map": 982
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_vine_tangle_partial",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "vine_tangle",
+        "holds": "vine",
+        "material": "vine",
+        "instances": [
+          "vine_tangle_01",
+          "vine_tangle_02"
+        ],
+        "terrain": "woods",
+        "regrows": false,
+        "state": "partial",
+        "when": "0 < store.count < capacity",
+        "triangles": {
+          "close": 4224,
+          "mid": 1899,
+          "map": 590
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "deposit_vine_tangle_empty",
+        "group": "deposit",
+        "archetype": "deposit",
+        "kind": "vine_tangle",
+        "holds": "vine",
+        "material": "vine",
+        "instances": [
+          "vine_tangle_01",
+          "vine_tangle_02"
+        ],
+        "terrain": "woods",
+        "regrows": false,
+        "state": "empty",
+        "when": "store.count == 0",
+        "triangles": {
+          "close": 1016,
+          "mid": 456,
+          "map": 142
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_stone",
+        "group": "item",
+        "archetype": "stone",
+        "material": "stone",
+        "state": "ground",
+        "triangles": {
+          "close": 392,
+          "mid": 392,
+          "map": 116
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_stone_pile",
+        "group": "item",
+        "archetype": "stone",
+        "material": "stone",
+        "state": "pile",
+        "mesh": "item_stone",
+        "slots": 3,
+        "triangles": {
+          "close": 1176,
+          "mid": 1176,
+          "map": 348
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_stone_carry",
+        "group": "item",
+        "archetype": "stone",
+        "material": "stone",
+        "state": "carried",
+        "mesh": "item_stone",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 392,
+          "mid": 392,
+          "map": 116
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_flint_nodule",
+        "group": "item",
+        "archetype": "flint_nodule",
+        "material": "flint",
+        "state": "ground",
+        "triangles": {
+          "close": 842,
+          "mid": 842,
+          "map": 252
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_flint_nodule_pile",
+        "group": "item",
+        "archetype": "flint_nodule",
+        "material": "flint",
+        "state": "pile",
+        "mesh": "item_flint_nodule",
+        "slots": 3,
+        "triangles": {
+          "close": 2526,
+          "mid": 2526,
+          "map": 756
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_flint_nodule_carry",
+        "group": "item",
+        "archetype": "flint_nodule",
+        "material": "flint",
+        "state": "carried",
+        "mesh": "item_flint_nodule",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 842,
+          "mid": 842,
+          "map": 252
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_sharp_flake",
+        "group": "item",
+        "archetype": "sharp_flake",
+        "material": "flint",
+        "state": "ground",
+        "triangles": {
+          "close": 348,
+          "mid": 348,
+          "map": 104
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_sharp_flake_pile",
+        "group": "item",
+        "archetype": "sharp_flake",
+        "material": "flint",
+        "state": "pile",
+        "mesh": "item_sharp_flake",
+        "slots": 3,
+        "triangles": {
+          "close": 1044,
+          "mid": 1044,
+          "map": 312
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_sharp_flake_carry",
+        "group": "item",
+        "archetype": "sharp_flake",
+        "material": "flint",
+        "state": "carried",
+        "mesh": "item_sharp_flake",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 348,
+          "mid": 348,
+          "map": 104
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_branch",
+        "group": "item",
+        "archetype": "branch",
+        "material": "wood",
+        "state": "ground",
+        "triangles": {
+          "close": 548,
+          "mid": 548,
+          "map": 164
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_branch_pile",
+        "group": "item",
+        "archetype": "branch",
+        "material": "wood",
+        "state": "pile",
+        "mesh": "item_branch",
+        "slots": 3,
+        "triangles": {
+          "close": 1644,
+          "mid": 1644,
+          "map": 492
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_branch_carry",
+        "group": "item",
+        "archetype": "branch",
+        "material": "wood",
+        "state": "carried",
+        "mesh": "item_branch",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 548,
+          "mid": 548,
+          "map": 164
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_vine",
+        "group": "item",
+        "archetype": "vine",
+        "material": "vine",
+        "state": "ground",
+        "triangles": {
+          "close": 1356,
+          "mid": 1356,
+          "map": 406
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_vine_pile",
+        "group": "item",
+        "archetype": "vine",
+        "material": "vine",
+        "state": "pile",
+        "mesh": "item_vine",
+        "slots": 3,
+        "triangles": {
+          "close": 4068,
+          "mid": 4068,
+          "map": 1218
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_vine_carry",
+        "group": "item",
+        "archetype": "vine",
+        "material": "vine",
+        "state": "carried",
+        "mesh": "item_vine",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 1356,
+          "mid": 1356,
+          "map": 406
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_grass_tuft",
+        "group": "item",
+        "archetype": "grass_tuft",
+        "material": "grass",
+        "state": "ground",
+        "triangles": {
+          "close": 858,
+          "mid": 858,
+          "map": 256
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_grass_tuft_pile",
+        "group": "item",
+        "archetype": "grass_tuft",
+        "material": "grass",
+        "state": "pile",
+        "mesh": "item_grass_tuft",
+        "slots": 3,
+        "triangles": {
+          "close": 2574,
+          "mid": 2574,
+          "map": 768
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_grass_tuft_carry",
+        "group": "item",
+        "archetype": "grass_tuft",
+        "material": "grass",
+        "state": "carried",
+        "mesh": "item_grass_tuft",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 858,
+          "mid": 858,
+          "map": 256
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_cord_grass",
+        "group": "item",
+        "archetype": "cord",
+        "material": "grass",
+        "state": "ground",
+        "triangles": {
+          "close": 1128,
+          "mid": 1128,
+          "map": 334
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_cord_grass_pile",
+        "group": "item",
+        "archetype": "cord",
+        "material": "grass",
+        "state": "pile",
+        "mesh": "item_cord_grass",
+        "slots": 3,
+        "triangles": {
+          "close": 3384,
+          "mid": 3384,
+          "map": 1002
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_cord_grass_carry",
+        "group": "item",
+        "archetype": "cord",
+        "material": "grass",
+        "state": "carried",
+        "mesh": "item_cord_grass",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 1128,
+          "mid": 1128,
+          "map": 334
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_cord_vine",
+        "group": "item",
+        "archetype": "cord",
+        "material": "vine",
+        "state": "ground",
+        "triangles": {
+          "close": 792,
+          "mid": 792,
+          "map": 236
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_cord_vine_pile",
+        "group": "item",
+        "archetype": "cord",
+        "material": "vine",
+        "state": "pile",
+        "mesh": "item_cord_vine",
+        "slots": 3,
+        "triangles": {
+          "close": 2376,
+          "mid": 2376,
+          "map": 708
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_cord_vine_carry",
+        "group": "item",
+        "archetype": "cord",
+        "material": "vine",
+        "state": "carried",
+        "mesh": "item_cord_vine",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 792,
+          "mid": 792,
+          "map": 236
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_clay_lump",
+        "group": "item",
+        "archetype": "clay_lump",
+        "material": "clay",
+        "state": "ground",
+        "triangles": {
+          "close": 392,
+          "mid": 392,
+          "map": 116
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_clay_lump_pile",
+        "group": "item",
+        "archetype": "clay_lump",
+        "material": "clay",
+        "state": "pile",
+        "mesh": "item_clay_lump",
+        "slots": 3,
+        "triangles": {
+          "close": 1176,
+          "mid": 1176,
+          "map": 348
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_clay_lump_carry",
+        "group": "item",
+        "archetype": "clay_lump",
+        "material": "clay",
+        "state": "carried",
+        "mesh": "item_clay_lump",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 392,
+          "mid": 392,
+          "map": 116
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_unfired_pot",
+        "group": "item",
+        "archetype": "unfired_pot",
+        "material": "clay",
+        "state": "ground",
+        "triangles": {
+          "close": 636,
+          "mid": 636,
+          "map": 190
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_unfired_pot_pile",
+        "group": "item",
+        "archetype": "unfired_pot",
+        "material": "clay",
+        "state": "pile",
+        "mesh": "item_unfired_pot",
+        "slots": 3,
+        "triangles": {
+          "close": 1908,
+          "mid": 1908,
+          "map": 570
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_unfired_pot_carry",
+        "group": "item",
+        "archetype": "unfired_pot",
+        "material": "clay",
+        "state": "carried",
+        "mesh": "item_unfired_pot",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 636,
+          "mid": 636,
+          "map": 190
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_clay_pot",
+        "group": "item",
+        "archetype": "clay_pot",
+        "material": "fired_clay",
+        "state": "ground",
+        "triangles": {
+          "close": 636,
+          "mid": 636,
+          "map": 190
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_clay_pot_pile",
+        "group": "item",
+        "archetype": "clay_pot",
+        "material": "fired_clay",
+        "state": "pile",
+        "mesh": "item_clay_pot",
+        "slots": 3,
+        "triangles": {
+          "close": 1908,
+          "mid": 1908,
+          "map": 570
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_clay_pot_carry",
+        "group": "item",
+        "archetype": "clay_pot",
+        "material": "fired_clay",
+        "state": "carried",
+        "mesh": "item_clay_pot",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 636,
+          "mid": 636,
+          "map": 190
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_stone_axe",
+        "group": "item",
+        "archetype": "stone_axe",
+        "material": "flint",
+        "state": "ground",
+        "triangles": {
+          "close": 1052,
+          "mid": 1052,
+          "map": 314
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_stone_axe_pile",
+        "group": "item",
+        "archetype": "stone_axe",
+        "material": "flint",
+        "state": "pile",
+        "mesh": "item_stone_axe",
+        "slots": 3,
+        "triangles": {
+          "close": 3156,
+          "mid": 3156,
+          "map": 942
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_stone_axe_carry",
+        "group": "item",
+        "archetype": "stone_axe",
+        "material": "flint",
+        "state": "carried",
+        "mesh": "item_stone_axe",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 1052,
+          "mid": 1052,
+          "map": 314
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_rotten_fruit",
+        "group": "item",
+        "archetype": "rotten_fruit",
+        "material": "rotten_fruit",
+        "state": "ground",
+        "triangles": {
+          "close": 1036,
+          "mid": 1036,
+          "map": 310
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_rotten_fruit_pile",
+        "group": "item",
+        "archetype": "rotten_fruit",
+        "material": "rotten_fruit",
+        "state": "pile",
+        "mesh": "item_rotten_fruit",
+        "slots": 3,
+        "triangles": {
+          "close": 3108,
+          "mid": 3108,
+          "map": 930
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "item_rotten_fruit_carry",
+        "group": "item",
+        "archetype": "rotten_fruit",
+        "material": "rotten_fruit",
+        "state": "carried",
+        "mesh": "item_rotten_fruit",
+        "anchor": "<asset>-apples-hand",
+        "triangles": {
+          "close": 1036,
+          "mid": 1036,
+          "map": 310
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_campfire_burning",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "burning",
+        "when": "fuel.ticks_left > 3",
+        "triangles": {
+          "close": 3850,
+          "mid": 1732,
+          "map": 539
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_campfire_burning_pot",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "burning_pot",
+        "when": "fuel.ticks_left > 3",
+        "triangles": {
+          "close": 4658,
+          "mid": 2095,
+          "map": 652
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original",
+        "holds": "unfired_pot"
+      },
+      {
+        "node": "structure_campfire_embers",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "embers",
+        "when": "1 <= fuel.ticks_left <= 3",
+        "triangles": {
+          "close": 2762,
+          "mid": 1242,
+          "map": 385
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_campfire_embers_pot",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "embers_pot",
+        "when": "1 <= fuel.ticks_left <= 3",
+        "triangles": {
+          "close": 3398,
+          "mid": 1528,
+          "map": 475
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original",
+        "holds": "unfired_pot"
+      },
+      {
+        "node": "structure_campfire_out",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "out",
+        "when": "fuel.ticks_left == 0 (the fire stays only while its spill is blocked)",
+        "triangles": {
+          "close": 2152,
+          "mid": 967,
+          "map": 301
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_campfire_out_pot",
+        "group": "structure",
+        "archetype": "campfire",
+        "state": "out_pot",
+        "when": "fuel.ticks_left == 0 (the fire stays only while its spill is blocked)",
+        "triangles": {
+          "close": 2788,
+          "mid": 1253,
+          "map": 389
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original",
+        "holds": "unfired_pot"
+      },
+      {
+        "node": "structure_shelter_site_marked",
+        "group": "structure",
+        "archetype": "shelter_site",
+        "state": "marked",
+        "when": "contents empty and work_done == 0",
+        "triangles": {
+          "close": 1880,
+          "mid": 846,
+          "map": 262
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_site_stocked",
+        "group": "structure",
+        "archetype": "shelter_site",
+        "state": "stocked",
+        "when": "contents not empty and work_done == 0",
+        "triangles": {
+          "close": 7840,
+          "mid": 3528,
+          "map": 1092
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_site_worked",
+        "group": "structure",
+        "archetype": "shelter_site",
+        "state": "worked",
+        "when": "1 <= work_done <= 15",
+        "triangles": {
+          "close": 6496,
+          "mid": 2922,
+          "map": 904
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_site_nearly_done",
+        "group": "structure",
+        "archetype": "shelter_site",
+        "state": "nearly_done",
+        "when": "16 <= work_done <= 23",
+        "triangles": {
+          "close": 7604,
+          "mid": 3420,
+          "map": 1051
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_built",
+        "group": "structure",
+        "archetype": "shelter",
+        "state": "built",
+        "when": "the shelter exists",
+        "triangles": {
+          "close": 6634,
+          "mid": 2984,
+          "map": 918
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      },
+      {
+        "node": "structure_shelter_built_sleepers",
+        "group": "structure",
+        "archetype": "shelter",
+        "state": "occupied",
+        "when": "a resident sleeps on the shelter's tile",
+        "mesh": "structure_shelter_built",
+        "slots": 3,
+        "triangles": {
+          "close": 6634,
+          "mid": 2984,
+          "map": 918
+        },
+        "pack": "starter-v1",
+        "file": "library.glb",
+        "script": "tools/blender/library/build.py",
+        "licence": "project original"
+      }
+    ]
+  }
+]

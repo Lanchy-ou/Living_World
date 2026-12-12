@@ -1,0 +1,35 @@
+body.smooth-island {
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 76px;
+  height: 100dvh;
+  background: #f7f2e7;
+  color: #353e38;
+  font: 16px system-ui, sans-serif;
+}
+.smooth-island main { position: relative; overflow: hidden; }
+.smooth-island canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.smooth-island canvas:active { cursor: grabbing; }
+.smooth-island #badges { position: absolute; inset: 0; pointer-events: none; }
+.smooth-island .clay-quantity {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 10px;
+  background: #fff9ef;
+  padding: 1px 5px;
+  font-size: 13px;
+}
+.smooth-island footer { display: flex; gap: 12px; align-items: center; justify-content: center; }
+.smooth-island a { color: #34584a; margin-inline-end: 10px; }
+.smooth-island button {
+  color: inherit;
+  font: inherit;
+  border: 1px solid #cdc9bb;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.smooth-island button:is(:hover, [aria-pressed=true]) { background: #355749; color: white; }
+.smooth-island output { min-width: 250px; font-variant-numeric: tabular-nums; }

@@ -23,8 +23,16 @@ export const NAMES = ["ella", "hana", "leo", "mia", "ryan"];
 const resident = (name: string): Piece => ({ kind: "resident", resident: name, label: "resident" });
 /** The room a piece takes on a sheet's line, near enough to split a long list into sheets. */
 const room = (row: VillageRow) => 0.88 * Math.max(1, row.footprint[0]) + 0.47 * row.footprint[1] + 0.6;
+export const floatLine = (node: string) => node === "quay_pier" || node === "net_rack";
 const BRIDGE = /^bridge_(timber|stone)_/;
-const sheet = (row: VillageRow) => row.group === "street" ? "market" : row.node.startsWith("wall_") ? "walls" : "trades";
+function sheet(row: VillageRow) {
+  if (row.node.startsWith("beacon_")) return "lighthouse";
+  if (row.node.startsWith("roof_slate_") || row.node === "wall_board_gable_s2" || row.node === "wall_board_window") {
+    return "cottage";
+  }
+  if (row.node === "beached_hull") return "strand";
+  return row.group === "street" ? "market" : row.node.startsWith("wall_") ? "walls" : "trades";
+}
 
 /** The height of a crossing's deck at `x` along it: its walking line, between its points. */
 export function deckAt(row: VillageRow, x: number) {
@@ -84,6 +92,28 @@ function riverBoard(row: VillageRow): Board {
   };
 }
 
+/** Two whole pier sections meet at x = 1. All heights come from the landform kit.
+ * The repeat fills a 12 x 8 tile rectangle at one street piece per two tiles. */
+function quayBoard({ land }: Kits, repeat: boolean): Board {
+  const level = (name: string) => land.covers.find(row => row.cover === name)!.level;
+  const water = level("water"), grass = level("grass");
+  const pieces: Placed[] = [], residents: Standing[] = [];
+  const pier = (x: number, y: number) => pieces.push({ kit: "village", node: "quay_pier", x, y, z: water, turn: 0 });
+  const rack = (x: number, y: number) => pieces.push({ kit: "village", node: "net_rack", x, y, z: grass, turn: 0 });
+  if (repeat) {
+    for (let y = -3.5; y <= 3.5; y++) {
+      for (const x of [-6, -4, -2]) rack(x, y);
+      for (const x of [0, 2, 4]) pier(x, y);
+    }
+  } else {
+    rack(-2, 0.5);
+    residents.push({ asset: "hana", x: -0.55, y: 1.25, z: level("bank"), turn: 28 });
+    pier(0, -0.5);
+    pier(2, -0.5);
+  }
+  return { pieces, residents, water: [[0, -16, 20, 16]] };
+}
+
 /**
  * The kit's sheets: every module and street piece alone beside a resident, the bridge
  * modules on a river, each building with a resident at its door, and the crossings of each
@@ -91,7 +121,8 @@ function riverBoard(row: VillageRow): Board {
  */
 export function kitSets(kits: Kits): KitSet[] {
   const rows = kits.village, sets: KitSet[] = [];
-  const single = rows.filter(row => (row.group === "module" || row.group === "street") && !BRIDGE.test(row.node));
+  const single = rows.filter(row => (row.group === "module" || row.group === "street") && !BRIDGE.test(row.node)
+    && !floatLine(row.node));
   for (const name of new Set(single.map(sheet))) {
     // A sheet's line must fit the Close stop, which shows about ten tiles across.
     const lines: VillageRow[][] = [[]];
@@ -123,5 +154,25 @@ export function kitSets(kits: Kits): KitSet[] {
     sets.push({ id: `crossings_s${span}`, title: `crossings over ${span} ${span > 1 ? "tiles" : "tile"} of river water`,
       pieces: [{ kind: "board", board: crossingBoard(over, span), label: over.map(row => row.part).join(", ") }] });
   }
+  sets.push(
+    { id: "quay", title: "Float line", pieces: [
+      { kind: "board", board: quayBoard(kits, false), label: "Drying rack, Hana for scale, two joined piers" },
+    ] },
+    { id: "quay_repeat", title: "Float line, dense repeat", pieces: [
+      { kind: "board", board: quayBoard(kits, true), label: "24 drying racks and 24 pier sections" },
+    ] },
+  );
+  sets.push({ id: "harbour", title: "Harbour buildings and beached hull", pieces: [{
+    kind: "board", label: "Lighthouse, cottage, beached hull with Hana for scale",
+    board: {
+      pieces: [
+        { kit: "village", node: "harbour_beacon", x: -2, y: -1, z: 0, turn: 0 },
+        { kit: "village", node: "shore_cottage", x: 1.5, y: 0, z: 0, turn: 0 },
+        { kit: "village", node: "beached_hull", x: 1, y: -2.5, z: 0, turn: 0 },
+      ],
+      residents: [{ asset: "hana", x: -0.74, y: -2.29, z: 0, turn: 34 }],
+      water: [[-18, -16, 18, -4]],
+    },
+  }] });
   return sets;
 }

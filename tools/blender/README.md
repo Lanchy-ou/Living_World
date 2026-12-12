@@ -2,6 +2,20 @@
 
 From the repository root, run `python tools/blender/build.py --blender /path/to/blender` with Blender 5.2.5. It writes `props.glb`, `residents.glb`, `library.glb`, `poses.glb` and `island.glb` to `frontend/public/clay/`. For an independent rebuild, pass `--out DIRECTORY`. `--specimens-out DIRECTORY` (default `frontend/specimens/clay/`) is for the families that only the dev-only kit pages read, the `biomes`, `lands`, `town` and `village` kits of the asset expansion (see [Kits of the asset expansion](#kits-of-the-asset-expansion)); `SPECIMEN_FAMILIES` in `build.py` names them. Each family has a Python entry point accepting `--blender` and `--out`. A normal frontend build uses the checked-in files.
 
+## Smooth clay study
+
+With Blender 5.2.5, `python tools/blender/build.py --blender /path/to/blender --detail hi`
+builds the five Watch families and their records in `frontend/specimens/clay/hi/`.
+Use `--out DIRECTORY` for a separate high-detail build. Each of the five family
+entry points also accepts `--detail hi` with its required `--out`. Omitting the
+option still selects the production sculpts. The four landform and town kits
+are outside the study and the high-detail command skips them.
+
+Run `pnpm --dir frontend dev` and open `/smooth.html` for paired turntables or
+`/smooth.html?view=island` for the recorded island. Only that page loads the
+high-detail folder. The [study report](../../docs/tasks/post-p3.5/RQ-02-report.md)
+links the crops and measurements.
+
 ## Props
 
 The GLB is a specimen library in tile units with Y up. All root origins are at ground contact. Blender bakes seam occlusion into vertex pigments. The renderer supplies the clay stamp and lighting. `props/clay.py` is the sculpting kit and `props/sculpt.py` builds the specimens with it. Every mesh carries a float vertex attribute `_glaze` (0 for matte clay, 1 for wet resin), which the clay material reads for water and glazed fruit.

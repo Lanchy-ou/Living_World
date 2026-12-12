@@ -11866,6 +11866,305 @@
       },
       "instancable": true,
       "anchor": "ground contact"
+    },
+    {
+      "node": "cover_tidepool_a",
+      "group": "cover",
+      "kind": "tidepool",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "budget": "ground",
+      "triangles": {
+        "close": 392,
+        "mid": 112,
+        "map": 24
+      },
+      "instancable": true,
+      "anchor": "tile corner"
+    },
+    {
+      "node": "seastack_a",
+      "group": "scatter",
+      "kind": "seastack",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2756,
+        "mid": 718,
+        "map": 40
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "kelp_a",
+      "group": "scatter",
+      "kind": "kelp",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2941,
+        "mid": 719,
+        "map": 40
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "reef_a",
+      "group": "scatter",
+      "kind": "reef",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 978,
+        "mid": 270,
+        "map": 36
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "marram_a",
+      "group": "scatter",
+      "kind": "marram",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1056,
+        "mid": 288,
+        "map": 32
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "shells_a",
+      "group": "scatter",
+      "kind": "shells",
+      "landform": "coast",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "sand",
+      "budget": "scatter",
+      "triangles": {
+        "close": 948,
+        "mid": 258,
+        "map": 36
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "firspire_a",
+      "group": "scatter",
+      "kind": "firspire",
+      "landform": "valley",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "forest, grass",
+      "budget": "tree",
+      "triangles": {
+        "close": 1844,
+        "mid": 770,
+        "map": 60
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "bracken_a",
+      "group": "scatter",
+      "kind": "bracken",
+      "landform": "valley",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "forest, grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1872,
+        "mid": 762,
+        "map": 40
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "toadstools_a",
+      "group": "scatter",
+      "kind": "toadstools",
+      "landform": "valley",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "forest, grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2158,
+        "mid": 627,
+        "map": 40
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "crag_a",
+      "group": "scatter",
+      "kind": "crag",
+      "landform": "valley",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2268,
+        "mid": 710,
+        "map": 44
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "ledge_a",
+      "group": "scatter",
+      "kind": "ledge",
+      "landform": "valley",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, bank",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2470,
+        "mid": 620,
+        "map": 44
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "scree_a",
+      "group": "scatter",
+      "kind": "scree",
+      "landform": "valley",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "grass, bank",
+      "budget": "scatter",
+      "triangles": {
+        "close": 1192,
+        "mid": 336,
+        "map": 36
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "cascade_a",
+      "group": "scatter",
+      "kind": "cascade",
+      "landform": "valley",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "water",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2816,
+        "mid": 616,
+        "map": 44
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "riffle_a",
+      "group": "scatter",
+      "kind": "riffle",
+      "landform": "valley",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "water",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2108,
+        "mid": 470,
+        "map": 42
+      },
+      "instancable": true,
+      "anchor": "ground contact"
+    },
+    {
+      "node": "iris_a",
+      "group": "scatter",
+      "kind": "iris",
+      "landform": "valley",
+      "variant": "a",
+      "footprint": [
+        1,
+        1
+      ],
+      "stands_on": "bank, grass",
+      "budget": "scatter",
+      "triangles": {
+        "close": 2168,
+        "mid": 616,
+        "map": 40
+      },
+      "instancable": true,
+      "anchor": "ground contact"
     }
   ]
 }

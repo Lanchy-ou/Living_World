@@ -19,6 +19,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue  # noqa: E402
 
 
+def check_budgets(rows, only=None):
+    """Reject a missing or oversized distance copy before writing the record."""
+    for row in rows:
+        if only and row["triangles"]["close"] is None:
+            continue
+        budget = catalogue.BUDGET[row["budget"]]
+        for stop, count in row["triangles"].items():
+            assert count is not None, f"{row['node']}: no {stop} copy"
+            assert count <= budget[stop], f"{row['node']} {stop}: {count} triangles, budget {budget[stop]}"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--blender", required=True, type=Path)
@@ -38,13 +49,7 @@ def main():
               for mesh in gltf["meshes"]]
     nodes = {node["name"]: meshes[node["mesh"]] for node in gltf["nodes"] if "mesh" in node}
     rows = catalogue.rows(nodes.get)
-    for row in rows:
-        if args.only and row["triangles"]["close"] is None:
-            continue
-        budget = catalogue.BUDGET[row["budget"]]
-        for stop, count in row["triangles"].items():
-            assert count is not None, f"{row['node']}: no {stop} copy"
-            assert count <= budget[stop], f"{row['node']} {stop}: {count} triangles, budget {budget[stop]}"
+    check_budgets(rows, args.only)
     if args.only:
         return
     record = [{"file": asset.name, "script": catalogue.SCRIPT, "sha256": hashlib.sha256(data).hexdigest(),
