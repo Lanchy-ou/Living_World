@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -31,17 +32,19 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--only", nargs="*", default=list(catalogue.FIGURES),
                         help="Figures to build, for a quick look (the committed file holds all)")
+    parser.add_argument("--detail", choices=("standard", "hi"), default="standard")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     asset = args.out.resolve() / catalogue.FILE
     subprocess.run([args.blender, "--background", "--factory-startup", "--threads", "1",
                     "--python-exit-code", "1", "--python", str(HERE / "sculpt.py"), "--", str(asset), *args.only],
-                   check=True)
+                   env={**os.environ, "LI_CLAY_DETAIL": args.detail}, check=True)
     data = asset.read_bytes()
     total, roots = triangle_counts(data)
     figures = catalogue.rows(roots.get, args.only)
+    budget = 40_000 if args.detail == "hi" else BUDGET
     for row in figures:
-        assert row["triangles"] <= BUDGET, f"{row['node']}: {row['triangles']} triangles, budget {BUDGET}"
+        assert row["triangles"] <= budget, f"{row['node']}: {row['triangles']} triangles, budget {budget}"
     record = [{"file": asset.name, "script": catalogue.SCRIPT, "sha256": hashlib.sha256(data).hexdigest(),
                "triangles": total, "licence": catalogue.LICENCE, "figures": figures}]
     asset.with_suffix(".record.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf8", newline="\n")

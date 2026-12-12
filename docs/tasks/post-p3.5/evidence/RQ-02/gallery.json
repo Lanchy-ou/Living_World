@@ -1,0 +1,6813 @@
+{
+  "light": "Day",
+  "turn": 0,
+  "dpr": 1,
+  "pitch": 45,
+  "yaw": 28,
+  "watchCanvas": [
+    1600,
+    924
+  ],
+  "tilesHigh": {
+    "Close": 6.5,
+    "Mid": 15,
+    "Map": 56
+  },
+  "triangles": [
+    "standard",
+    "hi"
+  ],
+  "sheets": {
+    "gallery-props-01.webp": {
+      "bytes": 270934,
+      "quality": 96,
+      "sha256": "53ef1d0fbf3d5a772dc1e3adc29f2074e2736857d1bea6394a2d9b39989eefa5",
+      "assets": [
+        {
+          "node": "apple",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              394,
+              618
+            ],
+            "copies": [
+              "apple"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 654.929952220001,
+            "triangles": [
+              394,
+              618
+            ],
+            "copies": [
+              "apple"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              394,
+              618
+            ],
+            "copies": [
+              "apple"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 654.929952220001,
+            "triangles": [
+              394,
+              618
+            ],
+            "copies": [
+              "apple"
+            ]
+          }
+        },
+        {
+          "node": "canteen",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              324,
+              532
+            ],
+            "copies": [
+              "canteen"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 504.5780547639254,
+            "triangles": [
+              324,
+              532
+            ],
+            "copies": [
+              "canteen"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              324,
+              532
+            ],
+            "copies": [
+              "canteen"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 504.5780547639254,
+            "triangles": [
+              324,
+              532
+            ],
+            "copies": [
+              "canteen"
+            ]
+          }
+        },
+        {
+          "node": "cave",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              6388,
+              14542
+            ],
+            "copies": [
+              "cave"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 53.95161388484673,
+            "triangles": [
+              6388,
+              14542
+            ],
+            "copies": [
+              "cave"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              6388,
+              14542
+            ],
+            "copies": [
+              "cave"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 53.95161388484673,
+            "triangles": [
+              6388,
+              14542
+            ],
+            "copies": [
+              "cave"
+            ]
+          }
+        },
+        {
+          "node": "ground_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1182,
+              1854
+            ],
+            "copies": [
+              "apple"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 405.093785665603,
+            "triangles": [
+              1182,
+              1854
+            ],
+            "copies": [
+              "apple"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1182,
+              1854
+            ],
+            "copies": [
+              "apple"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 405.093785665603,
+            "triangles": [
+              1182,
+              1854
+            ],
+            "copies": [
+              "apple"
+            ]
+          }
+        },
+        {
+          "node": "spring",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              6550,
+              9795
+            ],
+            "copies": [
+              "spring"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 84.8202470685611,
+            "triangles": [
+              6550,
+              9795
+            ],
+            "copies": [
+              "spring"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              6550,
+              9795
+            ],
+            "copies": [
+              "spring"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 84.8202470685611,
+            "triangles": [
+              6550,
+              9795
+            ],
+            "copies": [
+              "spring"
+            ]
+          }
+        },
+        {
+          "node": "tree_fruit",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              7234,
+              12578
+            ],
+            "copies": [
+              "tree_fruit",
+              "apple"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 75.47207015728311,
+            "triangles": [
+              7234,
+              12578
+            ],
+            "copies": [
+              "tree_fruit",
+              "apple"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              4580,
+              8455
+            ],
+            "copies": [
+              "tree_fruit_mid",
+              "apple"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 75.40609200924429,
+            "triangles": [
+              4580,
+              8455
+            ],
+            "copies": [
+              "tree_fruit_mid",
+              "apple"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-props-02.webp": {
+      "bytes": 179138,
+      "quality": 96,
+      "sha256": "c1edaf20da7d3e777f3b18af577ba6492171276d7941a973218a0b7a6e7b62b0",
+      "assets": [
+        {
+          "node": "coast_shell",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2036,
+              2160
+            ],
+            "copies": [
+              "coast_shell"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 304.3221664589616,
+            "triangles": [
+              2036,
+              2160
+            ],
+            "copies": [
+              "coast_shell"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              916,
+              972
+            ],
+            "copies": [
+              "coast_shell_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 304.32216096794053,
+            "triangles": [
+              916,
+              972
+            ],
+            "copies": [
+              "coast_shell_mid"
+            ]
+          }
+        },
+        {
+          "node": "coast_wood",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              332,
+              478
+            ],
+            "copies": [
+              "coast_wood"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 269.5718260820257,
+            "triangles": [
+              332,
+              478
+            ],
+            "copies": [
+              "coast_wood"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              148,
+              214
+            ],
+            "copies": [
+              "coast_wood_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 269.1319221902999,
+            "triangles": [
+              148,
+              214
+            ],
+            "copies": [
+              "coast_wood_mid"
+            ]
+          }
+        },
+        {
+          "node": "moss_clump",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1262,
+              2284
+            ],
+            "copies": [
+              "moss_clump"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 260.35077656604017,
+            "triangles": [
+              1262,
+              2284
+            ],
+            "copies": [
+              "moss_clump"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              566,
+              1026
+            ],
+            "copies": [
+              "moss_clump_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 260.33794262773404,
+            "triangles": [
+              566,
+              1026
+            ],
+            "copies": [
+              "moss_clump_mid"
+            ]
+          }
+        },
+        {
+          "node": "pebble",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              564,
+              948
+            ],
+            "copies": [
+              "pebble"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 316.2191172122267,
+            "triangles": [
+              564,
+              948
+            ],
+            "copies": [
+              "pebble"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              282,
+              474
+            ],
+            "copies": [
+              "pebble_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 316.2420727497157,
+            "triangles": [
+              282,
+              474
+            ],
+            "copies": [
+              "pebble_mid"
+            ]
+          }
+        },
+        {
+          "node": "rock_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1352,
+              3226
+            ],
+            "copies": [
+              "rock_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 120.32486360592736,
+            "triangles": [
+              1352,
+              3226
+            ],
+            "copies": [
+              "rock_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              540,
+              1289
+            ],
+            "copies": [
+              "rock_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 120.32286113142763,
+            "triangles": [
+              540,
+              1289
+            ],
+            "copies": [
+              "rock_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "rock_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1146,
+              2828
+            ],
+            "copies": [
+              "rock_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 151.30522054928696,
+            "triangles": [
+              1146,
+              2828
+            ],
+            "copies": [
+              "rock_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              458,
+              1130
+            ],
+            "copies": [
+              "rock_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 151.2050451373438,
+            "triangles": [
+              458,
+              1130
+            ],
+            "copies": [
+              "rock_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "rock_c",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              824,
+              1928
+            ],
+            "copies": [
+              "rock_c"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 149.55951726872536,
+            "triangles": [
+              824,
+              1928
+            ],
+            "copies": [
+              "rock_c"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              328,
+              771
+            ],
+            "copies": [
+              "rock_c_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 149.5637154976761,
+            "triangles": [
+              328,
+              771
+            ],
+            "copies": [
+              "rock_c_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-props-03.webp": {
+      "bytes": 212866,
+      "quality": 96,
+      "sha256": "43d1ce83e7e85895bee879e90727e3e4085d055416d1447bc8de4e45b6080111",
+      "assets": [
+        {
+          "node": "tree_pine_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1592,
+              3136
+            ],
+            "copies": [
+              "tree_pine_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 76.66522490515032,
+            "triangles": [
+              1592,
+              3136
+            ],
+            "copies": [
+              "tree_pine_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              476,
+              940
+            ],
+            "copies": [
+              "tree_pine_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 76.7319280189881,
+            "triangles": [
+              476,
+              940
+            ],
+            "copies": [
+              "tree_pine_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "tree_pine_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1934,
+              4097
+            ],
+            "copies": [
+              "tree_pine_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 94.47806058159081,
+            "triangles": [
+              1934,
+              4097
+            ],
+            "copies": [
+              "tree_pine_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              580,
+              1229
+            ],
+            "copies": [
+              "tree_pine_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 94.22930637944756,
+            "triangles": [
+              580,
+              1229
+            ],
+            "copies": [
+              "tree_pine_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "tree_round_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2186,
+              4795
+            ],
+            "copies": [
+              "tree_round_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 85.83092982607086,
+            "triangles": [
+              2186,
+              4795
+            ],
+            "copies": [
+              "tree_round_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              654,
+              1437
+            ],
+            "copies": [
+              "tree_round_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 85.81335756009202,
+            "triangles": [
+              654,
+              1437
+            ],
+            "copies": [
+              "tree_round_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "tuft",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              368,
+              528
+            ],
+            "copies": [
+              "tuft"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 721.4228045971571,
+            "triangles": [
+              368,
+              528
+            ],
+            "copies": [
+              "tuft"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              184,
+              264
+            ],
+            "copies": [
+              "tuft_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 723.0481223823355,
+            "triangles": [
+              184,
+              264
+            ],
+            "copies": [
+              "tuft_mid"
+            ]
+          }
+        },
+        {
+          "node": "tuft_flower_w",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1266,
+              1914
+            ],
+            "copies": [
+              "tuft_flower_w"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 527.5362643065336,
+            "triangles": [
+              1266,
+              1914
+            ],
+            "copies": [
+              "tuft_flower_w"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              632,
+              956
+            ],
+            "copies": [
+              "tuft_flower_w_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 527.5456548186214,
+            "triangles": [
+              632,
+              956
+            ],
+            "copies": [
+              "tuft_flower_w_mid"
+            ]
+          }
+        },
+        {
+          "node": "tuft_flower_y",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1266,
+              1914
+            ],
+            "copies": [
+              "tuft_flower_y"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 527.5362643065336,
+            "triangles": [
+              1266,
+              1914
+            ],
+            "copies": [
+              "tuft_flower_y"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              632,
+              956
+            ],
+            "copies": [
+              "tuft_flower_y_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 527.5456548186214,
+            "triangles": [
+              632,
+              956
+            ],
+            "copies": [
+              "tuft_flower_y_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-island-01.webp": {
+      "bytes": 310716,
+      "quality": 96,
+      "sha256": "2cab798f38f9eaf5c772d50ecac83465774f2c03a9ff686160b1b5f478efe3d0",
+      "assets": [
+        {
+          "node": "broadleaf_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1394,
+              2845
+            ],
+            "copies": [
+              "broadleaf_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 90.71232809231216,
+            "triangles": [
+              1394,
+              2845
+            ],
+            "copies": [
+              "broadleaf_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              449,
+              1349
+            ],
+            "copies": [
+              "broadleaf_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 90.71558270702042,
+            "triangles": [
+              449,
+              1349
+            ],
+            "copies": [
+              "broadleaf_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "broadleaf_c",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1494,
+              3075
+            ],
+            "copies": [
+              "broadleaf_c"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 91.66391207490096,
+            "triangles": [
+              1494,
+              3075
+            ],
+            "copies": [
+              "broadleaf_c"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              450,
+              1349
+            ],
+            "copies": [
+              "broadleaf_c_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 91.62387306681269,
+            "triangles": [
+              450,
+              1349
+            ],
+            "copies": [
+              "broadleaf_c_mid"
+            ]
+          }
+        },
+        {
+          "node": "broadleaf_small_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1428,
+              2959
+            ],
+            "copies": [
+              "broadleaf_small_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 132.4309016139816,
+            "triangles": [
+              1428,
+              2959
+            ],
+            "copies": [
+              "broadleaf_small_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              449,
+              1350
+            ],
+            "copies": [
+              "broadleaf_small_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 131.97423163157822,
+            "triangles": [
+              449,
+              1350
+            ],
+            "copies": [
+              "broadleaf_small_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "conifer_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1752,
+              3420
+            ],
+            "copies": [
+              "conifer_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 74.62532215372889,
+            "triangles": [
+              1752,
+              3420
+            ],
+            "copies": [
+              "conifer_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 74.70389808885659,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "conifer_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1556,
+              3420
+            ],
+            "copies": [
+              "conifer_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 67.51375173130329,
+            "triangles": [
+              1556,
+              3420
+            ],
+            "copies": [
+              "conifer_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 67.53560491961369,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "conifer_c",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1556,
+              3420
+            ],
+            "copies": [
+              "conifer_c"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 80.19176248714744,
+            "triangles": [
+              1556,
+              3420
+            ],
+            "copies": [
+              "conifer_c"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_c_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 80.30947167137747,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_c_mid"
+            ]
+          }
+        },
+        {
+          "node": "conifer_small_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1320,
+              3418
+            ],
+            "copies": [
+              "conifer_small_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 126.27369368649487,
+            "triangles": [
+              1320,
+              3418
+            ],
+            "copies": [
+              "conifer_small_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_small_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 126.57996068036957,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_small_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "conifer_small_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1320,
+              3418
+            ],
+            "copies": [
+              "conifer_small_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 125.92965165572708,
+            "triangles": [
+              1320,
+              3418
+            ],
+            "copies": [
+              "conifer_small_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_small_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 125.9214758525059,
+            "triangles": [
+              450,
+              1304
+            ],
+            "copies": [
+              "conifer_small_b_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-island-02.webp": {
+      "bytes": 152352,
+      "quality": 96,
+      "sha256": "65ff326ead62dc00cd987df74b65fdbba1965a9eb426dff80229b34f52697a21",
+      "assets": [
+        {
+          "node": "boulder_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1228,
+              2520
+            ],
+            "copies": [
+              "boulder_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 158.81767832793028,
+            "triangles": [
+              1228,
+              2520
+            ],
+            "copies": [
+              "boulder_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              662,
+              989
+            ],
+            "copies": [
+              "boulder_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 158.79039982002527,
+            "triangles": [
+              662,
+              989
+            ],
+            "copies": [
+              "boulder_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "boulder_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              922,
+              2190
+            ],
+            "copies": [
+              "boulder_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 169.0059409730766,
+            "triangles": [
+              922,
+              2190
+            ],
+            "copies": [
+              "boulder_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              496,
+              990
+            ],
+            "copies": [
+              "boulder_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 169.096142845514,
+            "triangles": [
+              496,
+              990
+            ],
+            "copies": [
+              "boulder_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "boulder_c",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              912,
+              2166
+            ],
+            "copies": [
+              "boulder_c"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 176.22206524670634,
+            "triangles": [
+              912,
+              2166
+            ],
+            "copies": [
+              "boulder_c"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              492,
+              990
+            ],
+            "copies": [
+              "boulder_c_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 176.19916168090458,
+            "triangles": [
+              492,
+              990
+            ],
+            "copies": [
+              "boulder_c_mid"
+            ]
+          }
+        },
+        {
+          "node": "rocks_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              680,
+              1150
+            ],
+            "copies": [
+              "rocks_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 226.69620911585056,
+            "triangles": [
+              680,
+              1150
+            ],
+            "copies": [
+              "rocks_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              366,
+              612
+            ],
+            "copies": [
+              "rocks_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 226.6911226479454,
+            "triangles": [
+              366,
+              612
+            ],
+            "copies": [
+              "rocks_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "rocks_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              816,
+              1380
+            ],
+            "copies": [
+              "rocks_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 212.64237790041156,
+            "triangles": [
+              816,
+              1380
+            ],
+            "copies": [
+              "rocks_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              440,
+              612
+            ],
+            "copies": [
+              "rocks_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 212.64122489860134,
+            "triangles": [
+              440,
+              612
+            ],
+            "copies": [
+              "rocks_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "rocks_c",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              816,
+              1380
+            ],
+            "copies": [
+              "rocks_c"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 216.45554660513565,
+            "triangles": [
+              816,
+              1380
+            ],
+            "copies": [
+              "rocks_c"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              440,
+              612
+            ],
+            "copies": [
+              "rocks_c_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 216.36207367942438,
+            "triangles": [
+              440,
+              612
+            ],
+            "copies": [
+              "rocks_c_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-island-03.webp": {
+      "bytes": 138970,
+      "quality": 96,
+      "sha256": "2e1ac89f41001bbf3ef168a15cdc3eaa38429147453005cd7126969913e321f3",
+      "assets": [
+        {
+          "node": "bush_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1042,
+              1779
+            ],
+            "copies": [
+              "bush_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 218.14846526549485,
+            "triangles": [
+              1042,
+              1779
+            ],
+            "copies": [
+              "bush_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              561,
+              765
+            ],
+            "copies": [
+              "bush_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 218.01294813208358,
+            "triangles": [
+              561,
+              765
+            ],
+            "copies": [
+              "bush_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "bush_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              938,
+              1633
+            ],
+            "copies": [
+              "bush_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 234.59651883700778,
+            "triangles": [
+              938,
+              1633
+            ],
+            "copies": [
+              "bush_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              504,
+              764
+            ],
+            "copies": [
+              "bush_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 233.62020427085,
+            "triangles": [
+              504,
+              764
+            ],
+            "copies": [
+              "bush_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "flowers_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1558,
+              1980
+            ],
+            "copies": [
+              "flowers_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 222.327337946118,
+            "triangles": [
+              1558,
+              1980
+            ],
+            "copies": [
+              "flowers_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              720,
+              1304
+            ],
+            "copies": [
+              "flowers_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 222.31644087951443,
+            "triangles": [
+              720,
+              1304
+            ],
+            "copies": [
+              "flowers_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "flowers_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1226,
+              1926
+            ],
+            "copies": [
+              "flowers_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 270.6252993106719,
+            "triangles": [
+              1226,
+              1926
+            ],
+            "copies": [
+              "flowers_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              660,
+              1304
+            ],
+            "copies": [
+              "flowers_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 270.59998613342464,
+            "triangles": [
+              660,
+              1304
+            ],
+            "copies": [
+              "flowers_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "flowers_c",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1392,
+              2192
+            ],
+            "copies": [
+              "flowers_c"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 261.5835184499485,
+            "triangles": [
+              1392,
+              2192
+            ],
+            "copies": [
+              "flowers_c"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              720,
+              1304
+            ],
+            "copies": [
+              "flowers_c_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 261.5612967566148,
+            "triangles": [
+              720,
+              1304
+            ],
+            "copies": [
+              "flowers_c_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-island-04.webp": {
+      "bytes": 216808,
+      "quality": 96,
+      "sha256": "567621d1f7fb2c4ccc46096316422717a4b212a031aec53d05b889d9a50fe2a6",
+      "assets": [
+        {
+          "node": "reeds_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              846,
+              1282
+            ],
+            "copies": [
+              "reeds_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 220.06038959095127,
+            "triangles": [
+              846,
+              1282
+            ],
+            "copies": [
+              "reeds_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              456,
+              810
+            ],
+            "copies": [
+              "reeds_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 219.90198211777277,
+            "triangles": [
+              456,
+              810
+            ],
+            "copies": [
+              "reeds_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "reeds_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              752,
+              1136
+            ],
+            "copies": [
+              "reeds_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 242.39140269298233,
+            "triangles": [
+              752,
+              1136
+            ],
+            "copies": [
+              "reeds_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              404,
+              810
+            ],
+            "copies": [
+              "reeds_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 242.4652701191545,
+            "triangles": [
+              404,
+              810
+            ],
+            "copies": [
+              "reeds_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "reeds_c",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              752,
+              1136
+            ],
+            "copies": [
+              "reeds_c"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 237.9256648052623,
+            "triangles": [
+              752,
+              1136
+            ],
+            "copies": [
+              "reeds_c"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              404,
+              810
+            ],
+            "copies": [
+              "reeds_c_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 238.04936051526118,
+            "triangles": [
+              404,
+              810
+            ],
+            "copies": [
+              "reeds_c_mid"
+            ]
+          }
+        },
+        {
+          "node": "tallgrass_a",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              644,
+              924
+            ],
+            "copies": [
+              "tallgrass_a"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 214.89018687857643,
+            "triangles": [
+              644,
+              924
+            ],
+            "copies": [
+              "tallgrass_a"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              346,
+              584
+            ],
+            "copies": [
+              "tallgrass_a_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 215.0820711374197,
+            "triangles": [
+              346,
+              584
+            ],
+            "copies": [
+              "tallgrass_a_mid"
+            ]
+          }
+        },
+        {
+          "node": "tallgrass_b",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              972,
+              1444
+            ],
+            "copies": [
+              "tallgrass_b"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 194.43922206809964,
+            "triangles": [
+              972,
+              1444
+            ],
+            "copies": [
+              "tallgrass_b"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              524,
+              584
+            ],
+            "copies": [
+              "tallgrass_b_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 194.52416874081936,
+            "triangles": [
+              524,
+              584
+            ],
+            "copies": [
+              "tallgrass_b_mid"
+            ]
+          }
+        },
+        {
+          "node": "tallgrass_c",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              598,
+              858
+            ],
+            "copies": [
+              "tallgrass_c"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 203.5659547680017,
+            "triangles": [
+              598,
+              858
+            ],
+            "copies": [
+              "tallgrass_c"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              322,
+              584
+            ],
+            "copies": [
+              "tallgrass_c_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 203.68654687615066,
+            "triangles": [
+              322,
+              584
+            ],
+            "copies": [
+              "tallgrass_c_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-residents-01.webp": {
+      "bytes": 217136,
+      "quality": 96,
+      "sha256": "a9da5de0f70f6db55139b5af237df8c60048745b380f1da7eeae210c67391fec",
+      "assets": [
+        {
+          "node": "ella",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14200,
+              22472
+            ],
+            "copies": [
+              "ella"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 170.1350584093183,
+            "triangles": [
+              14200,
+              22472
+            ],
+            "copies": [
+              "ella"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14200,
+              22472
+            ],
+            "copies": [
+              "ella"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 170.1350584093183,
+            "triangles": [
+              14200,
+              22472
+            ],
+            "copies": [
+              "ella"
+            ]
+          }
+        },
+        {
+          "node": "hana",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13220,
+              21070
+            ],
+            "copies": [
+              "hana"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 172.3658942201836,
+            "triangles": [
+              13220,
+              21070
+            ],
+            "copies": [
+              "hana"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13220,
+              21070
+            ],
+            "copies": [
+              "hana"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 172.3658942201836,
+            "triangles": [
+              13220,
+              21070
+            ],
+            "copies": [
+              "hana"
+            ]
+          }
+        },
+        {
+          "node": "leo",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              12752,
+              20726
+            ],
+            "copies": [
+              "leo"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 169.0863665702536,
+            "triangles": [
+              12752,
+              20726
+            ],
+            "copies": [
+              "leo"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              12752,
+              20726
+            ],
+            "copies": [
+              "leo"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 169.0863665702536,
+            "triangles": [
+              12752,
+              20726
+            ],
+            "copies": [
+              "leo"
+            ]
+          }
+        },
+        {
+          "node": "mia",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13268,
+              21992
+            ],
+            "copies": [
+              "mia"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 167.59384808153325,
+            "triangles": [
+              13268,
+              21992
+            ],
+            "copies": [
+              "mia"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13268,
+              21992
+            ],
+            "copies": [
+              "mia"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 167.59384808153325,
+            "triangles": [
+              13268,
+              21992
+            ],
+            "copies": [
+              "mia"
+            ]
+          }
+        },
+        {
+          "node": "neutral",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              7636,
+              12740
+            ],
+            "copies": [
+              "neutral"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 172.64495672232763,
+            "triangles": [
+              7636,
+              12740
+            ],
+            "copies": [
+              "neutral"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              7636,
+              12740
+            ],
+            "copies": [
+              "neutral"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 172.64495672232763,
+            "triangles": [
+              7636,
+              12740
+            ],
+            "copies": [
+              "neutral"
+            ]
+          }
+        },
+        {
+          "node": "ryan",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              11700,
+              20748
+            ],
+            "copies": [
+              "ryan"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 160.475995090198,
+            "triangles": [
+              11700,
+              20748
+            ],
+            "copies": [
+              "ryan"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              11700,
+              20748
+            ],
+            "copies": [
+              "ryan"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 160.475995090198,
+            "triangles": [
+              11700,
+              20748
+            ],
+            "copies": [
+              "ryan"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-poses-01.webp": {
+      "bytes": 176212,
+      "quality": 96,
+      "sha256": "4a1fa214a2ce62bcc0c67a6a825f2bfb2be1365f625539a066527a9e5cfb83d8",
+      "assets": [
+        {
+          "node": "ella-build",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              15556,
+              23936
+            ],
+            "copies": [
+              "ella-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 156.92989242895726,
+            "triangles": [
+              15556,
+              23936
+            ],
+            "copies": [
+              "ella-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              15556,
+              23936
+            ],
+            "copies": [
+              "ella-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 156.92989242895726,
+            "triangles": [
+              15556,
+              23936
+            ],
+            "copies": [
+              "ella-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "ella-combine",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14996,
+              23176
+            ],
+            "copies": [
+              "ella-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 173.82547446581805,
+            "triangles": [
+              14996,
+              23176
+            ],
+            "copies": [
+              "ella-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14996,
+              23176
+            ],
+            "copies": [
+              "ella-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 173.82547446581805,
+            "triangles": [
+              14996,
+              23176
+            ],
+            "copies": [
+              "ella-combine",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "ella-gather",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14776,
+              23240
+            ],
+            "copies": [
+              "ella-gather"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 182.1808631363175,
+            "triangles": [
+              14776,
+              23240
+            ],
+            "copies": [
+              "ella-gather"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14776,
+              23240
+            ],
+            "copies": [
+              "ella-gather"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 182.1808631363175,
+            "triangles": [
+              14776,
+              23240
+            ],
+            "copies": [
+              "ella-gather"
+            ]
+          }
+        },
+        {
+          "node": "ella-light",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14760,
+              23214
+            ],
+            "copies": [
+              "ella-light",
+              "item_branch"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 178.24312846874656,
+            "triangles": [
+              14760,
+              23214
+            ],
+            "copies": [
+              "ella-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14760,
+              23214
+            ],
+            "copies": [
+              "ella-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 178.24312846874656,
+            "triangles": [
+              14760,
+              23214
+            ],
+            "copies": [
+              "ella-light",
+              "item_branch"
+            ]
+          }
+        },
+        {
+          "node": "ella-strike",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14940,
+              23644
+            ],
+            "copies": [
+              "ella-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 165.32319942911772,
+            "triangles": [
+              14940,
+              23644
+            ],
+            "copies": [
+              "ella-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14940,
+              23644
+            ],
+            "copies": [
+              "ella-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 165.32319942911772,
+            "triangles": [
+              14940,
+              23644
+            ],
+            "copies": [
+              "ella-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-poses-02.webp": {
+      "bytes": 178950,
+      "quality": 96,
+      "sha256": "72519286e8b1a373d2f701cacd554a9b82357e4ddae16c6641c532b11b03a2c9",
+      "assets": [
+        {
+          "node": "hana-build",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14728,
+              22702
+            ],
+            "copies": [
+              "hana-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 160.46773203602336,
+            "triangles": [
+              14728,
+              22702
+            ],
+            "copies": [
+              "hana-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14728,
+              22702
+            ],
+            "copies": [
+              "hana-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 160.46773203602336,
+            "triangles": [
+              14728,
+              22702
+            ],
+            "copies": [
+              "hana-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "hana-combine",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13944,
+              21674
+            ],
+            "copies": [
+              "hana-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 175.6893139974266,
+            "triangles": [
+              13944,
+              21674
+            ],
+            "copies": [
+              "hana-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13944,
+              21674
+            ],
+            "copies": [
+              "hana-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 175.6893139974266,
+            "triangles": [
+              13944,
+              21674
+            ],
+            "copies": [
+              "hana-combine",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "hana-gather",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13948,
+              22006
+            ],
+            "copies": [
+              "hana-gather"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 180.4033082788596,
+            "triangles": [
+              13948,
+              22006
+            ],
+            "copies": [
+              "hana-gather"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13948,
+              22006
+            ],
+            "copies": [
+              "hana-gather"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 180.4033082788596,
+            "triangles": [
+              13948,
+              22006
+            ],
+            "copies": [
+              "hana-gather"
+            ]
+          }
+        },
+        {
+          "node": "hana-light",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13896,
+              21930
+            ],
+            "copies": [
+              "hana-light",
+              "item_branch"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 175.85465679483553,
+            "triangles": [
+              13896,
+              21930
+            ],
+            "copies": [
+              "hana-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13896,
+              21930
+            ],
+            "copies": [
+              "hana-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 175.85465679483553,
+            "triangles": [
+              13896,
+              21930
+            ],
+            "copies": [
+              "hana-light",
+              "item_branch"
+            ]
+          }
+        },
+        {
+          "node": "hana-strike",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13924,
+              22192
+            ],
+            "copies": [
+              "hana-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 169.37381450270237,
+            "triangles": [
+              13924,
+              22192
+            ],
+            "copies": [
+              "hana-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13924,
+              22192
+            ],
+            "copies": [
+              "hana-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 169.37381450270237,
+            "triangles": [
+              13924,
+              22192
+            ],
+            "copies": [
+              "hana-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-poses-03.webp": {
+      "bytes": 186078,
+      "quality": 96,
+      "sha256": "e222110cbf85733f91eec1d160d1b9cfc00d83224305e9c6fc7d8306a0a002b6",
+      "assets": [
+        {
+          "node": "leo-build",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14132,
+              22230
+            ],
+            "copies": [
+              "leo-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 164.41832982026943,
+            "triangles": [
+              14132,
+              22230
+            ],
+            "copies": [
+              "leo-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14132,
+              22230
+            ],
+            "copies": [
+              "leo-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 164.41832982026943,
+            "triangles": [
+              14132,
+              22230
+            ],
+            "copies": [
+              "leo-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "leo-combine",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13476,
+              21330
+            ],
+            "copies": [
+              "leo-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 183.6284621724039,
+            "triangles": [
+              13476,
+              21330
+            ],
+            "copies": [
+              "leo-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13476,
+              21330
+            ],
+            "copies": [
+              "leo-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 183.6284621724039,
+            "triangles": [
+              13476,
+              21330
+            ],
+            "copies": [
+              "leo-combine",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "leo-gather",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13376,
+              21574
+            ],
+            "copies": [
+              "leo-gather"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 185.21911776268297,
+            "triangles": [
+              13376,
+              21574
+            ],
+            "copies": [
+              "leo-gather"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13376,
+              21574
+            ],
+            "copies": [
+              "leo-gather"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 185.21911776268297,
+            "triangles": [
+              13376,
+              21574
+            ],
+            "copies": [
+              "leo-gather"
+            ]
+          }
+        },
+        {
+          "node": "leo-light",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13324,
+              21498
+            ],
+            "copies": [
+              "leo-light",
+              "item_branch"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 178.86026723313546,
+            "triangles": [
+              13324,
+              21498
+            ],
+            "copies": [
+              "leo-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13324,
+              21498
+            ],
+            "copies": [
+              "leo-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 178.86026723313546,
+            "triangles": [
+              13324,
+              21498
+            ],
+            "copies": [
+              "leo-light",
+              "item_branch"
+            ]
+          }
+        },
+        {
+          "node": "leo-strike",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13504,
+              21928
+            ],
+            "copies": [
+              "leo-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 170.41010445589026,
+            "triangles": [
+              13504,
+              21928
+            ],
+            "copies": [
+              "leo-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13504,
+              21928
+            ],
+            "copies": [
+              "leo-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 170.41010445589026,
+            "triangles": [
+              13504,
+              21928
+            ],
+            "copies": [
+              "leo-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-poses-04.webp": {
+      "bytes": 174678,
+      "quality": 96,
+      "sha256": "7a4b98c75acfc55385755c2dd7a029681150776c89bcd55edd15837924bfbd81",
+      "assets": [
+        {
+          "node": "mia-build",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14700,
+              23512
+            ],
+            "copies": [
+              "mia-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 157.7826134488267,
+            "triangles": [
+              14700,
+              23512
+            ],
+            "copies": [
+              "mia-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14700,
+              23512
+            ],
+            "copies": [
+              "mia-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 157.7826134488267,
+            "triangles": [
+              14700,
+              23512
+            ],
+            "copies": [
+              "mia-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "mia-combine",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13992,
+              22596
+            ],
+            "copies": [
+              "mia-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 173.98564190742405,
+            "triangles": [
+              13992,
+              22596
+            ],
+            "copies": [
+              "mia-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13992,
+              22596
+            ],
+            "copies": [
+              "mia-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 173.98564190742405,
+            "triangles": [
+              13992,
+              22596
+            ],
+            "copies": [
+              "mia-combine",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "mia-gather",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13920,
+              22816
+            ],
+            "copies": [
+              "mia-gather"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 179.5582293232196,
+            "triangles": [
+              13920,
+              22816
+            ],
+            "copies": [
+              "mia-gather"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13920,
+              22816
+            ],
+            "copies": [
+              "mia-gather"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 179.5582293232196,
+            "triangles": [
+              13920,
+              22816
+            ],
+            "copies": [
+              "mia-gather"
+            ]
+          }
+        },
+        {
+          "node": "mia-light",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13868,
+              22740
+            ],
+            "copies": [
+              "mia-light",
+              "item_branch"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 170.93603463308037,
+            "triangles": [
+              13868,
+              22740
+            ],
+            "copies": [
+              "mia-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13868,
+              22740
+            ],
+            "copies": [
+              "mia-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 170.93603463308037,
+            "triangles": [
+              13868,
+              22740
+            ],
+            "copies": [
+              "mia-light",
+              "item_branch"
+            ]
+          }
+        },
+        {
+          "node": "mia-strike",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13972,
+              23114
+            ],
+            "copies": [
+              "mia-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 165.913883847443,
+            "triangles": [
+              13972,
+              23114
+            ],
+            "copies": [
+              "mia-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13972,
+              23114
+            ],
+            "copies": [
+              "mia-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 165.913883847443,
+            "triangles": [
+              13972,
+              23114
+            ],
+            "copies": [
+              "mia-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-poses-05.webp": {
+      "bytes": 171102,
+      "quality": 96,
+      "sha256": "17c0fef627c670c7c8b14b8385f90b4877ea243b2ecc28b07f3ec12cc9019ca0",
+      "assets": [
+        {
+          "node": "neutral-build",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              8992,
+              14204
+            ],
+            "copies": [
+              "neutral-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 159.95615954588973,
+            "triangles": [
+              8992,
+              14204
+            ],
+            "copies": [
+              "neutral-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              8992,
+              14204
+            ],
+            "copies": [
+              "neutral-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 159.95615954588973,
+            "triangles": [
+              8992,
+              14204
+            ],
+            "copies": [
+              "neutral-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "neutral-combine",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              8432,
+              13444
+            ],
+            "copies": [
+              "neutral-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 180.22928085951955,
+            "triangles": [
+              8432,
+              13444
+            ],
+            "copies": [
+              "neutral-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              8432,
+              13444
+            ],
+            "copies": [
+              "neutral-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 180.22928085951955,
+            "triangles": [
+              8432,
+              13444
+            ],
+            "copies": [
+              "neutral-combine",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "neutral-gather",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              8212,
+              13508
+            ],
+            "copies": [
+              "neutral-gather"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 183.2631603539089,
+            "triangles": [
+              8212,
+              13508
+            ],
+            "copies": [
+              "neutral-gather"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              8212,
+              13508
+            ],
+            "copies": [
+              "neutral-gather"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 183.2631603539089,
+            "triangles": [
+              8212,
+              13508
+            ],
+            "copies": [
+              "neutral-gather"
+            ]
+          }
+        },
+        {
+          "node": "neutral-light",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              8196,
+              13482
+            ],
+            "copies": [
+              "neutral-light",
+              "item_branch"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 179.50945050562075,
+            "triangles": [
+              8196,
+              13482
+            ],
+            "copies": [
+              "neutral-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              8196,
+              13482
+            ],
+            "copies": [
+              "neutral-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 179.50945050562075,
+            "triangles": [
+              8196,
+              13482
+            ],
+            "copies": [
+              "neutral-light",
+              "item_branch"
+            ]
+          }
+        },
+        {
+          "node": "neutral-strike",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              8376,
+              13912
+            ],
+            "copies": [
+              "neutral-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 167.71344434473784,
+            "triangles": [
+              8376,
+              13912
+            ],
+            "copies": [
+              "neutral-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              8376,
+              13912
+            ],
+            "copies": [
+              "neutral-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 167.71344434473784,
+            "triangles": [
+              8376,
+              13912
+            ],
+            "copies": [
+              "neutral-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-poses-06.webp": {
+      "bytes": 189706,
+      "quality": 96,
+      "sha256": "d735a561d4ef062e0d7cf562f517ede01ec001e6ed9c60ff32481db2e2027685",
+      "assets": [
+        {
+          "node": "ryan-build",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              13056,
+              22212
+            ],
+            "copies": [
+              "ryan-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 148.7623385957862,
+            "triangles": [
+              13056,
+              22212
+            ],
+            "copies": [
+              "ryan-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              13056,
+              22212
+            ],
+            "copies": [
+              "ryan-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 148.7623385957862,
+            "triangles": [
+              13056,
+              22212
+            ],
+            "copies": [
+              "ryan-build",
+              "item_branch",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "ryan-combine",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              12496,
+              21452
+            ],
+            "copies": [
+              "ryan-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 166.22794179588703,
+            "triangles": [
+              12496,
+              21452
+            ],
+            "copies": [
+              "ryan-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              12496,
+              21452
+            ],
+            "copies": [
+              "ryan-combine",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 166.22794179588703,
+            "triangles": [
+              12496,
+              21452
+            ],
+            "copies": [
+              "ryan-combine",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "ryan-gather",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              12276,
+              21516
+            ],
+            "copies": [
+              "ryan-gather"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 169.465894975207,
+            "triangles": [
+              12276,
+              21516
+            ],
+            "copies": [
+              "ryan-gather"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              12276,
+              21516
+            ],
+            "copies": [
+              "ryan-gather"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 169.465894975207,
+            "triangles": [
+              12276,
+              21516
+            ],
+            "copies": [
+              "ryan-gather"
+            ]
+          }
+        },
+        {
+          "node": "ryan-light",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              12260,
+              21490
+            ],
+            "copies": [
+              "ryan-light",
+              "item_branch"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 162.58129945001252,
+            "triangles": [
+              12260,
+              21490
+            ],
+            "copies": [
+              "ryan-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              12260,
+              21490
+            ],
+            "copies": [
+              "ryan-light",
+              "item_branch"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 162.58129945001252,
+            "triangles": [
+              12260,
+              21490
+            ],
+            "copies": [
+              "ryan-light",
+              "item_branch"
+            ]
+          }
+        },
+        {
+          "node": "ryan-strike",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              12440,
+              21920
+            ],
+            "copies": [
+              "ryan-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 155.29566214248246,
+            "triangles": [
+              12440,
+              21920
+            ],
+            "copies": [
+              "ryan-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              12440,
+              21920
+            ],
+            "copies": [
+              "ryan-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 155.29566214248246,
+            "triangles": [
+              12440,
+              21920
+            ],
+            "copies": [
+              "ryan-strike",
+              "item_stone",
+              "item_flint_nodule"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-01.webp": {
+      "bytes": 169310,
+      "quality": 96,
+      "sha256": "697637ef207cc7deb0a808dcde669d0a7afbf964336a2a38f5189ba2c980f621",
+      "assets": [
+        {
+          "node": "deposit_clay_bank_empty",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2236,
+              3356
+            ],
+            "copies": [
+              "deposit_clay_bank_empty"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 153.9559952910141,
+            "triangles": [
+              2236,
+              3356
+            ],
+            "copies": [
+              "deposit_clay_bank_empty"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1006,
+              1510
+            ],
+            "copies": [
+              "deposit_clay_bank_empty_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 153.93774956550223,
+            "triangles": [
+              1006,
+              1510
+            ],
+            "copies": [
+              "deposit_clay_bank_empty_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_clay_bank_full",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2978,
+              4520
+            ],
+            "copies": [
+              "deposit_clay_bank_full"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 150.73533870087638,
+            "triangles": [
+              2978,
+              4520
+            ],
+            "copies": [
+              "deposit_clay_bank_full"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1340,
+              2033
+            ],
+            "copies": [
+              "deposit_clay_bank_full_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 150.71676422634002,
+            "triangles": [
+              1340,
+              2033
+            ],
+            "copies": [
+              "deposit_clay_bank_full_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_clay_bank_partial",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2484,
+              3748
+            ],
+            "copies": [
+              "deposit_clay_bank_partial"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 151.57632288087757,
+            "triangles": [
+              2484,
+              3748
+            ],
+            "copies": [
+              "deposit_clay_bank_partial"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1116,
+              1686
+            ],
+            "copies": [
+              "deposit_clay_bank_partial_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 151.55807946198476,
+            "triangles": [
+              1116,
+              1686
+            ],
+            "copies": [
+              "deposit_clay_bank_partial_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_deadwood_empty",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              814,
+              1184
+            ],
+            "copies": [
+              "deposit_deadwood_empty"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 186.26947600410568,
+            "triangles": [
+              814,
+              1184
+            ],
+            "copies": [
+              "deposit_deadwood_empty"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              366,
+              532
+            ],
+            "copies": [
+              "deposit_deadwood_empty_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 186.288009124048,
+            "triangles": [
+              366,
+              532
+            ],
+            "copies": [
+              "deposit_deadwood_empty_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_deadwood_full",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2968,
+              4190
+            ],
+            "copies": [
+              "deposit_deadwood_full"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 168.38305799324493,
+            "triangles": [
+              2968,
+              4190
+            ],
+            "copies": [
+              "deposit_deadwood_full"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1334,
+              1884
+            ],
+            "copies": [
+              "deposit_deadwood_full_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 168.23559370556958,
+            "triangles": [
+              1334,
+              1884
+            ],
+            "copies": [
+              "deposit_deadwood_full_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_deadwood_partial",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1400,
+              1998
+            ],
+            "copies": [
+              "deposit_deadwood_partial"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 184.843117448793,
+            "triangles": [
+              1400,
+              1998
+            ],
+            "copies": [
+              "deposit_deadwood_partial"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              630,
+              898
+            ],
+            "copies": [
+              "deposit_deadwood_partial_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 184.61589184475645,
+            "triangles": [
+              630,
+              898
+            ],
+            "copies": [
+              "deposit_deadwood_partial_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-02.webp": {
+      "bytes": 206832,
+      "quality": 96,
+      "sha256": "7b30402a9f0db323609cf8cd218932c925437a4280faea58bbea4e2fde35ffe4",
+      "assets": [
+        {
+          "node": "deposit_flint_scatter_empty",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1992,
+              3084
+            ],
+            "copies": [
+              "deposit_flint_scatter_empty"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 176.36832378236917,
+            "triangles": [
+              1992,
+              3084
+            ],
+            "copies": [
+              "deposit_flint_scatter_empty"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              896,
+              1386
+            ],
+            "copies": [
+              "deposit_flint_scatter_empty_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 176.3682305112934,
+            "triangles": [
+              896,
+              1386
+            ],
+            "copies": [
+              "deposit_flint_scatter_empty_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_flint_scatter_full",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              5730,
+              9156
+            ],
+            "copies": [
+              "deposit_flint_scatter_full"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 175.94194427348648,
+            "triangles": [
+              5730,
+              9156
+            ],
+            "copies": [
+              "deposit_flint_scatter_full"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2578,
+              4119
+            ],
+            "copies": [
+              "deposit_flint_scatter_full_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 175.93901136421985,
+            "triangles": [
+              2578,
+              4119
+            ],
+            "copies": [
+              "deposit_flint_scatter_full_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_flint_scatter_partial",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              3526,
+              5576
+            ],
+            "copies": [
+              "deposit_flint_scatter_partial"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 175.94194427348648,
+            "triangles": [
+              3526,
+              5576
+            ],
+            "copies": [
+              "deposit_flint_scatter_partial"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1586,
+              2508
+            ],
+            "copies": [
+              "deposit_flint_scatter_partial_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 175.93901136421985,
+            "triangles": [
+              1586,
+              2508
+            ],
+            "copies": [
+              "deposit_flint_scatter_partial_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_grass_patch_empty",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              3478,
+              5118
+            ],
+            "copies": [
+              "deposit_grass_patch_empty"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 203.07531680349152,
+            "triangles": [
+              3478,
+              5118
+            ],
+            "copies": [
+              "deposit_grass_patch_empty"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1564,
+              2302
+            ],
+            "copies": [
+              "deposit_grass_patch_empty_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 203.07322036871258,
+            "triangles": [
+              1564,
+              2302
+            ],
+            "copies": [
+              "deposit_grass_patch_empty_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_grass_patch_full",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              4076,
+              5976
+            ],
+            "copies": [
+              "deposit_grass_patch_full"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 187.6684716623597,
+            "triangles": [
+              4076,
+              5976
+            ],
+            "copies": [
+              "deposit_grass_patch_full"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1834,
+              2689
+            ],
+            "copies": [
+              "deposit_grass_patch_full_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 188.04209569691673,
+            "triangles": [
+              1834,
+              2689
+            ],
+            "copies": [
+              "deposit_grass_patch_full_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_grass_patch_partial",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              3524,
+              5184
+            ],
+            "copies": [
+              "deposit_grass_patch_partial"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 191.18891403346103,
+            "triangles": [
+              3524,
+              5184
+            ],
+            "copies": [
+              "deposit_grass_patch_partial"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1584,
+              2332
+            ],
+            "copies": [
+              "deposit_grass_patch_partial_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 191.5302415724913,
+            "triangles": [
+              1584,
+              2332
+            ],
+            "copies": [
+              "deposit_grass_patch_partial_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-03.webp": {
+      "bytes": 191460,
+      "quality": 96,
+      "sha256": "be4abfff2247f533e1a77d516a31948c8bb040fb6fa624e07e0be04963e62de9",
+      "assets": [
+        {
+          "node": "deposit_stone_outcrop_empty",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1210,
+              2738
+            ],
+            "copies": [
+              "deposit_stone_outcrop_empty"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 188.7692679563338,
+            "triangles": [
+              1210,
+              2738
+            ],
+            "copies": [
+              "deposit_stone_outcrop_empty"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              544,
+              1232
+            ],
+            "copies": [
+              "deposit_stone_outcrop_empty_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 188.69003543546793,
+            "triangles": [
+              544,
+              1232
+            ],
+            "copies": [
+              "deposit_stone_outcrop_empty_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_stone_outcrop_full",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              3156,
+              6016
+            ],
+            "copies": [
+              "deposit_stone_outcrop_full"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 183.41156519257862,
+            "triangles": [
+              3156,
+              6016
+            ],
+            "copies": [
+              "deposit_stone_outcrop_full"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1419,
+              2706
+            ],
+            "copies": [
+              "deposit_stone_outcrop_full_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 183.3627133087923,
+            "triangles": [
+              1419,
+              2706
+            ],
+            "copies": [
+              "deposit_stone_outcrop_full_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_stone_outcrop_partial",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1960,
+              4000
+            ],
+            "copies": [
+              "deposit_stone_outcrop_partial"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 185.91599134338796,
+            "triangles": [
+              1960,
+              4000
+            ],
+            "copies": [
+              "deposit_stone_outcrop_partial"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              882,
+              1800
+            ],
+            "copies": [
+              "deposit_stone_outcrop_partial_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 185.85555349605417,
+            "triangles": [
+              882,
+              1800
+            ],
+            "copies": [
+              "deposit_stone_outcrop_partial_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_vine_tangle_empty",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              664,
+              1016
+            ],
+            "copies": [
+              "deposit_vine_tangle_empty"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 279.50499001406587,
+            "triangles": [
+              664,
+              1016
+            ],
+            "copies": [
+              "deposit_vine_tangle_empty"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              298,
+              456
+            ],
+            "copies": [
+              "deposit_vine_tangle_empty_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 279.5310392426762,
+            "triangles": [
+              298,
+              456
+            ],
+            "copies": [
+              "deposit_vine_tangle_empty_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_vine_tangle_full",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              4460,
+              7018
+            ],
+            "copies": [
+              "deposit_vine_tangle_full"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 166.80945542413707,
+            "triangles": [
+              4460,
+              7018
+            ],
+            "copies": [
+              "deposit_vine_tangle_full"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2007,
+              3158
+            ],
+            "copies": [
+              "deposit_vine_tangle_full_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 166.95797494731312,
+            "triangles": [
+              2007,
+              3158
+            ],
+            "copies": [
+              "deposit_vine_tangle_full_mid"
+            ]
+          }
+        },
+        {
+          "node": "deposit_vine_tangle_partial",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2754,
+              4224
+            ],
+            "copies": [
+              "deposit_vine_tangle_partial"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 192.47663571937295,
+            "triangles": [
+              2754,
+              4224
+            ],
+            "copies": [
+              "deposit_vine_tangle_partial"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1239,
+              1899
+            ],
+            "copies": [
+              "deposit_vine_tangle_partial_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 192.79759713980349,
+            "triangles": [
+              1239,
+              1899
+            ],
+            "copies": [
+              "deposit_vine_tangle_partial_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-04.webp": {
+      "bytes": 266102,
+      "quality": 96,
+      "sha256": "db9b3c54c2a3af732d46e7068ae5aca73c47dbe043ae4de94e11f63037741512",
+      "assets": [
+        {
+          "node": "item_branch",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              392,
+              548
+            ],
+            "copies": [
+              "item_branch"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 352.3988610059857,
+            "triangles": [
+              392,
+              548
+            ],
+            "copies": [
+              "item_branch"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              392,
+              548
+            ],
+            "copies": [
+              "item_branch"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 352.3988610059857,
+            "triangles": [
+              392,
+              548
+            ],
+            "copies": [
+              "item_branch"
+            ]
+          }
+        },
+        {
+          "node": "item_branch_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14592,
+              23020
+            ],
+            "copies": [
+              "ella",
+              "item_branch"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 161.3023185262835,
+            "triangles": [
+              14592,
+              23020
+            ],
+            "copies": [
+              "ella",
+              "item_branch"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14592,
+              23020
+            ],
+            "copies": [
+              "ella",
+              "item_branch"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 161.3023185262835,
+            "triangles": [
+              14592,
+              23020
+            ],
+            "copies": [
+              "ella",
+              "item_branch"
+            ]
+          }
+        },
+        {
+          "node": "item_branch_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1176,
+              1644
+            ],
+            "copies": [
+              "item_branch"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 299.2915121848542,
+            "triangles": [
+              1176,
+              1644
+            ],
+            "copies": [
+              "item_branch"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1176,
+              1644
+            ],
+            "copies": [
+              "item_branch"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 299.2915121848542,
+            "triangles": [
+              1176,
+              1644
+            ],
+            "copies": [
+              "item_branch"
+            ]
+          }
+        },
+        {
+          "node": "item_clay_lump",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              248,
+              392
+            ],
+            "copies": [
+              "item_clay_lump"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 873.1320543444501,
+            "triangles": [
+              248,
+              392
+            ],
+            "copies": [
+              "item_clay_lump"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              248,
+              392
+            ],
+            "copies": [
+              "item_clay_lump"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 873.1320543444501,
+            "triangles": [
+              248,
+              392
+            ],
+            "copies": [
+              "item_clay_lump"
+            ]
+          }
+        },
+        {
+          "node": "item_clay_lump_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14448,
+              22864
+            ],
+            "copies": [
+              "ella",
+              "item_clay_lump"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 168.0651956232125,
+            "triangles": [
+              14448,
+              22864
+            ],
+            "copies": [
+              "ella",
+              "item_clay_lump"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14448,
+              22864
+            ],
+            "copies": [
+              "ella",
+              "item_clay_lump"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 168.0651956232125,
+            "triangles": [
+              14448,
+              22864
+            ],
+            "copies": [
+              "ella",
+              "item_clay_lump"
+            ]
+          }
+        },
+        {
+          "node": "item_clay_lump_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              744,
+              1176
+            ],
+            "copies": [
+              "item_clay_lump"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 446.9204366834036,
+            "triangles": [
+              744,
+              1176
+            ],
+            "copies": [
+              "item_clay_lump"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              744,
+              1176
+            ],
+            "copies": [
+              "item_clay_lump"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 446.9204366834036,
+            "triangles": [
+              744,
+              1176
+            ],
+            "copies": [
+              "item_clay_lump"
+            ]
+          }
+        },
+        {
+          "node": "item_clay_pot",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              636,
+              636
+            ],
+            "copies": [
+              "item_clay_pot"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 658.0923671006141,
+            "triangles": [
+              636,
+              636
+            ],
+            "copies": [
+              "item_clay_pot"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              636,
+              636
+            ],
+            "copies": [
+              "item_clay_pot"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 658.0923671006141,
+            "triangles": [
+              636,
+              636
+            ],
+            "copies": [
+              "item_clay_pot"
+            ]
+          }
+        },
+        {
+          "node": "item_clay_pot_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14836,
+              23108
+            ],
+            "copies": [
+              "ella",
+              "item_clay_pot"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 166.1478124555003,
+            "triangles": [
+              14836,
+              23108
+            ],
+            "copies": [
+              "ella",
+              "item_clay_pot"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14836,
+              23108
+            ],
+            "copies": [
+              "ella",
+              "item_clay_pot"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 166.1478124555003,
+            "triangles": [
+              14836,
+              23108
+            ],
+            "copies": [
+              "ella",
+              "item_clay_pot"
+            ]
+          }
+        },
+        {
+          "node": "item_clay_pot_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1908,
+              1908
+            ],
+            "copies": [
+              "item_clay_pot"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 368.7929664230485,
+            "triangles": [
+              1908,
+              1908
+            ],
+            "copies": [
+              "item_clay_pot"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1908,
+              1908
+            ],
+            "copies": [
+              "item_clay_pot"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 368.7929664230485,
+            "triangles": [
+              1908,
+              1908
+            ],
+            "copies": [
+              "item_clay_pot"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-05.webp": {
+      "bytes": 273528,
+      "quality": 96,
+      "sha256": "b031c4dbe64eec4119d0256885ab6f8ffc5f734827a5beab8f9b860af03c8ca2",
+      "assets": [
+        {
+          "node": "item_cord_grass",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1096,
+              1128
+            ],
+            "copies": [
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 641.8747031552266,
+            "triangles": [
+              1096,
+              1128
+            ],
+            "copies": [
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1096,
+              1128
+            ],
+            "copies": [
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 641.8747031552266,
+            "triangles": [
+              1096,
+              1128
+            ],
+            "copies": [
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "item_cord_grass_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              15296,
+              23600
+            ],
+            "copies": [
+              "ella",
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 170.1350584093183,
+            "triangles": [
+              15296,
+              23600
+            ],
+            "copies": [
+              "ella",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              15296,
+              23600
+            ],
+            "copies": [
+              "ella",
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 170.1350584093183,
+            "triangles": [
+              15296,
+              23600
+            ],
+            "copies": [
+              "ella",
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "item_cord_grass_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              3288,
+              3384
+            ],
+            "copies": [
+              "item_cord_grass"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 342.69192978151597,
+            "triangles": [
+              3288,
+              3384
+            ],
+            "copies": [
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              3288,
+              3384
+            ],
+            "copies": [
+              "item_cord_grass"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 342.69192978151597,
+            "triangles": [
+              3288,
+              3384
+            ],
+            "copies": [
+              "item_cord_grass"
+            ]
+          }
+        },
+        {
+          "node": "item_cord_vine",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              792,
+              792
+            ],
+            "copies": [
+              "item_cord_vine"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 664.3482359237156,
+            "triangles": [
+              792,
+              792
+            ],
+            "copies": [
+              "item_cord_vine"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              792,
+              792
+            ],
+            "copies": [
+              "item_cord_vine"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 664.3482359237156,
+            "triangles": [
+              792,
+              792
+            ],
+            "copies": [
+              "item_cord_vine"
+            ]
+          }
+        },
+        {
+          "node": "item_cord_vine_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14992,
+              23264
+            ],
+            "copies": [
+              "ella",
+              "item_cord_vine"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 170.1350584093183,
+            "triangles": [
+              14992,
+              23264
+            ],
+            "copies": [
+              "ella",
+              "item_cord_vine"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14992,
+              23264
+            ],
+            "copies": [
+              "ella",
+              "item_cord_vine"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 170.1350584093183,
+            "triangles": [
+              14992,
+              23264
+            ],
+            "copies": [
+              "ella",
+              "item_cord_vine"
+            ]
+          }
+        },
+        {
+          "node": "item_cord_vine_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2376,
+              2376
+            ],
+            "copies": [
+              "item_cord_vine"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 372.28244289294327,
+            "triangles": [
+              2376,
+              2376
+            ],
+            "copies": [
+              "item_cord_vine"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2376,
+              2376
+            ],
+            "copies": [
+              "item_cord_vine"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 372.28244289294327,
+            "triangles": [
+              2376,
+              2376
+            ],
+            "copies": [
+              "item_cord_vine"
+            ]
+          }
+        },
+        {
+          "node": "item_flint_nodule",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              516,
+              842
+            ],
+            "copies": [
+              "item_flint_nodule"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 828.8628608630383,
+            "triangles": [
+              516,
+              842
+            ],
+            "copies": [
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              516,
+              842
+            ],
+            "copies": [
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 828.8628608630383,
+            "triangles": [
+              516,
+              842
+            ],
+            "copies": [
+              "item_flint_nodule"
+            ]
+          }
+        },
+        {
+          "node": "item_flint_nodule_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14716,
+              23314
+            ],
+            "copies": [
+              "ella",
+              "item_flint_nodule"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 168.34095821544443,
+            "triangles": [
+              14716,
+              23314
+            ],
+            "copies": [
+              "ella",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14716,
+              23314
+            ],
+            "copies": [
+              "ella",
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 168.34095821544443,
+            "triangles": [
+              14716,
+              23314
+            ],
+            "copies": [
+              "ella",
+              "item_flint_nodule"
+            ]
+          }
+        },
+        {
+          "node": "item_flint_nodule_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1548,
+              2526
+            ],
+            "copies": [
+              "item_flint_nodule"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 454.742588173282,
+            "triangles": [
+              1548,
+              2526
+            ],
+            "copies": [
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1548,
+              2526
+            ],
+            "copies": [
+              "item_flint_nodule"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 454.742588173282,
+            "triangles": [
+              1548,
+              2526
+            ],
+            "copies": [
+              "item_flint_nodule"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-06.webp": {
+      "bytes": 273918,
+      "quality": 96,
+      "sha256": "fad1f2376ffed261271df81f1274cf4b749046cc7934a81401c85764d2cb4af6",
+      "assets": [
+        {
+          "node": "item_grass_tuft",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              598,
+              858
+            ],
+            "copies": [
+              "item_grass_tuft"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 591.1007070900631,
+            "triangles": [
+              598,
+              858
+            ],
+            "copies": [
+              "item_grass_tuft"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              598,
+              858
+            ],
+            "copies": [
+              "item_grass_tuft"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 591.1007070900631,
+            "triangles": [
+              598,
+              858
+            ],
+            "copies": [
+              "item_grass_tuft"
+            ]
+          }
+        },
+        {
+          "node": "item_grass_tuft_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14798,
+              23330
+            ],
+            "copies": [
+              "ella",
+              "item_grass_tuft"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 165.69075432986412,
+            "triangles": [
+              14798,
+              23330
+            ],
+            "copies": [
+              "ella",
+              "item_grass_tuft"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14798,
+              23330
+            ],
+            "copies": [
+              "ella",
+              "item_grass_tuft"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 165.69075432986412,
+            "triangles": [
+              14798,
+              23330
+            ],
+            "copies": [
+              "ella",
+              "item_grass_tuft"
+            ]
+          }
+        },
+        {
+          "node": "item_grass_tuft_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1794,
+              2574
+            ],
+            "copies": [
+              "item_grass_tuft"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 499.42416138775997,
+            "triangles": [
+              1794,
+              2574
+            ],
+            "copies": [
+              "item_grass_tuft"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1794,
+              2574
+            ],
+            "copies": [
+              "item_grass_tuft"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 499.42416138775997,
+            "triangles": [
+              1794,
+              2574
+            ],
+            "copies": [
+              "item_grass_tuft"
+            ]
+          }
+        },
+        {
+          "node": "item_rotten_fruit",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              678,
+              1036
+            ],
+            "copies": [
+              "item_rotten_fruit"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 666.7768285051974,
+            "triangles": [
+              678,
+              1036
+            ],
+            "copies": [
+              "item_rotten_fruit"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              678,
+              1036
+            ],
+            "copies": [
+              "item_rotten_fruit"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 666.7768285051974,
+            "triangles": [
+              678,
+              1036
+            ],
+            "copies": [
+              "item_rotten_fruit"
+            ]
+          }
+        },
+        {
+          "node": "item_rotten_fruit_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14878,
+              23508
+            ],
+            "copies": [
+              "ella",
+              "item_rotten_fruit"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 167.43554676915292,
+            "triangles": [
+              14878,
+              23508
+            ],
+            "copies": [
+              "ella",
+              "item_rotten_fruit"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14878,
+              23508
+            ],
+            "copies": [
+              "ella",
+              "item_rotten_fruit"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 167.43554676915292,
+            "triangles": [
+              14878,
+              23508
+            ],
+            "copies": [
+              "ella",
+              "item_rotten_fruit"
+            ]
+          }
+        },
+        {
+          "node": "item_rotten_fruit_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2034,
+              3108
+            ],
+            "copies": [
+              "item_rotten_fruit"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 400.6545047593907,
+            "triangles": [
+              2034,
+              3108
+            ],
+            "copies": [
+              "item_rotten_fruit"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2034,
+              3108
+            ],
+            "copies": [
+              "item_rotten_fruit"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 400.6545047593907,
+            "triangles": [
+              2034,
+              3108
+            ],
+            "copies": [
+              "item_rotten_fruit"
+            ]
+          }
+        },
+        {
+          "node": "item_sharp_flake",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              212,
+              348
+            ],
+            "copies": [
+              "item_sharp_flake"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 1301.2606861143443,
+            "triangles": [
+              212,
+              348
+            ],
+            "copies": [
+              "item_sharp_flake"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              212,
+              348
+            ],
+            "copies": [
+              "item_sharp_flake"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 1301.2606861143443,
+            "triangles": [
+              212,
+              348
+            ],
+            "copies": [
+              "item_sharp_flake"
+            ]
+          }
+        },
+        {
+          "node": "item_sharp_flake_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14412,
+              22820
+            ],
+            "copies": [
+              "ella",
+              "item_sharp_flake"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 169.1691671886524,
+            "triangles": [
+              14412,
+              22820
+            ],
+            "copies": [
+              "ella",
+              "item_sharp_flake"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14412,
+              22820
+            ],
+            "copies": [
+              "ella",
+              "item_sharp_flake"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 169.1691671886524,
+            "triangles": [
+              14412,
+              22820
+            ],
+            "copies": [
+              "ella",
+              "item_sharp_flake"
+            ]
+          }
+        },
+        {
+          "node": "item_sharp_flake_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              636,
+              1044
+            ],
+            "copies": [
+              "item_sharp_flake"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 510.6390075746006,
+            "triangles": [
+              636,
+              1044
+            ],
+            "copies": [
+              "item_sharp_flake"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              636,
+              1044
+            ],
+            "copies": [
+              "item_sharp_flake"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 510.6390075746006,
+            "triangles": [
+              636,
+              1044
+            ],
+            "copies": [
+              "item_sharp_flake"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-07.webp": {
+      "bytes": 262464,
+      "quality": 96,
+      "sha256": "84054167a020c7b7ec715157c1fde989475831ada813c2ea785fa2a53da1bbc5",
+      "assets": [
+        {
+          "node": "item_stone",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              248,
+              392
+            ],
+            "copies": [
+              "item_stone"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 813.4435379963721,
+            "triangles": [
+              248,
+              392
+            ],
+            "copies": [
+              "item_stone"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              248,
+              392
+            ],
+            "copies": [
+              "item_stone"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 813.4435379963721,
+            "triangles": [
+              248,
+              392
+            ],
+            "copies": [
+              "item_stone"
+            ]
+          }
+        },
+        {
+          "node": "item_stone_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14448,
+              22864
+            ],
+            "copies": [
+              "ella",
+              "item_stone"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 167.66269417982207,
+            "triangles": [
+              14448,
+              22864
+            ],
+            "copies": [
+              "ella",
+              "item_stone"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14448,
+              22864
+            ],
+            "copies": [
+              "ella",
+              "item_stone"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 167.66269417982207,
+            "triangles": [
+              14448,
+              22864
+            ],
+            "copies": [
+              "ella",
+              "item_stone"
+            ]
+          }
+        },
+        {
+          "node": "item_stone_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              744,
+              1176
+            ],
+            "copies": [
+              "item_stone"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 429.7564869492704,
+            "triangles": [
+              744,
+              1176
+            ],
+            "copies": [
+              "item_stone"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              744,
+              1176
+            ],
+            "copies": [
+              "item_stone"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 429.7564869492704,
+            "triangles": [
+              744,
+              1176
+            ],
+            "copies": [
+              "item_stone"
+            ]
+          }
+        },
+        {
+          "node": "item_stone_axe",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              856,
+              1052
+            ],
+            "copies": [
+              "item_stone_axe"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 449.90743596220034,
+            "triangles": [
+              856,
+              1052
+            ],
+            "copies": [
+              "item_stone_axe"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              856,
+              1052
+            ],
+            "copies": [
+              "item_stone_axe"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 449.90743596220034,
+            "triangles": [
+              856,
+              1052
+            ],
+            "copies": [
+              "item_stone_axe"
+            ]
+          }
+        },
+        {
+          "node": "item_stone_axe_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              15056,
+              23524
+            ],
+            "copies": [
+              "ella",
+              "item_stone_axe"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 164.79337515362272,
+            "triangles": [
+              15056,
+              23524
+            ],
+            "copies": [
+              "ella",
+              "item_stone_axe"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              15056,
+              23524
+            ],
+            "copies": [
+              "ella",
+              "item_stone_axe"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 164.79337515362272,
+            "triangles": [
+              15056,
+              23524
+            ],
+            "copies": [
+              "ella",
+              "item_stone_axe"
+            ]
+          }
+        },
+        {
+          "node": "item_stone_axe_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2568,
+              3156
+            ],
+            "copies": [
+              "item_stone_axe"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 380.79381689646954,
+            "triangles": [
+              2568,
+              3156
+            ],
+            "copies": [
+              "item_stone_axe"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2568,
+              3156
+            ],
+            "copies": [
+              "item_stone_axe"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 380.79381689646954,
+            "triangles": [
+              2568,
+              3156
+            ],
+            "copies": [
+              "item_stone_axe"
+            ]
+          }
+        },
+        {
+          "node": "item_unfired_pot",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              636,
+              636
+            ],
+            "copies": [
+              "item_unfired_pot"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 664.4411020816867,
+            "triangles": [
+              636,
+              636
+            ],
+            "copies": [
+              "item_unfired_pot"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              636,
+              636
+            ],
+            "copies": [
+              "item_unfired_pot"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 664.4411020816867,
+            "triangles": [
+              636,
+              636
+            ],
+            "copies": [
+              "item_unfired_pot"
+            ]
+          }
+        },
+        {
+          "node": "item_unfired_pot_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              14836,
+              23108
+            ],
+            "copies": [
+              "ella",
+              "item_unfired_pot"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 166.12622424073632,
+            "triangles": [
+              14836,
+              23108
+            ],
+            "copies": [
+              "ella",
+              "item_unfired_pot"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              14836,
+              23108
+            ],
+            "copies": [
+              "ella",
+              "item_unfired_pot"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 166.12622424073632,
+            "triangles": [
+              14836,
+              23108
+            ],
+            "copies": [
+              "ella",
+              "item_unfired_pot"
+            ]
+          }
+        },
+        {
+          "node": "item_unfired_pot_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1908,
+              1908
+            ],
+            "copies": [
+              "item_unfired_pot"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 369.1405085127767,
+            "triangles": [
+              1908,
+              1908
+            ],
+            "copies": [
+              "item_unfired_pot"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1908,
+              1908
+            ],
+            "copies": [
+              "item_unfired_pot"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 369.1405085127767,
+            "triangles": [
+              1908,
+              1908
+            ],
+            "copies": [
+              "item_unfired_pot"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-08.webp": {
+      "bytes": 102136,
+      "quality": 96,
+      "sha256": "4aab20187b9c7ca4cb77b7ea1f887d7efa21ea0bfcc525a107fbc075d6bf39e1",
+      "assets": [
+        {
+          "node": "item_vine",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              956,
+              1356
+            ],
+            "copies": [
+              "item_vine"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 370.8146034078789,
+            "triangles": [
+              956,
+              1356
+            ],
+            "copies": [
+              "item_vine"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              956,
+              1356
+            ],
+            "copies": [
+              "item_vine"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 370.8146034078789,
+            "triangles": [
+              956,
+              1356
+            ],
+            "copies": [
+              "item_vine"
+            ]
+          }
+        },
+        {
+          "node": "item_vine_carry",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              15156,
+              23828
+            ],
+            "copies": [
+              "ella",
+              "item_vine"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 169.00013998096733,
+            "triangles": [
+              15156,
+              23828
+            ],
+            "copies": [
+              "ella",
+              "item_vine"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              15156,
+              23828
+            ],
+            "copies": [
+              "ella",
+              "item_vine"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 169.00013998096733,
+            "triangles": [
+              15156,
+              23828
+            ],
+            "copies": [
+              "ella",
+              "item_vine"
+            ]
+          }
+        },
+        {
+          "node": "item_vine_pile",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2868,
+              4068
+            ],
+            "copies": [
+              "item_vine"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 297.32181714350713,
+            "triangles": [
+              2868,
+              4068
+            ],
+            "copies": [
+              "item_vine"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2868,
+              4068
+            ],
+            "copies": [
+              "item_vine"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 297.32181714350713,
+            "triangles": [
+              2868,
+              4068
+            ],
+            "copies": [
+              "item_vine"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-09.webp": {
+      "bytes": 160604,
+      "quality": 96,
+      "sha256": "2b5ce777edf0166668088c42446e3a21774b7fc038cf34707900790d5b75e5ab",
+      "assets": [
+        {
+          "node": "structure_campfire_burning",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2540,
+              3850
+            ],
+            "copies": [
+              "structure_campfire_burning"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 154.09118580196494,
+            "triangles": [
+              2540,
+              3850
+            ],
+            "copies": [
+              "structure_campfire_burning"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1142,
+              1732
+            ],
+            "copies": [
+              "structure_campfire_burning_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 153.73894582105456,
+            "triangles": [
+              1142,
+              1732
+            ],
+            "copies": [
+              "structure_campfire_burning_mid"
+            ]
+          }
+        },
+        {
+          "node": "structure_campfire_burning_pot",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              3300,
+              4658
+            ],
+            "copies": [
+              "structure_campfire_burning_pot"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 156.9950451293448,
+            "triangles": [
+              3300,
+              4658
+            ],
+            "copies": [
+              "structure_campfire_burning_pot"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1484,
+              2095
+            ],
+            "copies": [
+              "structure_campfire_burning_pot_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 156.6248956866678,
+            "triangles": [
+              1484,
+              2095
+            ],
+            "copies": [
+              "structure_campfire_burning_pot_mid"
+            ]
+          }
+        },
+        {
+          "node": "structure_campfire_embers",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1702,
+              2762
+            ],
+            "copies": [
+              "structure_campfire_embers"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 165.14350356788057,
+            "triangles": [
+              1702,
+              2762
+            ],
+            "copies": [
+              "structure_campfire_embers"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              764,
+              1242
+            ],
+            "copies": [
+              "structure_campfire_embers_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 164.89990891298115,
+            "triangles": [
+              764,
+              1242
+            ],
+            "copies": [
+              "structure_campfire_embers_mid"
+            ]
+          }
+        },
+        {
+          "node": "structure_campfire_embers_pot",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              2338,
+              3398
+            ],
+            "copies": [
+              "structure_campfire_embers_pot"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 163.36295305121286,
+            "triangles": [
+              2338,
+              3398
+            ],
+            "copies": [
+              "structure_campfire_embers_pot"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              1052,
+              1528
+            ],
+            "copies": [
+              "structure_campfire_embers_pot_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 162.94953370849325,
+            "triangles": [
+              1052,
+              1528
+            ],
+            "copies": [
+              "structure_campfire_embers_pot_mid"
+            ]
+          }
+        },
+        {
+          "node": "structure_campfire_out",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1316,
+              2152
+            ],
+            "copies": [
+              "structure_campfire_out"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 165.15242337650017,
+            "triangles": [
+              1316,
+              2152
+            ],
+            "copies": [
+              "structure_campfire_out"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              591,
+              967
+            ],
+            "copies": [
+              "structure_campfire_out_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 165.15668522200525,
+            "triangles": [
+              591,
+              967
+            ],
+            "copies": [
+              "structure_campfire_out_mid"
+            ]
+          }
+        },
+        {
+          "node": "structure_campfire_out_pot",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1952,
+              2788
+            ],
+            "copies": [
+              "structure_campfire_out_pot"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 163.36295305121286,
+            "triangles": [
+              1952,
+              2788
+            ],
+            "copies": [
+              "structure_campfire_out_pot"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              877,
+              1253
+            ],
+            "copies": [
+              "structure_campfire_out_pot_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 162.94953370849325,
+            "triangles": [
+              877,
+              1253
+            ],
+            "copies": [
+              "structure_campfire_out_pot_mid"
+            ]
+          }
+        }
+      ]
+    },
+    "gallery-library-10.webp": {
+      "bytes": 331156,
+      "quality": 96,
+      "sha256": "5c10599b82156736d575a100bc1a8317ffb807fdf9eb06c36da4cb785db4c81e",
+      "assets": [
+        {
+          "node": "structure_shelter_built",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              5158,
+              6634
+            ],
+            "copies": [
+              "structure_shelter_built"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 98.808005771337,
+            "triangles": [
+              5158,
+              6634
+            ],
+            "copies": [
+              "structure_shelter_built"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2320,
+              2984
+            ],
+            "copies": [
+              "structure_shelter_built_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 98.73542028316656,
+            "triangles": [
+              2320,
+              2984
+            ],
+            "copies": [
+              "structure_shelter_built_mid"
+            ]
+          }
+        },
+        {
+          "node": "structure_shelter_built_sleepers",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              19358,
+              29106
+            ],
+            "copies": [
+              "structure_shelter_built",
+              "ella"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 98.808005771337,
+            "triangles": [
+              19358,
+              29106
+            ],
+            "copies": [
+              "structure_shelter_built",
+              "ella"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              16520,
+              25456
+            ],
+            "copies": [
+              "structure_shelter_built_mid",
+              "ella"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 98.73542028316656,
+            "triangles": [
+              16520,
+              25456
+            ],
+            "copies": [
+              "structure_shelter_built_mid",
+              "ella"
+            ]
+          }
+        },
+        {
+          "node": "structure_shelter_site_marked",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              1264,
+              1880
+            ],
+            "copies": [
+              "structure_shelter_site_marked"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 124.20222421999287,
+            "triangles": [
+              1264,
+              1880
+            ],
+            "copies": [
+              "structure_shelter_site_marked"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              568,
+              846
+            ],
+            "copies": [
+              "structure_shelter_site_marked_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 124.20198548575004,
+            "triangles": [
+              568,
+              846
+            ],
+            "copies": [
+              "structure_shelter_site_marked_mid"
+            ]
+          }
+        },
+        {
+          "node": "structure_shelter_site_nearly_done",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              5820,
+              7604
+            ],
+            "copies": [
+              "structure_shelter_site_nearly_done"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 100.47600451491094,
+            "triangles": [
+              5820,
+              7604
+            ],
+            "copies": [
+              "structure_shelter_site_nearly_done"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2618,
+              3420
+            ],
+            "copies": [
+              "structure_shelter_site_nearly_done_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 100.47582299537572,
+            "triangles": [
+              2618,
+              3420
+            ],
+            "copies": [
+              "structure_shelter_site_nearly_done_mid"
+            ]
+          }
+        },
+        {
+          "node": "structure_shelter_site_stocked",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              5768,
+              7840
+            ],
+            "copies": [
+              "structure_shelter_site_stocked"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 123.99329348803201,
+            "triangles": [
+              5768,
+              7840
+            ],
+            "copies": [
+              "structure_shelter_site_stocked"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2594,
+              3528
+            ],
+            "copies": [
+              "structure_shelter_site_stocked_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 123.99382418085212,
+            "triangles": [
+              2594,
+              3528
+            ],
+            "copies": [
+              "structure_shelter_site_stocked_mid"
+            ]
+          }
+        },
+        {
+          "node": "structure_shelter_site_worked",
+          "Close / Watch scale": {
+            "pxPerTile": 142.15384615384616,
+            "triangles": [
+              4760,
+              6496
+            ],
+            "copies": [
+              "structure_shelter_site_worked"
+            ]
+          },
+          "Close / Inspect": {
+            "pxPerTile": 100.58835112716568,
+            "triangles": [
+              4760,
+              6496
+            ],
+            "copies": [
+              "structure_shelter_site_worked"
+            ]
+          },
+          "Mid / Watch scale": {
+            "pxPerTile": 61.6,
+            "triangles": [
+              2142,
+              2922
+            ],
+            "copies": [
+              "structure_shelter_site_worked_mid"
+            ]
+          },
+          "Mid / Inspect": {
+            "pxPerTile": 100.5881689980557,
+            "triangles": [
+              2142,
+              2922
+            ],
+            "copies": [
+              "structure_shelter_site_worked_mid"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "assets": 149,
+  "browser": "158.0.8127.108",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "turntable": {
+    "node": "tree_fruit",
+    "stop": "Map",
+    "day": "6ae7c02b457ea1b7b51a1e2e790c1913a4e1bf14f062c9ba9d78658a780c1a95",
+    "night": "58c08d77bb776e66e15b901689e8123dcda11af23fb78d3e38b6025fae444377",
+    "day90": "0a556d09e3f6279b124d28d5162a4184946f3fe039b177de9959ef84f1e2d98b",
+    "reset": "identical"
+  },
+  "webpBytes": 5013156
+}

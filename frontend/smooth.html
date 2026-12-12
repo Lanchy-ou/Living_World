@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Smooth clay · Living Island</title>
+  </head>
+  <body data-files="specimens/clay/hi/">
+    <main>
+      <header>
+        <h1>Smooth clay</h1>
+        <span class="counter" id="counter"></span>
+        <a href="?view=island">Island view ↗</a>
+      </header>
+      <nav aria-label="Comparison controls">
+        <div class="picker">
+          <select id="family" aria-label="Asset family"></select>
+          <button id="prev" aria-label="Previous asset">←</button>
+          <select id="asset" aria-label="Asset"></select>
+          <button id="next" aria-label="Next asset">→</button>
+        </div>
+        <div class="group" id="stop" role="group" aria-label="Camera stop">
+          <button>Close</button><button>Mid</button><button>Map</button>
+        </div>
+        <div class="group" id="light" role="group" aria-label="Lighting">
+          <button>Day</button><button>Night</button>
+        </div>
+        <div class="group" id="scale" role="group" aria-label="Framing">
+          <button>Watch scale</button><button>Inspect</button>
+        </div>
+      </nav>
+      <section aria-label="Model comparison">
+        <canvas aria-label="Standard on the left, high detail on the right"></canvas>
+        <span class="tag">Standard <span id="standard"></span></span>
+        <span class="tag">High detail <span id="hi"></span></span>
+        <span id="note" role="status">Loading clay models…</span>
+      </section>
+      <footer>
+        <button id="spin">Play turntable</button>
+        <input type="range" id="turn" aria-label="Turntable angle" min="0" max="359" value="0" />
+        <output for="turn"></output>
+        <button id="reset">Reset angle</button>
+        <span id="measure"></span>
+      </footer>
+    </main>
+    <script type="module">
+      if (new URLSearchParams(location.search).get("view") === "island") {
+        await import("/src/kits/smooth/island.ts")
+      } else {
+        await import("/src/kits/smooth/gallery.ts")
+      }
+    </script>
+  </body>
+</html>

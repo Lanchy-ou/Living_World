@@ -364,7 +364,7 @@ test("ART-09 town.glb and every other committed file of the kits are unchanged",
   }
 });
 
-test("ART-09 only the village kit page reads the village kit, and the production build leaves it out", () => {
+test("ART-09 only development pages read the village kit, and production leaves it out", () => {
   const sources = [];
   const walk = dir => {
     for (const entry of readdirSync(new URL(dir, frontend), { withFileTypes: true })) {
@@ -380,6 +380,7 @@ test("ART-09 only the village kit page reads the village kit, and the production
   const page = read("kits-village.html").toString();
   assert.match(page, /data-files="specimens\/clay\/"/);
   assert.match(page, /data-village="village"/);
+  assert.match(read("kits-cove.html").toString(), /data-harbour="village"/);
   assert.ok(!read("index.html").toString().includes("kits"));
   assert.ok(!/kits|rollupOptions|input/.test(read("vite.config.ts").toString()));
   assert.ok(!existsSync(new URL("public/clay/village.glb", frontend)));
@@ -387,4 +388,184 @@ test("ART-09 only the village kit page reads the village kit, and the production
     const built = readdirSync(new URL("dist/", frontend), { recursive: true }).map(String);
     assert.deepEqual(built.filter(name => /village|kits/.test(name)), []);
   }
+});
+
+// VIS-07. Rotate the exported triangle soup and its placement together. On the
+// catalogue axes the deck runs along x and the foot of the piece is z = 0.
+function quarter(x, y, turn) {
+  return [[x, y], [-y, x], [-x, -y], [y, -x]][turn];
+}
+
+function rotated(node, turn, dx = 0, dy = 0) {
+  const src = mesh(node), soup = [];
+  for (let i = 0; i < src.length; i += 3) {
+    soup.push(...quarter(src[i] + dx, src[i + 1] + dy, turn), src[i + 2]);
+  }
+  return { soup, bins: new Map() };
+}
+
+const board = id => kitSets(kits).find(set => set.id === id).pieces[0].board;
+
+test("VIS-07 both street pieces sit on their 2 x 1 footprints at all stops and turns", () => {
+  for (const name of ["quay_pier", "net_rack"]) {
+    const entry = row(name);
+    assert.equal(entry.group, "street");
+    assert.equal(entry.instancable, true);
+    assert.deepEqual(entry.footprint, [2, 1]);
+    assert.deepEqual(Object.keys(entry).sort(),
+      ["budget", "footprint", "group", "instancable", "material", "node", "part", "stands", "triangles"]);
+    for (const [, suffix] of stops) {
+      const node = name + suffix;
+      const [{ attributes, material }] = primitives(node);
+      assert.equal(material, 0);
+      for (const channel of ["COLOR_0", "_GLAZE"]) {
+        assert.equal(gltf.accessors[attributes[channel]].count, gltf.accessors[attributes.POSITION].count, node);
+      }
+      const glaze = numbers(attributes._GLAZE);
+      if (!suffix) assert.ok(glaze.some(value => value > 0), node);
+      for (let turn = 0; turn < 4; turn++) {
+        const { soup } = rotated(node, turn), [w, d] = turn % 2 ? [1, 2] : [2, 1];
+        const feet = new Set();
+        for (let i = 0; i < soup.length; i += 3) {
+          const x = soup[i], y = soup[i + 1], z = soup[i + 2];
+          assert.ok(Math.abs(x) <= w / 2 && Math.abs(y) <= d / 2 && z >= 0, node);
+          if (z === 0) feet.add(`${Math.sign(x)},${Math.sign(y)}`);
+        }
+        assert.equal(feet.size, 4, node);
+      }
+    }
+  }
+});
+
+test("VIS-07 both sides of the join have a continuous, matching deck profile at every turn", () => {
+  const [a, b] = board("quay").pieces.filter(item => item.node === "quay_pier");
+  assert.equal(b.x - a.x, row(a.node).footprint[0]);
+  assert.deepEqual([a.y, a.z, a.turn], [b.y, b.z, b.turn]);
+  for (const [, suffix] of stops) for (let turn = 0; turn < 4; turn++) {
+    const node = a.node + suffix;
+    const left = rotated(node, turn, a.x, a.y), right = rotated(node, turn, b.x, b.y);
+    for (const y of samples(-0.44, 0.44, 0.02)) {
+      const [u, v] = quarter((a.x + b.x) / 2, a.y + y, turn);
+      const l = cast(left, 2, u, v).at(-1), r = cast(right, 2, u, v).at(-1);
+      assert.ok(l > 0.2 && Math.abs(l - r) < 1e-6, `${node} turn ${turn}, y ${y}`);
+    }
+  }
+});
+
+test("VIS-07 the hanging hem stays visible beside Hana, including the Map copy", () => {
+  const { pieces, residents: [hana] } = board("quay");
+  const rack = pieces.find(item => item.node === "net_rack");
+  assert.equal(hana.asset, "hana");
+  const [bodyX, bodyY, bodyZ] = box(residents, "hana-clay");
+  const radius = Math.hypot(...[bodyX, bodyZ].map(([lo, hi]) => Math.max(-lo, hi)));
+  for (const [, suffix] of stops) {
+    const node = rack.node + suffix, [x, z] = box(village, node);
+    assert.ok(rack.x + x[1] < hana.x - radius && z[1] > bodyY[1], node);
+    const points = mesh(node);
+    const hem = (lo, hi) => {
+      const heights = [];
+      for (let i = 0; i < points.length; i += 3) {
+        if (lo <= points[i] && points[i] <= hi) heights.push(points[i + 2]);
+      }
+      assert.ok(heights.length > 0, node);
+      return Math.min(...heights);
+    };
+    const middle = hem(-0.2, 0.2);
+    assert.ok(middle > 0 && middle + 0.15 < Math.min(hem(-0.7, -0.48), hem(0.48, 0.7)), node);
+  }
+});
+
+test("VIS-07 Float line repeats deterministically outside the existing market and crossing sheets", () => {
+  const fresh = new Set(["net_rack", "quay_pier"]);
+  const previous = { ...kits, village: rows.filter(entry => !fresh.has(entry.node)) };
+  const previousSets = input => kitSets(input).filter(set => !["quay", "quay_repeat"].includes(set.id));
+  assert.deepEqual(previousSets(kits), previousSets(previous));
+  for (const seed of [1, 9]) assert.deepEqual(sceneSet(kits, seed), sceneSet(previous, seed));
+  assert.deepEqual(board("quay"), board("quay"));
+  const repeat = board("quay_repeat"), occupied = new Set();
+  assert.deepEqual(repeat, board("quay_repeat"));
+  for (const name of fresh) assert.equal(repeat.pieces.filter(item => item.node === name).length, 24);
+  for (const { x, y, node, z } of repeat.pieces) {
+    assert.equal(z, land.covers.find(c => c.cover === (node === "net_rack" ? "grass" : "water")).level);
+    for (const tile of [x - 1, x]) occupied.add(`${tile},${y - 0.5}`);
+  }
+  assert.equal(occupied.size, 12 * 8);
+});
+
+const harbour = ["harbour_beacon", "shore_cottage", "beached_hull"];
+const harbourParts = ["beacon_foot", "beacon_entry", "beacon_shaft", "beacon_gallery", "beacon_lantern", "beacon_cap",
+  "wall_board_window", "wall_board_gable_s2", "roof_slate_slope_s2", "roof_slate_gable_s2_l", "roof_slate_gable_s2_r"];
+
+test("VIS-10A the harbour adds two assembled buildings and a static shell, all grounded at every distance", () => {
+  const [tower, cottage, shell] = harbour.map(row);
+  assert.deepEqual([tower, cottage, shell].map(part => part.footprint), [[2, 2], [3, 2], [2, 1]]);
+  assert.deepEqual([tower, cottage, shell].map(part => part.group), ["house", "house", "street"]);
+  assert.deepEqual(tower.doors, [[0, -0.9, 0, 0]]);
+  assert.deepEqual(cottage.doors, [[0, -1, 0, 0]]);
+  assert.deepEqual(Object.keys(shell).sort(),
+    ["budget", "footprint", "group", "instancable", "material", "node", "part", "stands", "triangles"]);
+  const used = new Set([...tower.modules, ...cottage.modules].map(([name]) => name));
+  for (const part of harbourParts) {
+    assert.equal(row(part).group, "module");
+    assert.ok(used.has(part), part);
+  }
+  for (const name of [...harbour, ...harbourParts]) {
+    for (const [, suffix] of stops) {
+      const node = name + suffix;
+      const [{ attributes, material }] = primitives(node);
+      assert.equal(material, 0);
+      for (const channel of ["_GLAZE", "COLOR_0"]) {
+        assert.equal(gltf.accessors[attributes[channel]].count, gltf.accessors[attributes.POSITION].count, node);
+      }
+      assert.equal(box(village, node)[1][0], 0, node);
+    }
+  }
+});
+
+test("VIS-10A the lighthouse keeps two distinct red bands and warm lantern panes after simplification", () => {
+  for (const [, suffix] of stops) {
+    const node = "harbour_beacon" + suffix;
+    const [{ attributes }] = primitives(node);
+    const xyz = numbers(attributes.POSITION), pigment = numbers(attributes.COLOR_0);
+    // Check both flanks. A red lintel alone cannot stand in for the painted tower.
+    for (const side of [-1, 1]) {
+      const red = [], amber = [];
+      for (let i = 0; i < xyz.length; i += 3) {
+        const x = side * xyz[i], h = xyz[i + 1];
+        const r = pigment[i], g = pigment[i + 1], b = pigment[i + 2];
+        if (x > 0.56 && r > 0.4 && r > 4 * g && r > 4 * b) red.push(h);
+        if (x > 0.25 && h > 2.88 && h < 3.52 && r > 0.45 && g > 0.15 && g > 1.5 * b) amber.push(h);
+      }
+      assert.ok(red.some(h => h > 0.42 && h < 1), node);
+      assert.ok(red.some(h => h > 1.75 && h < 2.24), node);
+      assert.ok(!red.some(h => h > 1.02 && h < 1.7), node);
+      assert.ok(amber.some(h => h > 3), node);
+    }
+  }
+});
+
+test("VIS-10A the beached hull keeps its open well below both sides and its raised prow", () => {
+  for (const [, suffix] of stops) {
+    const node = "beached_hull" + suffix;
+    const [along, , across] = box(village, node);
+    assert.ok(along[0] >= -1 && along[1] <= 1 && across[0] >= -0.5 && across[1] <= 0.5);
+    const shape = piece(node);
+    const top = (x, y) => cast(shape, 2, x, y).at(-1);
+    const well = top(0.012, 0);
+    assert.ok(well < 0.16, node);
+    for (const y of [-0.35, 0.35]) assert.ok(top(0.012, y) > well + 0.1, node);
+    assert.ok(top(0.89, 0) > well + 0.18, node);
+  }
+});
+
+test("VIS-10A harbour sheets leave the seeded village and Float line layouts unchanged", () => {
+  const additions = new Set([...harbour, ...harbourParts]);
+  const prior = { ...kits, village: rows.filter(item => !additions.has(item.node)) };
+  const current = kitSets(kits), original = kitSets(prior);
+  for (const sheet of original.filter(set => set.id !== "harbour")) {
+    assert.deepEqual(current.find(set => set.id === sheet.id), sheet);
+  }
+  assert.deepEqual(board("harbour").pieces.map(item => item.node), harbour);
+  assert.deepEqual(board("harbour"), board("harbour"));
+  for (const seed of [1, 9]) assert.deepEqual(sceneSet(kits, seed), sceneSet(prior, seed));
 });

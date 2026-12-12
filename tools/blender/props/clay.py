@@ -1,11 +1,13 @@
 """Clay kit: pressed pellets, rolled coils, kneaded pigments and baked contact occlusion."""
 
 import math
+import os
 
 import bpy
 from mathutils import Euler, Vector, noise
 from mathutils.bvhtree import BVHTree
 
+HI = os.environ.get("LI_CLAY_DETAIL") == "hi"
 TAU = math.tau
 UP = Vector((0, 0, 1))
 
@@ -52,7 +54,8 @@ class Sculpture:
         self.owner = []
         self.solids = []
 
-    def rings(self, rows, pigment, closed=True, *, glaze=0.0, moss=0.0, normals=None, owner=-1):
+    def rings(self, rows, pigment, closed=True, *, glaze=0.0, moss=0.0, normals=None, owner=-1,
+              separate_base=False):
         """Skin consecutive rings. `pigment` is one colour, one per ring, one per point
         (a list of lists), or paint(point, normal). `moss` is how readily moss takes
         to the piece when the occlusion is baked."""
@@ -80,8 +83,15 @@ class Sculpture:
                     l = (k + 1) % n
                     self.faces.append((a + k, a + l, a + n + l, a + n + k))
         if closed:
-            self.faces.append(tuple(reversed(range(offset, offset + n))))
             last = offset + (len(rows) - 1) * n
+            if separate_base:
+                # Flat sheets have a wide, down-facing cap. Share its position
+                # but not its normals or pigment diffusion with the visible rim.
+                base = len(self.points)
+                for values in (self.points, self.colors, self.glaze, self.moss, self.owner):
+                    values.extend(values[offset:offset + n])
+                offset = base
+            self.faces.append(tuple(reversed(range(offset, offset + n))))
             self.faces.append(tuple(range(last, last + n)))
 
     def pellet(
@@ -108,6 +118,12 @@ class Sculpture:
         """A rolled ball. `press` lists (direction, depth) thumb flats in the ball's own
         frame, `lump` is uneven rolling in tiles, `floor` sits it on a surface and `core`
         is the share of the ball that hides the inside faces of its neighbours."""
+        if HI:
+            # Sample the same pressed surface, including its flats, before culling
+            # and painting. Give the outline of a large lobe most of the extra rings.
+            scale = 1.6 if max(radii) >= 0.17 else 1.3
+            segments = round(segments * scale)
+            bands = round(bands * scale)
         if aim is not None:
             spin = Vector(aim).to_track_quat("Z", "Y").to_matrix()
         else:
@@ -152,6 +168,9 @@ class Sculpture:
     def coil(self, path, pigment, *, segments=10, glaze=0.0, squash=1.0):
         """A rolled coil through (point, radius) pairs with rounded ends."""
         rows = []
+        if HI and not (isinstance(pigment, list) and isinstance(pigment[0], list)):
+            # Leave cords with hand-painted longitudinal grooves on their own grid.
+            segments = round(segments * 1.4)
         points = [Vector(p) for p, _ in path]
         side = None
         for i, (p, radius) in enumerate(path):
@@ -206,9 +225,21 @@ class Sculpture:
             mod.levels = subdiv
             bpy.context.view_layer.objects.active = ob
             bpy.ops.object.modifier_apply(modifier=mod.name)
+            if HI:
+                # Catmull-Clark pulls the conifer's scalloped hems inwards.
+                # Restore the plan dimensions about the original ground pivot.
+                for axis in (0, 1):
+                    before = [self.points[i][axis] for i in used]
+                    after = [v.co[axis] for v in ob.data.vertices]
+                    scale = (max(before) - min(before)) / (max(after) - min(after))
+                    for v in ob.data.vertices:
+                        v.co[axis] *= scale
+                ob.data.update()
         for poly in ob.data.polygons:
             poly.use_smooth = True
         bake_occlusion(ob.data, ground, depth)
+        if HI:
+            soften_pigment(ob.data)
         # Moss is a sculpting aid only; the drawable carries pigment and glaze.
         ob.data.attributes.remove(ob.data.attributes["moss"])
         return ob
@@ -229,7 +260,7 @@ def bake_occlusion(mesh, ground=True, depth=1.0):
     bvh = BVHTree.FromPolygons(points, polygons)
     colors = mesh.color_attributes["Pigment"].data
     moss = mesh.attributes["moss"].data
-    rays = 12
+    rays = 24 if HI else 12
     for v, item, green in zip(mesh.vertices, colors, moss):
         n = v.normal
         x = n.orthogonal().normalized()
@@ -259,6 +290,38 @@ def bake_occlusion(mesh, ground=True, depth=1.0):
             b * (1 - 0.66 * occlusion),
             1,
         )
+
+
+def soften_pigment(mesh):
+    """One light diffusion step along the surface, never between touching pieces."""
+    colors = mesh.color_attributes["Pigment"].data
+    src = [Vector(item.color[:3]) for item in colors]
+    sums = [Vector() for _ in src]
+    count = [0] * len(src)
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        sums[a] += src[b]
+        sums[b] += src[a]
+        count[a] += 1
+        count[b] += 1
+    for i, color in enumerate(colors):
+        color.color = (*src[i].lerp(sums[i] / count[i], 0.25), 1)
+
+
+def store_normals(mesh):
+    """Carry normals through edge collapses as point data alongside pigment.
+    Interpolation on the same sheet avoids sampling a neighbouring lobe or blade."""
+    normals = [v.normal.copy() for v in mesh.vertices]
+    layer = mesh.attributes.new(name="sourceNormal", type="FLOAT_VECTOR", domain="POINT")
+    for dst, n in zip(layer.data, normals):
+        dst.vector = n
+
+
+def restore_normals(mesh):
+    layer = mesh.attributes["sourceNormal"]
+    normals = [entry.vector.normalized() for entry in layer.data]
+    mesh.attributes.remove(layer)
+    mesh.normals_split_custom_set_from_vertices(normals)
 
 
 def clay_material():

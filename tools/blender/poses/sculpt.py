@@ -147,7 +147,8 @@ def build(output, only):
         for ob in shared.values():
             bpy.data.objects.remove(ob)
     bpy.data.objects.remove(flask)
-    bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_yup=True, export_animations=False)
+    bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_yup=True, export_animations=False,
+                              export_attributes=residents.HI)
 
 
 if __name__ == "__main__":

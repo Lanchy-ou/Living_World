@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Copper Cove · Living Island</title>
+  </head>
+  <body data-files="specimens/clay/" data-first="biomes" data-lands="lands" data-harbour="village">
+    <canvas id="stage" aria-label="Copper Cove clay diorama. Drag to pan and use the wheel to zoom."></canvas>
+    <header>
+      <div class="imprint"><span class="mark" aria-hidden="true"></span>Living Island <small>Art studies</small></div>
+      <nav aria-label="View">
+        <select id="place" aria-label="Viewpoint">
+          <option value="harbour">The harbour</option>
+          <option value="lantern">Lighthouse</option>
+          <option value="beach">Shell beach</option>
+          <option value="garden">Cottage path</option>
+        </select>
+        <div role="group" aria-label="Distance">
+          <button data-stop="Close">Close</button><button data-stop="Mid">Mid</button><button data-stop="Map">Map</button>
+        </div>
+        <div role="group" aria-label="Light">
+          <button data-hour="14">Day</button><button data-hour="23">Night</button>
+        </div>
+        <button id="surface" aria-pressed="true">Ground detail</button>
+      </nav>
+    </header>
+    <aside>
+      <small>Coastal collection &nbsp; / &nbsp; Non-replay</small>
+      <h1>Copper Cove</h1>
+      <p id="caption" aria-live="polite">Loading clay…</p>
+    </aside>
+    <script type="module" src="/src/kits/lands/cove.ts"></script>
+  </body>
+</html>

@@ -351,6 +351,10 @@ checks that the actor is alive (`DEAD`).
 | `inspect` | Receipt; the entity exists (`INVALID_TARGET`); it is held, or within reach (`OUT_OF_REACH`) | After `inspect_ticks`, the same checks again (`INVALID_TARGET`, `OUT_OF_REACH`); on success the result carries the `InspectView` |
 | `contribute` | Receipt; the entity exists (`INVALID_TARGET`); it is an open process entity (`NOT_A_PROCESS`); it is within reach (`OUT_OF_REACH`) | Work counts each tick while the required materials are present (ADR 0007 D6). Success when the process completes; the hard stop `TARGET_GONE` as soon as the process disappears or leaves reach |
 
+- **Amended by CR-MT-01 (2026-12-12), signed by the owner 2026-12-12**.
+  On elevation maps with stamina enabled the world selects the route at `move_to` start
+  (world rules §5.3) and charges climbs in phase 5 (world engine §9.2).
+  The tile target, empty parameters, start checks and hard stops stay unchanged.
 - A target missing at the start check is a failure code after
   `invalid_attempt_ticks`.
 - **Mutable conditions are checked at completion, as in v1.** While an action

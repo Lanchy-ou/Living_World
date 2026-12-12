@@ -36,6 +36,22 @@ def test_only_detour_for_strict_savings(rise: int, tick_cost: int, detour: bool)
         assert economical_path(smap, explored, start, target, tick_cost) == expected
 
 
+def test_equal_stamina_and_terrain_units_keep_the_ordinary_route() -> None:
+    smap = StaticMap(
+        rows=(("grass",) * 2,) * 2,
+        step_costs={"grass": 1},
+        walk_budget=2,
+        opaque_terrains=frozenset(),
+        relief=Relief(elevations=((0, 1), (0, 1)), stamina_per_level=1),
+    )
+    start, target = point(0, 0), point(1, 1)
+    explored = set(range(4))
+    # Going via (0, 1) delays the climb, but both routes cost 10 + 1 stamina.
+    ordinary = Route((point(1, 0), target))
+    assert path(smap, explored, start, target) == ordinary
+    assert economical_path(smap, explored, start, target, tick_cost=10) == ordinary
+
+
 def test_a_costlier_prefix_with_more_budget_left_can_win_at_the_last_step() -> None:
     smap = StaticMap(
         rows=(
