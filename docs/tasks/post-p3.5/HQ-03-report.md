@@ -147,3 +147,116 @@ distance choices for Copper Cove in the last column are proposals.
 | Trim sheets, [Riot's VALORANT environment team](https://playvalorant.com/en-us/news/dev/the-art-of-valorant-map-environments/) | The team builds over blockouts and uses tiling textures and trim sheets on buildings and large structures, with unique treatments for selected props. | Reuse a plank edge and a course strip. Give the end cap its own UV space. Check at Mid for a stripe where repeated chips should have faded. |
 | Vertex colour, [Lost Survivors](https://80.lv/articles/lost-survivors-developing-a-mobile-survival-game) | Vertex colours carry base colour and a shared map supplies material detail. Artists adjusted proportions for zoom readability. | Assign broad roof and shutter values at every stop. Preserve colour breaks at corners when merging. Remove fine marks before the windows lose contrast. |
 | Baked AO, [Banished market development](https://shiningrocksoftware.com/2012-08-27-creating-artwork/) and [kit documentation](https://banishedinfo.com/mods/resources/gettingstarted) | The developer tests the blockout in game, bakes occlusion after modelling and combines it with textures and citizens. The kit describes a second UV channel and separate AO for construction models. | Bake local cavities on the matching mesh. Keep shared trim UVs apart from unique contact shading. Check how the AO is read after export and avoid painting the day shadow into a night view. |
+
+## Which workflow to use here
+
+**Keep the build in versioned Blender Python.** Use Geometry Nodes where
+repetition helps, scripted high forms and bakes where they carry a visible
+mark, then inspect the exported result in Three.js. No extra installation
+is justified for this study. A persistent editor connection may shorten
+exploration, but only a rebuild and a matched render can verify what it did.
+
+### Local capability check
+
+On this worktree I queried
+`E:\Tools\blender-5.2.5-windows-x64\blender.exe` in background, factory,
+offline mode with automatic script execution disabled. It identified
+**Blender 5.2.5 LTS**, build `5f2fd03c4701`, Python 3.13.13. The build
+reports Cycles support, glTF export and object baking. Its type registry
+includes Instance on Points, Realize Instances, Multires, Bevel and Weighted
+Normal. Export settings include `export_attributes` and
+`export_gpu_instances`. The bake operator lists AO, NORMAL, ROUGHNESS,
+DIFFUSE and EMIT among its passes. Curvature has no direct entry in that
+list. For B, derive a curvature mask from the high form and bake it via
+emission if useful. Inspect its contribution before packing it.
+
+PowerShell resolved Python, Node, pnpm and uv. This checkout lacked
+`frontend/node_modules`. Factory Blender listed no MCP add-on or operator
+namespace and PATH resolved none of `blender-mcp`, `mcp-for-blender` and
+`blender-mcp-server`. These are narrow checks. They do not survey personal
+profiles, establish GPU availability or prove an export works. No project
+dependencies, server or add-on were installed or started.
+
+| Route and source | What it enables | How reproducible is it? | Safety, installation and recommendation |
+|---|---|---|---|
+| Headless Python, [existing village entry point](../../../tools/blender/village/build.py) | Generate parts, choose joins, build stop variants, render fixed views and export on a clean scene. | Strong when the build, seed, part order, inputs, transforms, sampling and device are recorded. Repeat a fresh build and compare counts, bounds and images. GPU and denoiser differences can move pixels. | Built-in. Review executed Python and restrict paths to the task. Disabling auto-execution does not sandbox an explicitly run script. **Default for all candidates.** |
+| [Geometry Nodes instances](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances.html) | Lay tile families and ridge caps from a few prototypes. Reuse the same pitch and offsets to generate Mid strips. | Build the graph from source. Seed variation by stable row and column so changing a verge leaves the other tiles alone. Realising instances can expand memory sharply. | Built-in. Use local, authored nodes only. **A first.** Compare a merged export to an instanced one. Inspect the GLB extension and measured draw calls before claiming savings. |
+| Multires, scripted displacement and [Cycles baking](https://docs.blender.org/manual/en/latest/render/cycles/baking.html) | Press seams and tool marks into high forms, project onto UV-mapped low meshes, keep normal and AO contributions separable. | Pin subdivision order, mesh triangulation, UVs, cage, ray distances, margins, samples and tangent convention. Hand strokes need a replayable source. Check for bleed across the opposite slope and dark rays through the sill. | Built-in. Keep high meshes and intermediate maps in task scratch. **B first.** A frozen sculpt alone cannot reproduce a script build. |
+| [glTF exporter](https://docs.blender.org/manual/en/5.2/addons/scene_gltf2.html) and [HQ-00 comparison](HQ-00.md) | Expose the gap between a Blender shader and runtime materials. Check texture inputs, custom attributes, normals, primitives and repeated houses. | Pin exporter options and browser, pause motion, use the same camera and light. Reimport into a clean scene and compare with the actual runtime. | Exporter bundled. HQ-00 owns the page and capture dependencies. **All three.** No validator, browser package or asset download needed for this survey. |
+| [Blender Lab MCP server](https://www.blender.org/lab/mcp-server/) and [source](https://projects.blender.org/lab/blender_mcp) | A client can inspect a live session and use Blender Python to explore a complex scene. | Selection, undo history and the open file matter. Preserve the actual edits as source and replay in a fresh process. A prompt log alone cannot rebuild the scene. | Would need the Lab add-on, server and compatible client. The Lab warns of unrestricted code execution. **Defer.** Only consider an approved, isolated trial on disposable data if inspection is the bottleneck. |
+| [Community MCP for Blender, ahujasid](https://github.com/ahujasid/mcp-for-blender) | Socket connection, object and material edits, multi-angle checks and rendering. Also advertises external asset and generation services. | Pin both server and add-on revisions. Save scripts, inputs and state. A persistent session can conceal earlier manual changes. | Would need its add-on, Python server package and client configuration. Code execution, a listening socket, telemetry and external integrations need review. **Skip here.** No credentials, remote generation or asset services are needed. |
+
+If a future MCP trial is approved, compare one fixed task such as correcting
+a floating ridge cap. Record time to the first useful crop, time to a clean
+scripted rebuild, manual corrections and whether the defect stays fixed in
+a second view. Use an isolated machine with no secrets, restricted network
+and a disposable scene. Reject a faster preview if the change cannot be
+reproduced. No claim about relative MCP speed follows from the local checks.
+
+### Export checks worth doing before the final captures
+
+- glTF GPU instancing uses `EXT_mesh_gpu_instancing`. Blender's Geometry
+  Nodes instance export is a separate experimental option in the
+  [export manual](https://docs.blender.org/manual/en/5.2/addons/scene_gltf2.html).
+  Repeated Blender data, repeated glTF nodes and one GPU draw are three
+  different facts. Count primitives and draws, including shadow work.
+- For B and C, keep base colour separate from linear data. Check tangent
+  normals under raking light, then AO alone. The exporter recognises the
+  `Occlusion` socket on `glTF Material Output`. AO can share red with
+  roughness in green and metallic in blue when the texture layout agrees.
+  Verify the intended UV set and padding down the mip chain. A procedural
+  Blender material may need baking before the same pattern appears in GLB.
+- [Cove's special surface code](../../../frontend/src/kits/lands/coveSurface.ts)
+  tags buildings by name. Check for a difference in night window treatment
+  between the baseline and a newly named candidate before crediting the
+  model. Preserve the shared rig and report any mismatch.
+
+## How to tell what failed
+
+**The bars and tiles face different sampling problems.** At the HQ-00
+height of 1,000 CSS pixels, the [orthographic camera](../../../frontend/src/render3d/camera.ts)
+covers 6.5 tiles at Close and 15 at Mid. For a street-facing, unrotated
+cottage, use the [28° yaw](../../../frontend/src/render3d/field.ts) and
+45° pitch with the [window dimensions](../../../tools/blender/village/cottage.py)
+and [beam axes](../../../tools/blender/town/shapes.py). Projecting just the
+front face gives the following estimates. These are spans along the screen
+axes before bevel, depth, occlusion, decimation and filtering.
+
+| Feature and projected dimension in tiles | Close CSS px | Mid CSS px | Mid buffer px at DPR 1.25 |
+|---|---:|---:|---:|
+| Central vertical bar, horizontal span, 0.026 × cos 28° | 3.53 | 1.53 | 1.91 |
+| Central horizontal bar, vertical span, 0.025 × cos 45° | 2.72 | 1.18 | 1.47 |
+| One tile pitch along the eave, horizontal span, 0.25 × cos 28° | 33.96 | 14.72 | 18.39 |
+
+Multiply each projected dimension by 1,000 and divide by the camera height.
+A crossbar can lose contrast with a small sampling change. There is room
+for a tile repeat even though its **joint** can still be subpixel.
+Use the actual Island fit for Map. It varies with the scene and aspect ratio.
+
+1. **Separate distance from mesh loss.** Hold the Mid camera, daylight, grey
+   override, resolution and lens fixed. Force Close then Mid. Inspect the
+   eave outline and window return, then repeat in wire. A missing corner
+   here points to the Mid mesh. If neither has a corner, revisit construction.
+2. **Separate material from shape.** Hold that mesh and switch grey to full
+   material. A border that vanishes in colour merits a value or roughness
+   check. For B, compare high, low and low with normal only before adding AO.
+   Compare the same step under dusk separately to expose directional paint.
+3. **Separate focus from sampling.** [The current lens](../../../frontend/src/render3d/lens.ts)
+   leaves the central 64% of screen height outside its blur kernel. Setting
+   strength to zero also bypasses the two-sample offscreen target. For a
+   blur-only test, retain the target and pass and set the kernel radius to
+   zero. Compare the same crop in each pair, once centrally and once near
+   the band. A sharper centre after bypass alone cannot be attributed to
+   band blur. [RQ-01](RQ-01-report.md) and [QX-01](QX-01-report.md) already
+   tested depth focus. The new question is how much building detail is lost.
+4. **Separate an attractive still from repeatable delivery.** Judge at native
+   size before enlarging. Compare the same views in Cycles and Three.js,
+   record losses by feature, then use HQ-00's 1, 12 and 48 houses at fixed
+   settings. Track frame time, draws, triangles, textures, memory, bytes and
+   load time. Report GPU contention. Those grids cannot establish a complete
+   island budget.
+
+The owner decision I would carry forward is whether **individual joints**
+must still read at Mid, or whether a stepped course, a clearly finished eave
+and a readable opening are enough. Compare those alternatives at the same
+size beside Ella before deciding how much close detail to retain.
