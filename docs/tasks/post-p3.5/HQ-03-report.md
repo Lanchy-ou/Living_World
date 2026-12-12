@@ -81,3 +81,69 @@ apply to **each** candidate.
 | Add one use mark where a hand or foot would reach, such as a rubbed latch or hollow in the step | Give Close a discovery tied to the resident's size. Let plain boards frame it. | A painted mark costs atlas space, a separate latch costs geometry and possibly a draw. Cull it by Mid if it sparkles. | A, B and C with Ella |
 | Preserve the sharp subject while testing the focus band and sampling separately | Distinguish blurred shapes near the top of frame from missing structure at centre. | Post pass and render target, more pixels at higher DPR, multisample storage. | HQ-02, HQ-00 lens pairs |
 | Author a simple Map house with a projecting eave, offset stack and stable window blocks | Keep the silhouette even when the roof texture becomes a single colour. | Another small mesh to maintain. A billboard would trade it for view selection, fill and lighting problems. | A, B and C, HQ-00 Cove |
+
+## Reference viewing guide
+
+The links lead to the makers' work, illustrated breakdowns or galleries.
+I inspected the local VIS-10 images directly. For external work I used
+published descriptions, captions and indexed text. The isolated browser
+was unavailable for independent frame inspection. The right column gives
+my reading and a way to test it here. A picture alone cannot establish mesh
+topology, materials, draw calls or use of AI. No external images are embedded.
+
+### Construction, surface and light
+
+| Open this example | What the maker shows | What to look for at the cottage |
+|---|---|---|
+| [Sculpey miniature dollhouse](https://www.sculpey.com/products/premo-sculpey-mini-doll-house) | Polymer sheet walls, punched window openings, translucent fill and individual round roof pieces laid from the bottom up. | Follow the bottom row to the corner. A repeated cut gives order, the exposed edge gives thickness and the overlap gives shade. Try the same sequence with our own tile shape. |
+| [Rowena Brown, ceramic buildings](https://www.irvinggallery.com/rowena-brown) | A row of small distressed houses and other hand-built forms with selective glaze and firing marks. | Read the simple mass before the marks. Keep one face quiet, concentrate salt staining at the base and let a glazed area respond differently to light. A weathered surface can still have a square corner. |
+| [Quackles3D, miniature kitchen](https://80.lv/articles/cute-blender-made-miniature-3d-dioramas-by-quackles3d) | A Blender diorama using sculpted forms, texture maps in shaders and warm light among many small objects. | Look for a room-scale light pattern, then grouped objects, then their material differences. Treat the sill as a little still life. Keep the wall behind it less busy. |
+| [Kabrioletovich, Alekhina and Kon, Tokyo Diorama](https://80.lv/articles/creating-animated-tokyo-diorama-in-3d-with-2d-elements-using-blender) | Blender shopfronts including a florist and bakery, shaped low-poly architecture, painted accents over repeating maps and directional sun. | Read the street block, then the shop opening, then the wares. A bent silhouette and local hand painting can coexist with clean frame edges. Keep a few asymmetries near the door. |
+| [Kristina Nakić, Medieval Market](https://80.lv/articles/medieval-market-a-detailed-guide-on-stylized-environment-art-in-unreal-engine) | A stylised Unreal environment with modular facades, five roof types, varied opening placement and sculpted wood trims reused across structures. | Study the seams where unlike modules meet. Keep eave and jamb dimensions consistent. Vary the relation of window to door before varying grain. |
+| [Rita Poulus, Wizard's House](https://80.lv/articles/creating-kingdom-hearts-inspired-3d-wizard-s-house-with-dynamic-seasons) | A game-art study with sculpted bevels, baked plank trims, AO and curvature masks followed by hand painting across wood, stone and tile. | Compare material boundaries under seasonal changes. Put a few incised lines along timber fibres, break a stone corner and leave the clay face broad. Uniform edge wear would erase that distinction. |
+| [Michael Paul Smith, Elgin Park](https://craftsmanshipmuseum.com/artisan/michael-paul-smith/) | Tabletop buildings and cars lined up against real streets. Shared sunlight and a matched horizon join foreground and distance. | Inspect where tyres and buildings meet the surface. A coherent shadow direction and a seated step can sell scale even with deep focus. Check the house with Ella and neighbouring props. |
+| [Keith Loutit, Small Worlds](https://www.keithloutit.com/portfolio/small-worlds) and [artist's account](https://www.keithloutit.com/portfolio/about) | The Bathtub films combine selective focus with timed movement of boats, cars and crowds to miniaturise real places. | The focal subject needs a readable edge for the soft surroundings to frame. Compare a sharp roof against peripheral softness. A still cannot test the contribution of motion. Preserve simulation timing. |
+
+### Shipped worlds to compare at viewing distance
+
+| Open this example | What it shows | Why it helps |
+|---|---|---|
+| [Townscaper](https://www.townscapergame.com/) | A city toy that turns coloured blocks into houses, arches, stairs, bridges and gardens. | Trace a continuous wall colour to an arch. The void interrupts the mass, stairs register the height change and openings give scale. At Map favour a distinct door recess over drawn plank joints. |
+| [Animal Crossing: New Horizons, house customisation menu](https://nookipedia.com/wiki/House_customization) | A life sim's house preview and catalogue of exterior choices. Use the New Horizons example on this multi-game page. | Compare the roof as one field, the entrance as a second and the small trim around it. Independent colour and shape choices let the doorway stay legible at resident scale. |
+| [Tiny Glade](https://store.steampowered.com/app/2198150/Tiny_Glade/) | A cosy builder where a path can produce a doorway and raised structures acquire supports. | Look beneath a projection for the part carrying it. A bracket under a sill or a return at the verge explains the depth of the assembly. Put the smallest marks at those load and contact points. |
+| [Lost Survivors, InnoGames art breakdown](https://80.lv/articles/lost-survivors-developing-a-mobile-survival-game) | Island buildings designed for several zoom levels. Doors and windows anchor scale while ropes and planks are enlarged selectively. | Keep the entrance credible against Ella. Thicken a thin rail before sharpening the whole image. Reserve the most conspicuous colour contrast for the beacon in the full Cove. |
+
+### AI directing Blender
+
+Both requested X posts are from **@Khazix0918, 12 December 2026 in
+Singapore**. The [Qingming index](https://xzhishu.com/tweets/fc5c2bb8-7062-4e1d-b3c2-fdec99d717ea)
+shows a December 11 publication label and a December 12 local timestamp.
+I matched the two distinct status targets via the post links on the
+[SoPilot feed](https://sopilot.net/hot-tweets?tweetId=2052204379021963350)
+and cross-checked Qingming against the index's original link. That feed
+rotates. Its URL parameter is unrelated to the two status IDs. X did not
+serve the videos here. The following two readings draw on the captions and
+the [coordinator's review](HQ-plan.md). The times are creator claims.
+The scene files, model attribution, mesh construction and iteration history
+remain unverified.
+
+| Open this example | Reported result | Transfer and limit |
+|---|---|---|
+| [Space elevator](https://x.com/Khazix0918/status/2131536108823662964) | An Astra and Blender effects shot, reportedly two hours. | Read the large vertical mass, repeated panel divisions and glints along small edges at different depths. Transfer the hierarchy to gable, rows and tile lips. A short glint needs a flat face beside it. Atmosphere could hide weak joins, so check grey clay first. |
+| [Qingming riverside town](https://x.com/Khazix0918/status/2131535183144996911) | A riverside world based on the Qingming scroll, reportedly three hours with Astra. | Trace the waterfront silhouette through roof groups to planks and tiles. Overlap and dark contact separate close parts while distant planes lose contrast. Test a sheltered threshold and signs of use, then verify them from the side without haze. |
+| [BlenderAlchemy, Huang et al.](https://ianhuang0630.github.io/BlenderAlchemyWeb/) | A visual editing loop that proposes and selects Blender changes, including a wood to granite material study, geometry edits and lighting trials. | Judge a surface by its pattern scale and highlights on the same object. Save the rejected version. A material edit that improves stone can flatten the adjacent clay. |
+| [SceneCraft, Hu et al.](https://arxiv.org/abs/2403.01248) | Scene relationships become numerical placement constraints in Blender Python, followed by visual feedback on renders. | Apply this to the stack of wall, frame, hinge and shutter. A shadow line is credible when the parts clear one another from the side. Successful layout alone says little about bevel quality. |
+| [DCC-MCP, Rainroom](https://dcc-mcp.github.io/showcase/cases/rainroom-two-hours/) | A documented Blender workflow with scripted geometry, a lamp, glass, ceramic, geometric droplets, two light states and a second view. The project marks model identity unknown. | Test whether glass edge, reflection and objects behind the pane remain distinct as the light changes. Reopening the scene and changing view is a stronger test of the build than one hero still. This is a tool showcase, with no independent timing comparison. |
+
+## What shipped games actually document
+
+These sources separate a production method from a visual analogy. The
+distance choices for Copper Cove in the last column are proposals.
+
+| Technique and source | Published practice | Implication for our stop changes |
+|---|---|---|
+| Mesh LOD and hierarchical LOD (HLOD), [South of Midnight production account](https://www.simplygon.com/blog/91543032-aaa3-44a1-97c7-02d25c3f8d20) | Artists used different reduction recipes by category. A distant building combines roughly 400 objects and 300,000 triangles into one 10,000-triangle mesh. The text and caption differ by one source object. | Merge groups whose parts disappear together. Retain outer edges and window blocks. The published counts describe another engine and scene. Our 146-triangle Map mesh makes submission cost worth checking before further reduction. |
+| Impostors, [same team's sugar cane comparison](https://www.simplygon.com/blog/91543032-aaa3-44a1-97c7-02d25c3f8d20) | The team shows mesh reduction, impostor LODs and instanced impostors for vegetation. Its building example above uses a simplified mesh. | A view-dependent image proxy is a possible later test for distant clusters. Oblique roofs, changing light, depth sorting, shadows, atlas size and overdraw make a single cottage a poor first target. No HQ task requires building one. |
+| Trim sheets, [Riot's VALORANT environment team](https://playvalorant.com/en-us/news/dev/the-art-of-valorant-map-environments/) | The team builds over blockouts and uses tiling textures and trim sheets on buildings and large structures, with unique treatments for selected props. | Reuse a plank edge and a course strip. Give the end cap its own UV space. Check at Mid for a stripe where repeated chips should have faded. |
+| Vertex colour, [Lost Survivors](https://80.lv/articles/lost-survivors-developing-a-mobile-survival-game) | Vertex colours carry base colour and a shared map supplies material detail. Artists adjusted proportions for zoom readability. | Assign broad roof and shutter values at every stop. Preserve colour breaks at corners when merging. Remove fine marks before the windows lose contrast. |
+| Baked AO, [Banished market development](https://shiningrocksoftware.com/2012-08-27-creating-artwork/) and [kit documentation](https://banishedinfo.com/mods/resources/gettingstarted) | The developer tests the blockout in game, bakes occlusion after modelling and combines it with textures and citizens. The kit describes a second UV channel and separate AO for construction models. | Bake local cavities on the matching mesh. Keep shared trim UVs apart from unique contact shading. Check how the AO is read after export and avoid painting the day shadow into a night view. |
