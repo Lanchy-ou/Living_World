@@ -1,0 +1,34 @@
+{
+  "id": "hq01a",
+  "title": "Tidekeeper's cottage",
+  "approach": "A \u00b7 Discrete scale model",
+  "stops": {
+    "mid": {
+      "file": "mid.glb",
+      "triangles": 8344
+    },
+    "map": {
+      "file": "map.glb",
+      "triangles": 620
+    },
+    "close": {
+      "file": "close.glb",
+      "triangles": 153432
+    }
+  },
+  "textures": [
+    {
+      "file": "tooth.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG"
+    }
+  ],
+  "footprint": [
+    3,
+    2
+  ],
+  "anchor": "centred, ground y=0, street +Z"
+}
