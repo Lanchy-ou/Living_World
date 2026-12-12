@@ -74,15 +74,19 @@ def finals(root, out, engine):
         if engine == "cycles":
             halves = load(root, ("base", "art"), f"cycles-{name}")
         else:
-            with Image.open(root / "runtime" / f"studio-{name}.webp") as pair:
+            batch = "runtime" if view in STOPS else "detail"
+            with Image.open(root / batch / f"studio-{name}.webp") as pair:
                 halves = [pair.crop((x, 0, x + 2000, 1250)) for x in (0, 2000)]
-        join(out, f"{engine}-{name}", halves, crop=CUTS.get(view), lossless=view in STOPS)
+        # Keep twilight and night at Close in their full frames to show the cast shadow.
+        crop = CUTS.get(view) if view != "close" or name.endswith("-day") else None
+        join(out, f"{engine}-{name}", halves, crop=crop, lossless=bool(crop))
     if engine == "three":
         for view in STOPS:
-            key = f"cove-material-{view}-day"
-            with Image.open(root / "runtime" / f"{key}.webp") as pair:
-                halves = [pair.crop((x, 0, x + 2000, 1250)) for x in (0, 2000)]
-                join(out, key, halves)
+            for light in LIGHTS:
+                key = f"cove-material-{view}-{light}"
+                with Image.open(root / "runtime" / f"{key}.webp") as pair:
+                    halves = [pair.crop((x, 0, x + 2000, 1250)) for x in (0, 2000)]
+                    join(out, key, halves)
 
 
 def main():
