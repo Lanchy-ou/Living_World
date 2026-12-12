@@ -8,7 +8,7 @@ from pathlib import Path
 import bpy
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / "hq01c")]
+sys.path[:0] = [str(HERE), str(HERE.parent / "hq01c"), str(HERE.parent / "hq01b")]
 from workshop import Bench
 
 import cottage
