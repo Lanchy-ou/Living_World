@@ -60,7 +60,10 @@ def slope(b, size, side):
                 if b.close or row == 0:
                     outline = [(-a, length), (-a, bevel * 0.7), (-a + bevel, 0),
                                (a - bevel, 0), (a, bevel * 0.7), (a, length)]
-                    b.plate(outline, 0, lip, color, 0.007 if b.close else 0, f"tile{variant}")
+                    # The half-slates beside the verge have a shorter diagonal.
+                    # Leave a straight segment between its two corner fillets.
+                    radius = min(0.007, 0.43 * bevel) if b.close else 0
+                    b.plate(outline, 0, lip, color, radius, f"tile{variant}")
                 else:
                     b.lap(a, length, lip, color, f"tile{variant}")
 
