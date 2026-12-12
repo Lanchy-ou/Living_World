@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Shore cottage · Comparison studio</title>
+  </head>
+  <body data-files="/specimens/clay/" data-lands="lands" data-first="biomes" data-harbour="village">
+    <header>
+      <div><small>Living Island &nbsp; / &nbsp; Art study &nbsp; 01</small><h1>Shore cottage</h1></div>
+      <div id="switch">
+        <button id="reference" type="button">Baseline</button>
+        <button id="candidate" type="button">Candidate</button>
+      </div>
+      <label>Compare with<select id="model"></select></label>
+    </header>
+    <main>
+      <div class="viewer">
+        <canvas aria-label="Fixed camera study"></canvas>
+        <div id="caption"></div>
+        <output id="stats"></output>
+      </div>
+      <aside>
+        <h2>Inspection</h2>
+        <div id="controls"></div>
+        <p id="message" role="status"></p>
+        <footer>Press <kbd>Space</kbd> to switch models.<br>Press <kbd>H</kbd> to hide the overlay.</footer>
+      </aside>
+    </main>
+    <script type="module">
+      import { register } from "/src/kits/quality/models.ts";
+      const files = import.meta.glob("/specimens/quality/*/manifest.json", { eager: true, import: "default" });
+      const assets = import.meta.glob("/specimens/quality/*/**/*.glb", { query: "?url" });
+      try {
+        register(files, Object.keys(assets));
+      } catch (error) {
+        document.getElementById("message").textContent = String(error);
+        document.body.dataset.ready = "error";
+        throw error;
+      }
+      await import("/src/kits/quality/main.ts");
+    </script>
+  </body>
+</html>

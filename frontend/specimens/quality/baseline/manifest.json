@@ -1,0 +1,26 @@
+{
+  "id": "baseline",
+  "title": "Shore cottage",
+  "approach": "VIS-10 · Copper Cove",
+  "watchClay": true,
+  "stops": {
+    "close": {
+      "file": "close.glb",
+      "triangles": 5634
+    },
+    "mid": {
+      "file": "mid.glb",
+      "triangles": 1622
+    },
+    "map": {
+      "file": "map.glb",
+      "triangles": 146
+    }
+  },
+  "textures": [],
+  "footprint": [
+    3,
+    2
+  ],
+  "anchor": "centred, ground y=0, street +Z"
+}
