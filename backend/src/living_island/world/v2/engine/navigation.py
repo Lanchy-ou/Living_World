@@ -4,7 +4,7 @@ from functools import cache
 from heapq import heappop, heappush
 
 from ..protocol import Coord, FailureCode
-from .kernel import neighbors, path
+from .kernel import path, planned_steps
 from .state import Route, StaticMap
 
 
@@ -24,17 +24,9 @@ def economical_path(
     @cache
     def edges(point: Coord) -> dict[Coord, tuple[int, int]]:
         result = {}
-        for step in neighbors(point):
-            if not smap.contains(step):
-                continue
-            if smap.index(step) not in explored:
-                if step == target:
-                    result[step] = (smap.step_costs["grass"], 0)
-                continue
-            entry = smap.cost(step)
-            if entry is not None:
-                climb = smap.climb_cost(point, step) if smap.index(point) in explored else 0
-                result[step] = (entry, climb)
+        for step, entry in planned_steps(smap, explored, point, target):
+            known = smap.index(point) in explored and smap.index(step) in explored
+            result[step] = (entry, smap.climb_cost(point, step) if known else 0)
         return result
 
     def advance(remaining: int, entry: int, climb: int) -> tuple[int, int]:

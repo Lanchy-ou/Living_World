@@ -63,6 +63,21 @@ def neighbors(point: Coord) -> Iterable[Coord]:
     return (Coord.model_construct(x=point.x + dx, y=point.y + dy) for dx, dy in NEIGHBORS)
 
 
+def planned_steps(
+    smap: StaticMap, explored: set[int], point: Coord, target: Coord
+) -> Iterable[tuple[Coord, int]]:
+    """Both route searches may assume a level, passable final frontier step."""
+    for step in neighbors(point):
+        if not smap.contains(step):
+            continue
+        if smap.index(step) in explored:
+            entry = smap.cost(step)
+            if entry is not None:
+                yield step, entry
+        elif step == target:
+            yield step, smap.step_costs["grass"]
+
+
 def path(
     smap: StaticMap,
     explored: set[int],
@@ -94,18 +109,7 @@ def path(
                 steps.append(point)
                 point = previous[point]
             return Route(tuple(reversed(steps)))
-        for step in neighbors(point):
-            if not smap.contains(step):
-                continue
-            entry: int | None
-            if not known and step == target:
-                entry = smap.step_costs["grass"]
-            elif smap.index(step) in explored:
-                entry = smap.cost(step)
-            else:
-                continue
-            if entry is None:
-                continue
+        for step, entry in planned_steps(smap, explored, point, target):
             new_cost = total + entry
             if step not in costs or new_cost < costs[step]:
                 costs[step] = new_cost
