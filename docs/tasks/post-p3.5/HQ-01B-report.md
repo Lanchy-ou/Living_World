@@ -334,4 +334,3 @@ again under `ridge` and copied into `runtime`. That folder now holds all 81
 studio pairs. Only the resumed subsets have capture JSON. The assembler
 uses day detail views and the stop matrix.
 All review plates live [here](evidence/HQ-01B/).
-
