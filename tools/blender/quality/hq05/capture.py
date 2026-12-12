@@ -88,6 +88,11 @@ def photo(page, out, key, method="photo"):
     with Image.open(BytesIO(data)) as image:
         assert image.size == (2000, 1250)
         digest = sha256(image.convert("RGB").tobytes()).hexdigest()
+        if method == "mask":
+            left, top, right, bottom = image.convert("L").getbbox()
+            assert left > 0 and top > 0 and right < image.width and bottom < image.height, (
+                f"Cropped studio lot: {key}"
+            )
     (out / f"{key}.png").write_bytes(data)
     return digest
 

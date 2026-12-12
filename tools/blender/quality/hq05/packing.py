@@ -76,13 +76,13 @@ def externalize(doc, blob, stop, sheets):
 
 
 def doorway(name, number, door):
-    x, y, z, degrees = door
+    return socket(f"{name}_door_{number}", door)
+
+
+def socket(name, transform):
+    x, y, z, degrees = transform
     a = math.radians(degrees) / 2
-    return {
-        "name": f"{name}_door_{number}",
-        "translation": [x, z, -y],
-        "rotation": [0, math.sin(a), 0, math.cos(a)],
-    }
+    return {"name": name, "translation": [x, z, -y], "rotation": [0, math.sin(a), 0, math.cos(a)]}
 
 
 def pack(source, output, stop, sheets, row, transforms):
@@ -102,6 +102,7 @@ def pack(source, output, stop, sheets, row, transforms):
         for n, place in enumerate(placements):
             nodes.append({"mesh": node["mesh"], "name": label if n == 0 else f"{label}_{n}", **place})
     nodes.extend(doorway(row["node"], i, d) for i, d in enumerate(row.get("doors", [])))
+    nodes.extend(row.get("sockets", []))
     doc["nodes"] = nodes
     doc["scenes"][0]["nodes"] = list(range(len(nodes)))
     data = encode(doc, blob)

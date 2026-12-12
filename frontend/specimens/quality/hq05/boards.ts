@@ -13,7 +13,7 @@ import type { Lod } from "../../../src/kits/quality/stage.ts";
 import { model, type Light, type Site, type Stock } from "./instances.ts";
 
 export type Board = "cove" | "village" | "street" | "studio";
-interface Place { name: string; source: string; matrix: T.Matrix4; casts: boolean }
+export interface Place { name: string; source: string; matrix: T.Matrix4; casts: boolean }
 export interface Plate { board: Board; lod: Lod; light: Light; subject?: string; variant: string;
   count?: number; roster?: string[]; instanced?: boolean; target?: number[]; focus?: string }
 
@@ -23,7 +23,19 @@ const read = async <A>(id: string): Promise<A> => (await fetch(folder + id + ".c
 const at = (x: number, y: number, z: number, angle = 0, scale = 1) =>
   new T.Matrix4().makeRotationY(angle).scale(new T.Vector3().setScalar(scale)).setPosition(x, y, z);
 
-export async function boards() {
+// Each batch may dress its own fixture. No task has to edit a shared list of files.
+export interface Layout {
+  set: Plate; kit: Stock; origin: T.Vector3; places: Place[]; library: T.Group;
+  root: T.Group; clay: T.MeshStandardMaterial; finishes: Map<string, T.Material>;
+}
+type Fixture = { prepare: (layout: Layout) => void | Promise<void> };
+const extras = import.meta.glob<Fixture>("../*/fixture.ts");
+
+export async function boards(ids: string[]) {
+  const layers = await Promise.all(ids.flatMap(id => {
+    const url = "../" + id + "/fixture.ts";
+    return url in extras ? [extras[url]()] : [];
+  }));
   const [lands, land, village, town, figures] = await Promise.all([read<Catalogue>("lands"),
     read<Catalogue>("biomes"), read<VillageRow[]>("village"), read<KitRow[]>("town"), model("/clay/residents.glb")]);
   const library = new T.Group();
@@ -118,6 +130,8 @@ export async function boards() {
           (Math.floor(i / cols) - (count / cols - 1) / 2) * (set.roster ? 4.25 : 3.5)), true, source);
       }
     }
+    const finishes = new Map<string, T.Material>();
+    for (const layer of layers) await layer.prepare({ set, kit, origin, places, library, root, clay, finishes });
     if (subject && board !== "studio") {
       const focus = places.find(p => p.name === subject)!;
       origin.setFromMatrixPosition(focus.matrix);
@@ -148,7 +162,8 @@ export async function boards() {
     for (const items of original.values()) {
       const { source, casts, detail } = items[0];
       const ref = (library.getObjectByName(source + suffix[detail]) ?? library.getObjectByName(source)) as T.Mesh;
-      const mesh = new T.InstancedMesh(ref.geometry, clay, items.length);
+      const mesh = new T.InstancedMesh(ref.geometry, finishes.get(source) ?? clay, items.length);
+      mesh.name = source;
       items.forEach((p, i) => mesh.setMatrixAt(i, p.matrix));
       mesh.receiveShadow = true;
       mesh.castShadow = casts;

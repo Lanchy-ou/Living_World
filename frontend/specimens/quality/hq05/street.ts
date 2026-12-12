@@ -8,7 +8,7 @@ import { boards, type Board, type Plate } from "./boards.ts";
 export async function openStreet(canvas: HTMLCanvasElement, kits: string[]) {
   const rig = stage(canvas);
   const { scene, renderer, frame, paint } = rig;
-  const [kit, build] = await Promise.all([stock(kits), boards()]);
+  const [kit, build] = await Promise.all([stock(kits), boards(kits)]);
   let previous: T.Group | undefined;
   async function show(options: Plate & { view?: Lod }) {
     if (previous) {
