@@ -1,6 +1,7 @@
 """Paired, full-resolution Chrome renders and six-second grid samples. Start Vite first."""
 import argparse
 from base64 import b64decode
+from contextlib import closing
 from hashlib import sha256
 from io import BytesIO
 from itertools import product
@@ -103,11 +104,16 @@ def main():
         parser.error("--verify-identical requires paired images")
     args.out.mkdir(parents=True, exist_ok=True)
     errors = []
-    with sync_playwright() as pw:
-        flags = ["--force_high_performance_gpu", "--disable-background-networking"]
+    flags = ["--force_high_performance_gpu", "--disable-background-networking"]
+    if not args.images_only:
+        flags.extend(("--enable-automation", *UNCAPPED_FLAGS))
+    with sync_playwright() as pw, closing(pw.chromium.launch(channel="chrome", headless=True, args=flags)) as browser:
         if not args.images_only:
-            flags.extend(UNCAPPED_FLAGS)
-        browser = pw.chromium.launch(channel="chrome", headless=True, args=flags)
+            # Check our Chrome process's actual launch switches. Keep only the
+            # pacing flags in the report, never the profile or other arguments.
+            session = browser.new_browser_cdp_session()
+            launched = session.send("Browser.getBrowserCommandLine")["arguments"]
+            session.detach()
         page = browser.new_page(viewport={"width": RIG["width"], "height": RIG["height"]},
                                 device_scale_factor=RIG["dpr"], reduced_motion="reduce")
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -127,17 +133,11 @@ def main():
             if not report["rgbSha256"]:
                 parser.error("Copper Cove captures use material at close, mid or map")
         if not args.images_only:
-            # Check our Chrome process's actual launch switches. Keep only the
-            # pacing flags in the report, never the profile or other arguments.
-            session = browser.new_browser_cdp_session()
-            launched = session.send("Browser.getBrowserCommandLine")["arguments"]
-            session.detach()
             report["timingFlags"] = [arg for arg in UNCAPPED_FLAGS if arg in launched]
             report["refreshCapped"] = len(report["timingFlags"]) != len(UNCAPPED_FLAGS)
             report["timingStatus"] = "IDLE" if args.idle_gpu else "CONTENDED"
             print("Timing status", report["timingStatus"], "refresh capped", report["refreshCapped"], flush=True)
             report["measurements"] = grid(page, models)
-        browser.close()
     if errors:
         raise RuntimeError("\n".join(errors))
     (args.out / "measurements.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")

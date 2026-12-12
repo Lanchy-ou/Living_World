@@ -7,14 +7,18 @@ caches in your own task folder. No model calls or dotenv files are needed.
 
 Create `frontend/specimens/quality/hq01a/manifest.json` (substitute your own folder
 and unique ID). Copy the [baseline manifest](../../../frontend/specimens/quality/baseline/manifest.json)
-as a starting point. Set `id`, `title`, `approach`, and for each of `close`, `mid` and
+as a starting point. Remove `watchClay` for a candidate. That flag is reserved
+for the Watch reference and its identical test copy. Set `id`, `title`, `approach`,
+and for each of `close`, `mid` and
 `map` supply `{"file":"close.glb","triangles":1234}` with the real file name and exported
 triangle count. Use relative files inside that folder. List textures as
 `{"file":"wood.png","size":[1024,1024],"format":"PNG"}` even when embedded.
 Use `footprint: [3,2]` and the baseline anchor. One tile is one unit. Centre the lot at
 the origin with ground at Y=0 and street along +Z (Blender Z up, street along -Y).
 Use ordinary glTF 2.0 materials and include all needed maps. The page finds manifests
-by glob. No shared registration or production changes are needed.
+by glob. Discovery checks all three stops against Vite's GLB inventory and
+reports a missing stop or file with its manifest path. No shared registration
+or production changes are needed.
 
 ## Render in Blender
 
@@ -56,6 +60,12 @@ and soft sun lights. Three.js uses Watch daylight, directional and hemisphere li
 PCF shadows, ACES exposure 1.06 and the optional Watch lens. These are different
 renderers. Compare models within one renderer before comparing renderers.
 
+For repeated EEVEE renders, compare decoded RGB at the native resolution
+before WebP encoding. Each frame must have max |Δ| ≤ 1 per 8-bit channel and
+fewer than 0.001% of pixels differing in any channel (at most 24 of 2,500,000).
+This allows isolated rounding differences. Chrome duplicate pairs still require
+zero differing pixels.
+
 ## Inspect in Chrome
 
 Run `pnpm --dir frontend exec vite --host 127.0.0.1 --port 5270 --strictPort`
@@ -63,8 +73,11 @@ and open [quality.html](http://127.0.0.1:5270/quality.html). Select the candidat
 then toggle with Baseline / Candidate. H hides the overlay. The viewport scales to
 fit while the drawing buffer keeps the selected DPR at 1600 × 1000 reference size.
 Use Studio for 1, 12 or 48 copies. Copper Cove replaces the front cottage in the
-seeded VIS-10 layout, leaving the second cottage as context. The subject always
-uses its own GLB materials, including the baseline. Grey and wire affect only the subject.
+seeded VIS-10 layout, leaving the second cottage as context. Both scenes apply
+Watch's `clayMaterial()` to the baseline, including grain, prints, dents and
+glaze. In the Cove the reference also shares the rear cottage's night pane
+lighting. Candidates use their own GLB materials. Grey and wire affect only
+the subject. The interactive overlay shows display frame intervals.
 
 ## Capture and measure
 
@@ -84,18 +97,36 @@ The left half is the baseline. The right half is the candidate. Each half is a
 lossless 2000 × 1250 capture, named by context, mode, view and light. The script
 uses the paused canvas with reduced motion and no UI. Use `--candidate baseline`
 for single frames. Use `--verify-identical` with a duplicate under a different
-ID to fail on a nonzero RGB difference. Compare `rgbSha256` between runs, since
+ID (keep `"watchClay": true` on this copy) to fail on a nonzero RGB difference.
+Compare `rgbSha256` between runs, since
 timings will vary. Use `--url http://127.0.0.1:PORT` for a different Vite port.
 `--lens` and `--lod close|mid|map` change photos only. Map has no lens in Watch.
 
 The grid holds the Map camera, day, material and lens off fixed, at 1600 × 1000
-CSS pixels and DPR 1.25. Each model gets nine six-second animation-frame windows,
+CSS pixels and DPR 1.25. Each model gets nine six-second windows,
 one per forced LOD × 1, 12 and 48 copies. All houses stay in view. Clones share
 geometry and materials without merging draw calls across houses. Compare one axis
-at a time. The FPS and mean / p95 frame times include browser scheduling and
-refresh limits. They are not GPU timers. Calls and triangles are steady-state
-renderer totals with Ella and the floor, after warming the cached shadow pass.
-The model-only count comes from the manifest. Load time covers GLB fetch through
+at a time. Each timed frame redraws shadows. Calls and triangles include the
+shadow pass, Ella and the floor. The model-only count comes from the manifest.
+
+Chrome runs with `--disable-gpu-vsync --disable-frame-rate-limit` for timing.
+The report checks the launched browser's switches and lists them in `timingFlags`.
+`refreshCapped` flags a missing switch. It describes launch configuration.
+The bare page measures completed work independently of animation callbacks.
+After eight warm-up frames and a readback, each row records its `method`.
+
+- `EXT_disjoint_timer_query_webgl2` measures each draw on the GPU. The loop
+  waits for completion after each batch of 16 frames and drops disjoint batches
+  from the time statistics. `gpuMs` and `frameMs` give the mean in milliseconds,
+  `p95Ms` the 95th percentile. Check `validSamples` and `discarded`.
+- When the extension is unavailable, `readPixels` synchronizes one pixel after
+  every draw. `frameMs` and `p95Ms` then include CPU work and readback overhead,
+  and `gpuMs` is null. Compare only rows with the same method.
+
+`fps` counts completed frames over elapsed wall time, including loop overhead
+and scheduling. It measures throughput independently of the GPU mean.
+`loadMs` is warm-cache for every row (`loadCache`). Each GLB is requested
+once before its first measured load. The interval covers a repeat fetch through
 parse including dependent image loads, with normal browser caching. It excludes
 shader compilation, neighbors, residents and upload. GLB bytes exclude external
 textures. Approximate bytes count shared geometry arrays once and estimate RGBA8
