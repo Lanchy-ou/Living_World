@@ -154,6 +154,12 @@ def supplement(root, out):
         ("day", [rgb(root / case / "spring.png").crop((812, 399, 1188, 705)) for case in cases])])
 
 
+def overview(root, out):
+    cases = ["default", "physical"]
+    grid(out / "cottage.webp", "Close    /    Cottage, Ella and orchard", cases, [
+        ("day", [rgb(root / case / "Close-day-main.png").crop((572, 176, 1672, 1020)) for case in cases])])
+
+
 def pack(root, out, optics):
     out.mkdir(parents=True, exist_ok=True)
     for stop in STOPS:
@@ -199,6 +205,7 @@ def pack(root, out, optics):
                 print(stop, time, case, "centre changes", np.count_nonzero(diff), "max", diff.max())
         grid(out / f"ella-{stop.lower()}.webp", f"{stop}  /  Ella", cases, rows)
     edge(root, out)
+    overview(root, out)
     print("Lossless WebP bytes", sum(p.stat().st_size for p in out.glob("*.webp")))
 
 
