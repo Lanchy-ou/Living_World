@@ -63,7 +63,7 @@ def adapter(page):
     }""")
 
 
-def parity(browser, base, branch, out, replay, dpr):
+def parity(browser, base, branch, out, replay, dpr, ticks):
     # Compare the actual shipping UI and its WebGL buffer, independently of PNG encoding.
     all_rows = []
     for name, root in [("base1", base), ("branch1", branch), ("branch2", branch), ("base2", base)]:
@@ -76,7 +76,7 @@ def parity(browser, base, branch, out, replay, dpr):
             rows = {}
             for i, stop in enumerate(("Island", "Mid", "Close")):
                 page.locator(".zoom button").nth(i).click()
-                for tick in (36, 87, 90):
+                for tick in ticks:
                     page.get_by_role("spinbutton").first.fill(str(tick))
                     page.wait_for_selector(f'.clay-stage canvas[data-level={stop}][data-tick="{tick}"]')
                     page.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
@@ -144,6 +144,7 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--gpu", choices=["high", "low"], default="high")
     parser.add_argument("--parity-dpr", type=float, help="Override device scale for the production UI only")
+    parser.add_argument("--ticks", type=int, nargs="+", default=[36, 87, 90])
     parser.add_argument("--replay", default="showcase-day1.json")
     args = parser.parse_args()
     if not args.base and not args.fixture:
@@ -156,7 +157,7 @@ def main():
                 optics(browser, args.fixture, args.out)
             if args.base:
                 parity(browser, args.base, args.branch, args.out, args.replay,
-                       args.parity_dpr or (1.25 if args.gpu == "high" else 1))
+                       args.parity_dpr or (1.25 if args.gpu == "high" else 1), args.ticks)
         finally:
             browser.close()
 

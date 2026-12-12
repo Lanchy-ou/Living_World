@@ -43,6 +43,18 @@ def parity(root, out):
         sheet(out / f"default-{stop.lower()}.webp", list(zip(["Base", "Branch"], frames, strict=True)))
 
 
+def shadow_edge(image, stop):
+    # Above the cast shadow, clear of the tree and the tufts at the top.
+    grey = np.asarray(image.convert("L"), dtype=float)
+    columns = range(267, 303) if stop == "Mid" else range(316, 385)
+    edge = []
+    for x in columns:
+        line = grey[60:, x]
+        i = np.flatnonzero((line[:-1] > 150) & (line[1:] <= 150))[0]
+        edge.append(i + (150 - line[i]) / (line[i + 1] - line[i]))
+    return np.asarray(edge)
+
+
 def optics(root, out):
     for stop, rect in [("Mid", (954, 1042, 1046, 1140)), ("Close", (900, 917, 1100, 1145))]:
         edge = []
@@ -58,6 +70,8 @@ def optics(root, out):
             crop = im.crop((x - 196, 349, x + 196, 677))
             if pans:
                 diff = np.abs(np.asarray(crop).astype(int) - np.asarray(pans[0][1]))
+                drift = abs(shadow_edge(crop, stop) - shadow_edge(pans[0][1], stop))
+                print(stop, shift, "shadow edge displacement in pixels", drift.mean(), drift.max())
                 print(stop, shift, "MAE", round(float(diff.mean()), 4),
                       "p99", np.percentile(diff, 99), "max", diff.max())
             pans.append((f"Pan +{shift} CSS px", crop))
