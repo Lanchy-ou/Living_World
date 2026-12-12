@@ -6,5 +6,5 @@ export const study = {
   ground: on("ground"), press: on("press"), scatter: on("scatter"), forest: on("forest"),
   light: on("light"), clay: on("clay"), water: on("water"), air: on("air"),
   focus: on("focus"), grade: on("grade"), smaa: on("smaa"), ao: on("ao"),
-  finish: on("finish"),
+  finish: on("finish"), economy: on("economy"),
 };

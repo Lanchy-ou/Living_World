@@ -205,9 +205,14 @@ function build(look: Look, ground?: Ground, figure = false,
       .replace("#include <color_fragment>", `#include <color_fragment>
         vec3 clayW = pow(abs(normalize(clayNormal)), vec3(4.));
         clayW /= clayW.x + clayW.y + clayW.z;
-        vec4 fine = clayPress(clayPosition / ${FINE.toFixed(3)}, clayW);
-        // The broad sample is turned so the two repeats never line up.
-        vec4 broad = clayPress(mat3(.8,.6,0., -.6,.8,0., 0.,0.,1.) * clayPosition.xzy / ${BROAD.toFixed(3)}, clayW.xzy);
+        ${study.economy && ground ? `
+          // The land top is horizontal. Use its top projection throughout,
+          // including on the narrow shoulder where the stamp will stretch.
+          vec4 fine = texture2D(clayStamp, clayPosition.xz / ${FINE.toFixed(3)} + .37);
+          vec4 broad = texture2D(clayStamp, mat2(.8,.6,-.6,.8) * clayPosition.xz / ${BROAD.toFixed(3)} + .71);` : `
+          vec4 fine = clayPress(clayPosition / ${FINE.toFixed(3)}, clayW);
+          // The broad sample is turned so the two repeats never line up.
+          vec4 broad = clayPress(mat3(.8,.6,0., -.6,.8,0., 0.,0.,1.) * clayPosition.xzy / ${BROAD.toFixed(3)}, clayW.xzy);`}
         float matte = 1. - clayGlaze, marks = 0., wet = 0.;
         #ifdef CLAY_FIRE
           // The flame and coal pigments are the only saturated reds and oranges of a fire.

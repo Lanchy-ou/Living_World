@@ -44,10 +44,10 @@ export const quality = {
     return asked === null ? Math.min(1.5, device) : asked === "device" ? device : Number(asked);
   },
   shadow: {
-    size: number("qx-shadow-size") ?? (study.finish ? 4096 : 2048),
+    size: number("qx-shadow-size") ?? (study.finish ? 4096 : study.economy ? 1024 : 2048),
     tight: study.finish || study.light || query.get("qx-shadow-fit") === "tight",
     filter: filters[query.get("qx-shadow-filter") as keyof typeof filters] ?? THREE.PCFShadowMap,
-    radius: number("qx-shadow-radius") ?? (study.light ? (study.finish ? 6 : 3.4) : 2.4),
+    radius: number("qx-shadow-radius") ?? (study.economy ? 1.7 : study.light ? (study.finish ? 6 : 3.4) : 2.4),
     /** Scatter casts from the drawn copy. */
     drawn: query.get("qx-casters") === "drawn",
   },
@@ -67,7 +67,7 @@ export const quality = {
     strength: number("qx-grain") ?? 1,
     scale: number("qx-grain-scale") ?? 1,
     size: number("qx-stamp") ?? 512,
-    anisotropy: number("qx-aniso") ?? 4,
+    anisotropy: number("qx-aniso") ?? (study.economy ? 1 : 4),
   },
   shore: number("qx-shore") ?? (study.finish ? 16 : 8),
   water: { texels: number("qx-water") ?? 4, cubic: query.get("qx-water-filter") === "cubic" },

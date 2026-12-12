@@ -5,14 +5,17 @@ import test from "node:test";
 const replay = JSON.parse(readFileSync(new URL("../public/examples/craft-scripted.json", import.meta.url)));
 const rows = replay.map.rows;
 // node --test isolates this file. Provide a query before loading the renderer.
-globalThis.location = new URL("http://localhost/?rq-ground&rq-scatter&rq-forest&rq-water&rq-light");
+globalThis.location = new URL("http://localhost/?rq-ground&rq-scatter&rq-forest&rq-economy&rq-light");
 const { terrainField } = await import("../src/render3d/field.ts");
 const { groundStudy } = await import("../src/render3d/groundStudy.ts");
 const { study } = await import("../src/render3d/study.ts");
+const { quality } = await import("../src/render3d/quality.ts");
 
 test("RQ-01 the standard switches do not enable the high passes", () => {
   assert.equal(study.ao || study.focus || study.air || study.smaa || study.finish, false);
-  assert.ok(study.ground && study.scatter && study.forest && study.water && study.light);
+  assert.ok(study.ground && study.scatter && study.forest && study.economy && study.light);
+  assert.equal(quality.ratio(1), 1);
+  assert.equal(quality.shadow.size, 1024);
 });
 
 test("RQ-01 mixed stands and grouped scatter keep the terrain and glades", () => {
