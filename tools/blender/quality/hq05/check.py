@@ -61,7 +61,9 @@ def check_stop(name, root, lot, stop, files):
     doc, blob = decode(data)
     assert doc["scenes"][0]["nodes"] == list(range(len(doc["nodes"])))
     anchors = [node for node in doc["nodes"] if "mesh" not in node]
-    assert anchors == [doorway(lot["source"], i, d) for i, d in enumerate(lot["doors"])]
+    assert anchors == [doorway(lot["source"], i, d) for i, d in enumerate(lot["doors"])] + lot.get(
+        "sockets", []
+    )
     textures = {i["uri"] for i in doc.get("images", [])}
     assert textures == (
         {f"../hq05/{stop}-{s}.png" for s in ("press", "orm", "wash")} if stop != "map" else set()

@@ -1,0 +1,337 @@
+{
+  "id": "hq07",
+  "script": "tools/blender/quality/hq07/build.py",
+  "seed": 417,
+  "licence": "Project original",
+  "anchor": "centred, ground y=0, street +Z",
+  "textures": [
+    {
+      "file": "../hq05/close-orm.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "591e32f34bf72d407b14af2db4e5cfed367c6dc61f36e8872755abbd83732c26"
+    },
+    {
+      "file": "../hq05/close-press.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "0610fc8bac0d5ba98b0f1da1592be98a5146832c6c8ab53f038a4fc16579affb"
+    },
+    {
+      "file": "../hq05/close-wash.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "642241ef9462af2dba043b14b89d1409d77c536d25599693c4c8864d3e5e9f85"
+    },
+    {
+      "file": "../hq05/mid-orm.png",
+      "size": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "sha256": "1a3fbde6affb26955dd41211febe64b5c5099f7f6ecfe66b6aec65244572da06"
+    },
+    {
+      "file": "../hq05/mid-press.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "599789bde77190fa94bb5d20617a84306bee1df0ac50d117594cb9a92a2013b3"
+    },
+    {
+      "file": "../hq05/mid-wash.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "747c91f7de0eb587c5dac79e3f0c1d2e644717ba5ebfdc795a3a0a451601f66f"
+    }
+  ],
+  "lots": {
+    "rear_cottage": {
+      "source": "shore_cottage",
+      "kit": "village",
+      "seed": 1350766327,
+      "footprint": [
+        3,
+        2
+      ],
+      "doors": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "rear_cottage-close.glb",
+          "triangles": 32686,
+          "primitives": 3,
+          "bytes": 2057244,
+          "sha256": "7ee5fd65cbdf546b60eae4e227f5ce73e6840b1e5d8b88e73156b79026451918"
+        },
+        "mid": {
+          "file": "rear_cottage-mid.glb",
+          "triangles": 4922,
+          "primitives": 3,
+          "bytes": 506684,
+          "sha256": "d6cf8a1776a4e3620b3330d58e0cca079fe5e3b9ed7f9cc11ae21f5d4e715456"
+        },
+        "map": {
+          "file": "rear_cottage-map.glb",
+          "triangles": 332,
+          "primitives": 2,
+          "bytes": 25900,
+          "sha256": "5c9c7ed8970a9248b3ca6ce55d2074d843c17a2a735f2dde52b28c7f36292b87"
+        }
+      },
+      "sockets": [
+        {
+          "name": "shore_cottage_chimney_stone",
+          "translation": [
+            -0.88,
+            2.25,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "house_smithy": {
+      "source": "house_smithy",
+      "kit": "village",
+      "seed": 3288249015,
+      "footprint": [
+        4,
+        2
+      ],
+      "doors": [
+        [
+          -0.5,
+          -1.0,
+          0.0,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_smithy-close.glb",
+          "triangles": 33016,
+          "primitives": 3,
+          "bytes": 2082552,
+          "sha256": "0c3628ce6868f7e99362d4d87bb48f23b3392f86f7489aabc2beb9eec5995f04"
+        },
+        "mid": {
+          "file": "house_smithy-mid.glb",
+          "triangles": 4566,
+          "primitives": 3,
+          "bytes": 470476,
+          "sha256": "6c10c1dcb3f0fb98e7d7e1ffa06150a0d843477c93274958ed2e309ff2adafd8"
+        },
+        "map": {
+          "file": "house_smithy-map.glb",
+          "triangles": 296,
+          "primitives": 2,
+          "bytes": 23576,
+          "sha256": "04e557d458306ce2f009678de21254b89b51a8ac2f2c2d46b4af879d92556be2"
+        }
+      },
+      "sockets": [
+        {
+          "name": "house_smithy_forge",
+          "translation": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "name": "house_smithy_anvil",
+          "translation": [
+            1.6,
+            0.0,
+            0.66
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "name": "house_smithy_quench_trough",
+          "translation": [
+            1.6,
+            0.0,
+            -0.78
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "house_carpenter": {
+      "source": "house_carpenter",
+      "kit": "village",
+      "seed": 4088133774,
+      "footprint": [
+        4,
+        2
+      ],
+      "doors": [
+        [
+          0.5,
+          -1.0,
+          0.0,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_carpenter-close.glb",
+          "triangles": 25232,
+          "primitives": 3,
+          "bytes": 1841036,
+          "sha256": "ec84b633aa3d2a549052471a9c49f265712464e55ba76f165426039623766408"
+        },
+        "mid": {
+          "file": "house_carpenter-mid.glb",
+          "triangles": 4280,
+          "primitives": 3,
+          "bytes": 469056,
+          "sha256": "af150d1c95e48775de7883d19a55b0abf6bb9ee9a36a20c8364d2bd3feaeec97"
+        },
+        "map": {
+          "file": "house_carpenter-map.glb",
+          "triangles": 260,
+          "primitives": 2,
+          "bytes": 21016,
+          "sha256": "90d6f3f65d59cb320b649b59e2166223555bec9561c0326cec98b71306c1e779"
+        }
+      },
+      "sockets": [
+        {
+          "name": "house_carpenter_sawhorse",
+          "translation": [
+            1.55,
+            0.0,
+            0.48
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "name": "house_carpenter_timber_stack",
+          "translation": [
+            1.5,
+            0.0,
+            -0.55
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ]
+    },
+    "house_barn": {
+      "source": "house_barn",
+      "kit": "village",
+      "seed": 3533086461,
+      "footprint": [
+        4,
+        3
+      ],
+      "doors": [
+        [
+          -0.5,
+          -1.5,
+          0.0,
+          0
+        ],
+        [
+          1.5,
+          -1.5,
+          0.0,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_barn-close.glb",
+          "triangles": 49632,
+          "primitives": 2,
+          "bytes": 3559448,
+          "sha256": "ec7327d0f463b66e35bacb59812cb44cbd24452f72873aa271c093261e2a4e73"
+        },
+        "mid": {
+          "file": "house_barn-mid.glb",
+          "triangles": 7008,
+          "primitives": 2,
+          "bytes": 734616,
+          "sha256": "2d72520adb42dedc18c4e023acdc0842a71610b98622edb7478dbb3f1b4ab210"
+        },
+        "map": {
+          "file": "house_barn-map.glb",
+          "triangles": 212,
+          "primitives": 1,
+          "bytes": 16492,
+          "sha256": "17c86f221b49894b146c28b0d2788920c0ba33909523b5dc80bcb9b41717e278"
+        }
+      },
+      "sockets": [
+        {
+          "name": "house_barn_wall_board_cart",
+          "translation": [
+            -0.5,
+            0.0,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ]
+        }
+      ]
+    }
+  }
+}

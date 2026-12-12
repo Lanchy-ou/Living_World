@@ -31,26 +31,43 @@ def steps(b, height):
         b.plank((0, -0.33, height + 0.006), (0.636, 0.075, 0.022), BONE, 0.003, "wave")
 
 
-def door(b, tone=TEAL, *, cart=False, open_bay=False):
+def door(b, tone=TEAL, *, cart=False, open_bay=False, single=False):
     width = 0.83 if cart or open_bay else 0.666
     top = 1.33 if cart or open_bay else 1.206
-    b.box((0, 0.231, 0.711), (1, 0.128, 1.422), BARK, 0, "boards")
-    b.box((0, 0.157, top / 2), (width + 0.084, 0.032, top), "312726")
+    if open_bay or single or cart:
+        # A real recess with a lintel, two deep reveals and a shadow wall.
+        back = 0.687 if open_bay else 0.643
+        b.box((0, back, 0.722), (1, 0.078, 1.444), "45322b", 0, "boards")
+        for sign in (-1, 1):
+            b.plank((sign * (width + 0.064) / 2, back / 2, 0.69), (0.074, back, 1.38), BARK)
+        b.plank((0, back / 2, top + 0.036), (0.986, back, 0.071), OAK)
+    else:
+        b.box((0, 0.231, 0.711), (1, 0.128, 1.422), BARK, 0, "boards")
+        b.box((0, 0.157, top / 2), (width + 0.084, 0.032, top), "312726")
     for sign in (-1, 1):
         x = sign * (width + 0.099) / 2
         b.plank((x, 0.062, 0.69), (0.113, 0.247, 1.38), OAK)
-        if not b.icon:
-            b.plank((x, -0.069, 0.607), (0.057, 0.021, 1.113), PINE)
+        b.plank((x, -0.069, 0.607), (0.057, 0.021, 1.113), PINE)
         if b.close:
             b.box((x, -0.038, 0.104), (0.132, 0.134, 0.208), "a88869", 0.006, "stone")
             b.button((x, -0.089, 1.08))
     b.plank((0, -0.006, top + 0.049), (0.979, 0.231, 0.117), OAK)
-    if b.icon or open_bay:
+    if open_bay:
         return
     b.plank((0, -0.126, top + 0.062), (0.84, 0.022, 0.065), PINE, 0.003, "wave")
+    if single:
+        with b.frame((0.317, 0.015, 0.013), turn=-1.001):
+            b.plank((-0.314, 0, 0.573), (0.627, 0.05, 1.14), tone, 0.008, "boards")
+            if b.close:
+                for i in range(5):
+                    b.plank((-0.063 - 0.125 * i, -0.025, 0.573), (0.12, 0.028, 1.116), tone, 0.004, "boards")
+                b.button((-0.516, -0.043, 0.55), 0.045)
+            for h in (0.203, 0.974):
+                b.plank((-0.318, -0.044, h), (0.559, 0.034, 0.062), PINE)
+        return
     for sign in (-1, 1):
         # Two ledged leaves sit behind the architrave. The reveal stays open down the middle.
-        with b.frame((sign * (width / 2 - 0.008), 0.023, 0.012), turn=sign * (0.25 if cart else 0.34)):
+        with b.frame((sign * (width / 2 - 0.008), 0.023, 0.012), turn=sign * (-1.044 if cart else 0.34)):
             w = width * 0.45
             b.plank((-sign * w / 2, 0, top * 0.48), (w, 0.039, top * 0.96), tone, 0.004, "boards")
             for h in (0.19, top - 0.18):
@@ -186,7 +203,7 @@ def shared_bay(b, node, plaster, paint):
     )
 
 
-def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
+def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True, single=False, board=None):
     """Original 1.5-tile storeys. Keep all windows and openings on their recorded bays."""
     w, d = row["footprint"]
     yard = row.get("yard", 0)
@@ -195,7 +212,7 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
     left = -yard / 2
     join = {"house_inn": 1, "house_mill": -1}.get(row["node"], 0)
     if b.icon:
-        distant(b, row, w, d, top, left, plaster, paint, palette, join)
+        distant(b, row, w, d, top, left, plaster, paint, palette, join, board)
         return
     b.box((left, 0, 0.037), (w - 0.01, d - 0.017, 0.074), "a28368", 0.009, "stone")
     for node, x, y, z, turn in row["modules"]:
@@ -217,7 +234,7 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
                         [(-d / 2 + 0.013, 0), (d / 2 - 0.013, 0), (0, d / 2 + 0.028)],
                         0.065,
                         0.153,
-                        PINE if wood else plaster,
+                        (board or PINE) if wood else plaster,
                         0.003,
                         "boards" if wood else "clay",
                     )
@@ -229,9 +246,15 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
                     b.plank((0.045, 0.045, 0.752), (0.143, 0.143, 1.496))
                     continue
                 if node.endswith(("_door", "_cart", "_bay", "_open")):
-                    door(b, paint, cart=node.endswith("_cart"), open_bay=node.endswith(("_bay", "_open")))
+                    door(
+                        b,
+                        paint,
+                        cart=node.endswith("_cart"),
+                        open_bay=node.endswith(("_bay", "_open")),
+                        single=single and node.endswith("_door"),
+                    )
                     continue
-                tone = "ac9178" if stone else PINE if wood else plaster
+                tone = "ac9178" if stone else (board or PINE) if wood else plaster
                 b.box(
                     (0, 0.076, 0.749),
                     (0.999, 0.147, 1.497),
@@ -259,7 +282,9 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
                         b.plank(
                             ((i - 2.5) * 0.151, -0.014, 0.752),
                             (0.146, 0.044, 1.394),
-                            b.rng.choice(("ad805b", "b48561", "b58356")),
+                            b.rng.choice(
+                                (board, board, "ae674b") if board else ("ad805b", "b48561", "b58356")
+                            ),
                         )
                 if node.endswith(("_window", "_shutters")):
                     sash(
@@ -297,11 +322,13 @@ def wing(b, row, *, paint=TEAL, plaster="e7c691", palette=FIRED, planted=True):
         )
 
 
-def distant(b, row, w, d, top, left, plaster, paint, palette, join):
+def distant(b, row, w, d, top, left, plaster, paint, palette, join, board):
     """The body, two opening values and ridge carry the map silhouette."""
     with b.frame((left, 0, 0)):
         b.box(
-            (0, 0, top / 2), (w - 0.016, d - 0.016, top), plaster if "board" not in row["material"] else PINE
+            (0, 0, top / 2),
+            (w - 0.016, d - 0.016, top),
+            plaster if "board" not in row["material"] else (board or PINE),
         )
         if row["roof"] == "gable":
             with b.frame(turn=pi / 2):
@@ -324,7 +351,7 @@ def distant(b, row, w, d, top, left, plaster, paint, palette, join):
                 b.box(
                     (0, -0.042, 0.612),
                     (0.764, 0.119, 1.224),
-                    BARK if node.endswith(("_open", "_bay")) else paint,
+                    BARK if node.endswith(("_open", "_bay", "_cart")) else paint,
                 )
             elif node.endswith(("_window", "_shutters")):
                 if join and x == join * row["footprint"][0] / 2:

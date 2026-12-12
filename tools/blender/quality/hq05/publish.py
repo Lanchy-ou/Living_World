@@ -85,6 +85,8 @@ def build(task, title, approach, builders, *, sources=None, additional=None):
                     "stops": {},
                 },
             )
+            if "sockets" in row:
+                lot["sockets"] = row["sockets"]
             lot["stops"][stop] = pack(data, out / f"{name}-{stop}.glb", stop, sheets, row, transforms)
     textures = []
     for filename, pixels in sorted(sheets.items()):

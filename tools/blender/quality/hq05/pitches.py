@@ -45,6 +45,13 @@ def ridge(b, span, seat, straw):
                 OAK if straw else "e29869",
                 0.003,
             )
+        if straw:
+            for k in range(count):
+                y = (k - (count - 1) / 2) * gap
+                for sign in (-1, 1):
+                    x0 = sign * 0.168
+                    b.bar((x0, y - gap * 0.47, 0.067), (0, y + 0.029, 0.179), 0.027, "d1a363", 0.031, 0)
+                    b.bar((0, y + 0.029, 0.179), (x0, y + gap * 0.47, 0.067), 0.027, "d1a363", 0.031, 0)
         for side in (0, pi):
             with b.frame(turn=side), b.frame((0, -span / 2 - 0.002, 0.013), tilt=pi / 2):
                 b.disc((0, 0, 0), 0.101, 0.03, BARK if straw else "ac5a3e")
@@ -76,7 +83,9 @@ def courses(b, span, run, hip, palette, straw=False, back=False):
                     palette[0 if j % 2 else 1],
                 )
             continue
-        count = max(1, round(half * 2 / (0.24 if straw else 0.267)))
+        # Bind thatch in visible sheaves. Keep the long edge in silhouette at Mid.
+        stride = (0.30 if b.close else 0.42) if straw else 0.267
+        count = max(1, round(half * 2 / stride))
         step = 2 * half / count
         phase = 0.5 if j % 2 and not hip else 0
         for i in range(count + int(phase != 0)):
@@ -94,6 +103,15 @@ def courses(b, span, run, hip, palette, straw=False, back=False):
                     if count == 1:
                         left, right = -0.012, 0.012
                     b.plate([(-a, 0), (a, 0), (right, length), (left, length)], 0, lip, pigment, 0.003, patch)
+                elif straw and b.mid:
+                    b.plate(
+                        [(-a, length), (-a, 0.026), (0, -0.009), (a, 0.026), (a, length)],
+                        0,
+                        lip,
+                        pigment,
+                        0,
+                        patch,
+                    )
                 elif straw:
                     skew = b.rng.uniform(-0.022, 0.022)
                     b.plate(
@@ -112,9 +130,17 @@ def courses(b, span, run, hip, palette, straw=False, back=False):
                         0.009,
                         patch,
                     )
-                    if b.close:
-                        for k in (-0.62, -0.12, 0.48):
-                            b.plank((a * k, 0.127, lip), (0.018, 0.263, 0.012), b.rng.choice(REED), 0.003)
+                    for k in (-0.52, 0.12, 0.48) if not back else (-0.48, 0.22):
+                        start = b.rng.uniform(-0.039, 0.02)
+                        b.plank((a * k, 0.134 + start, lip), (0.016, 0.269, 0.012), b.rng.choice(REED), 0)
+                    if j == 0 and not back:
+                        for k in (-0.79, -0.31, 0.29, 0.71):
+                            b.plank(
+                                (a * k, b.rng.uniform(0.024, 0.067), lip * 0.62),
+                                (0.024, 0.137, 0.047),
+                                b.rng.choice(REED),
+                                0,
+                            )
                 elif b.mid and back and j:
                     b.lap(a, length, lip, pigment, patch)
                 elif b.close or j == 0:
