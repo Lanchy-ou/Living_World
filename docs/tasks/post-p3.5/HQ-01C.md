@@ -71,3 +71,97 @@ Environment: see the plan (no DEEPSEEK key, no .env, no paid call, no installs o
   other HQ tasks: iterate with low Cycles samples, render finals denoised.
   Commit on task/HQ-01C-stylised and push often. No PR, no merge.
 ```
+
+## Handoff
+
+### What changed
+
+[Mackerel House report and paired gallery](HQ-01C-report.md) ·
+[runtime Mid](evidence/HQ-01C/three-material-mid-day.webp) ·
+[Cycles Close](evidence/HQ-01C/cycles-material-close-day.webp) ·
+[Copper Cove](evidence/HQ-01C/cove-material-close-day.webp)
+
+Built a new 3 × 2 fisher's cottage with a projecting gable, overlapping
+cut slates, enamel sign and an original painted trim atlas. Added a seeded
+Blender builder, export checks and plate preparation in
+`tools/blender/quality/hq01c/`. The three authored GLBs in
+`frontend/specimens/quality/hq01c/` total 9,108,424 bytes. Close, Mid and Map
+use 46,452 / 6,692 / 540 triangles per house and two draws each. The 71 WebPs
+total 14,550,178 bytes. Kept VIS-10, Watch, kit files and the shared rig intact.
+Merged HQ-00 after its ready marker and included its capture and contention
+updates through `e65bea7`. All candidate changes are confined to this card's
+allowlist relative to that rig commit.
+
+### Commands and results
+
+The [reproduction commands](HQ-01C-report.md#reproduction) give the complete
+invocations. The following checks exited 0.
+
+- Blender 5.2.5 `-b --factory-startup -t 1 --python-exit-code 1` with
+  `hq01c/build.py`, seed 73, twice. `python tools/blender/quality/hq01c/check.py
+  frontend/specimens/quality/hq01c F:/li-tmp/hq/HQ-01C/trim` matched the manifest
+  and all GLBs byte for byte. Six PNGs decoded. No collapsed triangles,
+  reversed faces or bad tangents remained.
+- `sketch.py` and HQ-00 `rig/render.py` produced four paired design views,
+  four rounds at five samples and 21 final pairs at 64 denoised samples.
+  The final Close views were regenerated after the half-slate repair.
+- `python frontend/tests/quality-capture.py --candidate hq01c` on the local
+  comparison page produced 36 stop/context pairs, six inspection pairs and
+  18 six-second grid windows. Timing status **CONTENDED**, provisional only.
+  The 48-copy Mid scene measured 335,298 triangles and 100 calls including
+  Ella and the floor. The full results are in the report.
+- `python tools/blender/quality/hq01c/plates.py` for `studies`, `cycles`
+  and `three`. Verified all 84 source RGB hashes, 52 exact crop halves,
+  42 final Blender PNGs, 71 decodable WebPs, report links and grid rows.
+- From `frontend`, using the scratch cache hook `node-checks/store.mjs`,
+  `node --import <hook> tests/replay-schema.smoke.mjs` passed 24 checks.
+  `node --import <hook> --test --test-concurrency=1 <test-files.txt entries>`
+  passed 296 tests in 38 files including all three HQ-00 cases.
+  `node --test --test-name-pattern="CV-T12 catches" tests/clay-origin.test.mjs`
+  passed one additional test. `node <scratch>/node-checks/typecheck.mjs`
+  used the TypeScript 6.0.3 compiler API with both existing configs and
+  reported zero diagnostics. `git diff --check` passed.
+
+### Deviations
+
+The user prohibited new installs. This worktree had no frontend dependencies
+installed. A loopback server in scratch served the HQ-00 page with in-memory
+TypeScript processing and the existing, hash-checked pnpm cache. No packages
+were installed. These checks do not establish full frontend CI. Lint, the
+production build, eight Vite-dependent test files and one dist-dependent
+case were NOT_RUN. The normal pnpm jobs remain for CI. No backend, contract,
+live or paid model run. The two X references were available as captions and
+the coordinator's review only.
+
+The app restarted during rendering. I checked the surviving files, resumed
+the missing views and applied the owner's instruction to leave idle timings
+to the coordinator. Larger outputs are under `F:\li-tmp\hq\HQ-01C\`.
+`art/` and `base/` contain the final PNGs. `runtime/` and `detail/` hold
+the lossless Chrome pairs. `grid-CONTENDED/measurements.json` records the
+one provisional pass. `ship/` and `trim/` contain final maps and the repeat
+build. `design/`, `b5/`, `r1/` through `r4/`, `cut1/` through `cut4/`,
+`studio-test/`, `final/`, `repeat/`, `oneA/`, `oneB/`, `check/` and
+`estimate/` are studies or intermediate checks. The earlier folder named
+`final/` predates the half-slate repair. Use the checked-in GLBs for review.
+`serve.mjs`, `low.py`, `node-checks/` and the logs retain the local setup.
+
+### Open questions
+
+Does the owner want this much saturation and roof detail across a village,
+or only on selected houses? The coordinator's idle-GPU pass and a mixed
+scene test are needed before adopting a delivery budget.
+
+### Required fields
+
+1. `base_commit` / `result_commit` — `a12a390d0c193558deb9e62701faab466da05f1b`
+   / `50785b017aba406539c2ef93d0674c4b8df6d548` (complete result before this handoff).
+2. `status` — `READY_FOR_REVIEW`. Independent Gate 2 and owner selection pending.
+3. `scope_changed` — no. The owner clarified shared-GPU timing validity.
+4. `human_interventions` — one restart and timing clarification from the owner.
+5. `rework_rounds` — four visual revisions after the initial rig render,
+   covering joinery, materials, occupation and contact/LOD corrections,
+   followed by one geometry audit repair.
+6. `verification` — exit 0 for the checks above. 297 Node tests and 24 schema
+   checks passed. Remaining CI items and idle timing are NOT_RUN as listed.
+7. `open_questions` — village-wide contrast, owner choice and mixed-scene
+   performance after the idle pass.
