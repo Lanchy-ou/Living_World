@@ -167,3 +167,28 @@ in a mixed scene? The coordinator will establish idle-GPU timing separately.
    CI, and idle timing. The partial offline checks are listed separately.
 7. `open_questions`: contrast across the village, shared atlas and mixed
    LOD budget, and idle performance.
+
+## Gate 2 (Claude Opus, 2026-12-12)
+
+Verdict: **PASS**, no blocking items. Reviewed at `4920649`.
+
+- Scope: outside the hq01b folders, the evidence, the report and this card, every changed
+  path is byte-identical to the HQ-00 rig tip `e65bea7`. No production build change; no
+  `.blend` or EXR. GLBs 27.56 MB, WebP 11.89 MB (within caps).
+- Reproducibility: Close, Mid and Map rebuilt with Blender 5.2.5; all three GLBs and the
+  manifest are SHA-256 identical. The 6.7M-triangle `high` level was not rebuilt (shared
+  RAM) and its count is unverified.
+- Manifest: 65,742 / 9,294 / 1,228 triangles confirmed by an independent reader; nine
+  textures match; footprint 3 x 2, ground at y = 0.
+- Evidence: ten pairs checked for matching camera, light and resolution; ablation numbers
+  recomputed exactly; the material-only control changes one factor; timings labelled
+  CONTENDED; all ten plan items present.
+- Frontend CI (supersedes Handoff field 6): lint 0 errors, typecheck, build, test:schema,
+  test 353/353. Headless check: `quality.html` lists `baseline` and `hq01b` and loads all
+  three stops with no console errors.
+- Nits: Cycles evidence covers day only (Map, dusk and night are Chrome-only; undeclared);
+  rounds 1–3 rebuild only from scratch masters (declared); Close dusk/night plates are
+  lossy (declared); Map crops are small (180 x 154).
+
+Merge waits for the HQ-00 rig's own Gate 2, since this branch carries that code.
+Gate 3 (owner's aesthetic choice) is pending.
