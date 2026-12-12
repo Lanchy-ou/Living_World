@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from timing import check_sample, session
 
 PROBE = r"""
 async id => {
@@ -20,52 +20,20 @@ async id => {
   document.body.append(canvas);
   const { renderer, scene, frame, paint } = stage(canvas);
   const gl = renderer.getContext();
-  const timer = gl.getExtension("EXT_disjoint_timer_query_webgl2");
-  const next = () => new Promise(resolve => requestAnimationFrame(resolve));
-  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const { benchmark } = await load(/\/quality\/timing\.ts$/);
   const settings = { id, context:"studio", mode:"material", light:"day",
     view:"map", dpr:1.25, lens:false, count:48 };
 
-  // Sample the cached-shadow draw separately. Keep readbacks out of both windows.
-  async function gpuTime() {
-    if (!timer) return null;
-    const query = gl.createQuery(), times = [];
-    try {
-      gl.getParameter(timer.GPU_DISJOINT_EXT);
-      for (let i = 0; i < 8; i++) {
-        gl.beginQuery(timer.TIME_ELAPSED_EXT, query);
-        paint();
-        gl.endQuery(timer.TIME_ELAPSED_EXT);
-        while (!gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE)) {
-          if (gl.isContextLost()) throw Error("WebGL context lost");
-          await next();
-        }
-        if (gl.getParameter(timer.GPU_DISJOINT_EXT)) return null;
-        times.push(gl.getQueryParameter(query, gl.QUERY_RESULT) / 1e6);
-      }
-      return mean(times);
-    } finally {
-      gl.deleteQuery(query);
-    }
-  }
-
-  async function sample(origin, bytes) {
-    frame(settings, origin);
-    paint();
-    await next();
-    const start = await next(), times = [];
-    let last = start;
-    while (last - start < 6000) {
+  async function sample(origin, bytes, look) {
+    frame(settings, origin, look);
+    const time = await benchmark(gl, () => {
+      renderer.shadowMap.needsUpdate = true;
       paint();
-      const now = await next();
-      times.push(now - last);
-      last = now;
-    }
-    times.sort((a, b) => a - b);
+    });
     const { calls, triangles } = renderer.info.render;
-    return { calls, triangles, ...bytes, ...renderer.info.memory, frames:times.length, elapsedMs:last - start,
-      frameMs:mean(times), p95Ms:times[Math.floor(0.95 * times.length)],
-      fps:1000 / mean(times), gpuMs:await gpuTime() };
+    // Separate the colour pass from totals including the refreshed shadow.
+    paint();
+    return { calls, triangles, colourCalls:renderer.info.render.calls, ...bytes, ...time };
   }
 
   function pixels() {
@@ -93,10 +61,11 @@ async id => {
   const measurements = [];
   for (const lod of ["close", "mid", "map"]) {
     settings.lod = lod;
-    const { root, origin, data } = await build(settings);
+    const { root, origin, data, look } = await build(settings);
     scene.add(root);
-    const clones = await sample(origin, resources(root).bytes);
-    const original = pixels();
+    frame(settings, origin, look);
+    paint();
+    const cloneBytes = resources(root, false).bytes;
     // models.build appends the copies after Ella and the floor. The warmed
     // render has already computed their world matrices under the identity root.
     const copies = root.children.slice(-settings.count);
@@ -116,21 +85,33 @@ async id => {
     });
     root.remove(...copies);
     root.add(...batches);
-    const assets = resources(root);
-    const instanced = await sample(origin, assets.bytes);
-    if (!batches.length || clones.triangles !== instanced.triangles ||
-        clones.calls - instanced.calls !== batches.length * (settings.count - 1)) {
-      throw Error("Incomplete grid at " + lod);
+    const assets = resources(root, false);
+    const trials = [];
+    for (let repeat = 1; repeat <= 3; repeat++) {
+      const row = { repeat };
+      const order = repeat === 2 ? ["instanced", "clones"] : ["clones", "instanced"];
+      const images = {};
+      for (const mode of order) {
+        root.remove(...copies, ...batches);
+        root.add(...(mode === "clones" ? copies : batches));
+        row[mode] = await sample(origin, mode === "clones" ? cloneBytes : assets.bytes, look);
+        images[mode] = pixels();
+      }
+      const { clones, instanced } = row;
+      if (!batches.length || clones.triangles !== instanced.triangles ||
+          clones.colourCalls - instanced.colourCalls !== batches.length * (settings.count - 1)) {
+        throw Error("Incomplete grid at " + lod);
+      }
+      trials.push({ ...row, difference:compare(images.clones, images.instanced) });
     }
-    measurements.push({ ...data, clones, instanced, houseCalls:batches.length,
-      difference:compare(original, pixels()) });
+    measurements.push({ ...data, houseCalls:batches.length, trials });
     assets.dispose();
   }
   const size = { cssWidth:canvas.clientWidth, cssHeight:canvas.clientHeight,
     width:canvas.width, height:canvas.height };
   renderer.dispose();
   canvas.remove();
-  return { ...settings, lod:"forced per row", ...size, gpuTimerAvailable:!!timer, measurements };
+  return { ...settings, lod:"forced per row", ...size, measurements };
 }
 """
 
@@ -138,38 +119,23 @@ async id => {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:5270")
+    parser.add_argument(
+        "--idle-gpu", action="store_true", help="operator verified <10%% for 30 s before launch"
+    )
     parser.add_argument("--candidate", default="hq04")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    errors = []
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(
-            channel="chrome",
-            headless=True,
-            args=["--force_high_performance_gpu", "--disable-background-networking"],
-        )
-        try:
-            page = browser.new_page(
-                viewport={"width": 1600, "height": 1000},
-                device_scale_factor=1.25,
-                reduced_motion="reduce",
-            )
-            page.on("pageerror", lambda error: errors.append(str(error)))
-            page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
-            page.goto(args.url.rstrip("/") + "/quality.html?bare=1")
-            page.wait_for_selector('body[data-ready="1"]', timeout=60000)
-            result = page.evaluate(PROBE, args.candidate)
-            result.update(
-                chrome=browser.version, gpu=page.evaluate("quality.stats().gpu"), timingStatus="CONTENDED"
-            )
-        finally:
-            browser.close()
-    if errors:
-        raise RuntimeError("\n".join(errors))
+    with session(args.url, args.idle_gpu) as (page, report):
+        result = page.evaluate(PROBE, args.candidate)
+        result.update(report)
+        for row in result["measurements"]:
+            for trial in row["trials"]:
+                check_sample(trial["clones"])
+                check_sample(trial["instanced"])
     args.out.mkdir(parents=True, exist_ok=True)
-    report = json.dumps(result, indent=2)
-    (args.out / "measurements.json").write_text(report + "\n", encoding="utf8")
-    print(report)
+    output = json.dumps(result, indent=2)
+    (args.out / "measurements.json").write_text(output + "\n", encoding="utf8")
+    print(output)
 
 
 if __name__ == "__main__":
