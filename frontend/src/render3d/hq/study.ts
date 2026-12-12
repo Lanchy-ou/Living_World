@@ -4,8 +4,7 @@ import { postProcess } from "./post.ts";
 
 // The test rig and the dev server use the very same paths. No persistence,
 // adapter selection, external environment file or replay-dependent switches.
-export function experiment(search: string) {
-  const query = new URLSearchParams(search);
+export function experiment(query: URLSearchParams) {
   const has = (name: string) => query.has("hq-" + name);
   const effect = ["resolve", "noaa", "smaa", "fxaa", "taa", "contact",
     "sao", "sao-half", "gtao", "gtao-half"].find(has);
@@ -15,6 +14,7 @@ export function experiment(search: string) {
   const key = new THREE.Vector3();
 
   return {
+    physical: has("physical"),
     post: effect || blur !== 1 || msaa ? postProcess(effect ?? "", key, blur, msaa) : undefined,
     setup(renderer: THREE.WebGLRenderer, scene: THREE.Scene, sun: THREE.DirectionalLight,
       hemi: THREE.HemisphereLight, clay: THREE.MeshStandardMaterial,

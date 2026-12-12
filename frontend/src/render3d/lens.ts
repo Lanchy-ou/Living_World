@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 import type { experiment } from "./hq/study.ts";
 
-export function makeLens() {
-  const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 });
+export function makeLens(samples: 2 | 4 = 2) {
+  const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples });
   const lens = new THREE.ShaderMaterial({
     uniforms: {
       sceneColor: { value: target.texture }, pixel: { value: new THREE.Vector2() },
