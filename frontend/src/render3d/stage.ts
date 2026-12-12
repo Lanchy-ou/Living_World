@@ -39,7 +39,7 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   scene.background = sky;
   const field = terrainField(bundle.map.rows, bundle.terrain?.relief.elevations);
   const rig = new MapCamera(field);
-  const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments);
+  const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments, field.hasRelief);
   const look = clay.userData.look;
   const ground = buildGround(field, sheet), water = buildWater(field, look);
   const props = makeProps(library, kit, field, bundle.frames[0], clay, overlay, wording);

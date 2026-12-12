@@ -117,12 +117,15 @@ export interface Look {
   prints: { value: number };
 }
 
-function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][] }, figure = false,
+function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][]; hasRelief: boolean }, figure = false,
   glow?: { value: number }) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
   mat.userData.look = look;
   mat.customProgramCacheKey = () => ground ? "clay-ground" : figure ? "clay-figure" : glow ? "clay-fire" : "clay";
-  if (ground) mat.defines = { CLAY_GROUND: "" };
+  if (ground) {
+    mat.defines = { CLAY_GROUND: "" };
+    if (ground.hasRelief) mat.defines.CLAY_RELIEF = "";
+  }
   if (figure) mat.defines = { CLAY_FIGURE: "" };
   if (glow) mat.defines = { CLAY_FIRE: "" };
   mat.onBeforeCompile = (shader) => {
@@ -229,10 +232,12 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           float gravel = 2. * texture2D(clayMarks, mat2(.8, .6, -.6, .8) * clayPosition.xz / 8.3).g - 1.;
           // Kneaded grass drifts between a yellow and a blue green.
           vec3 drift = mix(vec3(1.), mix(vec3(1.05, 1.01, .89), vec3(.95, 1., 1.05), broad.a), mix(.35, .8, clayDents));
-          // Lift a little warm pigment into high grass and deepen the steeper faces.
-          float ridge = smoothstep(0., 2., clayPosition.y);
-          drift *= mix(vec3(1.), vec3(1.22, 1.09, .89), ridge);
-          drift *= 1. - .09 * ridge * (1. - normalize(clayNormal).y);
+          #ifdef CLAY_RELIEF
+            // Lift a little warm pigment into high grass and deepen the steeper faces.
+            float ridge = smoothstep(0., 2., clayPosition.y);
+            drift *= mix(vec3(1.), vec3(1.22, 1.09, .89), ridge);
+            drift *= 1. - .09 * ridge * (1. - normalize(clayNormal).y);
+          #endif
           vec3 terrain = cover[0] * clayPigments[0]
             + cover[1] * clayPigments[1] * (1. + .07 * grain + .04 * plate)
             + cover[2] * clayPigments[2] * drift * (1. + .13 * stroke + .03 * grain)
@@ -242,7 +247,11 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
             + cover[6] * clayPigments[6] * (1. + .24 * plate + .1 * grain);
           marks = (cover[2] * .0016 * stroke + cover[4] * (.003 * gravel - .005 * crack)) / total - .004 * seam;
           // Sand darkens and shines where the water has just been.
-          wet = (1. - smoothstep(-.34, -.12, clayPosition.y)) * smoothstep(.3, .37, clayCoverA.x);
+          wet = 1. - smoothstep(-.34, -.12, clayPosition.y);
+          #ifdef CLAY_RELIEF
+            // Low inland terrain can sit below the waterline without touching the sea.
+            wet *= smoothstep(.3, .37, clayCoverA.x);
+          #endif
           diffuseColor.rgb = terrain / total * mix(1., .74, wet) * (1. - .1 * seam);
         #endif`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
@@ -318,9 +327,9 @@ export function fireMaterial(clay: THREE.Material): THREE.MeshStandardMaterial {
  * The island sheet. It shares the look of `clay` and draws each ground cover from the
  * `coverA` / `coverB` vertex weights of `buildGround`, in the order of `covers` in field.ts.
  */
-export function groundMaterial(clay: THREE.Material, pigments: readonly number[][]): THREE.MeshStandardMaterial {
+export function groundMaterial(clay: THREE.Material, pigments: readonly number[][], hasRelief: boolean): THREE.MeshStandardMaterial {
   const stamp = makeGroundStamp();
-  const mat = build(clay.userData.look as Look, { stamp, pigments });
+  const mat = build(clay.userData.look as Look, { stamp, pigments, hasRelief });
   mat.addEventListener("dispose", () => stamp.dispose());
   return mat;
 }
