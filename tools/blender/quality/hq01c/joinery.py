@@ -2,6 +2,7 @@
 
 from math import atan, cos, pi, sin, sqrt
 
+import fisher
 from house import BISQUE, CREAM, FIR, GILT, HOOD, INK, LAMP, LEAD, MINT, OIL, STACK
 
 SEA = ("25577e", "20688e", "287e9d", "3199a2", "338b9a")
@@ -113,6 +114,8 @@ def timbers(b, side):
     b.box((0, -0.015, 1.409), (2 * half, 0.115, 0.138), FIR, 0.012, "wood")
     if side % 2:
         b.box((0, -0.007, 1.507), (1.95, 0.084, 0.075), CREAM, 0.008, "wood")
+    if side == 1:
+        fisher.ring(b)
     b.box((-half, -0.006, 0.815), (0.131, 0.14, 1.21), FIR, 0.014, "wood")
     count = 5 if side % 2 else 8
     for j in range(count):
@@ -146,6 +149,11 @@ def window(b, side, x):
         b.box((0, -0.113, 0.377), (0.677, 0.215, 0.041), FIR, 0.007, "wood")
         for sign in (-1, 1):
             b.box((sign * 0.22, -0.112, -0.452), (0.068, 0.149, 0.09), FIR, 0.012, "wood")
+    if side == 0:
+        if x > 0:
+            fisher.blossoms(b)
+        else:
+            fisher.buoys(b)
 
 
 def tack(b, x, y, z):
@@ -154,6 +162,9 @@ def tack(b, x, y, z):
 
 
 def door(b):
+    # Local frame is the street wall. The fish sits at the very front of the gable.
+    with b.frame((0, 0.975, 0)):
+        fisher.catch(b)
     b.box((0, -0.075, 0.705), (0.804, 0.17, 1.227), INK, 0.014, "wood")
     for sign in (-1, 1):
         b.box((sign * 0.353, -0.137, 0.702), (0.106, 0.19, 1.182), FIR, 0.012, "wood")

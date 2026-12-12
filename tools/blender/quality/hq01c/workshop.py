@@ -59,8 +59,9 @@ class Bench:
             radius = 0
         if radius:
             edges = [e for e in bm.edges if e.calc_face_angle() > 0.57]
+            segments = 2 if self.close and radius >= 0.01 else 1
             bmesh.ops.bevel(bm, geom=[*bm.verts, *edges], offset=radius, profile=0.5,
-                            segments=2 if self.close else 1, affect='EDGES', clamp_overlap=True)
+                            segments=segments, affect='EDGES', clamp_overlap=True)
             bm.normal_update()
 
         bm.verts.index_update()

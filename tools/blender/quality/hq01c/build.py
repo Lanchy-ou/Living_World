@@ -46,7 +46,19 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     stops = {stop: export(stop, out, args.scratch.resolve(), args.seed) for stop in args.stops}
-    print(stops)
+    textures = [{"file": f"{stop}.glb#{name}.png", "size": [size, size], "format": "PNG"}
+                for stop, size in (("close", 1024), ("mid", 512)) if stop in stops
+                for name in ("wash", "cut", "drag")]
+    manifest = {
+        "id": "hq01c",
+        "title": "Mackerel House",
+        "approach": "C · Painted clay, cut slate and enamelled joinery",
+        "stops": stops,
+        "textures": textures,
+        "footprint": [3, 2],
+        "anchor": "centred, ground y=0, street +Z",
+    }
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":
