@@ -81,7 +81,7 @@ class Bench:
             if surface == "wood" and span[a] < span[b]:
                 a, b = b, a
             patch = surface
-            if surface == "tile" and (axis != 2 or f.normal.z < 0):
+            if surface.startswith("tile") and (axis != 2 or f.normal.z < 0):
                 patch = "edge"
             self.faces.append(tuple(start + v.index for v in f.verts))
             self.panes.append(surface == "glass")

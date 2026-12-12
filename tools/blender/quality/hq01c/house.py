@@ -88,7 +88,10 @@ def eye(b, center, r):
 def build(stop, seed, design=None):
     b = Bench(stop, seed)
     shell(b)
+    roof_start = len(b.positions)
     roofs(b, design)
+    for point in b.positions[roof_start:]:
+        point.z += 0.078 * (abs(point.x) / 1.68) ** 3
     facades(b, design)
     eye(b, (0, -1.22, 1.69), 0.202)
     with b.frame(turn=pi / 2):
