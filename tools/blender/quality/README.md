@@ -34,8 +34,9 @@ $rig = 'tools/blender/quality/rig/render.py'
 & $b -b --factory-startup --python-exit-code 1 --python $rig -- --out $out --task master --input "$out/house.blend" --collection House --engine cycles --view close roof window
 ```
 
-Pass a single GLB instead of a manifest to force its LOD at all cameras. A named
-collection must contain just the house in world coordinates. The rig appends it to
+Pass a single GLB instead of a manifest to force its LOD at all cameras. Use the
+same flags with each GLB and a separate task label to isolate simplification.
+A named collection must contain just the house in world coordinates. The rig appends it to
 a clean file. Use a different task label per run to retain earlier versions.
 Output is `<out>/<task>/<engine>-<mode>-<view>-<light>.png`. The default is EEVEE
 material by day at all views. To pair a render, repeat the same flags with
@@ -101,6 +102,11 @@ textures. Approximate bytes count shared geometry arrays once and estimate RGBA8
 material maps including mipmaps, excluding render targets and driver overhead.
 The resident face decal uses direct linear sampling to keep tiny features stable.
 
+The default measurement status is `CONTENDED`. Treat those numbers as provisional.
+For the coordinator's final run, confirm the GPU is idle and run the last command
+with `--idle-gpu` and a fresh output folder. The flag records that operator check.
+Run one capture or Blender job at a time when memory is tight.
+
 ## Rebuild the reference
 
 ```powershell
@@ -110,3 +116,10 @@ python tools/blender/quality/rig/baseline.py "$out/village/village.glb"
 
 The extractor checks the entire rebuilt file against the checked-in village kit,
 then copies the original attribute and index bytes for each level.
+
+To reproduce the repository previews, pass a complete automatic-LOD PNG folder
+and the lossless runtime folder to
+`python tools/blender/quality/rig/evidence.py --blender PATH --runtime PATH --out PATH`.
+This keeps the full 2000 × 1250 frame, at WebP quality 82 (76 in the Cove), and
+adds lossless 480 × 360 centre crops for the day material roof, window and door.
+For pixel comparisons use the crops or the original lossless sets.
