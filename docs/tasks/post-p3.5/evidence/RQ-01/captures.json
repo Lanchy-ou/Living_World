@@ -1,0 +1,1888 @@
+{
+  "baseline": "69a9ea808356b145ef6e62a2cb7c25f71c58781e",
+  "inputs": {
+    "craft": "craft-scripted",
+    "showcase": "showcase-day1"
+  },
+  "crops": {
+    "meadow": [
+      "craft-day-mid",
+      [
+        554,
+        170,
+        959,
+        432
+      ]
+    ],
+    "rock": [
+      "craft-day-mid",
+      [
+        142,
+        155,
+        530,
+        560
+      ]
+    ],
+    "woods": [
+      "craft-day-island",
+      [
+        989,
+        161,
+        1218,
+        400
+      ]
+    ],
+    "edge": [
+      "showcase-night-mid",
+      [
+        442,
+        101,
+        1002,
+        321
+      ]
+    ],
+    "scatter": [
+      "craft-day-close",
+      [
+        185,
+        453,
+        635,
+        779
+      ]
+    ],
+    "contact": [
+      "craft-day-close",
+      [
+        627,
+        367,
+        990,
+        538
+      ]
+    ],
+    "sand": [
+      "showcase-day-close",
+      [
+        322,
+        398,
+        724,
+        556
+      ]
+    ],
+    "resin": [
+      "showcase-day-close",
+      [
+        45,
+        112,
+        660,
+        328
+      ]
+    ],
+    "bank": [
+      "showcase-day-close",
+      [
+        187,
+        285,
+        774,
+        458
+      ]
+    ],
+    "shadow": [
+      "showcase-night-mid",
+      [
+        929,
+        385,
+        1150,
+        846
+      ]
+    ]
+  },
+  "tolerance": 2,
+  "comparisons": {
+    "craft-day-island": {
+      "page": {
+        "pixels": 1600000,
+        "different": 60,
+        "maxChannel": 12
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "craft-day-mid": {
+      "page": {
+        "pixels": 1600000,
+        "different": 2,
+        "maxChannel": 195
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "craft-day-close": {
+      "page": {
+        "pixels": 1600000,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "craft-night-island": {
+      "page": {
+        "pixels": 1600000,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "craft-night-mid": {
+      "page": {
+        "pixels": 1600000,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "craft-night-close": {
+      "page": {
+        "pixels": 1600000,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "showcase-day-island": {
+      "page": {
+        "pixels": 1600000,
+        "different": 8,
+        "maxChannel": 9
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "showcase-day-mid": {
+      "page": {
+        "pixels": 1600000,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "showcase-day-close": {
+      "page": {
+        "pixels": 1600000,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "showcase-night-island": {
+      "page": {
+        "pixels": 1600000,
+        "different": 62,
+        "maxChannel": 12
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "showcase-night-mid": {
+      "page": {
+        "pixels": 1600000,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    },
+    "showcase-night-close": {
+      "page": {
+        "pixels": 1600000,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "canvas": {
+        "pixels": 1478400,
+        "different": 0,
+        "maxChannel": 0
+      },
+      "sameState": true
+    }
+  },
+  "captures": {
+    "main": {
+      "mode": "shots",
+      "chrome": "158.0.8127.108",
+      "gpu": "high",
+      "native": [
+        1,
+        800,
+        600
+      ],
+      "dpr": 1,
+      "viewport": [
+        1600,
+        1000
+      ],
+      "speed": 16,
+      "durationMs": 6000,
+      "variants": {
+        "default": {
+          "query": "",
+          "craft": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "craft-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "e0d0ed5c06c4d02b54f3b4a933dcaa751a90f43a5ed29f66036342c60a5b08a9",
+              "state": "178243ca80528c7a94850a81db6d7cab832dfb7bc9852abd7c0ed5c9fd434287"
+            },
+            "craft-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "849298ed8a2126084e9b7545c2eb96ac55914ecd0a1f420652aad05057695233",
+              "state": "ceca278e6e3dcf000ba2e6c0f1adfb785682f5390330479dfc330d0c31683834"
+            },
+            "craft-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "57186f5a853cd38e719e3dc7247b64097e2787693150bb3655905de6bd3aff8b",
+              "state": "dd1cd40bb566ded7bcf26df85d8ad7ab7f4b310f43f42a6720fa1083bfac599c"
+            },
+            "craft-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "a9b1ad97b895a74f7dd33651bf321142597f26f72308083a11b5baf9a41d1ba2",
+              "state": "93a5a8ede36e89e6762172ffb53091ecc2b0d7558eff7fa3108d733d0d6782b8"
+            },
+            "craft-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "9c7d19d23e179ea9fd138fb2572ed73641ed6c273859f05bab72d294f00db90d",
+              "state": "c32e79861e0c747dcfba99eb7efacf00f95d0f6f17cf1502509ce3eea37c7631"
+            },
+            "craft-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "63acbad3b637237a8dd10741684d2e8b2edb6fb3fb78b4fc50a103b55049aea8",
+              "state": "02107874b04351ddf26c1f08dd98c500281e5c4aad844c0c388b001f322af7e2"
+            },
+            "problems": []
+          },
+          "showcase": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "showcase-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "d2c7dc6de4e30bd965312f9a4f74495351cac1e9b54236ee1fc208879c0bbe4a",
+              "state": "e6db8790f46ac435bf763396a0746a8eb2caafb27ace3bc432d3e480153b5a52"
+            },
+            "showcase-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "abf35e4b88bb6aa7b4b641b6db3e5ab99f9a3888e40ac31f4ba4c2812e8f30ba",
+              "state": "f4e36822574f092014521381651c540587681e592e996cfb7b0276c7c54a8eb3"
+            },
+            "showcase-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "76f07486310f68382d44f69bf8f075d54b27e4f09172835caf0b92dfb31e57ee",
+              "state": "50c3f3d532fcffb47abb7f5074ca82e3f6ccbe85405e3c864aea0ff64b65135d"
+            },
+            "showcase-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "2ab5e1cee646f1c7b08322d7caa310ea65eb4bb64c96082566ef107d65431393",
+              "state": "df424de49e67a4fefe7260e1f99aa16c57e6e1798bf10d1c19b31fc2713932c9"
+            },
+            "showcase-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "6db8c047d8ff887f0954506f969970a0990f63a9401ff8e38b3faad4fee51e6e",
+              "state": "4140b388a4a6c83ee5278b4e5a2aef926ae0e9a08798672119f8f1f0b6709de1"
+            },
+            "showcase-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "e7bc0e3c117bf88268568c2a3eb0ffa520d926327f5da88179b374f760e7b4e6",
+              "state": "1dc741d4392fe373b27df1f356be3346f7f1040005940207583a4ef6d6c92d28"
+            },
+            "problems": []
+          }
+        }
+      }
+    },
+    "looks": {
+      "mode": "shots",
+      "chrome": "158.0.8127.108",
+      "gpu": "high",
+      "native": [
+        1,
+        800,
+        600
+      ],
+      "dpr": 1,
+      "viewport": [
+        1600,
+        1000
+      ],
+      "speed": 16,
+      "durationMs": 6000,
+      "variants": {
+        "default": {
+          "query": "",
+          "craft": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "craft-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "bf690efb1c799afa51d5bb50667f75c626a5b6611814fbf180ceed01925b16b8",
+              "state": "178243ca80528c7a94850a81db6d7cab832dfb7bc9852abd7c0ed5c9fd434287"
+            },
+            "craft-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "849298ed8a2126084e9b7545c2eb96ac55914ecd0a1f420652aad05057695233",
+              "state": "ceca278e6e3dcf000ba2e6c0f1adfb785682f5390330479dfc330d0c31683834"
+            },
+            "craft-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "57186f5a853cd38e719e3dc7247b64097e2787693150bb3655905de6bd3aff8b",
+              "state": "dd1cd40bb566ded7bcf26df85d8ad7ab7f4b310f43f42a6720fa1083bfac599c"
+            },
+            "craft-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "a9b1ad97b895a74f7dd33651bf321142597f26f72308083a11b5baf9a41d1ba2",
+              "state": "93a5a8ede36e89e6762172ffb53091ecc2b0d7558eff7fa3108d733d0d6782b8"
+            },
+            "craft-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "2d0be88d13b68a8634d1f8ab3d690ee651331e6f5180d340e43fc84389f74dc3",
+              "state": "c32e79861e0c747dcfba99eb7efacf00f95d0f6f17cf1502509ce3eea37c7631"
+            },
+            "craft-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "63acbad3b637237a8dd10741684d2e8b2edb6fb3fb78b4fc50a103b55049aea8",
+              "state": "02107874b04351ddf26c1f08dd98c500281e5c4aad844c0c388b001f322af7e2"
+            },
+            "problems": []
+          },
+          "showcase": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "showcase-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "d2c7dc6de4e30bd965312f9a4f74495351cac1e9b54236ee1fc208879c0bbe4a",
+              "state": "e6db8790f46ac435bf763396a0746a8eb2caafb27ace3bc432d3e480153b5a52"
+            },
+            "showcase-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "abf35e4b88bb6aa7b4b641b6db3e5ab99f9a3888e40ac31f4ba4c2812e8f30ba",
+              "state": "f4e36822574f092014521381651c540587681e592e996cfb7b0276c7c54a8eb3"
+            },
+            "showcase-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "76f07486310f68382d44f69bf8f075d54b27e4f09172835caf0b92dfb31e57ee",
+              "state": "50c3f3d532fcffb47abb7f5074ca82e3f6ccbe85405e3c864aea0ff64b65135d"
+            },
+            "showcase-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "2ab5e1cee646f1c7b08322d7caa310ea65eb4bb64c96082566ef107d65431393",
+              "state": "df424de49e67a4fefe7260e1f99aa16c57e6e1798bf10d1c19b31fc2713932c9"
+            },
+            "showcase-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "6db8c047d8ff887f0954506f969970a0990f63a9401ff8e38b3faad4fee51e6e",
+              "state": "4140b388a4a6c83ee5278b4e5a2aef926ae0e9a08798672119f8f1f0b6709de1"
+            },
+            "showcase-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "7557f46f765a0da67fe79b76e047637ea4666e996b23628d14d515ac54ed3c24",
+              "state": "1dc741d4392fe373b27df1f356be3346f7f1040005940207583a4ef6d6c92d28"
+            },
+            "problems": []
+          }
+        },
+        "high": {
+          "query": "rq-ground&rq-scatter&rq-forest&rq-light&rq-water&rq-press&rq-clay&rq-air&rq-finish",
+          "craft": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "craft-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "e5ab624ee4f3357466168068522cf99a8f56413fe38563f8d8f1d30cf2891008"
+            },
+            "craft-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "27e2f79fee1bacd7edd602e5be03bf197a7ec0484699a13cce9320aa357a3271"
+            },
+            "craft-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "eb6c607854973835ecd58e5a19a55bf575ec28a7a8878f96db0749d478963311"
+            },
+            "craft-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "c96bbeb963b8e473024423bd9d20010961a87f19320a5395707c9d3f849d9a68"
+            },
+            "craft-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "867b34b488760259de84bd654b8f96ab5ff5274b122064169c68813e01f78ecb"
+            },
+            "craft-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "8fa78ef2449e3b65c73df752415c04447952a6067b90da3d5e63c8afd8d1b35c"
+            },
+            "problems": []
+          },
+          "showcase": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "showcase-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "59ab820f3526a85bf2d5b3f6d3a0a6bb12056a17284d76b253442295d949e387"
+            },
+            "showcase-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "e25eee8ad2361f4197ee96eadc7f917415acb6679182e8636439278655a75a26"
+            },
+            "showcase-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "3dfcf9ea04bd7a67b44e695a6a0fdea838325fe0365ca22c036140a06a0404fd"
+            },
+            "showcase-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "e759ad254268d8cbd65f7ced9fd081137f5d60c1a7695e22b8e4613c89e2b029"
+            },
+            "showcase-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "e7a545f4a3cec7d437b01d887b8d563f57a39fa7b1baf2f132258f0aefae7571"
+            },
+            "showcase-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "55ba4281d54e3040d1813f808283916256f427262536d01f23409e2b1be8f959"
+            },
+            "problems": []
+          }
+        },
+        "coast": {
+          "query": "rq-ground&rq-scatter&rq-forest&rq-light&rq-water",
+          "craft": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "craft-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "46bd14c28d9cf4bda3e8f03221f7627bfde763e178d1faf6b56593ad9e567530"
+            },
+            "craft-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "a279902d559f2142d72909fae1257e7f5fe7b9d5da239647f38cc55f40cdb5d0"
+            },
+            "craft-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "41aa1ef52b048aa4fe013a7f560875018e8d9e1c91e5179b01d207fe07edcf3a"
+            },
+            "craft-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "2321f2217845c1bb2a86b92c4f25a4f3e4092a3cdc1fceacba346bd1e93cef0c"
+            },
+            "craft-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "abd21037e0ae6d4e72eb70a3960368bce829d93fa6aaa01b3f8e5988a7006e7d"
+            },
+            "craft-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "0ac1aed06b452be062d83c18f3420ceb269561471fabc005a5474ab2cca5ca8a"
+            },
+            "problems": []
+          },
+          "showcase": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "showcase-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "3880428b649e6d7c845ad509fc049cbd5c664e387f0fe69af87347886cc0c82c"
+            },
+            "showcase-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "90a2612171e7de05d1dfa9f2f322a598f953d12834a77437f2cc6a1be3b6e66f"
+            },
+            "showcase-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "53da1458a0e35acad8391ca60f309be1a52805b035617664b49c7772f3abae7a"
+            },
+            "showcase-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "05b42779222b0a22a7cdc21f71ecbc30f109c6878ff1660912db82f5aed8c461"
+            },
+            "showcase-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "ffdf2745c4d59eba97fec61a81c2e1f47128ebcdb8b7a83160ff82029d8e510e"
+            },
+            "showcase-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "59854a2f5bbf17321b95d2050bbee4b7a0031c15d5b637988f9afa9cd75fe8b3"
+            },
+            "problems": []
+          }
+        }
+      }
+    },
+    "low-looks": {
+      "mode": "shots",
+      "chrome": "158.0.8127.108",
+      "gpu": "low",
+      "native": [
+        1,
+        800,
+        600
+      ],
+      "dpr": 1,
+      "viewport": [
+        1600,
+        1000
+      ],
+      "speed": 16,
+      "durationMs": 6000,
+      "variants": {
+        "default": {
+          "query": "",
+          "craft": {
+            "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "craft-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "89cb6963e43b30ff4bace99c1062f2d30e1f6b48be9d2d48aec06622dcec59e0",
+              "state": "178243ca80528c7a94850a81db6d7cab832dfb7bc9852abd7c0ed5c9fd434287"
+            },
+            "craft-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "c5457be2c68a8dac9173018ee76981bd2cb0f6ca36b96e3187322ac9bd370725",
+              "state": "ceca278e6e3dcf000ba2e6c0f1adfb785682f5390330479dfc330d0c31683834"
+            },
+            "craft-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "07b3757d549f10187a600f411199e248823937a98d9b9f55c6ba26132c5aa5ef",
+              "state": "dd1cd40bb566ded7bcf26df85d8ad7ab7f4b310f43f42a6720fa1083bfac599c"
+            },
+            "craft-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "e7f9d571f9e23d3abf7768a157f73a5afd2db9453c666262e1b255a80958a4ea",
+              "state": "93a5a8ede36e89e6762172ffb53091ecc2b0d7558eff7fa3108d733d0d6782b8"
+            },
+            "craft-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "878e5b54f8c4337b3ebceae682867a0678852d4069a0af1eed541ed2e1fe0280",
+              "state": "c32e79861e0c747dcfba99eb7efacf00f95d0f6f17cf1502509ce3eea37c7631"
+            },
+            "craft-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "9b8f7cf67618ce2f89cb3d58d03498d788c616c6d116d53848908117d9f7d61e",
+              "state": "02107874b04351ddf26c1f08dd98c500281e5c4aad844c0c388b001f322af7e2"
+            },
+            "problems": []
+          },
+          "showcase": {
+            "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "showcase-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "fa0f9b305d5989ad605cf19746e002c658578fd5b9ede0f8f347bebbd170c99c",
+              "state": "e6db8790f46ac435bf763396a0746a8eb2caafb27ace3bc432d3e480153b5a52"
+            },
+            "showcase-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "d05c3f7714539ea9ef4665903866525e04bccbdd7c8b4385a5f22c67bc6858ed",
+              "state": "f4e36822574f092014521381651c540587681e592e996cfb7b0276c7c54a8eb3"
+            },
+            "showcase-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "361cf718840dac720c7100c357f1989934190a17d02585adaa737d2014b87c82",
+              "state": "50c3f3d532fcffb47abb7f5074ca82e3f6ccbe85405e3c864aea0ff64b65135d"
+            },
+            "showcase-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "52cb9011862056ca1edad04c685d20135196bb67bd1bf6ed5885948ce6cf6dbd",
+              "state": "df424de49e67a4fefe7260e1f99aa16c57e6e1798bf10d1c19b31fc2713932c9"
+            },
+            "showcase-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "efd86e6d3bed873bb0a7d195b0c6a31d2521f55bcd582abe03be677646c5c22b",
+              "state": "4140b388a4a6c83ee5278b4e5a2aef926ae0e9a08798672119f8f1f0b6709de1"
+            },
+            "showcase-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "dcd9248d5d824746e9db709a03ec5d7c3824965609c26834d1c6438a143c7274",
+              "state": "1dc741d4392fe373b27df1f356be3346f7f1040005940207583a4ef6d6c92d28"
+            },
+            "problems": []
+          }
+        },
+        "coast": {
+          "query": "rq-ground&rq-scatter&rq-forest&rq-light&rq-water",
+          "craft": {
+            "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "craft-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "427c90e94ec73c42de03a4481fce08710e23319e5efb2baced3a997ac4a9ba74"
+            },
+            "craft-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "593f1806c9495ab5bbf4402dd38267c5cc5fe9adc1520febd1fa7a05c3745262"
+            },
+            "craft-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "48369bcaea7f63f377bd18e6dc74519f1a019288b7b5c2a1c580695050903973"
+            },
+            "craft-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "a224a39cd74b0ce1a6a51552fca3754e87d5ac50d3effbf9e3da645137deb28e"
+            },
+            "craft-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "73a302f291a83883c7485a3e413116f2d4503777935e56c78a1d7e16784633dd"
+            },
+            "craft-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "9c9fcf431f62c72bc3b1e9bf17dbdfa459a3a03fc91abf6f8ac2b7014767623a"
+            },
+            "problems": []
+          },
+          "showcase": {
+            "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "showcase-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "e044422365b9d34a33b60caf224a323dbc31559bbd485d4f0ab3cccfd438a93b"
+            },
+            "showcase-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "1563074018c886f68246fcf0a532e4dba500a431a37d5498e66517effdf0b5cf"
+            },
+            "showcase-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "b1da0e8f2635d217d78618e56fa398903aa149ea40307513b5058480eff1cf7f"
+            },
+            "showcase-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "a4890bd6701854a182796db8ed72bdef91fdc102e33342061322334ccaaae58c"
+            },
+            "showcase-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "f1171964dadf84aa9398ae04707a97047cc192c6b5dc4f37bca0340e18d8c0d3"
+            },
+            "showcase-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "4d4f782e85fab37dc7f983d98bfb7ed3439664fdc95bca4f5a5da437085a7a52"
+            },
+            "problems": []
+          }
+        }
+      }
+    },
+    "final-low": {
+      "mode": "shots",
+      "chrome": "158.0.8127.108",
+      "gpu": "low",
+      "native": [
+        1,
+        800,
+        600
+      ],
+      "dpr": 1,
+      "viewport": [
+        1600,
+        1000
+      ],
+      "speed": 16,
+      "durationMs": 6000,
+      "variants": {
+        "standard": {
+          "query": "rq-ground&rq-scatter&rq-forest&rq-light&rq-economy",
+          "craft": {
+            "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "craft-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "c84f158ab8f7c54fae0c57e7f726f247f3c382c26e6ca7d1b608ba3e428555d0"
+            },
+            "craft-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "04d2b6ccaa5b884a92078a181e11b13ffa7b66b40750c48fb7d5ae50482e3ac6"
+            },
+            "craft-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "886b8521052a77ef766e7259f121d15dc47b5569968edbdd9e8d1c277e8ba624"
+            },
+            "craft-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "ebd0384305ffa6b72939effa0349df284f2139b5b8c0674105a5fa605a5ea767"
+            },
+            "craft-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "840be7be8ebdf652c1769422214c0c1a584b0cf72e37c4f71a1f72b6e0008856"
+            },
+            "craft-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "ef36ca25310cac435b83bce35ce6e36408db40bd3ab24966629f85fecf2bf9c5"
+            },
+            "problems": []
+          },
+          "showcase": {
+            "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "showcase-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "82833f956ccc217cfccd5004c05f97cccd2e0e70dc49d218f616b90c9a82041c"
+            },
+            "showcase-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "2ee7b8793e2aa30bfc301622f0615e0f300181406331a50c751dc6411e2e601e"
+            },
+            "showcase-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "9c1bb953ae14ef9de3c861420e7edde20037ebc2e234a51b9c55837687bc7b6d"
+            },
+            "showcase-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "faf1e1dee1610e71aa85bd516ef9aced8e60bb196ba019a8892768e30d01c94a"
+            },
+            "showcase-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "7185a4e212fb23933a2b50adf49c0f42416b17c90f39921934c51c6af6aeb405"
+            },
+            "showcase-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "13ca0063e521c46ab4c43dd36430e5346d6e828707940887908ac7693b1e93bb"
+            },
+            "problems": []
+          }
+        }
+      }
+    },
+    "final-rtx": {
+      "mode": "shots",
+      "chrome": "158.0.8127.108",
+      "gpu": "high",
+      "native": [
+        1,
+        800,
+        600
+      ],
+      "dpr": 1,
+      "viewport": [
+        1600,
+        1000
+      ],
+      "speed": 16,
+      "durationMs": 6000,
+      "variants": {
+        "default": {
+          "query": "",
+          "craft": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "craft-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "bf690efb1c799afa51d5bb50667f75c626a5b6611814fbf180ceed01925b16b8",
+              "state": "178243ca80528c7a94850a81db6d7cab832dfb7bc9852abd7c0ed5c9fd434287"
+            },
+            "craft-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "2f56feaa6007e527a437e5dbb17b8abff8822763ad07d692e4ddab40662364ea",
+              "state": "ceca278e6e3dcf000ba2e6c0f1adfb785682f5390330479dfc330d0c31683834"
+            },
+            "craft-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "57186f5a853cd38e719e3dc7247b64097e2787693150bb3655905de6bd3aff8b",
+              "state": "dd1cd40bb566ded7bcf26df85d8ad7ab7f4b310f43f42a6720fa1083bfac599c"
+            },
+            "craft-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "a9b1ad97b895a74f7dd33651bf321142597f26f72308083a11b5baf9a41d1ba2",
+              "state": "93a5a8ede36e89e6762172ffb53091ecc2b0d7558eff7fa3108d733d0d6782b8"
+            },
+            "craft-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "9c7d19d23e179ea9fd138fb2572ed73641ed6c273859f05bab72d294f00db90d",
+              "state": "c32e79861e0c747dcfba99eb7efacf00f95d0f6f17cf1502509ce3eea37c7631"
+            },
+            "craft-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "63acbad3b637237a8dd10741684d2e8b2edb6fb3fb78b4fc50a103b55049aea8",
+              "state": "02107874b04351ddf26c1f08dd98c500281e5c4aad844c0c388b001f322af7e2"
+            },
+            "problems": []
+          },
+          "showcase": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "showcase-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "5607f9805c8df0e47619f8aa37c464c50236bb5a191eee7e7593ed44ad7ec726",
+              "state": "e6db8790f46ac435bf763396a0746a8eb2caafb27ace3bc432d3e480153b5a52"
+            },
+            "showcase-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "abf35e4b88bb6aa7b4b641b6db3e5ab99f9a3888e40ac31f4ba4c2812e8f30ba",
+              "state": "f4e36822574f092014521381651c540587681e592e996cfb7b0276c7c54a8eb3"
+            },
+            "showcase-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "76f07486310f68382d44f69bf8f075d54b27e4f09172835caf0b92dfb31e57ee",
+              "state": "50c3f3d532fcffb47abb7f5074ca82e3f6ccbe85405e3c864aea0ff64b65135d"
+            },
+            "showcase-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "a8f2eea7594dbb36105727f532a100a853bfa71a82cf3a1793f1c7cbfd6da8a8",
+              "state": "df424de49e67a4fefe7260e1f99aa16c57e6e1798bf10d1c19b31fc2713932c9"
+            },
+            "showcase-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "6db8c047d8ff887f0954506f969970a0990f63a9401ff8e38b3faad4fee51e6e",
+              "state": "4140b388a4a6c83ee5278b4e5a2aef926ae0e9a08798672119f8f1f0b6709de1"
+            },
+            "showcase-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "e7bc0e3c117bf88268568c2a3eb0ffa520d926327f5da88179b374f760e7b4e6",
+              "state": "1dc741d4392fe373b27df1f356be3346f7f1040005940207583a4ef6d6c92d28"
+            },
+            "problems": []
+          }
+        },
+        "standard": {
+          "query": "rq-ground&rq-scatter&rq-forest&rq-light&rq-economy",
+          "craft": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "craft-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "1fea2ae6e97ce60991286c117a2fd430d8974b54fca31c5cf11ea4c95c8ed725"
+            },
+            "craft-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "54ec8a0a1ce1b5cd3b49dfa899ff64dae9805f372a89a1956709fc90dda2277d"
+            },
+            "craft-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "eb420b58363212a71a30621efaab4f78672da187949aeef44a8a6dd889a1e749"
+            },
+            "craft-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "a47140b943a84dc29d0fc2320b58ebc812d31f1d7deb01c9b4f9e36a3d7e7a21"
+            },
+            "craft-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 34.454606986841746,
+                "y": 0,
+                "z": 30.61723893943361,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "25b62bb5e25be1c64d65fe548a3b57524949281dc57928ef403561600884d537"
+            },
+            "craft-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 38.470248227462456,
+                "y": 0,
+                "z": 31.456662765953357,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "c6951611ae9c92e3ba61484a95d8f483f149e438e053bf70fb83c129e394de66"
+            },
+            "problems": []
+          },
+          "showcase": {
+            "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Laptop GPU (0x0000249D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "buffer": {
+              "width": 1600,
+              "height": 924,
+              "devicePixelRatio": 1
+            },
+            "showcase-day-island": {
+              "tick": 36,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "b2e32b7de5ed2b7a0022478e126b5d03ef59bd6eeb37c0b4231c09b3a78f3f40"
+            },
+            "showcase-day-mid": {
+              "tick": 36,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "a63936fb95ad1cda4205f1c18f366973d09477f95973ebc517b8c217740aa515"
+            },
+            "showcase-day-close": {
+              "tick": 36,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "abd6011d872b7fbd719854477fb04e9247870a85431b9a0f71e431f003d5a75c"
+            },
+            "showcase-night-island": {
+              "tick": 90,
+              "camera": {
+                "x": 29.638529207611235,
+                "y": 0,
+                "z": 33.17799291826574,
+                "height": 49.79204771066541,
+                "level": "Island",
+                "followId": null
+              },
+              "rgb": "afe2705f2810892bc3254cdba9f9b7adf0a19e1d89704c1b9449441b1e972331"
+            },
+            "showcase-night-mid": {
+              "tick": 90,
+              "camera": {
+                "x": 48.52860186051198,
+                "y": 0,
+                "z": 21.677875918473283,
+                "height": 15,
+                "level": "Mid",
+                "followId": null
+              },
+              "rgb": "c80f72e3be19cd287218d6be5e600cd7faf564807dc97aa38ad4e453e1677825"
+            },
+            "showcase-night-close": {
+              "tick": 90,
+              "camera": {
+                "x": 16.53866464943566,
+                "y": 0,
+                "z": 13.538521088736069,
+                "height": 6.5,
+                "level": "Close",
+                "followId": null
+              },
+              "rgb": "7cb754468f2ee81ec0132816f02a9dd960a830fbe327f233fb789af1af11d396"
+            },
+            "problems": []
+          }
+        }
+      }
+    }
+  }
+}
