@@ -39,8 +39,8 @@ def sheet(seed):
                           + rng.uniform(0, 6.28)) for _ in range(10)) / 9
         grain = rng.standard_normal((h, w))
         pit = np.maximum(-grain - 2.15, 0)
-        pigment = 0.948 + 0.048 * wash + 0.012 * grain - 0.12 * pit
-        relief = 0.21 * wash + 0.035 * grain - 0.23 * pit
+        pigment = 0.906 + 0.092 * wash + 0.019 * grain - 0.2 * pit
+        relief = 0.29 * wash + 0.063 * grain - 0.31 * pit
         drag = 0.81
         tint = (1, 1, 1)
         if key.startswith("tile"):
@@ -49,23 +49,23 @@ def sheet(seed):
             toe = np.maximum(abs(u - 0.5) - 0.31, 0) * 0.54
             line = v - toe + wash * 0.009
             relief += 1.9 * np.tanh(d * 22) - 0.8 * bell((line - 0.087) * 85)
-            pigment += 0.104 * bell((line - 0.055) * 25) - 0.11 * bell((line - 0.087) * 90)
-            pigment -= 0.29 * np.clip((v - 0.65) / 0.28, 0, 1) + 0.165 * bell(d * 22)
+            pigment += 0.18 * bell((line - 0.054) * 25) - 0.18 * bell((line - 0.087) * 90)
+            pigment -= 0.25 * np.clip((v - 0.47) / 0.34, 0, 1) + 0.205 * bell(d * 22)
             for _ in range(13):
                 u0, v0 = rng.uniform(0, 1), rng.uniform(0.13, 0.75)
                 streak = bell((u - u0 + 0.016 * wash) * rng.uniform(45, 165))
                 stroke = streak * bell((v - v0) * rng.uniform(4, 16))
                 relief += 0.28 * stroke
-                pigment += rng.choice([-0.085, 0.12]) * stroke
-            drag = 0.62
-            tint = (0.96, 1, 1)
+                pigment += rng.choice([-0.12, 0.15]) * stroke
+            drag = 0.68 - 0.18 * bell((line - 0.048) * 19)
+            tint = (0.87, 1, 1)
         elif key in ("wood", "boards"):
             across, along = (v, u) if key == "wood" else (u, v)
             knots = np.hypot((along - 0.31) * 19, (across - 0.39) * 8)
             flow = across + 0.028 * wash + (across - 0.39) * bell(knots * 0.54)
             fibres = np.sin(86 * flow + 2.3 * np.sin(47 * flow + along * 4))
             cut = np.maximum(fibres, 0) ** 8
-            pigment += 0.04 * np.sin(24 * flow) - 0.104 * cut - 0.23 * bell(knots * 1.6)
+            pigment += 0.054 * np.sin(24 * flow) - 0.147 * cut - 0.27 * bell(knots * 1.6)
             relief -= 0.33 * cut
             if key == "boards":
                 joint = np.abs((u * 8 + 0.5) % 1 - 0.5)
@@ -77,11 +77,20 @@ def sheet(seed):
             relief *= 3.8
             drag = 0.93
         elif key == "glass":
-            glint = bell((u - v * 0.52 + 0.035) * 14) + 0.5 * bell((u - v * 0.52 - 0.08) * 40)
-            pigment = 0.99 - 0.28 * v ** 2 + 0.16 * glint
+            glint = bell((u - v * 0.52 + 0.035) * 15) + 0.5 * bell((u - v * 0.52 - 0.08) * 41)
+            glint += 0.52 * bell((u - v * 0.52 - 0.48) * 23)
+            pigment = 1 - 0.31 * v ** 2 + 0.23 * glint
             relief *= 0.15
             drag = 0.32
-            tint = np.stack([np.ones_like(v), 1 - 0.22 * v, 1 - 0.39 * v], axis=-1)
+            tint = np.stack([np.ones_like(v), 1.06 - 0.48 * v + 0.16 * glint,
+                             1.09 - 0.61 * v + 0.32 * glint], axis=-1)
+        elif key == "clay":
+            # A handful of coarse inclusions on fired clay.
+            flecks = np.random.default_rng(seed + 1)
+            for u0, v0, radius in flecks.uniform((0, 0, 0.002), (1, 1, 0.009), (142, 3)):
+                dot = bell(np.hypot(u - u0, v - v0) / radius)
+                pigment -= 0.39 * dot
+                relief -= 0.63 * dot
         elif key == "metal":
             drag = 0.37
             relief *= 0.58
@@ -119,7 +128,7 @@ def materials(stop, directory, seed):
     glass = bpy.data.materials.new("Lamplight")
     pane = glass.node_tree.nodes.get("Principled BSDF")
     pane.inputs["Emission Color"].default_value = (1, 0.36, 0.062, 1)
-    pane.inputs["Emission Strength"].default_value = 0.38
+    pane.inputs["Emission Strength"].default_value = 0.26
     pane.inputs["Roughness"].default_value = 0.32
     if stop != "map":
         tree = body.node_tree
@@ -133,6 +142,10 @@ def materials(stop, directory, seed):
             tex.image = image(directory / f"{name}.png", im)
             maps[name] = tex.outputs[0]
         tree.links.new(maps["wash"], bsdf.inputs["Base Color"])
+        lights = glass.node_tree
+        panes = lights.nodes.new("ShaderNodeTexImage")
+        panes.image = maps["wash"].node.image
+        lights.links.new(panes.outputs[0], pane.inputs["Base Color"])
         normal = tree.nodes.new("ShaderNodeNormalMap")
         tree.links.new(maps["cut"], normal.inputs["Color"])
         tree.links.new(normal.outputs[0], bsdf.inputs["Normal"])

@@ -4,7 +4,7 @@ from math import atan, cos, pi, sin, sqrt
 
 from house import BISQUE, CREAM, FIR, GILT, HOOD, INK, LAMP, LEAD, MINT, OIL, STACK
 
-SEA = ("32668a", "326f8c", "3a8298", "4398a2", "528f9e")
+SEA = ("25577e", "20688e", "287e9d", "3199a2", "338b9a")
 STONE = ("c58467", "dea27b", "ac6857", "be7862", "de9172")
 
 
