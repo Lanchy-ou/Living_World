@@ -131,3 +131,142 @@ instance and repeats all shadow casters. Its conservative Close totals
 are 397,281 for Fern Falls and 385,267 for Mountain Trail with a full
 15,000-triangle figure allowance in each pass. These bounds are separate
 from the measured frame counts.
+
+## Handoff
+
+### What changed
+
+The [lands record](../../../frontend/specimens/clay/lands.record.json)
+counts 338,991 triangles across 486 rows and 1,458 mesh nodes. All 477
+prior rows and 1,431 prior nodes retain their transforms, index and vertex
+streams. The 27 new copies each have minimum Y = 0, a single clay material,
+colour and glaze. The four fir roots planted on ledges use the measured
+0.65 local centre height shared by all three copies.
+
+Three isolated workers supplied `canopy.py`, `ridge.py` and `brook.py`.
+I integrated their modules, registered the nine pieces, built the complete
+GLB, checked the numbers, assembled both boards and verified the results.
+The only shared stage change lets a dev board include a vertical interval
+above a ground tile when culling. Other boards keep zero rise.
+
+### Commands and results
+
+The final commands below passed with exit code 0. The checkout is
+`F:\p35-w1\vis11\Living_World`. The environment used
+`LIVING_WORLD_TMP=F:\li-tmp` with `DEEPSEEK_API_KEY` unset. Under that
+root, C means `VIS-11-fern-falls`. The workers used `VIS-11A-canopy`,
+`VIS-11B-ridge` and `VIS-11C-river`. Blender is
+`E:\Tools\blender-5.2.5-windows-x64\blender.exe` and Chrome is
+`C:\Program Files\Google\Chrome\Application\chrome.exe`.
+
+- Each worker ran the unmodified lands builder twice in scratch with its
+  own module registered, checked the exported coordinates and counts,
+  ran the builder tests and Ruff on its module, and rendered the complete
+  set of plates. Blender 5.2.5 LTS ran in background mode with
+  `--factory-startup --python-exit-code 1 --python <scratch>/bench.py -- <scratch>/first/lands.glb <nodes>`.
+  `python <scratch>/plates.py plates` assembled the WebPs from 54 neutral
+  distance views and nine details.
+- In the joined branch,
+  `python tools/blender/lands/build.py --blender $blender --out <dir>`
+  ran with `$C/first`, `$C/second` and `frontend/specimens/clay`.
+  `python $C/verify.py lands first second` confirmed three identical
+  GLBs, records and catalogues and compared the old streams with the
+  baseline. Final GLB SHA-256 is
+  `e6565999b6ff03a0368879ac4320e9fbaf3633a3c4e1991e3c7b8285ce11a369`.
+  `python tools/blender/lands/test_build.py -v` passed 2/2 including
+  synthetic rejection cases. No real piece was refused.
+- `pnpm --dir frontend install --offline --frozen-lockfile` then
+  `pnpm --dir frontend run` with `lint`, `typecheck`, `build`,
+  `test:schema` and `test` passed. Schema checks passed 17 + 3 + 4.
+  The full suite passed 324/324 with none skipped. Five existing warnings
+  remain in generated files and the existing Vite chunk warning persists.
+- Against a local Vite server, ran
+  `python frontend/tests/kit-lands-capture.py --chrome $chrome --url http://127.0.0.1:5346 --out $C/publish --landforms valley --sheets scatter --quality 79 --measure`
+  and the same command with `--valley --quality 85 --measure` in place
+  of the sheet options. The latter checks ground coverage at every trail
+  point. After shifting only the Wide trail framing, `python $C/wide.py`
+  used the same capture sampler on both updated views and verified the
+  previous Copper Cove Mid counts. The replacement Wide day capture and
+  daylight and night measurements are used here.
+- `python $C/controls.py` checked keyboard and pointer controls, the
+  valley menu, a single canvas and a 390 × 844 viewport. `python $C/wheel.py`
+  sampled the six pans above. `node $C/portable.mjs` built local
+  single-file studies. `python $C/offlineall.py` checked both files in
+  offline Chrome, including the 24 positions, camera tracking, terrain
+  coverage, return to Wide and the narrow layout. No network requests
+  or page errors occurred. The standalone HTML files stay in scratch.
+- The worker ran the read-only `VIS-11C-river/trail.py` probe against the
+  unchanged v2 kernel. `python $C/route-check.py` compared the browser
+  positions to its exact input. The probe used no running service.
+  To reproduce the path checks in a backend Python environment, set
+  `backend/src` on the import path and run the following from the repository root.
+
+```python
+from pathlib import Path
+import tomllib
+from living_island.world.v2.engine.kernel import path
+from living_island.world.v2.engine.state import StaticMap
+from living_island.world.v2.protocol import Coord
+
+cfg = tomllib.loads(Path("content/worlds/default.toml").read_text("utf8"))["map"]
+points = [(13,17),(13,16),(12,16),(11,16),(10,16),(9,16),(9,15),(9,14),
+          (10,14),(11,14),(12,14),(13,14),(13,13),(13,12),(12,12),(11,12),
+          (10,12),(9,12),(9,11),(9,10),(10,10),(11,10),(11,9),(11,8)]
+
+def fixture(cut=None):
+    grass = set(points) - {cut}
+    rows = tuple(tuple("grass" if (x, y) in grass else "rock" for x in range(24))
+                 for y in range(24))
+    return StaticMap(rows, {"grass": cfg["step_cost_grass"]},
+                     cfg["walk_cost_budget_per_tick"], frozenset({"rock"}))
+
+known = set(range(24 * 24))
+route = tuple(Coord(x=x, y=y) for x, y in points)
+for seq in (route, route[::-1]):
+    assert path(fixture(), known, seq[0], seq[-1]).steps == seq[1:]
+assert path(fixture(), known, route[0], Coord(x=10, y=8)) == "PATH_BLOCKED"
+assert path(fixture((13, 13)), known, route[0], route[-1]) == "NO_PATH"
+```
+
+- `python $C/watch-check.py` tested the production build with Chinese
+  `showcase-day1` and English `craft-scripted` at tick 1 across all
+  three Watch stops. No kit loads or page errors occurred.
+  `python $C/dist-check.py` matched the 1,242 production paths and
+  hashes from the unchanged VIS-01 frontend. Evidence checks decoded
+  all 24 WebPs totalling 2,485,604 bytes, matched every link and checked the 600,000-byte limit.
+  `git diff --check` and `git diff --cached --check` passed.
+
+### Deviations
+
+The fir was simplified for repetition without changing its limits.
+One fern exported a signed negative zero at ground level. The geometry
+test now uses exact numeric equality for both signs of zero.
+The first flat culling window exposed a gap below the lookout. The
+corrected projection includes the full two or four units of possible
+rise and the browser regression visits all 24 points.
+The presentation offers separate landscape and trail views to preserve
+the original composition while showing a route at human scale.
+
+### Open questions
+
+Should a future pack add a walkable approach with existing terrain costs?
+Should hills change visibility or stamina? Those choices need separate
+owner and engine decisions. The art grants no traversal of rock.
+
+### Required fields
+
+1. `base_commit` / `result_commit` — `2beedf399c6d65b5a3833ec9048eb9e95061232e` /
+   `69e5c64e083b9afe22498683a149b2a3835b3838`. The following commit records this handoff.
+2. `status` — `READY_FOR_REVIEW`. Gate 2 remains independent.
+3. `scope_changed` — The owner asked whether the mountain could be
+   climbed. I added a separate visual study and a disposable movement
+   probe within Lane B. No rule or production change was authorized.
+4. `human_interventions` — 1 question about access after the art selection.
+5. `rework_rounds` — 0 external review rounds. Internal visual and
+   technical corrections are described above.
+6. `verification` — Gate 1 passed, including 324 frontend tests, 24 schema
+   checks, 2 builder tests and the measurements above. `NOT_RUN` for the
+   backend and contract CI suites on this art card, live or paid runs,
+   PR CI, independent Gate 2 and owner acceptance.
+7. `open_questions` — Art approval and the semantics of future terrain.
+   No production promotion, PR or merge.
