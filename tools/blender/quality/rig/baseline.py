@@ -52,7 +52,7 @@ def main():
     stops = {name: extract(source, raw[28 + size:], suffix, OUT / f"{name}.glb")
              for name, suffix in [("close", ""), ("mid", "_mid"), ("map", "_map")]}
     manifest = dict(id="baseline", title="Shore cottage", approach="VIS-10 · Copper Cove",
-                    stops=stops, textures=[], footprint=[3, 2],
+                    watchClay=True, stops=stops, textures=[], footprint=[3, 2],
                     anchor="centred, ground y=0, street +Z")
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
                                        encoding="utf8", newline="\n")

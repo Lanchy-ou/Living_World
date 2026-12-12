@@ -119,7 +119,11 @@ export interface Look {
 
 function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][]; hasRelief: boolean }, figure = false,
   glow?: { value: number }) {
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
+  const physical = import.meta.env?.DEV && !ground && !glow && new URLSearchParams(location.search).has("hq-physical");
+  const mat = physical ? new THREE.MeshPhysicalMaterial({
+    vertexColors: true, roughness: .8, clearcoat: figure ? 0 : .8, clearcoatRoughness: .21,
+    sheen: figure ? .7 : 0, sheenColor: 0xffc391, sheenRoughness: .72,
+  }) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
   mat.userData.look = look;
   mat.customProgramCacheKey = () => ground ? "clay-ground" : figure ? "clay-figure" : glow ? "clay-fire" : "clay";
   if (ground) {
@@ -171,6 +175,19 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
           clayCoverA = coverA;
           clayCoverB = coverB;
         #endif`);
+    if (import.meta.env?.DEV && physical) {
+      // The GLBs carry continuous glaze but no garment IDs. Isolate the
+      // red tunic pigment on Ella for this study. Skin and hair stay matte.
+      shader.fragmentShader = shader.fragmentShader.replace("#include <lights_physical_fragment>", `
+        roughnessFactor = mix(roughnessFactor, .09, smoothstep(.8,1.,clayGlaze));
+        #include <lights_physical_fragment>
+        #ifdef USE_CLEARCOAT
+          material.clearcoat *= smoothstep(.0,.25,clayGlaze);
+        #endif
+        #ifdef USE_SHEEN
+          material.sheenColor *= smoothstep(.09,.21,diffuseColor.r-2.6*diffuseColor.g);
+        #endif`);
+    }
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>
         uniform sampler2D clayStamp;

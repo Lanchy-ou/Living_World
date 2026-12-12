@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
+import type { experiment } from "./hq/study.ts";
 
 export function makeLens() {
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 });
@@ -27,7 +28,7 @@ export function makeLens() {
       }`,
   });
   const output = new FullScreenQuad(lens);
-  return {
+  const api = {
     resize(w: number, h: number) {
       target.setSize(w, h);
       lens.uniforms.pixel.value.set(1 / w, 1 / h);
@@ -45,4 +46,10 @@ export function makeLens() {
     },
     dispose() { target.dispose(); lens.dispose(); output.dispose(); },
   };
+  type Post = NonNullable<ReturnType<typeof experiment>["post"]>;
+  const lensApi: typeof api & { configure?: (post: Post) => void } = api;
+  if (import.meta.env.DEV) {
+    lensApi.configure = post => Object.assign(api, post(target, lens, output));
+  }
+  return lensApi;
 }

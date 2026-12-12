@@ -2,6 +2,7 @@
   "id": "baseline",
   "title": "Shore cottage",
   "approach": "VIS-10 · Copper Cove",
+  "watchClay": true,
   "stops": {
     "close": {
       "file": "close.glb",
