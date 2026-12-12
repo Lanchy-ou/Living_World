@@ -100,6 +100,250 @@
           "sha256": "19016dd224387ef24e824002d8177068fc3a3051b160bd6f276b691c164c78a1"
         }
       }
+    },
+    "harbour_beacon": {
+      "source": "harbour_beacon",
+      "kit": "village",
+      "seed": 898175612,
+      "footprint": [
+        2,
+        2
+      ],
+      "doors": [
+        [
+          0.0,
+          -0.9,
+          0.0,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "harbour_beacon-close.glb",
+          "triangles": 19636,
+          "primitives": 3,
+          "bytes": 1047824,
+          "sha256": "5a49a5d8d4998b619a9b1fdf0c56cac17b6639b6c32bb4b1449aba11efddf883"
+        },
+        "mid": {
+          "file": "harbour_beacon-mid.glb",
+          "triangles": 4784,
+          "primitives": 3,
+          "bytes": 292400,
+          "sha256": "b0b314f6681cb00f820344a5595f07a47e56bc14bfb1628bec421fff53e92b7d"
+        },
+        "map": {
+          "file": "harbour_beacon-map.glb",
+          "triangles": 460,
+          "primitives": 2,
+          "bytes": 16076,
+          "sha256": "0c4c53d84a936cd2126beb08fc1e2a8cf76fba9f861f711c009492ee237992fc"
+        }
+      }
+    },
+    "net_rack": {
+      "source": "net_rack",
+      "kit": "village",
+      "seed": 2854138112,
+      "footprint": [
+        2,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "net_rack-close.glb",
+          "triangles": 5828,
+          "primitives": 1,
+          "bytes": 401512,
+          "sha256": "54801ff2e435a7ba09f933649116ba4001655c6313f4512c0417e55789ac5fd8"
+        },
+        "mid": {
+          "file": "net_rack-mid.glb",
+          "triangles": 1804,
+          "primitives": 1,
+          "bytes": 139580,
+          "sha256": "dfcb9ca7291db00233826dc4996713eeafeda0116e5f50ebb120cf3a641a0d8f"
+        },
+        "map": {
+          "file": "net_rack-map.glb",
+          "triangles": 216,
+          "primitives": 1,
+          "bytes": 16444,
+          "sha256": "3ab26262137483de1081de1c91328c83926c40fbbf4a29f009df7051fb8812e7"
+        }
+      }
+    },
+    "beached_hull": {
+      "source": "beached_hull",
+      "kit": "village",
+      "seed": 1608810129,
+      "footprint": [
+        2,
+        1
+      ],
+      "doors": [],
+      "stops": {
+        "close": {
+          "file": "beached_hull-close.glb",
+          "triangles": 1954,
+          "primitives": 1,
+          "bytes": 164296,
+          "sha256": "1254487198a7d96d9b7b84fc63c4d8f6364a3bfee776de08cd2d5ee9a6325cb0"
+        },
+        "mid": {
+          "file": "beached_hull-mid.glb",
+          "triangles": 990,
+          "primitives": 1,
+          "bytes": 106704,
+          "sha256": "a960106c5f5e659dfab271c12631c52af508bc09d8c8ce42f828eae1590b9dd5"
+        },
+        "map": {
+          "file": "beached_hull-map.glb",
+          "triangles": 136,
+          "primitives": 1,
+          "bytes": 8480,
+          "sha256": "1a15eecbf244f9bdc1efb61a2e77ef8f460b92615a50fa33b3bfa7cab4bc9738"
+        }
+      }
+    },
+    "house_inn": {
+      "source": "house_inn",
+      "kit": "village",
+      "seed": 1493546072,
+      "footprint": [
+        4,
+        2
+      ],
+      "doors": [
+        [
+          -0.5,
+          -1.0,
+          0.06,
+          0
+        ],
+        [
+          -0.5,
+          1.0,
+          0.06,
+          180
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_inn-close.glb",
+          "triangles": 48656,
+          "primitives": 3,
+          "bytes": 3007320,
+          "sha256": "c7de2e76a74b46ce7265e6a92c4e9269548920fe74b2ec2b86ccce4af691b110"
+        },
+        "mid": {
+          "file": "house_inn-mid.glb",
+          "triangles": 7986,
+          "primitives": 3,
+          "bytes": 828468,
+          "sha256": "e02439296ed99b667213c719c5ecdfd127da9914403f33a4a172c0fd9bce909e"
+        },
+        "map": {
+          "file": "house_inn-map.glb",
+          "triangles": 632,
+          "primitives": 2,
+          "bytes": 46900,
+          "sha256": "4a8905b47295d15a39ba5d92bc25981a803a81de48019d351b4cd4e199679123"
+        }
+      }
+    },
+    "house_mill": {
+      "source": "house_mill",
+      "kit": "village",
+      "seed": 1228758728,
+      "footprint": [
+        4,
+        2
+      ],
+      "doors": [
+        [
+          -0.5,
+          -1.0,
+          0.0,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_mill-close.glb",
+          "triangles": 39148,
+          "primitives": 3,
+          "bytes": 2440812,
+          "sha256": "9076ee546c1a3daf695263d6290878fce5725fefec211023757765438bb95e9d"
+        },
+        "mid": {
+          "file": "house_mill-mid.glb",
+          "triangles": 6188,
+          "primitives": 3,
+          "bytes": 612800,
+          "sha256": "a84202b2dce3c06528e8012c9a2d94c00a8ae49a2665a7347d24f6f088f9ec54"
+        },
+        "map": {
+          "file": "house_mill-map.glb",
+          "triangles": 384,
+          "primitives": 2,
+          "bytes": 26512,
+          "sha256": "27d78af22c217896214ea647f59a1178f4aa61502bc00e410e14cdafcb2365d8"
+        }
+      }
+    },
+    "house_market_hall": {
+      "source": "house_market_hall",
+      "kit": "village",
+      "seed": 2599897936,
+      "footprint": [
+        3,
+        2
+      ],
+      "doors": [
+        [
+          -1.0,
+          -1.0,
+          0.0,
+          0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0
+        ],
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0
+        ]
+      ],
+      "stops": {
+        "close": {
+          "file": "house_market_hall-close.glb",
+          "triangles": 24056,
+          "primitives": 2,
+          "bytes": 1344936,
+          "sha256": "e3595a392b825dd14510baa8182f25b6b8a8569537a12a8eee948e30e3fdb98c"
+        },
+        "mid": {
+          "file": "house_market_hall-mid.glb",
+          "triangles": 5332,
+          "primitives": 2,
+          "bytes": 496572,
+          "sha256": "ac169491b0c349c9c81c6e53a3bca3f980c6d575d0dcd4b370e52529f425f988"
+        },
+        "map": {
+          "file": "house_market_hall-map.glb",
+          "triangles": 408,
+          "primitives": 2,
+          "bytes": 24616,
+          "sha256": "4f03eab2d0644db25aa7b6bdbec5e666c2cbf13250760e367a1c3b61bac95869"
+        }
+      }
     }
   }
 }

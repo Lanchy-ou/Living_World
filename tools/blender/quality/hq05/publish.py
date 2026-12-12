@@ -5,8 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy
-import kiln  # HQ-04 shared materials and HQ-01B's relief bake.
-from kit import ROOT, Stock, lot_seed
+from kit import PATCHES, ROOT, Stock, lot_seed, materials_at
 from mathutils import Matrix
 from packing import STOPS, catalogue, digest, pack, write_json
 
@@ -27,7 +26,7 @@ def gltf_transform(matrix):
 def make(name, bench, materials, scratch):
     bpy.ops.object.select_all(action="DESELECT")
     for label, part in [(name, bench), *bench.links.items()]:
-        obj = part.mesh(label, kiln.PATCHES)
+        obj = part.mesh(label, PATCHES)
         obj.select_set(True)
         if part.icon:
             obj.data.uv_layers.remove(obj.data.uv_layers.active)
@@ -67,7 +66,7 @@ def build(task, title, approach, builders, *, sources=None, additional=None):
     sheets = {}
     for stop in STOPS:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        materials = kiln.materials(stop, scratch, SEED)
+        materials = materials_at(stop, scratch, SEED)
         for name in names:
             row = rows[(sources or {}).get(name, name)]
             seed = args.seed if name == "shore_cottage" else lot_seed(args.seed, name)

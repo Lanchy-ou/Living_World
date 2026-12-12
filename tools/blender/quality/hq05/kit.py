@@ -9,10 +9,14 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path[:0] = [str(HERE.parent / task) for task in ("hq04", "hq01c", "hq01b")]
+sys.path[:0] = [str(HERE)] + [str(HERE.parent / task) for task in ("hq04", "hq01c", "hq01b")]
 import cottage
+import kiln
 import roof
 from workshop import Bench
+
+PATCHES = kiln.PATCHES
+materials_at = kiln.materials
 
 PINE = "b37e50"
 OAK = "805238"
