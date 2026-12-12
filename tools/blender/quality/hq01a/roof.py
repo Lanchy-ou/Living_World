@@ -60,7 +60,9 @@ def course(b, row):
         offset = rng.uniform(-0.006, 0.006)
         gain = rng.uniform(0.94, 1.06)
         rot = (rng.uniform(-0.006, 0.006), rng.uniform(-0.016, 0.016), rng.uniform(-0.017, 0.017))
-        shape = tile(round(right - left - 0.005, 6), length, b.stage >= 2, rng.choice([-0.003, 0.001, 0.005]))
+        # A five-thousandth seam is only 0.4 device pixels at Mid. Let the dark deck read.
+        joint = 0.005 if b.close else 0.012
+        shape = tile(round(right - left - joint, 6), length, b.stage >= 2, rng.choice([-0.003, 0.001, 0.005]))
         if not b.close:
             # Keep just the cut face and four exposed edges of the nose.
             # The deck and bargeboards close the sides. The next row hides the head.
