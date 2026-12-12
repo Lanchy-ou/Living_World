@@ -6,6 +6,7 @@ import type { TerrainField } from "./field.ts";
 import { figureMaterial } from "./material.ts";
 import type { ResidentDesign } from "./residents/identity.ts";
 import type { ResidentView } from "./residents/index.ts";
+import { slopePose } from "./residents/slope.ts";
 import type { Stance } from "./residents/work.ts";
 
 type Standard = THREE.MeshStandardMaterial;
@@ -59,7 +60,7 @@ export interface FigureOptions {
   apple: THREE.BufferGeometry;
   /** The stage's clay material: the figures share its look, and the apples use it as it is. */
   clay: THREE.Material;
-  field: Pick<TerrainField, "sample">;
+  field: Pick<TerrainField, "sample"> & ({ hasRelief?: false } | Pick<TerrainField, "hasRelief" | "groundY" | "normal">);
   /** One entry per roster row, in roster order. */
   roster: readonly { id: string; design: ResidentDesign }[];
   /** Present only for a file with entities; without it no view asks for a stance or an item. */
@@ -170,6 +171,8 @@ export function makeFigures({ library, apple, clay, field, roster, work }: Figur
     }
     return {
       id, design, outer, body, contact, apples, item, grey: figure.grey, greyed: false,
+      slope: field.hasRelief ? slopePose(body, contact, field) : null,
+      motion: undefined as ReturnType<ReturnType<typeof slopePose>["apply"]>, lying: false,
       canteen: body.getObjectByName(design.asset + "-canteen")!,
       standing, head: standing, stance: null as Stance | null,
       pose(stance: Stance) {
@@ -236,6 +239,8 @@ export function makeFigures({ library, apple, clay, field, roster, work }: Figur
         f.body.rotation.x = lying ? -Math.PI / 2 : 0;
         f.body.position.set(0, lying ? f.back : view.bob, lying ? f.height / 2 : 0);
         f.contact.scale.set(lying ? 0.3 : 0.27, 1, lying ? 0.58 : 0.2);
+        f.lying = lying;
+        f.motion = f.slope?.apply(view, ground);
         f.apples.forEach((mesh, i) => { mesh.visible = i < view.handApples; });
         f.canteen.visible = view.canteenServings !== null;
         if (f.greyed !== view.greyed) {
@@ -268,7 +273,7 @@ export function makeFigures({ library, apple, clay, field, roster, work }: Figur
         f.box.max.set(view.footprint.x + r, ground + 1.3, view.footprint.z + r);
         next += [view.id, x.toFixed(3), z.toFixed(3), view.yaw.toFixed(3), view.bob.toFixed(3), view.pose,
           view.handApples, view.canteenServings !== null, view.greyed, view.stance, view.rule,
-          carried ? view.carried!.id : ""].join() + ";";
+          carried ? view.carried!.id : "", f.motion?.stride, f.motion?.lean].join() + ";";
       }
       for (const f of figures) f.outer.visible = shown.has(f.id);
       const changed = next !== key;
@@ -289,7 +294,7 @@ export function makeFigures({ library, apple, clay, field, roster, work }: Figur
       return figures.filter(f => f.outer.visible).map(f => ({
         id: f.id, asset: f.design.asset,
         x: f.outer.position.x, y: f.outer.position.y, z: f.outer.position.z, yaw: f.outer.rotation.y,
-        lying: f.body.rotation.x !== 0, lift: f.body.position.y, greyed: f.greyed,
+        lying: f.lying, lift: f.body.position.y, greyed: f.greyed, ...f.motion,
         apples: f.apples.filter(mesh => mesh.visible).length, canteen: f.canteen.visible,
         contact: [f.contact.scale.x, f.contact.scale.z],
         // The work stance on show, the library meshes in its hands, and the standing hand's item.
@@ -321,6 +326,7 @@ export function makeFigures({ library, apple, clay, field, roster, work }: Figur
       for (const { paint } of sitters.values()) paint?.map?.dispose();
       shadow.dispose();
       contactShape.dispose();
+      for (const f of figures) f.slope?.dispose();
     },
   };
 }

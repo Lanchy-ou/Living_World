@@ -1,3 +1,6 @@
+import { groundSheet, relief } from "./relief.ts";
+export { LEVEL_HEIGHT } from "./relief.ts";
+
 /** The importer admits exactly these symbols. Coordinates are tile units, with +z down a row. */
 // Beach, grass and woods take the landform kit's clays of sand, grass and forest floor
 // (ART-05). The kit has no sea bed under resin, rock field, spring ground or damp moss, so
@@ -36,7 +39,8 @@ const SHORE = 0.3;
 /** The rolled bank: level ground, a rounded shoulder, then the bed under the water. */
 export const bank = (sea: number) => -1.09 * smooth(Math.min(1, Math.max(0, (sea - 0.32) / 0.36)));
 
-export function terrainField(rows: readonly string[]) {
+export function terrainField(rows: readonly string[], elevations?: readonly (readonly number[])[]) {
+  const { lift, minY, maxY, hasRelief } = relief(rows, elevations);
   const width = rows[0].length, height = rows.length;
   const tile = (x: number, z: number) => (rows[z]?.[x] ?? "~") as Symbol;
   let seed = 2166136261;
@@ -83,7 +87,7 @@ export function terrainField(rows: readonly string[]) {
     return (at(i, j) * (1 - fu) + at(i + 1, j) * fu) * (1 - fv) + (at(i, j + 1) * (1 - fu) + at(i + 1, j + 1) * fu) * fv;
   }
 
-  function sample(x: number, z: number) {
+  function profile(x: number, z: number) {
     const loose = (Math.cos(Math.PI * x) ** 2 + Math.cos(Math.PI * z) ** 2) / 2;
     const bx = x + 0.55 * loose * drift(x, z, 11), bz = z + 0.55 * loose * drift(x, z, 12);
     const { sea: wide, land } = broad(bx, bz);
@@ -111,7 +115,27 @@ export function terrainField(rows: readonly string[]) {
     // The tile's own symbol where its cover leads (so a cave or orchard tile names itself).
     const here = tile(Math.floor(x), Math.floor(z));
     const symbol: Symbol = coverOf[here] === dominant ? here : covers[dominant];
-    return { symbol, rgb, cover, sea, y: bank(sea) };
+    const shore = bank(sea);
+    return { symbol, rgb, cover, sea, bank: shore, y: shore + lift(x, z, sea) };
+  }
+
+  // The same triangulation drives the mesh and the moving feet. Keep lightweight
+  // consumers (e.g. a list of landmarks) independent of tessellation.
+  let mesh: ReturnType<typeof groundSheet> | undefined;
+  const sheet = () => mesh ??= groundSheet({ width, height, sample: profile });
+  const groundY = (x: number, z: number) => sheet().groundY(x, z);
+  function sample(x: number, z: number) {
+    const p = profile(x, z);
+    if (hasRelief) p.y = groundY(x, z);
+    return p;
+  }
+  function normal(x: number, z: number) {
+    // A centred difference over the finest grid smooths out triangle edges.
+    const d = 1 / 8;
+    const nx = groundY(x - d, z) - groundY(x + d, z);
+    const nz = groundY(x, z - d) - groundY(x, z + d);
+    const len = Math.hypot(nx, 2 * d, nz);
+    return { x: nx / len, y: 2 * d / len, z: nz / len };
   }
 
   const landmarks: Landmark[] = [];
@@ -127,7 +151,8 @@ export function terrainField(rows: readonly string[]) {
         sleeperLine: [{ x: x + 0.04, z: stand.z }, { x: x + 0.96, z: stand.z }] });
     }
   }
-  return { width, height, seed, sample, landmarks, scatter: islandScatter(tile, width, height, seed, landmarks), land };
+  return { width, height, seed, sample, sheet, groundY, normal, hasRelief, minY, maxY,
+    landmarks, scatter: islandScatter(tile, width, height, seed, landmarks), land };
 }
 
 /** The kit's trees Watch draws. None has the fruit tree's light yellow-green crown. */

@@ -14,6 +14,8 @@ export interface ResidentView {
   readonly yaw: number;
   readonly pose: "upright" | "walking" | "sleeping" | "dead";
   readonly bob: number;
+  /** Fraction of a recorded segment, for foot placement on relief. */
+  readonly stride?: { readonly t: number; readonly from: GroundPoint; readonly to: GroundPoint };
   readonly corpseId: string | null;
   readonly greyed: boolean;
   readonly tag: string;
@@ -33,8 +35,8 @@ export interface ResidentView {
 const sameTile = (a: Tile, b: Tile) => a.x === b.x && a.y === b.y;
 type Move = Extract<WorldEvent, { type: "resident_moved" }>["payload"];
 
-/** Accept a whole recorded chain or fall back to the two physical snapshots. */
-function route(before: Tile, now: Tile, moves: readonly Move[]): Tile[] {
+/** A broken chain may slide between snapshots but gives no evidence for a stride. */
+function route(before: Tile, now: Tile, moves: readonly Move[]): Tile[] | null {
   const path = [before];
   for (const { from, to } of moves) {
     if (!sameTile(from, path[path.length - 1])) break;
@@ -43,7 +45,7 @@ function route(before: Tile, now: Tile, moves: readonly Move[]): Tile[] {
   if (path.length === moves.length + 1 && sameTile(path[path.length - 1], now)) {
     return path.filter((tile, i) => i === 0 || !sameTile(path[i - 1], tile));
   }
-  return Math.max(Math.abs(now.x - before.x), Math.abs(now.y - before.y)) === 1 ? [before, now] : [now];
+  return null;
 }
 
 interface Step {
@@ -55,6 +57,7 @@ interface Line { tick: number; id: string }
 type Slot = ReturnType<typeof frameSlots>[number];
 interface Beat extends Slot {
   steps: Step[];
+  animateStride: boolean;
   lastYaw: number;
   socialYaw: number | null;
   line: Line | null;
@@ -133,7 +136,11 @@ function buildBeat(bundle: ReplayBundle, tick: number, previous: ReadonlyMap<str
       held.set(row.id, since);
       if (carried === null || since >= held.get(carried.id)!) carried = row;
     }
-    const path = prior ? route(prior.tile, slot.tile, events.moves.get(id) ?? []) : [slot.tile];
+    const before = prior?.tile ?? slot.tile;
+    const chain = prior ? route(before, slot.tile, events.moves.get(id) ?? []) : [slot.tile];
+    const animateStride = !!bundle.terrain && chain !== null;
+    const adjacent = Math.max(Math.abs(slot.tile.x - before.x), Math.abs(slot.tile.y - before.y)) === 1;
+    const path = chain ?? (adjacent ? [before, slot.tile] : [slot.tile]);
     const steps: Step[] = [];
     let from = prior?.work?.position ?? prior?.position ?? slot.position;
     for (let i = 1; i < path.length; i++) {
@@ -156,7 +163,7 @@ function buildBeat(bundle: ReplayBundle, tick: number, previous: ReadonlyMap<str
     }
     const latest = events.lines.get(id) ?? prior?.line;
     const line = latest && tick - latest.tick <= 3 ? latest : null;
-    result.set(id, { ...slot, steps, lastYaw, socialYaw, line, work, held, carried, bed: sleepers?.get(id) ?? null });
+    result.set(id, { ...slot, steps, animateStride, lastYaw, socialYaw, line, work, held, carried, bed: sleepers?.get(id) ?? null });
   }
   return result;
 }
@@ -170,6 +177,7 @@ function sample(beat: Beat, design: ResidentDesign, fraction: number, reducedMot
   let position = beat.position;
   let yaw = beat.lastYaw;
   let bob = 0;
+  let stride: ResidentView["stride"];
   if (walking) {
     const along = fraction * beat.steps.length;
     const index = Math.floor(along);
@@ -180,7 +188,10 @@ function sample(beat: Beat, design: ResidentDesign, fraction: number, reducedMot
       z: segment.from.z + t * (segment.to.z - segment.from.z),
     };
     yaw = segment.yaw;
-    if (!reducedMotion) bob = .035 * Math.abs(Math.sin(2 * Math.PI * t));
+    if (!reducedMotion) {
+      if (beat.animateStride) stride = { t, from: segment.from, to: segment.to };
+      bob = .035 * Math.abs(Math.sin(2 * Math.PI * t));
+    }
   }
   // A figure takes its stance once it has arrived. Speech does not turn a working figure.
   const work = pose === "upright" ? beat.work : null;
@@ -189,7 +200,7 @@ function sample(beat: Beat, design: ResidentDesign, fraction: number, reducedMot
   // A sleeper of a shelter lies in its slot.
   if (pose === "sleeping" && beat.bed) ({ position, yaw } = beat.bed);
   return {
-    id: resident.id, design, tile: beat.tile, position, yaw, pose, bob,
+    id: resident.id, design, tile: beat.tile, position, yaw, pose, bob, ...(stride && { stride }),
     corpseId, greyed: pose === "dead", tag: design.letter + (pose === "dead" ? " ×" : ""),
     handApples: Math.min(resident.fruit_count, 2), canteenServings: resident.canteen_servings,
     bubbleId: beat.line?.id ?? null, stance: work?.stance ?? null, rule: work?.rule ?? null,
