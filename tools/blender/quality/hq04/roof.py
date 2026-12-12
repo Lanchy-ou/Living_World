@@ -19,7 +19,9 @@ def pitch(b):
     for front in (True, False):
         with b.frame((0, 0, CROWN), turn=0 if front else pi, tilt=PITCH):
             if b.icon:
-                b.box((0, -RUN / 2, 0), (3.32, RUN + 0.036, 0.108), "3b6979")
+                for j in range(7):
+                    with b.frame((0, -RUN + j*RUN/7, 0.019), tilt=-0.124):
+                        b.box((0, 0.112, 0), (3.32, 0.235, 0.077), "406c79")
                 continue
             # Deck and underside of the boxed eave. Leave room for the hood.
             cut = 0.417 if front else 0

@@ -2,7 +2,8 @@
 
 from math import cos, pi, sin
 
-from roof import CLAY, COPPER, DECK, OAK, SALT
+import fittings
+from roof import COPPER, DECK, OAK, SALT
 
 PINE = "ae805b"
 DEEP = "4d332b"
@@ -25,6 +26,12 @@ def frame(b):
     for turn in range(4):
         w, d = (1.47, 0.975) if turn % 2 == 0 else (0.975, 1.47)
         with b.frame(turn=turn * pi/2):
+            if b.close:
+                count = (7, 5)[turn%2]
+                span = (w*2+0.05)/count
+                for j in range(count):
+                    b.box(((j-count/2+0.5)*span, -d-0.004, 0.102), (span-0.006, 0.074, 0.19),
+                          ("c39878", "be9178", "b98872")[j%3], 0.009, "stone")
             b.box((-w+0.021, -d+0.019, 0.835), (0.117, 0.117, 1.325), OAK, 0.009, "wood")
             b.box((0, -d, 1.446), (2*w, 0.118, 0.134), OAK, 0.008, "wood")
             b.box((0, -d, 0.225), (2*w, 0.084, 0.085), "82563d", 0.006, "wood")
@@ -93,9 +100,12 @@ def porch(b):
     hood(b)
     b.box((0, -1.174, 0.062), (0.93, 0.481, 0.124), "bb9676", 0.021, "stone")
     b.box((0, -1.096, 0.158), (0.818, 0.353, 0.107), "dcbb91", 0.014, "stone")
+    if b.close:
+        b.box((0, -1.411, 0.063), (0.833, 0.015, 0.074), "c4a281", 0.005, "wave")
     with b.frame((0.318, -1.021, 0.786), turn=-0.61):
         b.box((-0.316, 0, 0), (0.637, 0.054, 1.154), "84472e", 0.008, "wood")
         if b.close:
+            fittings.handle(b)
             for i in range(5):
                 b.box((-0.062 - i*0.126, -0.029, 0), (0.123, 0.036, 1.137),
                       ("ac6842", "ab6746", "ae6946")[i%3], 0.004, "wood")
@@ -107,10 +117,19 @@ def porch(b):
                         BRASS, "metal")
     for sign in (-1, 1):
         b.box((sign*0.367, -1.021, 0.827), (0.105, 0.169, 1.269), OAK, 0.009, "wood")
+        if not b.icon:
+            b.box((sign*0.367, -1.043, 0.273), (0.137, 0.176, 0.142), "a26747", 0.006, "wood")
+            b.box((sign*0.367, -1.109, 0.82), (0.044, 0.027, 0.982), "996346", 0.005, "wood")
+        if b.close:
+            b.box((sign*0.367, -1.077, 1.314), (0.133, 0.159, 0.088), "ae704e", 0.006, "wood")
+            for z in (0.282, 1.309):
+                fittings.tack(b, sign*0.367, -1.132 if z < 1 else -1.157, z, 0.017)
     b.box((0, -1.109, 1.405), (0.889, 0.264, 0.112), "895035", 0.008, "wood")
+    if b.close:
+        b.box((0, -1.241, 1.401), (0.828, 0.016, 0.072), "ad6946", 0.004, "wave")
 
 
-def window(b):
+def window(b, planted):
     if b.icon:
         b.box((0, -0.04, 0), (0.865, 0.104, 0.726), SHUTTER)
         b.box((0, -0.101, 0), (0.49, 0.046, 0.62), HONEY, 0, "glass")
@@ -127,7 +146,11 @@ def window(b):
     b.box((0, -0.154, 0), (0.03, 0.044, 0.606), SALT, 0.005, "wood")
     b.box((0, -0.155, 0), (0.485, 0.038, 0.03), SALT, 0.004, "wood")
     b.box((0, -0.091, 0.402), (0.703, 0.209, 0.076), OAK, 0.009, "wood")
-    b.box((0, -0.134, -0.389), (0.721, 0.277, 0.082), "b56a4c", 0.009, "wood")
+    b.box((0, -0.165, -0.389), (0.721, 0.337 if planted else 0.277, 0.082), "b56a4c", 0.009, "wood")
+    if b.close:
+        fittings.hardware(b)
+    if planted:
+        fittings.garden(b)
 
 
 def casements(b):
@@ -136,4 +159,7 @@ def casements(b):
         with b.frame(turn=i*pi/2):
             for x in centres:
                 with b.frame((x, -reach, 0.823)):
-                    window(b)
+                    window(b, i == 0 and x > 0)
+            if i == 1 and not b.icon:
+                with b.frame((0.506, -reach, 0)):
+                    fittings.floats(b)
