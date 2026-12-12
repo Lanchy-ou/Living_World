@@ -1,5 +1,6 @@
 // Standalone dev page. A paused Watch, backed by the actual validated Craft display.
 import * as T from "three";
+import { hearths } from "./hearths.ts";
 import { craftExampleFile, getValidator } from "../../../src/replay/loader.ts";
 import { ReplayStore } from "../../../src/replay/store.ts";
 import { daylight, type Distance } from "../../../src/render3d/description.ts";
@@ -46,6 +47,7 @@ async function structures({ watch, kit, root, lod, light }: SceneStudy) {
     sites.push({ lot, matrix: mesh.matrixWorld.clone(), lod });
     hide.push(mesh);
   }
+  await hearths(kit, sites.map(s => s.lot), lod);
   const parts = await kit.place(root, sites, light);
   return { parts, names: sites.map(s => s.lot),
     visibility: (on: boolean) => { for (const mesh of hide) mesh.visible = on; } };
@@ -141,7 +143,7 @@ export async function start(kits: string[] = ["hq09"], dress?: Dress) {
     const meta = watch.describe();
     if (JSON.stringify(meta) !== state) throw Error("Paused Watch state changed");
     return { colour, shadow, textureBytes: textureBytes(scene), camera: meta.camera,
-      tick: meta.tick, faded: meta.fadedScatter, lens: canvas.dataset.lens, image: canvas.toDataURL() };
+      tick: meta.tick, faded: meta.fadedScatter, lens: canvas.dataset.lens, image: query.has("counts") ? undefined : canvas.toDataURL() };
   }
 
   function base(pose: Pose) {
@@ -180,8 +182,8 @@ export async function start(kits: string[] = ["hq09"], dress?: Dress) {
     controller.abort();
     steps.release();
   }
-  Object.assign(window, { island: { base, replace, off, end, adapter, columns, whole } });
   const query = new URLSearchParams(location.search);
+  Object.assign(window, { island: { base, replace, off, end, adapter, columns, whole, ticks: bundle.frames.length } });
   if (query.has("bare")) return;
   const pose = { tick: Number(query.get("tick") ?? "126"), level: (query.get("level") ?? "Mid") as Distance,
     wide: query.has("wide") };

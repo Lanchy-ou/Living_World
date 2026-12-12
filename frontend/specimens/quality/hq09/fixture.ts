@@ -1,3 +1,4 @@
+import { hearths } from "./hearths.ts";
 import { daylight } from "../../../src/render3d/description.ts";
 import { fireMaterial } from "../../../src/render3d/material.ts";
 import type { Layout } from "../hq05/boards.ts";
@@ -5,7 +6,7 @@ import { model } from "../hq05/instances.ts";
 
 const fires = new WeakMap<Layout["clay"], ReturnType<typeof fireMaterial>>();
 
-export async function prepare({ set, places, library, root, finishes, clay }: Layout) {
+export async function prepare({ set, kit, places, library, root, finishes, clay }: Layout) {
   if (set.board !== "studio") return;
   if (set.subject?.startsWith("crossing_")) {
     // Show the base of the piers without changing any span or its deck datum.
@@ -13,6 +14,7 @@ export async function prepare({ set, places, library, root, finishes, clay }: La
     root.children[1].position.y -= .095;
   }
   if (!places.some(p => p.source.startsWith("structure_"))) return;
+  if (set.variant !== "original") await hearths(kit, places.map(p => p.source), set.lod);
   if (!library.getObjectByName("structure_shelter_built")) {
     library.add((await model("/clay/library.glb")).scene);
   }

@@ -146,7 +146,7 @@ def booth(b, row):
     b.plank(
         (0, -depth - 0.006, top - 0.204),
         (2 * half - 0.061, 0.043, 0.234),
-        WINE if produce else INDIGO,
+        "854941" if produce else "3e5f65",
         0.006,
         "boards",
     )
@@ -156,7 +156,7 @@ def booth(b, row):
             produce_box(b, j if produce else 4 - j)
     w = (half * 2 + 0.134) / 8
     for j in range(8):
-        tint = (BONE, "d0ad80")[j % 2] if produce else ("b65440", BONE)[j % 2]
+        tint = ("dabc91", "b99162")[j % 2] if produce else ("ac5441", "dbc098")[j % 2]
         with b.frame((0, 0, low)):
             fabric(b, (j - 3.5) * w, w - 0.001, front, back, high - low, 0, tint)
     for sign in (-1, 1):

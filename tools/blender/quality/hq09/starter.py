@@ -57,7 +57,7 @@ def mound(b, pos, w, d, h, tint, seed, surface="stone", rim=None):
 
 
 def tongue(b, base, h, w, side, tone, hot=False):
-    # Vary the section and the lean independently. Only the hottest part uses the amber slip.
+    # Vary the section and the lean independently. The hottest tips keep a pale core.
     x, y = base
     n = 9 if b.close else 6 if b.mid else 4
     rings = [(0, 0.68, 0), (0.32, 1, 0), (0.69, 0.49, 0.57), (1, 0.06, 1)]
@@ -78,12 +78,12 @@ def tongue(b, base, h, w, side, tone, hot=False):
             k = j * n + (i + 1) % n
             faces.append((a, k, k + n, a + n))
     first, corner = len(b.faces), len(b.corners)
-    b.solid(verts, faces, tone, 0, "glass" if hot else "clay", True)
+    b.solid(verts, faces, tone, 0, "glass", True)
     if not hot:
 
         def colour(p):
             t = (p.z - 0.031) / h
-            return linear("ffdd7c" if t < 0.33 else tone if t < 0.8 else "dd4118")
+            return linear("ffee9c" if t < 0.33 else tone if t < 0.8 else "d0542a")
 
         fade(b, first, corner, colour)
 
@@ -93,7 +93,7 @@ def hearth(b, row):
     live = state == "burning"
     cold = state == "out"
     # Same footprint in all three states. The ash is cold even on the night plate.
-    mound(b, (0, 0, 0), 0.42, 0.39, 0.013, "927458" if live else "c29770", 503, rim="93d98a")
+    mound(b, (0, 0, 0), 0.42, 0.39, 0.013, "927458" if live else "c29770", 503, rim="b8ca91")
     mound(
         b,
         (0, 0, 0.011),
@@ -147,9 +147,9 @@ def hearth(b, row):
                     "a16b48" if live else "272127",
                 )
     if live:
-        tongue(b, (0.004, 0.019), 0.44, 0.082, 0.52, "f58320")
-        tongue(b, (-0.066, -0.019), 0.268, 0.068, -0.63, "ffab30")
-        tongue(b, (0.083, -0.024), 0.285, 0.061, 0.59, "ffa324")
+        tongue(b, (0.004, 0.019), 0.44, 0.082, 0.52, "ec8b36")
+        tongue(b, (-0.066, -0.019), 0.268, 0.068, -0.63, "fca949")
+        tongue(b, (0.083, -0.024), 0.285, 0.061, 0.59, "f6983a")
         tongue(b, (0, -0.077), 0.196, 0.055, 0.48, "ffe28a", True)
         if not b.icon:
             tongue(b, (-0.075, 0.063), 0.32, 0.052, 0.28, "f27020")

@@ -284,14 +284,14 @@
           "triangles": 6396,
           "primitives": 1,
           "bytes": 393380,
-          "sha256": "b4044951cb2b361617818e6b19a128ade5c63afb9e3b5631d7700ca0b598433f"
+          "sha256": "02bcbbe7b1efef8940ba236cc7a07c318416cf05399812d660ad9fc01ef419a9"
         },
         "mid": {
           "file": "stall-mid.glb",
           "triangles": 1068,
           "primitives": 1,
           "bytes": 109176,
-          "sha256": "9d553aae4998930a18391b38e1d3a6fdc2fc8f7d3742c7bb6bc66e4e98eeb25b"
+          "sha256": "fdec54fffffbe6c20ed7b6920c298e69e4a1fc364e292967d05488f3f8a1eb69"
         },
         "map": {
           "file": "stall-map.glb",
@@ -317,14 +317,14 @@
           "triangles": 6428,
           "primitives": 1,
           "bytes": 396272,
-          "sha256": "3902846d59a5ef5780bbc0728b7ecd5c1cfcb372220361a8e29426465c4059b4"
+          "sha256": "e019158aa1269653024a06a258f72569b9e47fcc095776ec0c85b2883ac83c75"
         },
         "mid": {
           "file": "stall_produce-mid.glb",
           "triangles": 1068,
           "primitives": 1,
           "bytes": 109188,
-          "sha256": "f32661e7da61fde67e8219457aaaf7ad668874ece939fe958a0fff7d2a381063"
+          "sha256": "1bf6167e32b1c125d1bfa86c6f0643a369ee9af640884c181bc6cc3f3f182ea6"
         },
         "map": {
           "file": "stall_produce-map.glb",
@@ -1111,22 +1111,22 @@
           "file": "structure_campfire_burning-close.glb",
           "triangles": 3416,
           "primitives": 2,
-          "bytes": 255576,
-          "sha256": "edd7e2f84ece39f2747d6f05008825affdf6ff2da776a4148cd6ad782bfae64c"
+          "bytes": 255472,
+          "sha256": "7e7d710e35bad91d21a5b59dd4e50c5af235a1784c1931590ebb3e35c2fd246b"
         },
         "mid": {
           "file": "structure_campfire_burning-mid.glb",
           "triangles": 1112,
           "primitives": 2,
           "bytes": 102792,
-          "sha256": "6a103ee53269709a2869c420a3e383699d5453a18c702d8746bd4f55f074f177"
+          "sha256": "06b7505e9baa11fb62125539b249df19d3ab8d5f49640a4dd93b0cd60c131959"
         },
         "map": {
           "file": "structure_campfire_burning-map.glb",
           "triangles": 268,
           "primitives": 2,
-          "bytes": 15336,
-          "sha256": "1428e2e30f7a99be1077784f20488d9cd74b470ff220213a49b1e88401bac8a8"
+          "bytes": 15332,
+          "sha256": "1f82f02818987afd7e458b3842e5faac894bc8cd929cbdb286825f907fd013c6"
         }
       },
       "sockets": []
@@ -1146,14 +1146,14 @@
           "triangles": 1682,
           "primitives": 2,
           "bytes": 142232,
-          "sha256": "72f6fd825cc35ff2072f801f8a6e42f3999474b55d4e1d32f450e64fb165ba70"
+          "sha256": "7996b4b451cea2e46fbc93ca117c1bc546b12ad0a2ae18955afdead337e571f7"
         },
         "mid": {
           "file": "structure_campfire_embers-mid.glb",
           "triangles": 704,
           "primitives": 2,
           "bytes": 70204,
-          "sha256": "6e2c28916af2d80b3e32f73558894e85a0c1bf2ed700e2cab9da3f1d3ec97676"
+          "sha256": "90b0cd7771dbc14e869757b4a7a35bbd2eac9a5880e23e829f17745576d4b816"
         },
         "map": {
           "file": "structure_campfire_embers-map.glb",
@@ -1180,14 +1180,14 @@
           "triangles": 1366,
           "primitives": 1,
           "bytes": 113824,
-          "sha256": "7dbb54a5ea2563557e45dfd24c36bb085913a5281b38b513fdcb8b33b708b7b2"
+          "sha256": "93f8d98aad37683dbe3c84b9f611987136e47b6717d19dda38f00848dadca23b"
         },
         "mid": {
           "file": "structure_campfire_out-mid.glb",
           "triangles": 580,
           "primitives": 1,
           "bytes": 54884,
-          "sha256": "e6f01d9577a42ba1b3ae12b677d4dabb1e5a504b018b5b6919221d34a9fad935"
+          "sha256": "d66bd5afe6492a9b417ada2feb76e6e81fdd60ede05007b11a6f041b7a7b624e"
         },
         "map": {
           "file": "structure_campfire_out-map.glb",
