@@ -165,3 +165,24 @@ scene test are needed before adopting a delivery budget.
    checks passed. Remaining CI items and idle timing are NOT_RUN as listed.
 7. `open_questions` — village-wide contrast, owner choice and mixed-scene
    performance after the idle pass.
+
+## Gate 2 (Claude Opus, 2026-12-12)
+
+Verdict: **PASS**, no blocking items. Reviewed at `9b4f6ba`.
+
+- Scope: all task commits touch only the allowed hq01c paths; other files arrived through
+  the HQ-00 merges and equal the rig at `e65bea7`. No `.blend` or EXR; production build
+  unchanged. GLBs 9.11 MB, WebP 14.55 MB (within caps, 0.45 MB headroom).
+- Reproducibility: rebuild with seed 73 gives SHA-256 identical GLBs and manifest.
+- Manifest: 46,452 / 6,692 / 540 triangles confirmed (two primitives per stop); footprint
+  3 x 2; ground at y = 0. Mid and Map are authored (`b.close`, `b.icon` branches).
+- Evidence: checked pairs match camera, light and resolution; between rounds only the
+  candidate changes; timings labelled CONTENDED; all ten plan items present.
+- Frontend CI (supersedes the Handoff's NOT_RUN): lint 0 errors, typecheck, build,
+  test:schema 24, test 353/353. `quality.html` loads `hq01c` with no errors (46,452
+  triangles per house, 6 calls).
+- Nits: the Copper Cove table does not say it is Three.js only; round-study baseline halves
+  are re-renders (noise-level differences); the Handoff's "297 Node tests" is stale; Map
+  keeps an unused `TEXCOORD_0`.
+
+Merge waits for the HQ-00 rig's own Gate 2. Gate 3 (owner's choice) is pending.
