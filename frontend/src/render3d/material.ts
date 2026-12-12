@@ -110,6 +110,7 @@ function makeGroundStamp(): THREE.DataTexture {
 
 /** Uniforms every clay surface shares; the stage drives them with the daylight and the zoom. */
 export interface Look {
+  physical?: boolean;
   stamp: THREE.DataTexture;
   sky: { value: THREE.Color };
   graze: { value: THREE.Color };
@@ -119,7 +120,7 @@ export interface Look {
 
 function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readonly number[][]; hasRelief: boolean }, figure = false,
   glow?: { value: number }) {
-  const physical = import.meta.env?.DEV && !ground && !glow && new URLSearchParams(location.search).has("hq-physical");
+  const physical = import.meta.env?.DEV && !ground && !glow && look.physical;
   const mat = physical ? new THREE.MeshPhysicalMaterial({
     vertexColors: true, roughness: .8, clearcoat: figure ? 0 : .8, clearcoatRoughness: .21,
     sheen: figure ? .7 : 0, sheenColor: 0xffc391, sheenRoughness: .72,
@@ -313,9 +314,10 @@ function build(look: Look, ground?: { stamp: THREE.DataTexture; pigments: readon
  * otherwise read as terrain relief. `look.prints` scales the thumb-print ridges, which
  * the stage shows only near the Close stop. The ground sheet takes neither.
  */
-export function clayMaterial(): THREE.MeshStandardMaterial {
+export function clayMaterial(physical = false): THREE.MeshStandardMaterial {
   const look: Look = { stamp: makeStamp(), sky: { value: new THREE.Color(1, 1, 1) },
     graze: { value: new THREE.Color(0.19, 0.085, 0.043) }, dents: { value: 1 }, prints: { value: 1 } };
+  if (import.meta.env?.DEV) look.physical = physical;
   const mat = build(look);
   mat.addEventListener("dispose", () => look.stamp.dispose());
   return mat;

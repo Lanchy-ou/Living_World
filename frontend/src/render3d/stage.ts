@@ -13,8 +13,8 @@ import { buildGround, buildWater } from "./surface.ts";
 
 export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement, store: ReplayStore,
   bundle: ReplayBundle, signal: AbortSignal, wording: QuantityLabels) {
-  const search = location.search;
-  const options = readRenderOptions(search);
+  const query = new URLSearchParams(location.search);
+  const options = readRenderOptions(query);
   // Landmarks and ground items come from the props; the scatter is the island's kit pieces.
   const files = ["clay/props.glb", "clay/island.glb"].map(path => new GLTFLoader().loadAsync(import.meta.env.BASE_URL + path));
   let library: THREE.Group, kit: THREE.Group;
@@ -25,8 +25,8 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
     throw error;
   }
   const discard = () => { disposeLibrary(library); disposeLibrary(kit); };
-  const study = import.meta.env.DEV && !options.high && search.includes("hq-")
-    ? await import("./hq/study.ts").then(m => m.experiment(search)).catch(error => {
+  const study = import.meta.env.DEV && !options.high && [...query.keys()].some(key => key.startsWith("hq-"))
+    ? await import("./hq/study.ts").then(m => m.experiment(query)).catch(error => {
       discard();
       throw error;
     }) : undefined;
@@ -47,7 +47,8 @@ export async function openStage(canvas: HTMLCanvasElement, overlay: HTMLElement,
   scene.background = sky;
   const field = terrainField(bundle.map.rows, bundle.terrain?.relief.elevations);
   const rig = new MapCamera(field);
-  const clay = clayMaterial(), sheet = groundMaterial(clay, coverPigments, field.hasRelief);
+  const clay = clayMaterial(study?.physical);
+  const sheet = groundMaterial(clay, coverPigments, field.hasRelief);
   const look = clay.userData.look;
   const ground = buildGround(field, sheet), water = buildWater(field, look);
   const props = makeProps(library, kit, field, bundle.frames[0], clay, overlay, wording);

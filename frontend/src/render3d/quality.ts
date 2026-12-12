@@ -2,8 +2,7 @@ import type { Vector2, Vector3 } from "three";
 import { YAW, type TerrainField } from "./field.ts";
 
 /** Read once when a Watch stage opens. Unrecognised options preserve the original image. */
-export function readRenderOptions(search: string) {
-  const query = new URLSearchParams(search);
+export function readRenderOptions(query: URLSearchParams) {
   const high = query.get("quality") === "high";
   return { high, samples: high ? 4 : 2, blur: high ? 0.38 : 1 } as const;
 }

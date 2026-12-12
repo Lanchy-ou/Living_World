@@ -7,9 +7,9 @@ import { fitSun, readRenderOptions } from "../src/render3d/quality.ts";
 
 test("only the production High option changes the Watch look", () => {
   for (const query of ["", "?quality", "?quality=standard", "?quality=High", "?other=high", "?hq-fit"]) {
-    assert.deepEqual(readRenderOptions(query), { high: false, samples: 2, blur: 1 });
+    assert.deepEqual(readRenderOptions(new URLSearchParams(query)), { high: false, samples: 2, blur: 1 });
   }
-  const high = readRenderOptions("?lang=en&quality=high");
+  const high = readRenderOptions(new URLSearchParams("?lang=en&quality=high"));
   assert.deepEqual(high, { high: true, samples: 4, blur: 0.38 });
   for (const view of ["Watch", "Debug", "Portrait"]) {
     for (const reduced of [false, true]) {
