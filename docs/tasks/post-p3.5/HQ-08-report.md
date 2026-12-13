@@ -2,20 +2,31 @@
 
 [Task](HQ-08.md) · [Quality plan](HQ-plan.md) · [Capture rig](../../../tools/blender/quality/README.md)
 
-## Measurement progress
+[Time and triangle budgets](#recommended-budgets) · [Session audit](#session-audit) · [Reproduction files](#reproduction-files)
 
-Both devices have completed **3,360 six-second windows**. This checkpoint
-covers all repeated assets and layouts, native streets, both Watch options
-and the installed Craft scenery. A separate lot study and normal-refresh
-playback check will inform the final budgets.
+## Rollout recommendation
 
-* Keep the whole street at Mid. Promote selected foreground lots to Close.
-  In the Cove that cuts 382,288 submitted triangles from the all-Close kit.
-* Keep High and instancing independent and opt-in. High raises the cost of
-  the lens on Iris. Batching reduces calls without a repeatable GPU time
-  saving at the default quality in the tested replay poses.
-* Keep the scene check even for a lighter mesh. HQ-11 lowers the triangle
-  count and raises GPU time at every tested Craft Island pose.
+**Keep both switches opt-in and promote individual foreground lots.** The
+tested Watch views fit both devices' proposed budgets. Forcing the nearest
+level across a whole street would spend the geometry allowance first.
+
+| Decision | Evidence on the merged build |
+| --- | --- |
+| Keep the 400,000-triangle limit with shadows. | One Close lot in the final Cove submits 265,644 triangles against 647,932 with the whole street at Close. It saves 1.926 ms on RTX and 3.038 ms on Iris. |
+| Use a 12.3 ms RTX and 12.2 ms Iris median GPU budget as a planning guide. | The slowest measured native Watch medians at DPR 1.25 were 2.120 ms and 10.666 ms. All four render combinations fit in these poses. |
+| Limit the number of extra Mid houses in a dense view. | At a 304,638-triangle starting point, 12 additional shadow-casting buildings have room for 3,973 triangles each. Thirteen lots exceed that share. All 17 timed examples fit their per-lot time shares. |
+| Offer High independently. | On Iris it adds 0.902–2.064 ms at Mid and Close with separate draws. The extra render targets cost about 52.87 MiB at DPR 1.25. |
+| Keep instancing available for heavy repetition. | At standard quality it cuts Island calls from 97 to 79 or 141 to 103, with zero repeatable GPU savings in twelve cases per device. |
+| Retain the shipping assets during review. | With the HQ-09 structures already in place, the HQ-11 props lower the Craft Island submission by 11,372 triangles yet add 0.531–0.852 ms on Iris. |
+
+**Scope.** Two confirmed hardware adapters, 390 conditions each, five
+randomized repeats and **3,900 retained GPU windows**. The additional
+80 normal-refresh playback samples used the shipping art. All met both
+targets, with a minimum of 131.8 fps on Iris and 162.7 fps on RTX.
+Each hardware study includes an expandable table with ranges, counters
+and paired differences.
+Sustained RTX thermal throttling and the change of monitor configuration make
+within-study comparisons particularly important.
 
 ## Measurement build
 
@@ -81,22 +92,23 @@ other applications alone.
   per adapter. Originally all engines had to stay below 10%. At 09:41
   Singapore time the owner allowed up to, but excluding, 25% on Iris Xe.
   The resumed Watch pass also satisfied the original 10% threshold.
-  The split preflight applies from F onward. The RTX threshold, including
+  The split preflight applies to F, H and P. The RTX threshold, including
   independent `nvidia-smi` utilization, remains strictly below 10%.
   Match each WDDM adapter ID to the dominant engine in its verified
   hardware draws. Any other adapter stays under the 10% threshold.
   A failure resets the streak.
   Keep at least 31 consecutive observations with at least 30 seconds between
   the first and last accepted timestamps. Retain the trace and the actual
-  WebGL renderer string, including after navigation.
+  WebGL renderer string, including after navigation. The retained hardware
+  sessions peaked at 4.555% on Iris, 7.667% on RTX and 9% in the independent
+  NVIDIA check during the accepted idle spans.
 * Chrome 158.0.8127.108, ANGLE D3D11 and WebGL 2. Select
   `--force_high_performance_gpu` for the RTX 3070 Laptop and
   `--force_low_power_gpu` for Iris Xe. Use `--enable-gpu`,
   `--disable-background-networking`, `--enable-automation`,
   `--disable-gpu-vsync` and `--disable-frame-rate-limit` for GPU queries.
-  Verify the last
-  two in the running browser. Check the visible canvas, 1600 × 1000 CSS
-  pixels, requested DPR, 4 samples on the default framebuffer, adapter
+  Confirm both uncapped flags in the running browser. Check the visible canvas, 1600 × 1000 CSS pixels,
+  requested DPR, 4 samples on the default framebuffer, adapter
   name and GL status before and after each measurement.
 * Use the unchanged [HQ-00 timer](../../../frontend/src/kits/quality/timing.ts)
   with a fresh shadow pass for each draw. Eight warmups and a one-pixel
@@ -308,7 +320,7 @@ combined colour and shadow workload. Island uses Map geometry.
 ## G · Recheck of the first block
 
 I reran all nine 12-copy Close cases five times per GPU with a new order
-(seed 423). G and all suites after A use the same extra preparation.
+(seed 423). The later GPU-query suites use the same extra preparation.
 After each quiet check, run six consecutive HQ-04 Mid × 48 windows,
 then start the randomized schedule. Keep those six setup records separate.
 The first RTX preparation went from 1.170 to 3.083 ms on the same view.
@@ -1104,6 +1116,12 @@ each take longer. The paired increase is 0.172–0.244 ms on RTX and
 from geometry, texture access or shading. Check the material and fill
 cost before putting more detail into the distance models.
 
+The first ten windows submitted to the F runner repeated Watch options
+because the schedule selected the wrong case family. I archived them as
+`F-rtx/additional-watch-only.jsonl`, checked the case family against the
+expected matrix and restarted F. None of those ten observations enter
+the tables or totals.
+
 ### What the HQ-11 props add on top of the HQ-09 structures
 
 Each row keeps the structures and changes only the scenery. The counts
@@ -1286,6 +1304,433 @@ combined colour and shadow workload. Island uses Map geometry.
 
 </details>
 
+## H · Cost of adding a building
+
+Use the [kit studio](../../../frontend/specimens/quality/hq05/street.ts)
+at DPR 1.25 and hold the lighting, camera, shadows, floor and Ella fixed.
+Each block contains 17 different assets and an empty reference. It covers
+the 12 houses and the beacon in the geometry screen, the built
+shelter, pier, fruit tree and handcart. Place one Close, twelve Mid or
+48 Map copies of one model at a time, using its own part instances. Each
+group must contribute exactly twice its exported triangle count across
+the colour and shadow passes. Seed 424.
+
+The A grids use separate copies. H measures the part batching intended
+for the kit. Both use a wide camera. A foreground building covering half
+the screen may cost more to shade. In that case measure the occupied board
+again before releasing it.
+
+The barn has the highest additional Close cost on both devices. One
+foreground model on this grid adds a paired 0.149 ms on RTX and 0.490 ms
+on Iris. With twelve copies at Mid the barn adds 0.540 ms and 1.509 ms
+**for the group**. This is enough to measure while the normalized RTX
+difference of 0.045 ms per copy is below the single-window threshold.
+
+The outer Chrome window changed size during the 75th RTX window.
+I rejected the in-flight result and resumed at the same case after a
+fresh quiet interval and the six conditioning windows. The visible canvas,
+adapter, render dimensions, display and DPR matched the first session.
+The two prior results in that Mid block and the resumed results share
+a pass but straddle this restart. The remaining four passes are complete
+without a restart.
+
+Iris had the largest concurrent desktop activity in H. All 270 window
+readings for the busiest engine outside the test processes match the
+**other adapter's** peak to 0.01 percentage point. Its median was 26.98%
+while Iris rendered. The preflight just before H on Iris measured peaks
+of 1.036% on Iris and 1.863% on RTX. Do not read these lot costs as
+single-display measurements.
+
+### Marginal cost of an instanced lot
+
+Subtract the matched empty study for each pass, then divide by the
+number of copies. Values below are paired median milliseconds per
+additional lot. Each mark tests the **entire group** before division.
+A very small per-lot number can still be a repeatable group effect.
+The full window ranges are in the expandable ledger.
+
+| Asset | RTX Close × 1 | Iris Close × 1 | RTX Mid ÷ 12 | Iris Mid ÷ 12 | RTX Map ÷ 48 | Iris Map ÷ 48 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `shore_cottage` | ↑ +0.1085 | ↑ +0.4144 | ↑ +0.0295 | ↑ +0.0920 | ↑ +0.0068 | ↑ +0.0238 |
+| `harbour_beacon` | ≈ +0.0299 | ↑ +0.1179 | ↑ +0.0169 | ↑ +0.0535 | ↑ +0.0035 | ↑ +0.0110 |
+| `house_inn` | ↑ +0.1103 | ↑ +0.4475 | ↑ +0.0404 | ↑ +0.1209 | ↑ +0.0091 | ↑ +0.0255 |
+| `house_mill` | ↑ +0.0745 | ↑ +0.3121 | ↑ +0.0319 | ↑ +0.1037 | ↑ +0.0069 | ↑ +0.0195 |
+| `house_market_hall` | ? +0.0776 | ↑ +0.1478 | ↑ +0.0212 | ↑ +0.0660 | ↑ +0.0049 | ↑ +0.0148 |
+| `rear_cottage` | ↑ +0.0836 | ↑ +0.3039 | ↑ +0.0246 | ↑ +0.0735 | ↑ +0.0060 | ↑ +0.0209 |
+| `house_smithy` | ↑ +0.0976 | ↑ +0.3088 | ↑ +0.0249 | ↑ +0.0754 | ↑ +0.0044 | ↑ +0.0185 |
+| `house_carpenter` | ? +0.0651 | ↑ +0.2841 | ↑ +0.0266 | ↑ +0.0754 | ↑ +0.0055 | ↑ +0.0193 |
+| `house_barn` | ↑ +0.1494 | ↑ +0.4903 | ↑ +0.0450 | ↑ +0.1257 | ↑ +0.0077 | ↑ +0.0261 |
+| `house_shop` | ↑ +0.0624 | ↑ +0.1973 | ↑ +0.0224 | ↑ +0.0635 | ↑ +0.0037 | ↑ +0.0148 |
+| `house_cottage` | ↑ +0.1251 | ↑ +0.3434 | ↑ +0.0259 | ↑ +0.0729 | ↑ +0.0051 | ↑ +0.0192 |
+| `house_townhouse` | ↑ +0.1262 | ↑ +0.4441 | ↑ +0.0343 | ↑ +0.1219 | ↑ +0.0068 | ↑ +0.0215 |
+| `house_workshop` | ↑ +0.1225 | ↑ +0.4162 | ↑ +0.0410 | ↑ +0.1150 | ↑ +0.0085 | ↑ +0.0254 |
+| `structure_shelter_built` | ≈ +0.0434 | ↑ +0.0939 | ? +0.0066 | ↑ +0.0183 | ? +0.0013 | ↑ +0.0051 |
+| `quay_pier` | ≈ +0.0332 | ? +0.0634 | ? +0.0051 | ↑ +0.0117 | ≈ +0.0007 | ↑ +0.0044 |
+| `tree_fruit` | ≈ -0.0173 | ≈ -0.0216 | ≈ +0.0028 | ≈ +0.0011 | ≈ +0.0009 | ↑ +0.0037 |
+| `handcart` | ≈ +0.0179 | ≈ -0.0195 | ≈ +0.0030 | ? +0.0097 | ≈ +0.0008 | ↑ +0.0036 |
+
+<details>
+<summary>All individual lot measurements · 54 conditions on each adapter</summary>
+
+Times are in milliseconds. Each GPU has the median [minimum, maximum] of the
+window means, median within-window p95, median completed frames/s and paired
+change from the reference. The first two counters give the
+combined colour and shadow workload. Island uses Map geometry.
+
+**1× · Close · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Floor + Ella | 27,370 | 5 | 0.382 [0.373, 0.457] | 0.71 | 2045.2 | — | 1.807 [1.725, 1.821] | 2.61 | 508.6 | — |
+| shore_cottage | 131,714 | 9 | 0.493 [0.480, 0.582] | 0.95 | 1645.1 | ↑ +0.108 | 2.169 [2.156, 2.255] | 3.56 | 429.4 | ↑ +0.414 |
+| harbour_beacon | 66,642 | 11 | 0.429 [0.394, 0.474] | 0.81 | 1895.9 | ≈ +0.030 | 1.920 [1.906, 2.042] | 3.26 | 478.7 | ↑ +0.118 |
+| house_inn | 122,130 | 11 | 0.514 [0.486, 0.546] | 0.94 | 1597.1 | ↑ +0.110 | 2.185 [2.139, 2.270] | 3.53 | 426.4 | ↑ +0.448 |
+| house_mill | 100,954 | 11 | 0.475 [0.445, 0.511] | 0.90 | 1709.0 | ↑ +0.075 | 2.115 [2.065, 2.138] | 3.45 | 438.6 | ↑ +0.312 |
+| house_market_hall | 75,482 | 9 | 0.456 [0.415, 0.503] | 0.84 | 1780.6 | ? +0.078 | 1.953 [1.931, 2.114] | 3.32 | 475.0 | ↑ +0.148 |
+| rear_cottage | 92,742 | 11 | 0.472 [0.446, 0.520] | 0.88 | 1714.6 | ↑ +0.084 | 2.054 [2.028, 2.240] | 3.36 | 450.1 | ↑ +0.304 |
+| house_smithy | 93,402 | 11 | 0.505 [0.479, 0.510] | 0.89 | 1619.3 | ↑ +0.098 | 2.043 [2.033, 2.196] | 3.39 | 453.7 | ↑ +0.309 |
+| house_carpenter | 77,834 | 11 | 0.448 [0.420, 0.507] | 0.87 | 1811.1 | ? +0.065 | 2.037 [1.989, 2.100] | 3.35 | 453.9 | ↑ +0.284 |
+| house_barn | 126,634 | 9 | 0.579 [0.459, 0.623] | 1.00 | 1452.8 | ↑ +0.149 | 2.231 [2.210, 2.405] | 3.57 | 417.6 | ↑ +0.490 |
+| house_shop | 67,074 | 11 | 0.435 [0.417, 0.491] | 0.83 | 1840.8 | ↑ +0.062 | 1.992 [1.922, 2.024] | 3.29 | 464.9 | ↑ +0.197 |
+| house_cottage | 99,986 | 11 | 0.523 [0.490, 0.539] | 0.92 | 1589.7 | ↑ +0.125 | 2.113 [2.077, 2.197] | 3.43 | 438.7 | ↑ +0.343 |
+| house_townhouse | 127,066 | 11 | 0.548 [0.489, 0.563] | 0.95 | 1513.0 | ↑ +0.126 | 2.197 [2.136, 2.341] | 3.55 | 423.6 | ↑ +0.444 |
+| house_workshop | 117,490 | 11 | 0.542 [0.472, 0.564] | 0.98 | 1532.4 | ↑ +0.123 | 2.183 [2.169, 2.287] | 3.52 | 425.9 | ↑ +0.416 |
+| structure_shelter_built | 53,026 | 7 | 0.431 [0.414, 0.457] | 0.81 | 1851.7 | ≈ +0.043 | 1.900 [1.854, 1.995] | 3.34 | 488.3 | ↑ +0.094 |
+| quay_pier | 42,162 | 9 | 0.419 [0.409, 0.453] | 0.78 | 1893.7 | ≈ +0.033 | 1.842 [1.816, 1.949] | 3.20 | 497.4 | ? +0.063 |
+| tree_fruit | 30,162 | 7 | 0.392 [0.364, 0.429] | 0.71 | 2016.3 | ≈ -0.017 | 1.785 [1.763, 1.928] | 3.17 | 516.2 | ≈ -0.022 |
+| handcart | 35,666 | 9 | 0.406 [0.384, 0.460] | 0.75 | 1949.3 | ≈ +0.018 | 1.787 [1.784, 1.792] | 3.14 | 512.7 | ≈ -0.020 |
+
+**12× · Mid · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Floor + Ella | 27,370 | 5 | 0.394 [0.384, 0.412] | 0.71 | 1992.9 | — | 1.806 [1.720, 1.898] | 2.60 | 508.8 | — |
+| shore_cottage | 203,482 | 9 | 0.739 [0.677, 0.800] | 1.12 | 1177.4 | ↑ +0.354 | 2.859 [2.739, 2.936] | 4.16 | 330.7 | ↑ +1.103 |
+| harbour_beacon | 142,186 | 11 | 0.588 [0.551, 0.638] | 0.94 | 1419.3 | ↑ +0.203 | 2.391 [2.371, 2.563] | 3.88 | 392.4 | ↑ +0.642 |
+| house_inn | 214,426 | 11 | 0.879 [0.765, 0.934] | 1.40 | 1008.8 | ↑ +0.485 | 3.246 [3.230, 3.257] | 4.59 | 292.9 | ↑ +1.451 |
+| house_mill | 176,842 | 11 | 0.768 [0.699, 0.854] | 1.23 | 1129.7 | ↑ +0.383 | 2.965 [2.909, 3.195] | 4.29 | 319.8 | ↑ +1.245 |
+| house_market_hall | 155,338 | 9 | 0.640 [0.556, 0.664] | 1.03 | 1328.0 | ↑ +0.254 | 2.637 [2.512, 2.669] | 3.93 | 357.4 | ↑ +0.792 |
+| rear_cottage | 145,498 | 11 | 0.680 [0.580, 0.721] | 1.05 | 1259.6 | ↑ +0.295 | 2.677 [2.649, 2.849] | 4.13 | 351.9 | ↑ +0.881 |
+| house_smithy | 136,954 | 11 | 0.693 [0.597, 0.710] | 1.04 | 1240.5 | ↑ +0.299 | 2.646 [2.631, 2.763] | 4.03 | 356.3 | ↑ +0.905 |
+| house_carpenter | 130,090 | 11 | 0.714 [0.607, 0.762] | 1.07 | 1213.9 | ↑ +0.320 | 2.704 [2.655, 2.777] | 4.08 | 350.0 | ↑ +0.904 |
+| house_barn | 195,562 | 9 | 0.930 [0.805, 0.983] | 1.22 | 956.1 | ↑ +0.540 | 3.268 [3.252, 3.406] | 4.65 | 292.6 | ↑ +1.509 |
+| house_shop | 137,194 | 11 | 0.669 [0.546, 0.689] | 1.02 | 1277.1 | ↑ +0.269 | 2.568 [2.532, 2.576] | 3.91 | 365.4 | ↑ +0.762 |
+| house_cottage | 146,698 | 11 | 0.704 [0.616, 0.737] | 1.08 | 1228.7 | ↑ +0.310 | 2.706 [2.681, 2.935] | 4.05 | 349.1 | ↑ +0.875 |
+| house_townhouse | 187,546 | 11 | 0.811 [0.726, 0.857] | 1.30 | 1065.3 | ↑ +0.411 | 3.269 [3.014, 3.337] | 4.54 | 292.2 | ↑ +1.463 |
+| house_workshop | 184,138 | 11 | 0.876 [0.664, 0.952] | 1.36 | 1011.9 | ↑ +0.492 | 3.100 [3.081, 3.283] | 4.54 | 305.4 | ↑ +1.380 |
+| structure_shelter_built | 77,386 | 7 | 0.467 [0.407, 0.508] | 0.84 | 1740.7 | ? +0.079 | 1.997 [1.985, 2.025] | 3.38 | 463.8 | ↑ +0.219 |
+| quay_pier | 54,538 | 9 | 0.446 [0.428, 0.487] | 0.80 | 1800.7 | ? +0.061 | 1.927 [1.900, 2.038] | 3.37 | 479.6 | ↑ +0.140 |
+| tree_fruit | 34,282 | 7 | 0.419 [0.367, 0.453] | 0.75 | 1895.1 | ≈ +0.034 | 1.828 [1.818, 1.909] | 3.28 | 504.6 | ≈ +0.013 |
+| handcart | 48,490 | 9 | 0.432 [0.422, 0.446] | 0.78 | 1843.7 | ≈ +0.036 | 1.897 [1.856, 1.991] | 3.24 | 488.1 | ? +0.117 |
+
+**48× · Map · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Floor + Ella | 27,370 | 5 | 0.393 [0.346, 0.449] | 0.71 | 2004.8 | — | 1.731 [1.685, 1.776] | 2.53 | 526.4 | — |
+| shore_cottage | 83,434 | 9 | 0.706 [0.529, 0.770] | 1.09 | 1222.1 | ↑ +0.329 | 2.874 [2.787, 2.987] | 4.17 | 328.7 | ↑ +1.143 |
+| harbour_beacon | 71,530 | 9 | 0.546 [0.447, 0.611] | 0.88 | 1515.8 | ↑ +0.169 | 2.256 [2.190, 2.291] | 3.59 | 413.1 | ↑ +0.529 |
+| house_inn | 83,434 | 9 | 0.844 [0.603, 0.852] | 1.37 | 1042.7 | ↑ +0.436 | 2.956 [2.803, 3.171] | 4.35 | 320.6 | ↑ +1.225 |
+| house_mill | 64,234 | 9 | 0.711 [0.592, 0.745] | 1.10 | 1218.1 | ↑ +0.330 | 2.674 [2.662, 2.720] | 4.06 | 353.9 | ↑ +0.936 |
+| house_market_hall | 66,538 | 9 | 0.649 [0.571, 0.747] | 1.00 | 1312.3 | ↑ +0.234 | 2.439 [2.422, 2.525] | 3.86 | 383.5 | ↑ +0.711 |
+| rear_cottage | 59,242 | 9 | 0.696 [0.515, 0.736] | 0.99 | 1233.2 | ↑ +0.287 | 2.751 [2.567, 2.758] | 3.99 | 343.5 | ↑ +1.003 |
+| house_smithy | 55,786 | 9 | 0.624 [0.545, 0.719] | 0.71 | 1362.7 | ↑ +0.209 | 2.617 [2.574, 2.824] | 3.99 | 360.2 | ↑ +0.886 |
+| house_carpenter | 52,330 | 9 | 0.681 [0.555, 0.724] | 1.03 | 1257.7 | ↑ +0.266 | 2.658 [2.574, 2.857] | 3.87 | 355.3 | ↑ +0.927 |
+| house_barn | 47,722 | 7 | 0.786 [0.612, 0.825] | 1.06 | 1113.9 | ↑ +0.371 | 2.981 [2.933, 3.251] | 4.42 | 320.0 | ↑ +1.254 |
+| house_shop | 73,066 | 9 | 0.587 [0.520, 0.682] | 0.91 | 1434.6 | ↑ +0.178 | 2.439 [2.422, 2.593] | 3.82 | 385.1 | ↑ +0.713 |
+| house_cottage | 60,394 | 9 | 0.624 [0.550, 0.709] | 0.96 | 1368.6 | ↑ +0.247 | 2.670 [2.558, 2.810] | 3.96 | 352.0 | ↑ +0.921 |
+| house_townhouse | 78,826 | 9 | 0.739 [0.636, 0.764] | 1.04 | 1172.0 | ↑ +0.325 | 2.782 [2.758, 3.780] | 4.13 | 341.1 | ↑ +1.034 |
+| house_workshop | 60,394 | 9 | 0.821 [0.584, 0.837] | 1.24 | 1074.2 | ↑ +0.406 | 2.967 [2.775, 3.016] | 4.35 | 318.5 | ↑ +1.219 |
+| structure_shelter_built | 45,610 | 7 | 0.474 [0.384, 0.480] | 0.80 | 1698.2 | ? +0.061 | 1.986 [1.913, 2.127] | 3.36 | 468.2 | ↑ +0.245 |
+| quay_pier | 41,386 | 7 | 0.416 [0.380, 0.468] | 0.79 | 1907.4 | ≈ +0.035 | 1.951 [1.870, 2.017] | 3.36 | 473.9 | ↑ +0.212 |
+| tree_fruit | 45,802 | 7 | 0.437 [0.382, 0.502] | 0.78 | 1840.3 | ≈ +0.043 | 1.920 [1.864, 2.012] | 3.35 | 482.2 | ↑ +0.178 |
+| handcart | 46,570 | 9 | 0.435 [0.386, 0.464] | 0.78 | 1828.0 | ≈ +0.040 | 1.907 [1.901, 2.579] | 3.33 | 484.7 | ↑ +0.175 |
+
+</details>
+
+## P · End-to-end Island playback
+
+Run the [production-build check](../../../frontend/tests/capture-showcase.py)
+with its [viewer actions](../../../frontend/tests/capture-watch.py), at
+1600 × 1000 CSS pixels, DPR 1, Island, normal motion and 16 recorded
+ticks/s. Serve the locked build on loopback. Load a fresh example for each
+sample, reset to the first tick and use the unmodified `SAMPLE` for 6,000 ms.
+Select the same two adapters in headed Chrome and remove both uncapped
+flags. Use a new idle check before each adapter. Seed 431 shuffles the two
+replays and then the four URL combinations independently in each pass.
+
+This measures the frames the app renders under normal presentation pacing,
+including its usual shadow caching. The frame counts, refresh estimate and
+tick trace are independent of the hardware-query windows. Scope is limited
+to these two recordings with the shipping art. Sampled playback cannot
+certify the full replay suite or future replacement assets.
+
+**All 80 samples cleared the playback targets.** Each showed every
+tick from 0 through 96 in order. At default quality with separate draws,
+Iris delivered median rates of **144.3 fps** in Showcase and **139.6 fps**
+in Craft. Across all options it ranged from 131.8 to 149.8 fps. On RTX
+the range was 162.7–165.0 fps, near display refresh. Equal frame rates
+at that ceiling cannot establish equal rendering costs. Peak submissions
+were 264,346 in Showcase and 281,498 in Craft across all four combinations.
+
+The stage inside the app occupied 1600 × 924 pixels on each adapter.
+FPS is the median [minimum, maximum] of five six-second samples.
+The triangle and call columns give peaks over the five samples.
+The last two columns count windows meeting both throughput and triangle
+targets, then windows with every observed tick in order.
+
+| Replay | Option | Adapter | FPS | Peak triangles | Peak calls | ≥60 fps and ≤400k | In order |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Showcase | Default | RTX | 165.0 [165.0, 165.0] | 264,346 | 101 | 5/5 | 5/5 |
+| Showcase | Default | Iris | 144.3 [137.0, 149.6] | 264,346 | 101 | 5/5 | 5/5 |
+| Showcase | Instances | RTX | 165.0 [163.7, 165.0] | 264,346 | 81 | 5/5 | 5/5 |
+| Showcase | Instances | Iris | 143.5 [139.0, 149.8] | 264,346 | 81 | 5/5 | 5/5 |
+| Showcase | High | RTX | 165.0 [165.0, 165.0] | 264,346 | 101 | 5/5 | 5/5 |
+| Showcase | High | Iris | 144.1 [131.8, 148.7] | 264,346 | 101 | 5/5 | 5/5 |
+| Showcase | Both | RTX | 165.0 [165.0, 165.0] | 264,346 | 81 | 5/5 | 5/5 |
+| Showcase | Both | Iris | 145.8 [142.0, 148.7] | 264,346 | 81 | 5/5 | 5/5 |
+| Craft | Default | RTX | 165.0 [162.8, 165.0] | 281,498 | 157 | 5/5 | 5/5 |
+| Craft | Default | Iris | 139.6 [137.5, 147.7] | 281,498 | 157 | 5/5 | 5/5 |
+| Craft | Instances | RTX | 165.0 [164.8, 165.0] | 281,498 | 111 | 5/5 | 5/5 |
+| Craft | Instances | Iris | 136.1 [131.9, 147.6] | 281,498 | 111 | 5/5 | 5/5 |
+| Craft | High | RTX | 165.0 [164.8, 165.0] | 281,498 | 157 | 5/5 | 5/5 |
+| Craft | High | Iris | 139.9 [136.7, 146.0] | 281,498 | 157 | 5/5 | 5/5 |
+| Craft | Both | RTX | 165.0 [162.7, 165.0] | 281,498 | 111 | 5/5 | 5/5 |
+| Craft | Both | Iris | 139.4 [137.2, 143.9] | 281,498 | 111 | 5/5 | 5/5 |
+
+| Adapter | Quiet time (SGT) | s | Iris | RTX | NV | Windows | Paused refresh Hz |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RTX | 12:37:05.705–12:37:35.770 | 30.065 | 0.961% | 0.930% | 3% | 40 | 163.9 [163.9, 163.9] |
+| Iris | 12:30:17.004–12:30:47.063 | 30.059 | 0.387% | 0.503% | 0% | 40 | 163.9 [163.9, 166.7] |
+
+<details>
+<summary>Playback SHA-256 and observed tick spans</summary>
+
+| File | SHA-256 |
+| --- | --- |
+| `frontend/public/examples/showcase-day1.json` | `eb322c7b3afb5d556497f373d845efbde84572b709695784931d536cd59a8f62` |
+| `frontend/public/examples/craft-scripted.json` | `f9a27bb915bb68719455cdc905bcdc8953edfed3e2a3af54000305eb1ef5af1b` |
+| `P-rtx/measurements.jsonl` | `578aa5ab6798fef3197cbeb3b484113da315ff56c86eaa38ca0f860bcad93922` |
+| `P-iris/measurements.jsonl` | `b53be7d297e396f357de0be8d1dbf0efc5140916282ef2101c42635479c323cb` |
+
+Tick spans give the first and last ticks seen in order of the five
+shuffled passes. A star marks a sample with a gap in the observed ticks.
+
+| Adapter | Replay | Option | Tick spans |
+| --- | --- | --- | --- |
+| RTX | Craft | batch | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| RTX | Craft | default | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| RTX | Craft | high | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| RTX | Craft | high+batch | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| RTX | Showcase | batch | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| RTX | Showcase | default | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| RTX | Showcase | high | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| RTX | Showcase | high+batch | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| Iris | Craft | batch | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| Iris | Craft | default | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| Iris | Craft | high | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| Iris | Craft | high+batch | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| Iris | Showcase | batch | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| Iris | Showcase | default | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| Iris | Showcase | high | 0–96, 0–96, 0–96, 0–96, 0–96 |
+| Iris | Showcase | high+batch | 0–96, 0–96, 0–96, 0–96, 0–96 |
+
+</details>
+
+## Recommended budgets
+
+### Scene time on this laptop
+
+Use **60 fps** to derive a 16.67 ms frame period. The formal rate
+requirement applies to Island on integrated graphics at DPR 1 during
+playback. I use the same rate for engineering estimates on both adapters
+and at all stops. The following extra margin is a proposal for rollout.
+
+1. Reserve one quarter of the frame (4.17 ms) for motion, UI, browser
+   scheduling and changes in load. This leaves 12.50 ms.
+2. For each E and F window compute `1000 / completed fps − GPU ms`.
+   This is the observed gap between wall and query time per frame.
+   The browser and GPU can overlap. This gap includes the rig's waits
+   and cannot isolate CPU time.
+3. Take the median gap in each of the 102 conditions per adapter.
+   Reserve the nearest-rank 95th percentile of those 102 values.
+   Round the remaining GPU allowance **down** to 0.1 ms.
+   Apply it to the median window mean, with fresh shadows. Track the
+   within-window 95th percentile as a warning for uneven frame delivery.
+
+| Adapter | 95th percentile gap | Proposed GPU cap |
+| --- | ---: | ---: |
+| RTX | 0.159 ms | **12.3 ms** |
+| Iris | 0.263 ms | **12.2 ms** |
+
+| Adapter | Study | DPR | Slowest case by median | Median ms | Peak p95 of any case¹ | Medians over | p95 over |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| RTX | E | 1 | Craft 126 · Both · Mid | 1.316 | 3.498 | 0/24 | 0/24 |
+| RTX | E | 1.25 | Craft 126 · Both · Mid | 1.849 | 4.819 | 0/24 | 0/24 |
+| RTX | F | 1 | Craft 95 · HQ-11 · Island | 1.652 | 2.969 | 0/27 | 0/27 |
+| RTX | F | 1.25 | Craft 95 · HQ-11 · Mid | 2.120 | 4.080 | 0/27 | 0/27 |
+| Iris | E | 1 | Craft 126 · Both · Mid | 7.455 | 8.201 | 0/24 | 0/24 |
+| Iris | E | 1.25 | Craft 126 · High · Mid | 10.666 | 11.781 | 0/24 | 0/24 |
+| Iris | F | 1 | Craft 126 · HQ-11 · Mid | 6.878 | 7.464 | 0/27 | 0/27 |
+| Iris | F | 1.25 | Craft 95 · HQ-11 · Mid | 9.194 | 10.063 | 0/27 | 0/27 |
+
+¹ For each condition take the median of the five within-window p95 values.
+The highest such median in the row can come from a different pose or
+option than the highest window mean. The last two columns give counts of
+conditions over the proposed limit.
+
+**Native cameras.** Every E and F variant satisfies both time screens
+and the count limit at the measured poses. The tightest time case is
+High on Iris in Craft Mid at DPR 1.25. Its 11.781 ms p95 leaves only
+0.419 ms under the proposal. Adding the proposed art to High is an
+untested combination. Test both together before offering a preset.
+
+**Development boards.** In D the full HQ-11 village and town street at
+Close exceed both time budgets. The HQ-07 and HQ-11 Cove, HQ-07 and
+HQ-09 village and HQ-09 town street also exceed the Iris time budget
+at Close. Every one of these views exceeds the geometry limit as well.
+The selective Cove and every native Mid and Map board in D fit.
+The exceptions table includes the additional stress cases.
+
+### Per-building time for additions
+
+At each stop reserve the most expensive standard-quality E or F median
+at DPR 1.25, including the instancing trials. Divide the remaining GPU
+time by 1, 12 or 48 extra lots as in H. Round the allowance down to
+0.0001 ms for display. The last two columns use the largest paired median
+per copy observed in H. All times are milliseconds.
+
+This estimates room in a **particular scene**, with a fixed number of
+new fully visible buildings. Treat each allowance as a ceiling. Apply the
+geometry constraint below independently. At High or for an unusually
+busy view, subtract the actual scene price before dividing. For replacements
+credit only work the outgoing model actually removes. A group saving in
+a microbenchmark cannot finance a view without a replay check.
+
+| Adapter | Stop | Existing peak | Extra lots | Time per extra lot | Highest marginal time | Highest-cost sample |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| RTX | Close | 1.683 | 1 | 10.6170 | 0.1494 | `house_barn` |
+| RTX | Mid | 2.120 | 12 | 0.8483 | 0.0450 | `house_barn` |
+| RTX | Island | 2.085 | 48 | 0.2128 | 0.0091 | `house_inn` |
+| Iris | Close | 8.324 | 1 | 3.8757 | 0.4903 | `house_barn` |
+| Iris | Mid | 9.194 | 12 | 0.2504 | 0.1257 | `house_barn` |
+| Iris | Island | 7.617 | 48 | 0.0954 | 0.0261 | `house_barn` |
+
+All 17 tested lots fit the proposed time allowances in H at each stop.
+The barn is the most expensive Mid addition on both devices. The RTX
+Map leader is the inn. On Iris the barn also costs the most at Map.
+The 12-copy Mid geometry screen below is stricter for the heavy houses.
+No measurement in H establishes that an untested asset will fit a
+particular view. Use B and C to see the combined extremes.
+
+### Geometry allowance for additions
+
+[Frontend design §3.3](../../spec/frontend-design-v0.2.md) sets the same
+400,000-submitted-triangle limit on both devices, including shadow refreshes
+at every stop. More GPU throughput buys no exemption. These are **admission
+estimates**, derived for this rollout. They do not change the spec.
+
+Use the largest [HQ-11](HQ-11-report.md) native count observed at each stop,
+including the 32 Mid survey panels. Assume a new building is fully visible
+and casts its own geometry once. Divide the remaining submitted triangles
+by two and by the assumed number of *additional* lots. Round down.
+The rows are separate scenarios. Do not spend the same headroom twice.
+
+| Geometry | Observed starting peak | Remaining submissions | Added lots | Model triangles available per added lot |
+| --- | ---: | ---: | ---: | ---: |
+| Close | 270,260 | 129,740 | 1 | 64,870 |
+| Mid | 304,638 | 95,362 | 12 | 3,973 |
+| Map | 274,522 | 125,478 | 48 | 1,307 |
+
+All 89 lots fit the one-addition Close and 48-addition Map scenarios. For
+the earlier studies, HQ-01A (153,432) and HQ-01B (65,742) exceed the Close
+allowance. HQ-01A/B/C and HQ-04 all exceed the 12-addition Mid allowance.
+All four studies fit the Map allowance. The original Mid cottage is 1,622.
+
+[![Mid geometry and hardware costs for 17 lots](evidence/HQ-08/mid-allowance.webp)](evidence/HQ-08/mid-allowance.webp)
+
+The following **13 new Mid models** exceed 3,973. The right column is the
+maximum number of extra identical Mid copies in this particular view
+before considering time, other additions or culling. All other kit entries
+pass this geometric screen. Inspect the real scene before admitting any lot.
+
+| Asset | Mid model triangles | Copies fitting the 95,362 spare submissions |
+| --- | ---: | ---: |
+| `house_inn` | 7,794 | 6 |
+| `shore_cottage` | 7,338 | 6 |
+| `house_barn` | 7,008 | 6 |
+| `house_townhouse` | 6,674 | 7 |
+| `house_workshop` | 6,532 | 7 |
+| `house_mill` | 6,228 | 7 |
+| `house_market_hall` | 5,332 | 8 |
+| `house_cottage` | 4,972 | 9 |
+| `rear_cottage` | 4,922 | 9 |
+| `harbour_beacon` | 4,784 | 9 |
+| `house_shop` | 4,576 | 10 |
+| `house_smithy` | 4,566 | 10 |
+| `house_carpenter` | 4,280 | 11 |
+
+For a **replacement** subtract the outgoing geometry in each pass. Promoting
+Cockle from Mid to Close adds 2 × (52,172 − 7,338) = 89,668 submissions
+if fully drawn in both. A view starting at 304,638 could reach 394,306.
+The 362,474-triangle village cannot absorb the same increase. For scatter,
+charge the visible stop and the actual Map-only casters separately.
+
+In D, every all-Close development board except the original town street
+exceeds 400,000. Every Mid, Map and selective Close case fits. In C a
+single whole Cove at forced Close and a single whole island at forced
+Mid or Close already exceed it on every variant. Grid counts include
+the studio reference. No switch here authorizes forcing a detailed level
+across the full island.
+
+### Exceptions by tested view
+
+Each row contains at least one exception. Entries name the models over
+400,000 submitted triangles or over the proposed median GPU limit.
+“All” refers to the corresponding group in the ledger. A blank dash
+means the whole group fits that particular constraint. J is paced.
+The earlier single-display measurements are screened as observed.
+This does not predict how they would perform after the display change.
+Camera and study set-up are part of each cost. The studio grid includes
+Ella and the floor. A copied catalogue contains mutually exclusive models.
+Use the native views to decide on a rollout.
+
+<details>
+<summary>Groups above the count or time limit</summary>
+
+| Group | Triangle limit | RTX time | Iris time |
+| --- | --- | --- | --- |
+| A Close × 12 | all except Original, HQ-11 | — | — |
+| A Close × 48 | all | HQ-01A, HQ-01B, HQ-01C, HQ-04, HQ-05, HQ-07 | HQ-01A, HQ-01B, HQ-01C, HQ-04, HQ-05 |
+| A Mid × 48 | all except Original, HQ-11 | — | — |
+| G Close × 12 | all except Original, HQ-11 | — | — |
+| B Close × 1 | all | — | — |
+| B Close × 12 | all | all | all |
+| B Close × 48 | all | all | all |
+| B Mid × 12 | all | — | HQ-09, HQ-11 |
+| B Mid × 48 | all | all | all |
+| B Map × 48 | all except HQ-05 | — | — |
+| C Cove Close × 1 | all | — | all |
+| C Cove Close × 12 | all | all | all |
+| C Cove Close × 48 | all | all | all |
+| C Cove Mid × 12 | all | all | all |
+| C Cove Mid × 48 | all | all | all |
+| C Cove Map × 12 | all | — | — |
+| C Cove Map × 48 | all | all | all |
+| C Craft Close × 1 | all | HQ-11 | — |
+| C Craft Close × 12 | all | all | all |
+| C Craft Mid × 1 | all | — | — |
+| C Craft Mid × 12 | all | all | all |
+| C Craft Mid × 48 | all | all | all |
+| C Craft Map × 12 | all | all | all |
+| C Craft Map × 48 | all | all | all |
+| J Craft Close × 48 | all | all | all |
+| D Cove Close | all | — | HQ-07, HQ-11 |
+| D Village Close | all | HQ-11 | all except Original, HQ-05 |
+| D Street Close | all except Original | HQ-11 | all except Original |
+
+</details>
+
 ## Session audit
 
 Preflight times use Singapore local time on 13 December 2026. Seconds
@@ -1317,8 +1762,11 @@ during that streak. Counts below cover only the timed windows.
 | E | Iris | 09:41:57.964–09:42:28.025 | 30.061 | 2.712% | 0.874% | 0% | 197 | 179,344 | 0 |
 | F | RTX | 10:26:55.923–10:27:25.984 | 30.061 | 0.448% | 0.242% | 0% | 270 | 1,021,536 | 0 |
 | F | Iris | 10:57:47.516–10:58:17.575 | 30.059 | 2.349% | 5.582% | 0% | 270 | 234,672 | 0 |
+| H | RTX | 11:30:02.700–11:30:32.756 | 30.056 | 0.000% | 0.093% | 0% | 74 | 702,704 | 0 |
+| H | RTX | 11:39:16.943–11:39:47.014 | 30.071 | 4.555% | 2.626% | 9% | 196 | 1,778,864 | 0 |
+| H | Iris | 12:00:39.397–12:01:09.458 | 30.061 | 1.036% | 1.863% | 0% | 270 | 661,472 | 0 |
 
-Total of **5,757,200** accepted hardware queries. An automated check matched
+Total of **8,900,240** accepted hardware queries. An automated check matched
 each result to its schedule and confirmed the same per-case calls and
 triangle submissions on both adapters in every pass.
 
@@ -1346,7 +1794,80 @@ preflight traces and the append-only measurements used for these tables.
 | `E-iris/measurements.jsonl` | `cab1341b1b0dac2988f45bfc57f8bc6ef88be96889a3df5d454fe130688c57c4` |
 | `F-rtx/measurements.jsonl` | `74edf35aaef00cdeff48500a73793cacfa54442976257f99f3f7afcac5451a96` |
 | `F-iris/measurements.jsonl` | `d9fda0b7a786c4e9fba494e12a5254a01b009e54445dd9bd35013d06c2183a20` |
+| `H-rtx/measurements.jsonl` | `ebf090ff0df1273dc2c4c146ad13700c224c601faa19575a48ef5a5d3651e817` |
+| `H-iris/measurements.jsonl` | `f152369a12ecb9b8dd800bfca7ea91c9dbe814aa713d142a92830eb76a477f91` |
 | `R1-iris/measurements.jsonl` | `0aa9fad5a0ae8a18dfb57a4433995638a5430709f1714ac225000d1f8438fa94` |
 | `R2-rtx/measurements.jsonl` | `89544adcd5278501fef7c07a0e4efc562ec7d8583b813d08012ca5513215d068` |
 
 </details>
+
+### Activity during measurements
+
+The quiet limit is a prerequisite for starting each timed session.
+After the browser begins rendering, display composition and other system
+work can run on either adapter. The counters cannot assign all of it to
+a particular application. I retained those windows, including variations
+in temperature and clock rates. I did not run a second test job.
+
+<details>
+<summary>Thermal and concurrent engine observations</summary>
+
+Other engine load is the busiest WDDM engine over the timed interval
+after excluding the Chrome process IDs sampled immediately before it.
+Values are median [minimum, maximum] across windows. Temperature is
+the RTX snapshot after each RTX window. A thermal event means NVIDIA's
+cumulative software thermal slowdown counter increased between the readings
+around that window. These observations cannot identify the cause of any
+individual timing difference.
+
+| Group | RTX °C | RTX thermal events | Other load %, RTX test | Other load %, Iris test |
+| --- | --- | ---: | ---: | ---: |
+| A | 84.3 [82.9, 91.8]¹ | — | 1.41 [0.08, 8.04] | 3.01 [0.57, 4.11] |
+| G | 91.1 [88.2, 92.0] | 45/45 | 0.20 [0.10, 1.70] | 1.69 [1.03, 3.28] |
+| B | 84.9 [83.9, 92.2] | 185/185 | 0.21 [0.00, 7.75] | 1.21 [0.03, 6.07] |
+| C | 89.9 [84.6, 92.2] | 300/300 | 0.04 [0.00, 4.37] | 0.36 [0.06, 6.13] |
+| J | 88.5 [88.1, 89.0] | 15/15 | 0.04 [0.00, 1.08] | 0.07 [0.00, 0.56] |
+| D | 86.5 [85.3, 92.6] | 220/220 | 0.23 [0.00, 2.15] | 1.02 [0.48, 3.60] |
+| E | 88.8 [86.5, 89.6] | 240/240 | 0.38 [0.13, 8.79] | 9.40 [4.28, 15.42] |
+| F | 88.8 [86.9, 89.6] | 270/270 | 0.39 [0.12, 8.65] | 9.19 [4.11, 17.61] |
+| H | 88.7 [86.7, 89.2] | 270/270 | 0.84 [0.47, 24.57] | 26.98 [12.82, 35.40] |
+
+¹ A used intermittent temperature snapshots between blocks. Software
+thermal counters per window started with G.
+
+</details>
+
+### Reproduction files
+
+The timing brief restricts this branch to the report, card and WebPs after
+the six merges. The local scripts and data are in
+`F:\li-tmp\hq\hq08\`. Use the measured frontend tree with the locked
+dependencies, the existing Chrome and Playwright, and a quiet desktop.
+The study modules come from the repository paths linked in each section.
+
+* `job8.py` generates a five-pass schedule using Python's `random.Random`.
+  The initial blocks follow the table order, with C also including
+  the 48-island Close block before the J retest. Within a pass, sample every block
+  without replacement and then sample its entire list of choices. Keep the
+  seed specified for each study. The saved JSON plans preserve the exact order.
+  `panels8.py` defines the case matrix. `stage8.js` drives the existing
+  public study and Watch interfaces through an in-memory, loopback Vite entry.
+* The local runners verify the expected build, attach to the selected
+  WebGL 2 adapter and save an append-only record after every window. Reuse
+  saved plans only with their matching source tree. The raw C file on RTX
+  includes the retired extreme block. The C file on Iris stops scheduling
+  that block after the second context loss. Both ledgers use J for all its
+  results. Replacement records are applied by exact specification and pass.
+* Recheck the final data from the HQ-08 worktree with the following commands.
+  These read existing observations and regenerate the local tables. They
+  launch no browser. The capture drivers use Windows hardware counters.
+  Analysis depends on the retained local scratch directory.
+
+```sh
+python -B F:/li-tmp/hq/hq08/ledger8.py AGBCJDEFH
+python -B F:/li-tmp/hq/hq08/analyzeF8.py
+python -B F:/li-tmp/hq/hq08/eval8.py H
+python -B F:/li-tmp/hq/hq08/budget8.py
+python -B F:/li-tmp/hq/hq08/operating8.py
+python -B F:/li-tmp/hq/hq08/reviewP8.py
+```
