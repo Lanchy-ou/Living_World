@@ -2,17 +2,29 @@
 
 [Task](HQ-08.md) · [Quality plan](HQ-plan.md) · [Capture rig](../../../tools/blender/quality/README.md)
 
-**Interim record.** The standard grids, complete kits, copied layouts and
-native boards have 2,340 checked measurement windows. The production Watch
-factorial and final budget recommendations follow separately.
+## Measurement progress
+
+Both devices have completed **3,360 six-second windows**. This checkpoint
+covers all repeated assets and layouts, native streets, both Watch options
+and the installed Craft scenery. A separate lot study and normal-refresh
+playback check will inform the final budgets.
+
+* Keep the whole street at Mid. Promote selected foreground lots to Close.
+  In the Cove that cuts 382,288 submitted triangles from the all-Close kit.
+* Keep High and instancing independent and opt-in. High raises the cost of
+  the lens on Iris. Batching reduces calls without a repeatable GPU time
+  saving at the default quality in the tested replay poses.
+* Keep the scene check even for a lighter mesh. HQ-11 lowers the triangle
+  count and raises GPU time at every tested Craft Island pose.
 
 ## Measurement build
 
 The timing-only branch starts at `468304207a360c9ead140238c34ffb238ba6f59e` on
 `origin/main`, with HQ-04 included. The [card](HQ-08.md) landed at
-`58d136d39491ae2a3aef0d35a6d80daad1a73969`. The following merges preserve the
-six requested tips in order. The last merge is the code under test. Later
-commits on this branch add evidence and documentation only.
+`58d136d39491ae2a3aef0d35a6d80daad1a73969`. The six merges below preserve the
+requested tips in order. The last merge is the code under test. Later
+commits add evidence and documentation only. Each session used frontend
+tree `d79541875eec6ccfffc5e53f027545369fb67ded`.
 
 | Study | Source branch | Source commit | Merge commit |
 | --- | --- | --- | --- |
@@ -56,7 +68,7 @@ medians. Decisions use the unrounded data.
 
 ## Run conditions
 
-I stopped the other jobs, kept one local Chrome window in front and ran the
+I stopped the other jobs, ran one local Chrome job at a time and ran the
 adapters sequentially. No Blender, builds, second browser job or model calls
 ran alongside the timer. A first desktop preflight found compositor load
 above the limit. Its samples are excluded. A static page in the same
@@ -66,8 +78,14 @@ other applications alone.
 
 * Windows WDDM `GPU Engine(*)` counters were sampled about once a second.
   Sum per-process percentages for each physical engine and take the maximum
-  across engines and adapters. Also require NVIDIA's independent
-  `nvidia-smi` utilization to be below 10%. A failure resets the streak.
+  per adapter. Originally all engines had to stay below 10%. At 09:41
+  Singapore time the owner allowed up to, but excluding, 25% on Iris Xe.
+  The resumed Watch pass also satisfied the original 10% threshold.
+  The split preflight applies from F onward. The RTX threshold, including
+  independent `nvidia-smi` utilization, remains strictly below 10%.
+  Match each WDDM adapter ID to the dominant engine in its verified
+  hardware draws. Any other adapter stays under the 10% threshold.
+  A failure resets the streak.
   Keep at least 31 consecutive observations with at least 30 seconds between
   the first and last accepted timestamps. Retain the trace and the actual
   WebGL renderer string, including after navigation.
@@ -75,7 +93,8 @@ other applications alone.
   `--force_high_performance_gpu` for the RTX 3070 Laptop and
   `--force_low_power_gpu` for Iris Xe. Use `--enable-gpu`,
   `--disable-background-networking`, `--enable-automation`,
-  `--disable-gpu-vsync` and `--disable-frame-rate-limit`. Verify the last
+  `--disable-gpu-vsync` and `--disable-frame-rate-limit` for GPU queries.
+  Verify the last
   two in the running browser. Check the visible canvas, 1600 × 1000 CSS
   pixels, requested DPR, 4 samples on the default framebuffer, adapter
   name and GL status before and after each measurement.
@@ -842,33 +861,464 @@ combined colour and shadow workload. Island uses Map geometry.
 
 </details>
 
+## E · Watch render options
+
+[![Paired GPU changes from enabling each switch](evidence/HQ-08/watch-options.webp)](evidence/HQ-08/watch-options.webp)
+
+The controlled matrix uses [the actual Watch renderer](../../../frontend/src/render3d/watch.ts)
+and the project's two validated recordings at Showcase tick 36 (day) and
+Craft tick 126 (night). The second scene has a built shelter. Each of the
+four URL combinations opens the real stage. Test Island, Mid and Close at
+DPR 1 and 1.25. For Mid and Close focus on (16.5, 36.5) in Showcase and
+(39.5, 31.5) in Craft, the [HQ-10 test positions](../../../frontend/tests/hq10-scene.mjs).
+Seed 421. The 1600 × 1000 canvas here fills the test viewport. Menu layout
+and playback are separate costs.
+
+Use `ReplayStore.load` with the validated bundle. Pass the stored bundle
+to `openWatch`, seek once, set the stop and focus, and drain the paused
+[frame queue](../../../frontend/specimens/quality/hq09/island.ts). Each
+query invalidates shadows and steps the queue once at the same time stamp.
+Check one frame per step, frozen replay and camera, and matching actual
+draw counts before and after the window. Use normal motion preference.
+The lens strengths at Island, Mid and Close are 0, 1.5 and 2 on Standard
+and 0, 0.57 and 0.76 on High. Check triangle equality in **each pass**
+between separate draws and instances at the same quality.
+
+* **High.** With separate draws, the eight Iris Mid and Close pairs add
+  0.902–2.064 ms. All eight clear the repeat rule. On RTX, six of those
+  eight pairs are repeatable increases. The largest paired median increase
+  is 0.253 ms. Island has no lens. No standalone High penalty at Island
+  is repeatable across four windows on either device. The [extra target
+  storage](HQ-06-report.md) still matters.
+* **Instancing.** At the default quality the Showcase Island falls from
+  97 calls to 79, Craft from 141 to 103. Zero of the 12 conditions per GPU
+  show a repeatable GPU saving. Iris Craft Mid at DPR 1.25 gets **slower**
+  by 0.238 ms. With High enabled that same case gets faster by 0.262 ms.
+  The other repeatable Iris saving with High is 0.109 ms at Showcase Island
+  DPR 1.25. Other pairs move in the opposite direction or lack support.
+  These results do not justify promising a frame-rate improvement from
+  [the draw-count reduction](HQ-10-report.md).
+* **Display change.** A second monitor appeared after the first two RTX
+  passes. The in-flight window was rejected when the native display changed.
+  The first two pass medians were 4.236 and 4.264 ms. The next three were
+  1.170, 1.228 and 1.229 ms. The revised setup keeps the rendering tab on
+  the original panel, with a static progress page on the other display in
+  the same browser job. I reran **both entire earlier passes** at their
+  original positions in the test order (R2). An Iris window that changed
+  camera was rejected and repeated. The test canvas ignores pointer input
+  for fixed poses. The viewer itself is unchanged.
+* **Comparability.** A–D, G and J describe the earlier single-display setup.
+  E, F and the individual lot study use the later dual-display setup. The
+  visible display change coincided with a large change in sustained RTX
+  throughput. The source of the speed change is not isolated. Compare
+  choices within the same group. Do not subtract an earlier grid price
+  from a later Watch view.
+
+### Separate option effects
+
+The four contrasts change one switch at a time. Negative changes are
+savings in GPU milliseconds. Each contrast reports the paired median,
+with the same repeat rule used for the grids. The last column gives
+the original and batched calls with the default render quality.
+
+| Replay | DPR | Stop | GPU | High on separate draws | High on batches | Batch at default | Batch at High | Calls |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Showcase | 1 | Close | RTX | ≈ +0.023 | ↑ +0.175 | ? -0.063 | ? +0.123 | 28 → 28 |
+| Showcase | 1 | Close | Iris | ↑ +0.902 | ↑ +0.926 | ≈ -0.029 | ≈ -0.008 | 28 → 28 |
+| Showcase | 1 | Mid | RTX | ↑ +0.155 | ≈ +0.047 | ≈ +0.046 | ? -0.057 | 58 → 55 |
+| Showcase | 1 | Mid | Iris | ↑ +1.038 | ↑ +0.989 | ? -0.067 | ? -0.090 | 58 → 55 |
+| Showcase | 1 | Island | RTX | ≈ -0.025 | ≈ +0.022 | ≈ +0.026 | ≈ +0.027 | 97 → 79 |
+| Showcase | 1 | Island | Iris | ? +0.064 | ? +0.104 | ? +0.062 | ↑ +0.098 | 97 → 79 |
+| Showcase | 1.25 | Close | RTX | ↑ +0.091 | ≈ +0.019 | ≈ -0.018 | ≈ -0.029 | 28 → 28 |
+| Showcase | 1.25 | Close | Iris | ↑ +1.416 | ↑ +1.371 | ? -0.084 | ? -0.074 | 28 → 28 |
+| Showcase | 1.25 | Mid | RTX | ↑ +0.185 | ↑ +0.245 | ? -0.079 | ≈ +0.043 | 58 → 55 |
+| Showcase | 1.25 | Mid | Iris | ↑ +1.520 | ↑ +1.649 | ≈ +0.032 | ? +0.083 | 58 → 55 |
+| Showcase | 1.25 | Island | RTX | ≈ +0.004 | ≈ -0.016 | ≈ +0.028 | ≈ +0.029 | 97 → 79 |
+| Showcase | 1.25 | Island | Iris | ? +0.056 | ≈ +0.010 | ≈ +0.014 | ↓ -0.109 | 97 → 79 |
+| Craft | 1 | Close | RTX | ? +0.054 | ≈ +0.025 | ≈ -0.005 | ≈ -0.003 | 72 → 70 |
+| Craft | 1 | Close | Iris | ↑ +0.905 | ↑ +1.277 | ≈ -0.024 | ↑ +0.383 | 72 → 70 |
+| Craft | 1 | Mid | RTX | ↑ +0.111 | ↑ +0.248 | ≈ -0.039 | ? +0.095 | 113 → 95 |
+| Craft | 1 | Mid | Iris | ↑ +1.140 | ↑ +1.256 | ? -0.111 | ≈ +0.035 | 113 → 95 |
+| Craft | 1 | Island | RTX | ≈ +0.030 | ≈ -0.011 | ≈ -0.029 | ≈ -0.029 | 141 → 103 |
+| Craft | 1 | Island | Iris | ? +0.062 | ≈ +0.023 | ≈ +0.025 | ≈ -0.048 | 141 → 103 |
+| Craft | 1.25 | Close | RTX | ↑ +0.129 | ↑ +0.137 | ≈ -0.035 | ? -0.066 | 72 → 70 |
+| Craft | 1.25 | Close | Iris | ↑ +1.657 | ↑ +1.618 | ? +0.064 | ≈ +0.039 | 72 → 70 |
+| Craft | 1.25 | Mid | RTX | ↑ +0.253 | ↑ +0.169 | ? +0.077 | ≈ -0.011 | 113 → 95 |
+| Craft | 1.25 | Mid | Iris | ↑ +2.064 | ↑ +1.418 | ↑ +0.238 | ↓ -0.262 | 113 → 95 |
+| Craft | 1.25 | Island | RTX | ≈ +0.018 | ≈ +0.008 | ≈ +0.019 | ? +0.088 | 141 → 103 |
+| Craft | 1.25 | Island | Iris | ? +0.196 | ≈ -0.033 | ? +0.233 | ? -0.078 | 141 → 103 |
+
+<details>
+<summary>All Watch option measurements · 48 conditions on each adapter</summary>
+
+Times are in milliseconds. Each GPU has the median [minimum, maximum] of the
+window means, median within-window p95, median completed frames/s and paired
+change from the reference. The first two counters give the
+combined colour and shadow workload. Island uses Map geometry.
+
+**Close · Showcase · 36 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 122,406 | 28 | 0.755 [0.590, 0.772] | 2.04 | 1130.0 | — | 4.678 [4.591, 4.800] | 5.58 | 204.1 | — |
+| Instances | 122,406 | 28 | 0.695 [0.631, 0.704] | 1.23 | 1239.9 | ? -0.063 | 4.649 [4.559, 4.722] | 5.65 | 205.3 | ≈ -0.029 |
+| High | 122,406 | 28 | 0.748 [0.707, 2.559] | 1.41 | 1152.7 | ≈ +0.023 | 5.588 [5.521, 5.857] | 6.73 | 172.7 | ↑ +0.902 |
+| Both | 122,406 | 28 | 0.869 [0.723, 0.919] | 2.52 | 1010.5 | ↑ +0.108 | 5.526 [5.466, 5.734] | 6.55 | 174.2 | ↑ +0.894 |
+
+**Mid · Showcase · 36 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 191,784 | 58 | 0.987 [0.964, 1.022] | 2.48 | 890.2 | — | 5.539 [5.384, 5.667] | 6.38 | 173.6 | — |
+| Instances | 191,784 | 55 | 1.030 [1.011, 1.086] | 2.65 | 867.4 | ≈ +0.046 | 5.491 [5.360, 5.517] | 6.30 | 175.3 | ? -0.067 |
+| High | 184,446 | 55 | 1.174 [1.045, 1.223] | 3.14 | 767.7 | ↑ +0.155 | 6.623 [6.377, 6.903] | 7.58 | 146.3 | ↑ +1.038 |
+| Both | 184,446 | 54 | 1.068 [1.001, 1.203] | 1.92 | 834.5 | ? +0.104 | 6.468 [6.349, 6.777] | 7.48 | 150.0 | ↑ +0.893 |
+
+**Map · Showcase · 36 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 262,220 | 97 | 1.072 [0.710, 1.154] | 1.73 | 831.5 | — | 4.664 [4.379, 4.896] | 5.23 | 204.9 | — |
+| Instances | 262,220 | 79 | 1.109 [0.736, 1.137] | 1.85 | 802.5 | ≈ +0.026 | 4.676 [4.498, 5.006] | 5.26 | 204.7 | ? +0.062 |
+| High | 262,220 | 97 | 1.096 [0.685, 1.173] | 1.93 | 806.9 | ≈ -0.025 | 4.728 [4.372, 4.929] | 5.29 | 202.8 | ? +0.064 |
+| Both | 262,220 | 79 | 1.116 [0.952, 1.297] | 1.91 | 806.6 | ? +0.060 | 4.826 [4.448, 4.987] | 5.30 | 198.8 | ↑ +0.068 |
+
+**Close · Showcase · 36 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 122,406 | 28 | 1.027 [0.882, 1.129] | 2.55 | 865.7 | — | 6.959 [6.785, 7.208] | 7.96 | 139.3 | — |
+| Instances | 122,406 | 28 | 1.033 [0.934, 1.271] | 1.78 | 858.5 | ≈ -0.018 | 6.893 [6.863, 7.127] | 7.97 | 140.8 | ? -0.084 |
+| High | 122,406 | 28 | 1.142 [1.062, 3.155] | 2.23 | 782.1 | ↑ +0.091 | 8.377 [8.248, 8.450] | 9.72 | 116.3 | ↑ +1.416 |
+| Both | 122,406 | 28 | 1.165 [1.021, 1.186] | 3.23 | 776.5 | ≈ +0.047 | 8.308 [8.220, 8.391] | 9.55 | 117.5 | ↑ +1.397 |
+
+**Mid · Showcase · 36 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 191,784 | 58 | 1.484 [1.288, 1.575] | 3.72 | 617.1 | — | 7.802 [7.662, 7.921] | 8.78 | 124.7 | — |
+| Instances | 191,784 | 55 | 1.380 [1.287, 1.497] | 3.61 | 665.7 | ? -0.079 | 7.903 [7.676, 8.062] | 8.89 | 123.1 | ≈ +0.032 |
+| High | 184,446 | 55 | 1.621 [1.436, 1.869] | 4.47 | 568.4 | ↑ +0.185 | 9.376 [9.322, 9.481] | 10.65 | 104.4 | ↑ +1.520 |
+| Both | 184,446 | 54 | 1.619 [1.509, 1.845] | 4.31 | 569.8 | ? +0.180 | 9.405 [9.322, 9.797] | 10.62 | 103.9 | ↑ +1.663 |
+
+**Map · Showcase · 36 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 262,220 | 97 | 1.509 [1.366, 1.576] | 2.56 | 602.0 | — | 6.047 [5.425, 6.382] | 6.89 | 159.6 | — |
+| Instances | 262,220 | 79 | 1.584 [1.358, 1.607] | 2.57 | 579.8 | ≈ +0.028 | 6.061 [5.489, 6.414] | 6.76 | 159.2 | ≈ +0.014 |
+| High | 262,220 | 97 | 1.467 [1.348, 1.560] | 2.60 | 622.2 | ≈ +0.004 | 6.052 [5.645, 6.610] | 6.83 | 159.1 | ? +0.056 |
+| Both | 262,220 | 79 | 1.562 [1.342, 1.599] | 2.61 | 586.4 | ≈ +0.023 | 5.987 [5.537, 6.292] | 6.74 | 160.0 | ? -0.053 |
+
+**Close · Craft · 126 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 263,956 | 72 | 0.912 [0.904, 0.920] | 2.10 | 955.3 | — | 5.530 [5.443, 5.801] | 6.25 | 173.7 | — |
+| Instances | 263,956 | 70 | 0.899 [0.846, 0.993] | 2.03 | 959.2 | ≈ -0.005 | 5.506 [5.448, 5.578] | 6.26 | 174.2 | ≈ -0.024 |
+| High | 250,954 | 69 | 0.968 [0.920, 1.019] | 2.42 | 902.6 | ? +0.054 | 6.452 [6.400, 6.832] | 7.18 | 149.9 | ↑ +0.905 |
+| Both | 250,954 | 68 | 0.961 [0.924, 0.981] | 2.40 | 907.5 | ? +0.051 | 6.783 [6.446, 6.859] | 7.66 | 141.9 | ↑ +1.245 |
+
+**Mid · Craft · 126 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 352,554 | 113 | 1.113 [0.895, 1.238] | 2.51 | 796.3 | — | 6.261 [6.033, 6.457] | 6.95 | 153.8 | — |
+| Instances | 352,554 | 95 | 1.094 [0.856, 1.120] | 1.44 | 813.3 | ≈ -0.039 | 6.188 [5.975, 7.204] | 6.84 | 155.9 | ? -0.111 |
+| High | 343,556 | 108 | 1.264 [0.945, 1.420] | 3.41 | 701.1 | ↑ +0.111 | 7.396 [7.214, 7.797] | 8.05 | 130.9 | ↑ +1.140 |
+| Both | 343,556 | 94 | 1.316 [1.040, 1.376] | 3.50 | 690.0 | ↑ +0.210 | 7.455 [7.262, 7.495] | 8.20 | 130.2 | ↑ +1.175 |
+
+**Map · Craft · 126 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 276,102 | 141 | 1.198 [1.180, 1.420] | 1.96 | 748.9 | — | 5.304 [4.940, 5.734] | 5.92 | 180.3 | — |
+| Instances | 276,102 | 103 | 1.211 [1.169, 1.254] | 1.95 | 737.6 | ≈ -0.029 | 5.372 [4.966, 5.624] | 5.91 | 178.9 | ≈ +0.025 |
+| High | 276,102 | 141 | 1.228 [1.185, 1.391] | 1.99 | 730.0 | ≈ +0.030 | 5.303 [5.011, 5.437] | 5.97 | 180.7 | ? +0.062 |
+| Both | 276,102 | 103 | 1.210 [1.157, 1.247] | 1.95 | 741.9 | ≈ +0.012 | 5.302 [4.994, 5.398] | 5.82 | 181.0 | ≈ -0.002 |
+
+**Close · Craft · 126 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 263,956 | 72 | 1.268 [1.065, 3.315] | 2.86 | 703.3 | — | 7.866 [7.721, 7.890] | 8.69 | 123.2 | — |
+| Instances | 263,956 | 70 | 1.231 [1.044, 1.233] | 1.39 | 729.5 | ≈ -0.035 | 7.895 [7.784, 8.296] | 8.79 | 122.6 | ? +0.064 |
+| High | 250,954 | 69 | 1.466 [1.171, 1.502] | 3.47 | 622.9 | ↑ +0.129 | 9.547 [9.292, 9.647] | 10.44 | 102.0 | ↑ +1.657 |
+| Both | 250,954 | 68 | 1.302 [1.137, 1.654] | 1.52 | 685.0 | ? +0.071 | 9.586 [9.345, 9.626] | 10.59 | 101.7 | ↑ +1.730 |
+
+**Mid · Craft · 126 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 352,554 | 113 | 1.554 [1.304, 1.647] | 3.56 | 587.2 | — | 8.702 [8.593, 8.813] | 9.52 | 111.5 | — |
+| Instances | 352,554 | 95 | 1.631 [1.159, 1.680] | 3.79 | 563.9 | ? +0.077 | 8.985 [8.678, 9.301] | 9.80 | 107.7 | ↑ +0.238 |
+| High | 343,556 | 108 | 1.807 [1.492, 1.963] | 4.41 | 506.3 | ↑ +0.253 | 10.666 [10.598, 10.896] | 11.78 | 91.7 | ↑ +2.064 |
+| Both | 343,556 | 94 | 1.849 [1.316, 2.114] | 4.82 | 497.9 | ↑ +0.202 | 10.404 [10.370, 10.615] | 11.44 | 93.4 | ↑ +1.802 |
+
+**Map · Craft · 126 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 276,102 | 141 | 1.607 [1.534, 1.756] | 2.59 | 565.1 | — | 6.749 [6.690, 7.252] | 7.58 | 142.7 | — |
+| Instances | 276,102 | 103 | 1.668 [1.494, 1.739] | 2.58 | 548.4 | ≈ +0.019 | 6.930 [6.748, 7.030] | 7.73 | 139.4 | ? +0.233 |
+| High | 276,102 | 141 | 1.556 [1.552, 1.747] | 2.59 | 587.4 | ≈ +0.018 | 6.900 [6.794, 7.248] | 7.68 | 139.9 | ? +0.196 |
+| Both | 276,102 | 103 | 1.650 [1.588, 1.686] | 2.64 | 558.1 | ≈ +0.043 | 6.795 [6.716, 7.194] | 7.62 | 142.3 | ≈ -0.015 |
+
+</details>
+
+## F · Craft replay with installed structures and scenery
+
+[![Actual camera loads for structures and scenery](evidence/HQ-08/watch-scenery.webp)](evidence/HQ-08/watch-scenery.webp)
+
+Use the Watch setup in E with both production switches off, seed 422 and
+the three Craft ticks below. Compare the original, the [HQ-09 structure
+study](../../../frontend/specimens/quality/hq09/island.ts) and the
+same setup with the [HQ-11 scenery](../../../frontend/specimens/quality/hq11/scatter.ts).
+For each pose preserve the live world matrices and entity list. Hide only
+the replaced meshes and restore them before the next setup. The specimens
+use the kit's own part instances. The two production switches price the
+shipping assets separately in E.
+
+Island uses the normal full view. In Mid and Close focus on the centre
+of the first shelter site or, in its absence, the campfire. Each trio
+must agree on replay time, light, camera, lens and stop. Check the same
+structure list, part counts and cameras across the two substitutes.
+
+| Tick | Light | Active structures | Focus x, z | Apples in scene |
+| ---: | --- | --- | --- | ---: |
+| 79 | Day | Burning fire | 38.5, 32.5 | 9 |
+| 95 | Night | Embers and stocked shelter site | 39.5, 31.5 | 9 |
+| 126 | Night | Completed shelter | 39.5, 31.5 | 11 |
+
+The building swap alone gives small or mixed changes in 16 of 18
+conditions on RTX and 15 on Iris. The complete swap costs more than the
+original in 12 of 18 on RTX and 16 on Iris under the repeat rule. Its
+largest paired increase is 0.304 ms on RTX (Island 95, DPR 1) and 0.825 ms
+on Iris (Island 126, DPR 1.25).
+
+**Isolate the scenery.** Adding the scenery to HQ-09 preserves the call
+count at every pose and lowers the Mid submission by 70,737–72,821
+triangles. The six Island cases each submit 11,372 fewer triangles and
+each take longer. The paired increase is 0.172–0.244 ms on RTX and
+0.531–0.852 ms on Iris. These measurements do not isolate how much comes
+from geometry, texture access or shading. Check the material and fill
+cost before putting more detail into the distance models.
+
+### What the HQ-11 props add on top of the HQ-09 structures
+
+Each row keeps the structures and changes only the scenery. The counts
+give the whole Watch submission before and after that step. Negative
+paired changes save GPU time. The full tables below use the original
+scene as their reference for both candidates.
+
+| Tick | DPR | Stop | Triangles | Calls | RTX ms | Iris ms |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 79 | 1 | Close | 269,051 → 255,417 | 80 → 80 | ≈ -0.002 | ≈ -0.002 |
+| 79 | 1 | Mid | 349,262 → 278,525 | 123 → 123 | ↑ +0.086 | ↑ +0.266 |
+| 79 | 1 | Island | 277,426 → 266,054 | 149 → 149 | ↑ +0.172 | ↑ +0.657 |
+| 95 | 1 | Close | 274,612 → 261,017 | 84 → 84 | ↑ +0.130 | ? +0.087 |
+| 95 | 1 | Mid | 357,418 → 284,597 | 123 → 123 | ? +0.124 | ↑ +0.318 |
+| 95 | 1 | Island | 277,430 → 266,058 | 149 → 149 | ↑ +0.244 | ↑ +0.567 |
+| 126 | 1 | Close | 279,296 → 265,701 | 72 → 72 | ? -0.113 | ? +0.109 |
+| 126 | 1 | Mid | 352,082 → 279,261 | 113 → 113 | ↑ +0.235 | ? +0.281 |
+| 126 | 1 | Island | 275,086 → 263,714 | 141 → 141 | ↑ +0.242 | ↑ +0.531 |
+| 79 | 1.25 | Close | 269,051 → 255,417 | 80 → 80 | ↑ +0.234 | ? +0.068 |
+| 79 | 1.25 | Mid | 349,262 → 278,525 | 123 → 123 | ≈ -0.036 | ↑ +0.656 |
+| 79 | 1.25 | Island | 277,426 → 266,054 | 149 → 149 | ↑ +0.243 | ↑ +0.852 |
+| 95 | 1.25 | Close | 274,612 → 261,017 | 84 → 84 | ↑ +0.128 | ↑ +0.258 |
+| 95 | 1.25 | Mid | 357,418 → 284,597 | 123 → 123 | ↑ +0.301 | ↑ +0.497 |
+| 95 | 1.25 | Island | 277,430 → 266,058 | 149 → 149 | ↑ +0.235 | ↑ +0.752 |
+| 126 | 1.25 | Close | 279,296 → 265,701 | 72 → 72 | ? +0.108 | ? +0.312 |
+| 126 | 1.25 | Mid | 352,082 → 279,261 | 113 → 113 | ↑ +0.185 | ↑ +0.353 |
+| 126 | 1.25 | Island | 275,086 → 263,714 | 141 → 141 | ↑ +0.183 | ↑ +0.720 |
+
+<details>
+<summary>All Watch dressing measurements · 54 conditions on each adapter</summary>
+
+Times are in milliseconds. Each GPU has the median [minimum, maximum] of the
+window means, median within-window p95, median completed frames/s and paired
+change from the reference. The first two counters give the
+combined colour and shadow workload. Island uses Map geometry.
+
+**Close · Craft · 79 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 267,299 | 78 | 0.922 [0.851, 1.012] | 2.07 | 939.2 | — | 5.517 [5.419, 5.573] | 6.14 | 173.8 | — |
+| HQ-09 | 269,051 | 80 | 1.056 [0.807, 1.153] | 2.39 | 838.7 | ? +0.175 | 5.614 [5.458, 5.856] | 6.25 | 171.0 | ? +0.081 |
+| HQ-11 | 255,417 | 80 | 1.032 [0.939, 1.101] | 2.20 | 846.1 | ? +0.136 | 5.649 [5.498, 5.660] | 6.26 | 170.0 | ↑ +0.089 |
+
+**Mid · Craft · 79 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 349,322 | 121 | 1.334 [1.019, 1.466] | 2.85 | 682.4 | — | 6.350 [6.154, 6.488] | 6.93 | 151.9 | — |
+| HQ-09 | 349,262 | 123 | 1.287 [1.067, 1.356] | 2.79 | 695.9 | ≈ -0.027 | 6.167 [6.154, 6.363] | 6.82 | 156.1 | ≈ -0.032 |
+| HQ-11 | 278,525 | 123 | 1.393 [1.304, 1.434] | 2.79 | 650.5 | ? +0.059 | 6.423 [6.206, 6.444] | 7.05 | 149.8 | ? +0.072 |
+
+**Map · Craft · 79 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 277,598 | 147 | 1.357 [1.206, 1.433] | 1.96 | 666.6 | — | 5.500 [5.360, 5.645] | 5.98 | 174.5 | — |
+| HQ-09 | 277,426 | 149 | 1.336 [1.264, 1.466] | 1.95 | 676.7 | ≈ -0.009 | 5.329 [5.315, 5.448] | 5.90 | 180.0 | ? -0.185 |
+| HQ-11 | 266,054 | 149 | 1.543 [1.273, 1.639] | 2.09 | 590.6 | ? +0.199 | 5.986 [5.915, 6.230] | 6.55 | 160.9 | ↑ +0.555 |
+
+**Close · Craft · 95 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 275,124 | 82 | 0.961 [0.791, 1.137] | 2.16 | 912.8 | — | 5.458 [5.368, 5.519] | 6.13 | 175.6 | — |
+| HQ-09 | 274,612 | 84 | 0.988 [0.868, 1.136] | 2.08 | 876.6 | ≈ -0.001 | 5.523 [5.422, 5.865] | 6.18 | 173.9 | ↑ +0.061 |
+| HQ-11 | 261,017 | 84 | 1.123 [1.074, 1.145] | 2.43 | 783.4 | ↑ +0.129 | 5.667 [5.509, 6.063] | 6.34 | 169.6 | ↑ +0.211 |
+
+**Mid · Craft · 95 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 360,386 | 121 | 1.414 [1.229, 1.473] | 2.88 | 641.5 | — | 6.233 [5.976, 6.359] | 6.85 | 154.3 | — |
+| HQ-09 | 357,418 | 123 | 1.330 [1.223, 1.411] | 2.86 | 678.9 | ≈ -0.004 | 6.274 [6.212, 6.551] | 6.86 | 153.9 | ≈ +0.008 |
+| HQ-11 | 284,597 | 123 | 1.454 [1.212, 1.616] | 2.94 | 625.5 | ↑ +0.067 | 6.616 [6.312, 6.729] | 7.17 | 144.9 | ↑ +0.360 |
+
+**Map · Craft · 95 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 278,390 | 147 | 1.348 [1.298, 1.447] | 1.97 | 672.2 | — | 5.353 [5.248, 5.493] | 5.95 | 179.3 | — |
+| HQ-09 | 277,430 | 149 | 1.388 [1.340, 1.435] | 1.98 | 651.8 | ≈ +0.042 | 5.342 [5.009, 5.560] | 5.84 | 179.2 | ≈ -0.043 |
+| HQ-11 | 266,058 | 149 | 1.652 [1.370, 1.775] | 2.15 | 556.3 | ↑ +0.304 | 5.901 [5.539, 6.223] | 6.41 | 163.0 | ↑ +0.564 |
+
+**Close · Craft · 126 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 263,956 | 72 | 1.023 [0.986, 1.038] | 2.32 | 855.2 | — | 5.492 [5.386, 5.756] | 6.14 | 175.3 | — |
+| HQ-09 | 279,296 | 72 | 1.112 [0.968, 1.175] | 2.42 | 800.5 | ? +0.118 | 5.714 [5.504, 5.848] | 6.31 | 167.3 | ↑ +0.118 |
+| HQ-11 | 265,701 | 72 | 1.019 [0.907, 1.149] | 2.38 | 861.3 | ≈ +0.005 | 5.775 [5.692, 6.164] | 6.42 | 166.1 | ↑ +0.231 |
+
+**Mid · Craft · 126 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 352,554 | 113 | 1.301 [1.267, 1.439] | 2.78 | 694.9 | — | 6.285 [5.976, 7.746] | 6.86 | 153.1 | — |
+| HQ-09 | 352,082 | 113 | 1.170 [1.152, 1.379] | 2.68 | 759.9 | ? -0.114 | 6.289 [6.082, 9.079] | 6.87 | 153.4 | ↑ +0.105 |
+| HQ-11 | 279,261 | 113 | 1.495 [1.327, 1.606] | 2.97 | 606.1 | ↑ +0.167 | 6.878 [6.363, 7.457] | 7.46 | 140.0 | ↑ +0.387 |
+
+**Map · Craft · 126 · DPR 1**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 276,102 | 141 | 1.325 [1.299, 1.402] | 1.95 | 685.0 | — | 5.338 [4.885, 5.642] | 5.82 | 180.1 | — |
+| HQ-09 | 275,086 | 141 | 1.363 [1.303, 1.414] | 1.97 | 660.9 | ≈ +0.012 | 5.355 [5.268, 5.622] | 5.90 | 179.1 | ≈ +0.049 |
+| HQ-11 | 263,714 | 141 | 1.545 [1.334, 1.691] | 2.13 | 591.0 | ↑ +0.220 | 5.941 [5.498, 6.107] | 6.36 | 161.6 | ↑ +0.603 |
+
+**Close · Craft · 79 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 267,299 | 78 | 1.350 [1.240, 1.623] | 3.42 | 663.5 | — | 7.956 [7.753, 8.084] | 8.76 | 122.2 | — |
+| HQ-09 | 269,051 | 80 | 1.281 [1.259, 1.498] | 2.93 | 695.8 | ↓ -0.069 | 7.924 [7.766, 8.082] | 8.80 | 122.6 | ? +0.051 |
+| HQ-11 | 255,417 | 80 | 1.590 [1.422, 1.767] | 3.47 | 570.0 | ↑ +0.144 | 8.013 [7.931, 8.099] | 8.84 | 121.1 | ? +0.057 |
+
+**Mid · Craft · 79 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 349,322 | 121 | 1.831 [1.562, 1.894] | 3.92 | 503.4 | — | 8.626 [8.439, 8.727] | 9.45 | 112.5 | — |
+| HQ-09 | 349,262 | 123 | 1.903 [1.839, 1.974] | 3.95 | 485.1 | ? +0.123 | 8.583 [8.512, 8.877] | 9.42 | 113.4 | ≈ -0.044 |
+| HQ-11 | 278,525 | 123 | 1.938 [1.734, 2.055] | 3.98 | 478.6 | ? +0.107 | 9.168 [8.989, 9.601] | 10.06 | 106.0 | ↑ +0.590 |
+
+**Map · Craft · 79 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 277,598 | 147 | 1.892 [1.602, 2.054] | 2.63 | 486.9 | — | 6.871 [6.270, 7.254] | 7.65 | 140.7 | — |
+| HQ-09 | 277,426 | 149 | 1.788 [1.726, 1.929] | 2.63 | 516.4 | ? -0.054 | 6.753 [6.253, 7.145] | 7.41 | 143.0 | ≈ -0.044 |
+| HQ-11 | 266,054 | 149 | 2.034 [1.971, 2.114] | 2.76 | 458.0 | ↑ +0.166 | 7.617 [7.092, 7.935] | 8.18 | 127.3 | ↑ +0.808 |
+
+**Close · Craft · 95 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 275,124 | 82 | 1.373 [1.048, 1.530] | 3.27 | 655.7 | — | 7.851 [7.731, 7.998] | 8.75 | 123.9 | — |
+| HQ-09 | 274,612 | 84 | 1.555 [1.106, 1.694] | 3.36 | 583.1 | ↑ +0.217 | 7.939 [7.774, 8.260] | 8.82 | 122.1 | ? +0.063 |
+| HQ-11 | 261,017 | 84 | 1.683 [1.294, 1.807] | 3.54 | 540.2 | ↑ +0.246 | 8.197 [7.997, 8.433] | 9.04 | 118.6 | ↑ +0.334 |
+
+**Mid · Craft · 95 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 360,386 | 121 | 1.870 [1.720, 1.893] | 3.96 | 497.3 | — | 8.733 [8.625, 9.094] | 9.57 | 111.4 | — |
+| HQ-09 | 357,418 | 123 | 1.858 [1.747, 1.925] | 3.93 | 495.6 | ≈ -0.003 | 8.640 [8.560, 8.811] | 9.48 | 112.6 | ? -0.102 |
+| HQ-11 | 284,597 | 123 | 2.120 [2.011, 2.245] | 4.08 | 439.3 | ↑ +0.299 | 9.194 [9.116, 9.366] | 10.04 | 105.8 | ↑ +0.474 |
+
+**Map · Craft · 95 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 278,390 | 147 | 1.789 [1.612, 2.040] | 2.65 | 516.0 | — | 6.857 [6.816, 7.154] | 7.61 | 141.1 | — |
+| HQ-09 | 277,430 | 149 | 1.841 [1.713, 1.978] | 2.64 | 499.7 | ? +0.086 | 6.857 [6.806, 7.149] | 7.59 | 140.8 | ≈ +0.041 |
+| HQ-11 | 266,058 | 149 | 2.085 [1.893, 2.190] | 2.81 | 444.8 | ↑ +0.281 | 7.615 [7.609, 7.740] | 8.20 | 127.1 | ↑ +0.789 |
+
+**Close · Craft · 126 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 263,956 | 72 | 1.482 [1.391, 1.594] | 3.30 | 617.3 | — | 7.949 [7.785, 8.068] | 8.80 | 122.6 | — |
+| HQ-09 | 279,296 | 72 | 1.545 [1.305, 1.608] | 3.39 | 591.4 | ≈ +0.039 | 8.090 [7.963, 8.387] | 8.92 | 119.4 | ? +0.169 |
+| HQ-11 | 265,701 | 72 | 1.515 [1.329, 1.716] | 3.14 | 599.3 | ≈ +0.042 | 8.324 [8.243, 8.498] | 9.07 | 116.7 | ↑ +0.451 |
+
+**Mid · Craft · 126 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 352,554 | 113 | 1.903 [1.862, 1.941] | 3.95 | 485.0 | — | 8.774 [8.583, 8.988] | 9.57 | 110.4 | — |
+| HQ-09 | 352,082 | 113 | 1.943 [1.505, 2.081] | 3.99 | 478.5 | ? +0.061 | 8.884 [8.635, 8.997] | 9.74 | 109.3 | ? +0.109 |
+| HQ-11 | 279,261 | 113 | 2.052 [1.983, 2.204] | 4.06 | 452.6 | ↑ +0.170 | 9.152 [9.108, 9.351] | 9.95 | 106.2 | ↑ +0.371 |
+
+**Map · Craft · 126 · DPR 1.25**
+
+| Case | Triangles | Calls | RTX ms | p95 | fps | Δ | Iris ms | p95 | fps | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 276,102 | 141 | 1.912 [1.755, 2.076] | 2.65 | 484.8 | — | 6.776 [6.230, 6.861] | 7.56 | 142.2 | — |
+| HQ-09 | 275,086 | 141 | 1.902 [1.674, 2.106] | 2.65 | 486.5 | ≈ -0.017 | 6.881 [6.253, 7.127] | 7.60 | 140.7 | ? +0.063 |
+| HQ-11 | 263,714 | 141 | 2.040 [1.857, 2.391] | 2.78 | 455.4 | ↑ +0.147 | 7.601 [7.011, 7.830] | 8.17 | 127.2 | ↑ +0.825 |
+
+</details>
+
 ## Session audit
 
 Preflight times use Singapore local time on 13 December 2026. Seconds
-run from the first to the last accepted sample. The two percentages
-are the maximum WDDM engine reading and the maximum NVIDIA reading
+run from the first to the last accepted sample. The percentages show
+the busiest WDDM engine on each adapter and the independent NVIDIA peak
 during that streak. Counts below cover only the timed windows.
 
-| Group | GPU | First to last quiet sample | s | Peak | NV | Windows | Valid GPU frames | Discarded |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A | RTX | 03:00:48.793–03:01:18.857 | 30.064 | 0.292% | 0% | 405 | 1,007,920 | 0 |
-| A | Iris | 03:44:56.058–03:45:26.120 | 30.062 | 3.679% | 0% | 405 | 769,600 | 0 |
-| G | RTX | 04:36:35.322–04:37:05.387 | 30.065 | 0.309% | 0% | 45 | 68,320 | 0 |
-| G | Iris | 04:43:01.420–04:43:31.489 | 30.069 | 0.922% | 0% | 45 | 62,512 | 0 |
-| B | RTX | 04:49:17.190–04:49:47.251 | 30.061 | 4.271% | 4% | 185 | 233,712 | 0 |
-| B | Iris | 05:10:58.120–05:11:28.180 | 30.060 | 0.198% | 4% | 181 | 181,120 | 0 |
-| B · R1 | Iris | 07:52:39.327–07:53:09.401 | 30.074 | 1.170% | 4% | 4 | 6,160 | 0 |
-| C | RTX | 05:33:55.282–05:34:25.353 | 30.071 | 0.405% | 5% | 300 | 182,656 | 0 |
-| C | Iris | 06:12:37.852–06:13:07.920 | 30.068 | 1.237% | 0% | 75 | 32,608 | 0 |
-| C | Iris | 06:35:28.856–06:35:58.925 | 30.069 | 0.377% | 0% | 225 | 105,184 | 0 |
-| J | RTX | 06:32:15.702–06:32:45.760 | 30.058 | 2.140% | 0% | 15 | 1,888 | 0 |
-| J | Iris | 06:26:50.208–06:27:20.273 | 30.065 | 1.169% | 0% | 10 | 544 | 0 |
-| J | Iris | 06:30:08.101–06:30:38.164 | 30.063 | 0.849% | 0% | 2 | 96 | 0 |
-| J · R1 | Iris | 07:52:39.327–07:53:09.401 | 30.074 | 1.170% | 4% | 3 | 160 | 0 |
-| D | RTX | 07:27:33.627–07:28:03.693 | 30.066 | 7.667% | 3% | 220 | 304,512 | 0 |
-| D | Iris | 07:03:01.527–07:03:31.588 | 30.061 | 0.446% | 0% | 220 | 230,288 | 0 |
+| Group | GPU | First to last quiet sample | s | Iris | RTX | NV | Windows | Valid GPU frames | Discarded |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | RTX | 03:00:48.793–03:01:18.857 | 30.064 | 0.000% | 0.292% | 0% | 405 | 1,007,920 | 0 |
+| A | Iris | 03:44:56.058–03:45:26.120 | 30.062 | 3.500% | 3.679% | 0% | 405 | 769,600 | 0 |
+| G | RTX | 04:36:35.322–04:37:05.387 | 30.065 | 0.000% | 0.309% | 0% | 45 | 68,320 | 0 |
+| G | Iris | 04:43:01.420–04:43:31.489 | 30.069 | 0.461% | 0.922% | 0% | 45 | 62,512 | 0 |
+| B | RTX | 04:49:17.190–04:49:47.251 | 30.061 | 0.000% | 4.271% | 4% | 185 | 233,712 | 0 |
+| B | Iris | 05:10:58.120–05:11:28.180 | 30.060 | 0.000% | 0.198% | 4% | 181 | 181,120 | 0 |
+| B · R1 | Iris | 07:52:39.327–07:53:09.401 | 30.074 | 0.322% | 1.170% | 4% | 4 | 6,160 | 0 |
+| C | RTX | 05:33:55.282–05:34:25.353 | 30.071 | 0.000% | 0.405% | 5% | 300 | 182,656 | 0 |
+| C | Iris | 06:12:37.852–06:13:07.920 | 30.068 | 0.404% | 1.237% | 0% | 75 | 32,608 | 0 |
+| C | Iris | 06:35:28.856–06:35:58.925 | 30.069 | 0.377% | 0.099% | 0% | 225 | 105,184 | 0 |
+| J | RTX | 06:32:15.702–06:32:45.760 | 30.058 | 0.000% | 2.140% | 0% | 15 | 1,888 | 0 |
+| J | Iris | 06:26:50.208–06:27:20.273 | 30.065 | 0.460% | 1.169% | 0% | 10 | 544 | 0 |
+| J | Iris | 06:30:08.101–06:30:38.164 | 30.063 | 0.372% | 0.849% | 0% | 2 | 96 | 0 |
+| J · R1 | Iris | 07:52:39.327–07:53:09.401 | 30.074 | 0.322% | 1.170% | 4% | 3 | 160 | 0 |
+| D | RTX | 07:27:33.627–07:28:03.693 | 30.066 | 0.000% | 7.667% | 3% | 220 | 304,512 | 0 |
+| D | Iris | 07:03:01.527–07:03:31.588 | 30.061 | 0.446% | 0.090% | 0% | 220 | 230,288 | 0 |
+| E | RTX | 08:25:54.608–08:26:24.666 | 30.058 | 0.401% | 0.411% | 0% | 144 | 659,648 | 0 |
+| E · R2 | RTX | 10:08:46.864–10:09:16.930 | 30.066 | 1.337% | 3.664% | 0% | 96 | 436,896 | 0 |
+| E | Iris | 08:46:43.327–08:47:13.386 | 30.059 | 0.561% | 1.238% | 0% | 43 | 37,824 | 0 |
+| E | Iris | 09:41:57.964–09:42:28.025 | 30.061 | 2.712% | 0.874% | 0% | 197 | 179,344 | 0 |
+| F | RTX | 10:26:55.923–10:27:25.984 | 30.061 | 0.448% | 0.242% | 0% | 270 | 1,021,536 | 0 |
+| F | Iris | 10:57:47.516–10:58:17.575 | 30.059 | 2.349% | 5.582% | 0% | 270 | 234,672 | 0 |
 
-Total of **3,187,280** accepted hardware queries. An automated check matched
+Total of **5,757,200** accepted hardware queries. An automated check matched
 each result to its schedule and confirmed the same per-case calls and
 triangle submissions on both adapters in every pass.
 
@@ -892,6 +1342,11 @@ preflight traces and the append-only measurements used for these tables.
 | `J-iris/measurements.jsonl` | `30f454e0a12792b26656a4cae5c6ab1a7a8110113b0408e75b1c9fb5a233ee05` |
 | `D-rtx/measurements.jsonl` | `c423d0ad92314442e4911ab7863d1ad7c51d31b1c0750070b09d25db2477186d` |
 | `D-iris/measurements.jsonl` | `c5cc16d27821707b03d2340df9d484cdea03ee378d1f5500c07506bbfc5b9c43` |
+| `E-rtx/measurements.jsonl` | `fbef7306d18b323ddd71f938255014dc50ff3b2305a0c5c91f26e1fe9ae56696` |
+| `E-iris/measurements.jsonl` | `cab1341b1b0dac2988f45bfc57f8bc6ef88be96889a3df5d454fe130688c57c4` |
+| `F-rtx/measurements.jsonl` | `74edf35aaef00cdeff48500a73793cacfa54442976257f99f3f7afcac5451a96` |
+| `F-iris/measurements.jsonl` | `d9fda0b7a786c4e9fba494e12a5254a01b009e54445dd9bd35013d06c2183a20` |
 | `R1-iris/measurements.jsonl` | `0aa9fad5a0ae8a18dfb57a4433995638a5430709f1714ac225000d1f8438fa94` |
+| `R2-rtx/measurements.jsonl` | `89544adcd5278501fef7c07a0e4efc562ec7d8583b813d08012ca5513215d068` |
 
 </details>
